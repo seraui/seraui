@@ -63,7 +63,7 @@ import NftMarketplace from "@/app/docs/nftmarketplace/nftmarketplace";
 import NexusOrb from "@/app/docs/orbits/nexusorb";
 import NexusOrbSup from "@/app/docs/orbits/nexusorbsup";
 import Spider from "@/app/docs/orbits/spider";
-import PasswordInput from "@/app/docs/password/password";
+import PasswordInput from "@/app/docs/password/password-view";
 import StrongPassword from "@/app/docs/password/strongPassword";
 import CoderProfileCard from "@/app/docs/portfolio/portfolio";
 import Portfolio2Page from "@/app/docs/portfolio/portfolio2";
@@ -73,9 +73,8 @@ import PortfolioHero from "@/app/docs/portfolio/portfolio5";
 import Pricing from "@/app/docs/pricing/pricing";
 import Pricing2 from "@/app/docs/pricing/pricing2";
 import SimplePricing from "@/app/docs/pricing/pricing3";
-import Prompt from "@/app/docs/prompt/prompt";
-import VercelV0Chat from "@/app/docs/prompt/v0";
-import Search from "@/app/docs/search/search";
+import Prompt from "@/app/docs/prompt/prompt-view";
+import Search from "@/app/docs/search/search-view";
 import Shimmer from "@/app/docs/shimmer/shimmer";
 import TabsClassicView from "@/app/docs/tabs-classic/tabs-view-classic";
 import TabsFancyView from "@/app/docs/tabs-fancy/tabs-view-fancy";
@@ -102,7 +101,6 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   password: PasswordInput,
   "strong-password": StrongPassword,
   prompt: Prompt,
-  "vercel-v0-chat": VercelV0Chat,
   dropdown: Dropdown,
   "simple-dropdown": SimpleDropdown,
   "user-profile-dropdown": UserProfileDropdown,

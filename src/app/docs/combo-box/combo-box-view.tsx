@@ -1,45 +1,23 @@
 "use client";
-import ComboBox from "./combo-box";
 
-const ComboBoxView = () => {
-    
-  const sampleOptions = [
-    "React.js",
-    "Vue.js",
-    "Angular",
-    "Svelte",
-    "Ember.js",
-    "Backbone.js",
-    "jQuery",
-    "Bootstrap",
-    "Tailwind CSS",
-    "Material UI",
-    "Ant Design",
-    "Chakra UI",
-    "Bulma",
-    "Foundation",
-    "Semantic UI",
-    "UIKit",
-    "PrimeReact",
-    "Grommet",
-    "Fluent UI",
-    "Rebass",
-  ];
+import * as React from "react";
+import { ComboBox } from "./combo-box";
 
-  const handleSelect = (option: string | null) => {
-    console.log("Selected option:", option);
-  };
+const frameworks = [
+  "React", "Next.js", "Vue", "Nuxt", "Angular", "Svelte", "SvelteKit",
+  "Solid", "Astro", "Remix", "Qwik", "Ember.js",
+];
+
+export default function ComboBoxView() {
+  const [value, setValue] = React.useState<string | null>(null);
 
   return (
-    <div className="p-8">
-      <p className="text-lg font-bold mb-6">Combo Box Component</p>
-      <ComboBox
-        options={sampleOptions}
-        placeholder="Search fruits..."
-        onSelect={handleSelect}
-      />
+    <div className="flex w-full max-w-sm flex-col gap-2">
+      <label htmlFor="framework" className="text-sm font-medium text-title">
+        Framework
+      </label>
+      <ComboBox id="framework" options={frameworks} value={value} onValueChange={setValue} placeholder="Search frameworks..." />
+      <p className="text-sm text-muted-foreground">Selected: {value ?? "none"}</p>
     </div>
   );
-};
-
-export default ComboBoxView;
+}

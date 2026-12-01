@@ -1,248 +1,441 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
-interface ComboBoxProps {
-  options: string[];
+import { cn } from "@/lib/utils";
+
+// A searchable select: type to filter, pick with the mouse or keyboard.
+// Supports one or many values, groups, descriptions, icons, disabled options,
+// a clear button and an empty message. Plain React and Tailwind.
+
+const svg = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+const ChevronIcon = () => (
+  <svg {...svg}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+const CheckIcon = () => (
+  <svg {...svg}>
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+const XIcon = () => (
+  <svg {...svg}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+
+export type ComboBoxOption = {
+  value: string;
+  label: string;
+  description?: string;
+  icon?: React.ReactNode;
+  group?: string;
+  disabled?: boolean;
+};
+
+type OptionInput = string | ComboBoxOption;
+
+const normalize = (o: OptionInput): ComboBoxOption =>
+  typeof o === "string" ? { value: o, label: o } : o;
+
+export const comboBoxVariants = cva(
+  "relative flex w-full min-w-0 cursor-text flex-wrap items-center gap-1 rounded-lg border border-input bg-background text-title transition-[color,box-shadow,border-color] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 data-[invalid=true]:border-destructive data-[invalid=true]:ring-destructive/20 data-[disabled=true]:cursor-not-allowed data-[disabled=true]:opacity-50 dark:bg-input/30",
+  {
+    variants: {
+      size: {
+        sm: "min-h-8 py-0.5 pr-16 pl-2.5 text-sm",
+        default: "min-h-10 py-1 pr-16 pl-3 text-sm",
+        lg: "min-h-12 py-1.5 pr-18 pl-4 text-base",
+      },
+    },
+    defaultVariants: { size: "default" },
+  }
+);
+
+type BaseProps = VariantProps<typeof comboBoxVariants> & {
+  options: OptionInput[];
   placeholder?: string;
+  /** Shown when nothing matches the search. */
+  emptyMessage?: React.ReactNode;
+  /** Show a clear button when something is selected. Default true. */
+  clearable?: boolean;
+  disabled?: boolean;
+  invalid?: boolean;
+  id?: string;
+  "aria-label"?: string;
+  "aria-describedby"?: string;
+  className?: string;
+  /** Called with the selected option, or null when cleared (single mode). Kept for older code. */
   onSelect?: (option: string | null) => void;
+};
+
+type SingleProps = BaseProps & {
+  multiple?: false;
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+};
+
+type MultipleProps = BaseProps & {
+  multiple: true;
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  /** Most chips to show before "+N more". Default 3. */
+  maxChips?: number;
+};
+
+export type ComboBoxProps = SingleProps | MultipleProps;
+
+// Bold the part of the label that matches the query.
+function Highlight({ text, query }: { text: string; query: string }) {
+  const i = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="font-semibold text-primary">{text.slice(i, i + query.length)}</span>
+      {text.slice(i + query.length)}
+    </>
+  );
 }
 
-const ComboBox = ({
-  options = [],
-  placeholder = "Select an option...",
-  onSelect,
-}: ComboBoxProps) => {
-    
-  const [inputValue, setInputValue] = useState<string>("");
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [filteredOptions, setFilteredOptions] = useState<string[]>(options);
-  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
+export function ComboBox(props: ComboBoxProps) {
+  const {
+    options: rawOptions,
+    placeholder = "Select an option...",
+    emptyMessage = "No results found",
+    clearable = true,
+    disabled = false,
+    invalid = false,
+    size,
+    className,
+    onSelect,
+  } = props;
+  const multiple = props.multiple === true;
 
-  const comboBoxRef = useRef<HTMLDivElement>(null);
-  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const options = React.useMemo(() => rawOptions.map(normalize), [rawOptions]);
+  const byValue = React.useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
 
-  useEffect(() => {
-    if (inputValue === "") {
-      setFilteredOptions(options);
-    } else {
-      setFilteredOptions(
-        options.filter((option) =>
-          option.toLowerCase().includes(inputValue.toLowerCase())
-        )
-      );
+  // Selected values (always an array internally).
+  const initial = multiple
+    ? ((props as MultipleProps).defaultValue ?? [])
+    : (props as SingleProps).defaultValue
+      ? [(props as SingleProps).defaultValue as string]
+      : [];
+  const [uncontrolled, setUncontrolled] = React.useState<string[]>(initial);
+  const controlled = props.value !== undefined;
+  const selected: string[] = controlled
+    ? multiple
+      ? ((props as MultipleProps).value ?? [])
+      : (props as SingleProps).value
+        ? [(props as SingleProps).value as string]
+        : []
+    : uncontrolled;
+
+  const commit = (next: string[]) => {
+    if (!controlled) setUncontrolled(next);
+    if (multiple) (props as MultipleProps).onValueChange?.(next);
+    else {
+      const v = next[0] ?? null;
+      (props as SingleProps).onValueChange?.(v);
+      onSelect?.(v ? byValue.get(v)?.label ?? v : null);
     }
-    setHighlightedIndex(-1); // Reset highlighted index when filtering
-    // Reset option refs array
-    optionRefs.current = [];
-  }, [inputValue, options]);
-
-  // Scroll to highlighted option
-  useEffect(() => {
-    if (highlightedIndex >= 0 && optionRefs.current[highlightedIndex]) {
-      optionRefs.current[highlightedIndex]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-      });
-    }
-  }, [highlightedIndex]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        comboBoxRef.current &&
-        !comboBoxRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
-    setIsOpen(true);
-    setSelectedOption(null);
-    setHighlightedIndex(-1);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (!isOpen && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      setIsOpen(true);
-      if (filteredOptions.length > 0) {
-        setHighlightedIndex(
-          e.key === "ArrowDown" ? 0 : filteredOptions.length - 1
-        );
-      }
-      return;
+  const single = !multiple && selected[0] ? byValue.get(selected[0]) : undefined;
+
+  const [open, setOpen] = React.useState(false);
+  const [query, setQuery] = React.useState("");
+  const [active, setActive] = React.useState(0);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+  const listRef = React.useRef<HTMLUListElement>(null);
+  const autoId = React.useId();
+  const id = props.id ?? autoId;
+  const listId = `${id}-listbox`;
+
+  // In single mode the input shows the chosen label until the user types.
+  const inputText = open || multiple ? query : (single?.label ?? "");
+
+  const filtered = React.useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return q
+      ? options.filter(
+          (o) => o.label.toLowerCase().includes(q) || o.description?.toLowerCase().includes(q)
+        )
+      : options;
+  }, [options, query]);
+  const enabled = filtered.filter((o) => !o.disabled);
+
+  // Close on outside click.
+  React.useEffect(() => {
+    if (!open) return;
+    const onDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) close();
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  });
+
+  // Keep the active option in view.
+  React.useEffect(() => {
+    if (!open) return;
+    const el = listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`);
+    el?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
+
+  const openList = () => {
+    if (disabled || open) return;
+    setOpen(true);
+    setQuery("");
+    const current = single ? enabled.findIndex((o) => o.value === single.value) : 0;
+    setActive(Math.max(0, current));
+  };
+
+  function close() {
+    setOpen(false);
+    setQuery("");
+  }
+
+  const choose = (option: ComboBoxOption) => {
+    if (option.disabled) return;
+    if (multiple) {
+      commit(
+        selected.includes(option.value)
+          ? selected.filter((v) => v !== option.value)
+          : [...selected, option.value]
+      );
+      setQuery("");
+      inputRef.current?.focus();
+    } else {
+      commit([option.value]);
+      close();
     }
+  };
 
-    if (!isOpen) return;
-
-    switch (e.key) {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    switch (event.key) {
       case "ArrowDown":
-        e.preventDefault();
-        if (filteredOptions.length > 0) {
-          setHighlightedIndex((prev) =>
-            prev < filteredOptions.length - 1 ? prev + 1 : 0
-          );
-        }
+      case "ArrowUp": {
+        event.preventDefault();
+        if (!open) return openList();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        if (enabled.length) setActive((i) => (i + step + enabled.length) % enabled.length);
         break;
-      case "ArrowUp":
-        e.preventDefault();
-        if (filteredOptions.length > 0) {
-          setHighlightedIndex((prev) =>
-            prev > 0 ? prev - 1 : filteredOptions.length - 1
-          );
+      }
+      case "Home":
+      case "End":
+        if (open && enabled.length) {
+          event.preventDefault();
+          setActive(event.key === "Home" ? 0 : enabled.length - 1);
         }
         break;
       case "Enter":
-        e.preventDefault();
-        if (
-          highlightedIndex >= 0 &&
-          highlightedIndex < filteredOptions.length
-        ) {
-          handleOptionSelect(filteredOptions[highlightedIndex]);
+        if (open && enabled[active]) {
+          event.preventDefault();
+          choose(enabled[active]);
+        } else if (!open) {
+          event.preventDefault();
+          openList();
         }
         break;
       case "Escape":
-        e.preventDefault();
-        setIsOpen(false);
-        setHighlightedIndex(-1);
+        if (open) {
+          event.preventDefault();
+          close();
+        }
+        break;
+      case "Backspace":
+        if (multiple && !query && selected.length) commit(selected.slice(0, -1));
         break;
       case "Tab":
-        setIsOpen(false);
-        setHighlightedIndex(-1);
+        close();
         break;
     }
   };
 
-  const handleOptionSelect = (option: string) => {
-    setSelectedOption(option);
-    setInputValue(option);
-    setIsOpen(false);
-    setHighlightedIndex(-1);
-    onSelect?.(option);
-  };
+  const groups = React.useMemo(() => {
+    const map = new Map<string, ComboBoxOption[]>();
+    for (const o of filtered) map.set(o.group ?? "", [...(map.get(o.group ?? "") ?? []), o]);
+    return [...map];
+  }, [filtered]);
 
-  const handleInputFocus = () => {
-    setIsOpen(true);
-  };
-
-  const handleClearSelection = () => {
-    setInputValue("");
-    setSelectedOption(null);
-    setIsOpen(false);
-    setHighlightedIndex(-1);
-    onSelect?.(null);
-  };
+  const maxChips = multiple ? ((props as MultipleProps).maxChips ?? 3) : 0;
+  const chips = multiple ? selected.slice(0, maxChips) : [];
+  const hidden = multiple ? selected.length - chips.length : 0;
+  const hasValue = selected.length > 0;
+  const activeOption = open ? enabled[active] : undefined;
 
   return (
-    <div className="relative w-full max-w-md" ref={comboBoxRef}>
-      <div className="relative">
-        <input
-          type="text"
-          value={inputValue}
-          onChange={handleInputChange}
-          onFocus={handleInputFocus}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          className="w-full px-4 py-2 pr-20 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent placeholder-gray-500 dark:placeholder-gray-400"
-          role="combobox"
-          aria-expanded={isOpen}
-          aria-haspopup="listbox"
-          aria-controls="combobox-options"
-          aria-autocomplete="list"
-          aria-activedescendant={
-            highlightedIndex >= 0 ? `option-${highlightedIndex}` : undefined
-          }
-        />
-        {selectedOption && (
-          <button
-            type="button"
-            onClick={handleClearSelection}
-            className="absolute right-8 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-            aria-label="Clear selection"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
+    <div ref={rootRef} data-slot="combo-box" className={cn("relative w-full", className)}>
+      <div
+        className={comboBoxVariants({ size })}
+        data-invalid={invalid || undefined}
+        data-disabled={disabled || undefined}
+        onMouseDown={(event) => {
+          if (disabled) return;
+          if (event.target !== inputRef.current) event.preventDefault();
+          inputRef.current?.focus();
+          openList();
+        }}
+      >
+        {single?.icon && !open && (
+          <span className="flex shrink-0 text-muted-foreground [&_svg]:size-4">{single.icon}</span>
         )}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          className="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
-          aria-label="Toggle dropdown"
-        >
-          <svg
-            className={`w-5 h-5 transition-transform ${isOpen ? "rotate-180" : ""}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+        {chips.map((v) => {
+          const o = byValue.get(v);
+          return (
+            <span
+              key={v}
+              className="inline-flex max-w-40 items-center gap-1 rounded-md bg-secondary py-0.5 pr-0.5 pl-2 text-xs font-medium text-title"
+            >
+              <span className="truncate">{o?.label ?? v}</span>
+              <button
+                type="button"
+                aria-label={`Remove ${o?.label ?? v}`}
+                disabled={disabled}
+                onMouseDown={(e) => e.stopPropagation()}
+                onClick={() => commit(selected.filter((x) => x !== v))}
+                className="flex size-4 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground [&_svg]:size-3"
+              >
+                <XIcon />
+              </button>
+            </span>
+          );
+        })}
+        {hidden > 0 && <span className="text-xs text-muted-foreground">+{hidden} more</span>}
+        <input
+          ref={inputRef}
+          id={id}
+          type="text"
+          role="combobox"
+          aria-label={props["aria-label"]}
+          aria-describedby={props["aria-describedby"]}
+          aria-invalid={invalid || undefined}
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={activeOption ? `${id}-opt-${activeOption.value}` : undefined}
+          autoComplete="off"
+          disabled={disabled}
+          value={inputText}
+          placeholder={
+            multiple && hasValue ? "" : open && single ? single.label : placeholder
+          }
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActive(0);
+            if (!open) setOpen(true);
+          }}
+          onFocus={openList}
+          onKeyDown={onKeyDown}
+          className="h-7 min-w-16 flex-1 bg-transparent outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+        />
+        <span className="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-0.5">
+          {clearable && hasValue && !disabled && (
+            <button
+              type="button"
+              aria-label="Clear selection"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={() => {
+                commit([]);
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              className="flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground [&_svg]:size-3.5"
+            >
+              <XIcon />
+            </button>
+          )}
+          <span
+            aria-hidden
+            className={cn(
+              "flex size-6 items-center justify-center text-muted-foreground transition-transform duration-200 [&_svg]:size-4",
+              open && "rotate-180"
+            )}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
-        </button>
+            <ChevronIcon />
+          </span>
+        </span>
       </div>
 
-      {isOpen && (
-        <div
-          id="combobox-options"
-          className="absolute z-10 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-y-scroll"
+      {open && (
+        <ul
+          ref={listRef}
+          id={listId}
           role="listbox"
+          aria-multiselectable={multiple || undefined}
+          aria-label={props["aria-label"] ?? "Options"}
+          className="absolute z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95"
         >
-          {filteredOptions.length > 0 ? (
-            filteredOptions.map((option, index) => (
-              <button
-                key={index}
-                ref={(el) => {
-                  optionRefs.current[index] = el;
-                }}
-                id={`option-${index}`}
-                onClick={() => handleOptionSelect(option)}
-                className={`w-full px-4 py-2 text-left focus:outline-none first:rounded-t-lg last:rounded-b-lg transition-colors ${
-                  index === highlightedIndex
-                    ? "bg-blue-100 dark:bg-blue-900/20 text-blue-900 dark:text-blue-300"
-                    : "text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                }`}
-                role="option"
-                aria-selected={selectedOption === option}
-                onMouseEnter={() => setHighlightedIndex(index)}
-              >
-                {option}
-              </button>
-            ))
-          ) : (
-            <div
-              className="px-4 py-2 text-gray-500 dark:text-gray-400"
-              role="status"
-            >
-              No options found
-            </div>
+          {filtered.length === 0 && (
+            <li role="presentation" className="px-2 py-6 text-center text-sm text-muted-foreground">
+              {emptyMessage}
+            </li>
           )}
-        </div>
+          {groups.map(([group, items]) => (
+            <li key={group || "_"} role="presentation">
+              {group && (
+                <p className="px-2 pt-2 pb-1 text-xs font-medium text-muted-foreground">{group}</p>
+              )}
+              <ul role="group" aria-label={group || undefined}>
+                {items.map((o) => {
+                  const index = enabled.indexOf(o);
+                  const isSelected = selected.includes(o.value);
+                  const isActive = index === active;
+                  return (
+                    <li
+                      key={o.value}
+                      id={`${id}-opt-${o.value}`}
+                      role="option"
+                      data-index={index}
+                      aria-selected={isSelected}
+                      aria-disabled={o.disabled || undefined}
+                      onMouseMove={() => !o.disabled && index !== active && setActive(index)}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => choose(o)}
+                      className={cn(
+                        "flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-title [&_svg]:size-4 [&_svg]:shrink-0",
+                        isActive && "bg-accent",
+                        o.disabled && "cursor-not-allowed opacity-50"
+                      )}
+                    >
+                      {o.icon && <span className="flex text-muted-foreground">{o.icon}</span>}
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate">
+                          <Highlight text={o.label} query={query.trim()} />
+                        </span>
+                        {o.description && (
+                          <span className="block truncate text-xs text-muted-foreground">
+                            {o.description}
+                          </span>
+                        )}
+                      </span>
+                      <span className={cn("text-primary", !isSelected && "invisible")}>
+                        <CheckIcon />
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
-};
+}
 
 export default ComboBox;

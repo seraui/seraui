@@ -1,135 +1,519 @@
-"use client"
-import React, { useState, useEffect, useRef } from 'react';
+"use client";
 
-// Icons for the component
-import { Plus, ChevronDown, Mic, ArrowUp, Image as ImageIcon, Box, FileText, Brain } from 'lucide-react';
+import * as React from "react";
 
-const PromptComponent = () => {
-  const [prompt, setPrompt] = useState('');
+import { cn } from "@/lib/utils";
 
-  // State to manage the visibility of popups and dropdowns
-  const [isAddPopupOpen, setAddPopupOpen] = useState(false);
-  const [isModelOpen, setModelOpen] = useState(false);
+// An AI prompt box: auto-growing text area, "/" slash commands, attachments,
+// removable tool chips, a model picker, and a send / stop button.
+// Plain React and Tailwind, no dependencies.
 
-  // State for the selected model
-  const [selectedModel, setSelectedModel] = useState('Brainwave 2.5');
-  const models = ['Brainwave 2.5', 'Creative Fusion', 'Visionary AI 3.0'];
+// ---- icons -------------------------------------------------------------
 
-  // Refs for the popups to detect outside clicks
-  const addPopupRef = useRef<HTMLDivElement>(null);
-  const modelRef = useRef<HTMLDivElement>(null);
-  
-  // Effect to handle clicks outside of the popups/dropdowns
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (addPopupRef.current && !addPopupRef.current.contains(event.target as Node)) {
-        setAddPopupOpen(false);
-      }
-      if (modelRef.current && !modelRef.current.contains(event.target as Node)) {
-        setModelOpen(false);
-      }
+const svg = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+const PlusIcon = () => (
+  <svg {...svg}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+const ArrowUpIcon = () => (
+  <svg {...svg}>
+    <path d="m5 12 7-7 7 7M12 19V5" />
+  </svg>
+);
+const StopIcon = () => (
+  <svg {...svg} fill="currentColor" stroke="none">
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+  </svg>
+);
+const XIcon = () => (
+  <svg {...svg}>
+    <path d="M18 6 6 18M6 6l12 12" />
+  </svg>
+);
+const ChevronIcon = () => (
+  <svg {...svg}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+const FileIcon = () => (
+  <svg {...svg}>
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  </svg>
+);
+const CheckIcon = () => (
+  <svg {...svg}>
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+// ---- types -------------------------------------------------------------
+
+export type PromptCommand = {
+  id: string;
+  label: string;
+  description?: string;
+  icon?: React.ReactNode;
+};
+
+export type PromptTool = {
+  id: string;
+  label: string;
+  icon?: React.ReactNode;
+};
+
+export type PromptSubmit = {
+  text: string;
+  command?: PromptCommand;
+  tools: string[];
+  model?: string;
+  files: File[];
+};
+
+export type PromptInputProps = {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** Called on Enter or the send button. The text box clears afterwards. */
+  onSubmit?: (data: PromptSubmit) => void;
+  placeholder?: string;
+  /** Shown in a menu when the message starts with "/". */
+  commands?: PromptCommand[];
+  /** Tools the user can turn on from the + menu; active ones show as chips. */
+  tools?: PromptTool[];
+  defaultTools?: string[];
+  /** Allow attaching files from the + menu. */
+  allowAttachments?: boolean;
+  /** Models shown in the picker. */
+  models?: string[];
+  defaultModel?: string;
+  /** While true, the send button becomes a stop button. */
+  loading?: boolean;
+  onStop?: () => void;
+  disabled?: boolean;
+  /** Max height of the text box in px before it scrolls. Default 200. */
+  maxHeight?: number;
+  /** Small text under the box, e.g. a disclaimer. */
+  footer?: React.ReactNode;
+  className?: string;
+};
+
+// ---- small popover menu -------------------------------------------------
+
+function useOutsideClose(open: boolean, close: () => void, ref: React.RefObject<HTMLElement | null>) {
+  React.useEffect(() => {
+    if (!open) return;
+    const onDown = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) close();
     };
-
-    document.addEventListener('mousedown', handleClickOutside);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [open, close, ref]);
+}
 
-  const handleModelSelect = (model: string) => {
-    setSelectedModel(model);
-    setModelOpen(false);
+const menuClass =
+  "absolute bottom-full z-20 mb-2 min-w-56 overflow-hidden rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg";
+const menuItemClass =
+  "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-title outline-none hover:bg-accent focus-visible:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
+const iconButtonClass =
+  "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4";
+
+// ---- component ---------------------------------------------------------
+
+export function PromptInput({
+  value: valueProp,
+  defaultValue = "",
+  onValueChange,
+  onSubmit,
+  placeholder = "Ask anything...",
+  commands = [],
+  tools = [],
+  defaultTools = [],
+  allowAttachments = true,
+  models = [],
+  defaultModel,
+  loading = false,
+  onStop,
+  disabled = false,
+  maxHeight = 200,
+  footer,
+  className,
+}: PromptInputProps) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
+  const value = valueProp ?? uncontrolled;
+  const setValue = (next: string) => {
+    if (valueProp === undefined) setUncontrolled(next);
+    onValueChange?.(next);
   };
-  
-  const handleUpload = () => {
-    if(!prompt.trim()) {
-        // Using console.error instead of alert
-        console.error("Please describe your 3D object or scene first!");
-        return;
-    }
-    console.log(`Uploading prompt: "${prompt}" with model: ${selectedModel}`);
-    // Add your upload logic here
-  }
 
-  const addMenuItems = [
-    { icon: <ImageIcon size={20} className="text-gray-500 dark:text-gray-400" />, text: "Add photos or videos" },
-    { icon: <Box size={20} className="text-gray-500 dark:text-gray-400" />, text: "Add 3D objects" },
-    { icon: <FileText size={20} className="text-gray-500 dark:text-gray-400" />, text: "Add files (docs, txt...)" },
-  ];
+  const [activeTools, setActiveTools] = React.useState<string[]>(defaultTools);
+  const [files, setFiles] = React.useState<File[]>([]);
+  const [model, setModel] = React.useState(defaultModel ?? models[0]);
+  const [command, setCommand] = React.useState<PromptCommand | undefined>();
+  const [plusOpen, setPlusOpen] = React.useState(false);
+  const [modelOpen, setModelOpen] = React.useState(false);
+  const [activeCommand, setActiveCommand] = React.useState(0);
+
+  const textareaRef = React.useRef<HTMLTextAreaElement>(null);
+  const fileRef = React.useRef<HTMLInputElement>(null);
+  const plusRef = React.useRef<HTMLDivElement>(null);
+  const modelRef = React.useRef<HTMLDivElement>(null);
+  const id = React.useId();
+
+  useOutsideClose(plusOpen, () => setPlusOpen(false), plusRef);
+  useOutsideClose(modelOpen, () => setModelOpen(false), modelRef);
+
+  // Grow the text box with its content, up to maxHeight.
+  React.useLayoutEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
+  }, [value, maxHeight]);
+
+  // Slash command menu: open while the text is "/" + letters with no space.
+  const slash = !command && /^\/\S*$/.test(value) ? value.slice(1).toLowerCase() : null;
+  const matches =
+    slash === null
+      ? []
+      : commands.filter(
+          (c) => c.label.toLowerCase().includes(slash) || c.id.toLowerCase().includes(slash)
+        );
+  const commandMenuOpen = matches.length > 0;
+
+  React.useEffect(() => setActiveCommand(0), [slash]);
+
+  const pickCommand = (c: PromptCommand) => {
+    setCommand(c);
+    setValue("");
+    textareaRef.current?.focus();
+  };
+
+  const canSend = !disabled && !loading && (value.trim().length > 0 || files.length > 0);
+
+  const submit = () => {
+    if (!canSend) return;
+    onSubmit?.({ text: value.trim(), command, tools: activeTools, model, files });
+    setValue("");
+    setFiles([]);
+    setCommand(undefined);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (commandMenuOpen) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        setActiveCommand((i) => (i + step + matches.length) % matches.length);
+        return;
+      }
+      if (event.key === "Enter" || event.key === "Tab") {
+        event.preventDefault();
+        pickCommand(matches[activeCommand]);
+        return;
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setValue("");
+        return;
+      }
+    }
+    // Backspace on an empty box removes the command chip.
+    if (event.key === "Backspace" && !value && command) {
+      setCommand(undefined);
+      return;
+    }
+    // Enter sends, Shift+Enter adds a new line (and IME composition is respected).
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      submit();
+    }
+  };
+
+  const toolById = (tid: string) => tools.find((t) => t.id === tid);
 
   return (
-    <div className="w-full max-w-2xl p-4">
-      <div className="bg-white/80 backdrop-blur-xl dark:bg-black/90 rounded-3xl shadow-2xl border border-gray-200/50 dark:border-gray-800/50 p-6 transition-all duration-300 hover:shadow-3xl">
-        <textarea
-          className="w-full p-3 bg-transparent text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none resize-none text-base font-medium leading-relaxed"
-          rows={2}
-          placeholder="Describe your 3D object or scene..."
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-        />
-        {/* Responsive container for controls */}
-        <div className="flex flex-col md:flex-row items-center justify-between mt-4 gap-4 md:gap-0">
-          {/* Left side controls */}
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Add Button and Popup */}
-            <div className="relative" ref={addPopupRef}>
-              <button 
-                onClick={() => setAddPopupOpen(!isAddPopupOpen)}
-                className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 hover:from-gray-100 hover:to-gray-200 dark:hover:from-gray-800 dark:hover:to-gray-700 text-gray-600 dark:text-gray-300 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200/50 dark:border-gray-700/50"
+    <div className={cn("w-full", className)} data-slot="prompt-input">
+      <div
+        className={cn(
+          "relative rounded-2xl border bg-background shadow-xs transition-[border-color,box-shadow] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/15 dark:bg-input/30",
+          disabled && "opacity-60"
+        )}
+      >
+        {/* Slash command menu */}
+        {commandMenuOpen && (
+          <ul
+            id={`${id}-commands`}
+            role="listbox"
+            aria-label="Commands"
+            className={cn(menuClass, "right-0 left-0 mb-2")}
+          >
+            {matches.map((c, i) => (
+              <li
+                key={c.id}
+                id={`${id}-cmd-${c.id}`}
+                role="option"
+                aria-selected={i === activeCommand}
+                onMouseMove={() => setActiveCommand(i)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => pickCommand(c)}
+                className={cn(menuItemClass, i === activeCommand && "bg-accent")}
               >
-                <Plus size={22} />
+                {c.icon}
+                <span className="font-medium">/{c.id}</span>
+                {c.description && <span className="truncate text-muted-foreground">{c.description}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* Attachments */}
+        {files.length > 0 && (
+          <ul aria-label="Attachments" className="flex flex-wrap gap-2 px-4 pt-4">
+            {files.map((file, i) => (
+              <li
+                key={`${file.name}-${i}`}
+                className="flex max-w-56 items-center gap-2 rounded-lg border bg-muted/60 py-1.5 pr-1 pl-2 text-xs text-title [&_svg]:size-3.5"
+              >
+                <span className="text-muted-foreground">
+                  <FileIcon />
+                </span>
+                <span className="truncate">{file.name}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${file.name}`}
+                  onClick={() => {
+                    setFiles((f) => f.filter((_, j) => j !== i));
+                    textareaRef.current?.focus();
+                  }}
+                  className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                >
+                  <XIcon />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="flex items-start gap-2 px-4 pt-4">
+          {command && (
+            <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-sm font-medium text-primary">
+              /{command.id}
+              <button
+                type="button"
+                aria-label={`Remove /${command.id} command`}
+                onClick={() => {
+                  setCommand(undefined);
+                  textareaRef.current?.focus();
+                }}
+                className="cursor-pointer rounded opacity-70 hover:opacity-100 [&_svg]:size-3"
+              >
+                <XIcon />
               </button>
-              {isAddPopupOpen && (
-                <div className="absolute bottom-full left-0 mb-3 w-72 bg-white/95 backdrop-blur-xl dark:bg-gray-900/95 rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 z-10">
-                  <ul>
-                    {addMenuItems.map((item, index) => (
-                       <li key={index} className="flex items-center gap-4 p-4 hover:bg-gray-50/80 dark:hover:bg-gray-800/80 cursor-pointer rounded-xl transition-colors duration-200 first:rounded-t-2xl last:rounded-b-2xl">
-                         {item.icon}
-                         <span className="font-medium text-gray-700 dark:text-gray-200">{item.text}</span>
-                       </li>
-                    ))}
-                  </ul>
+            </span>
+          )}
+          <textarea
+            ref={textareaRef}
+            rows={1}
+            value={value}
+            disabled={disabled}
+            placeholder={command ? command.description ?? "Add details..." : placeholder}
+            aria-label="Message"
+            aria-autocomplete={commands.length ? "list" : undefined}
+            aria-controls={commandMenuOpen ? `${id}-commands` : undefined}
+            aria-activedescendant={
+              commandMenuOpen ? `${id}-cmd-${matches[activeCommand]?.id}` : undefined
+            }
+            onChange={(event) => setValue(event.target.value)}
+            onKeyDown={onKeyDown}
+            className="min-h-12 w-full flex-1 resize-none bg-transparent text-base leading-6 text-title outline-none placeholder:text-muted-foreground"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 px-3 pt-2 pb-3">
+          {/* + menu: attach files and turn tools on */}
+          {(allowAttachments || tools.length > 0) && (
+            <div ref={plusRef} className="relative">
+              <button
+                type="button"
+                aria-label="Add files and tools"
+                aria-haspopup="menu"
+                aria-expanded={plusOpen}
+                disabled={disabled}
+                onClick={() => setPlusOpen((o) => !o)}
+                className={cn(iconButtonClass, "border")}
+              >
+                <PlusIcon />
+              </button>
+              {plusOpen && (
+                <div role="menu" className={cn(menuClass, "left-0")}>
+                  {allowAttachments && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className={menuItemClass}
+                      onClick={() => {
+                        setPlusOpen(false);
+                        fileRef.current?.click();
+                      }}
+                    >
+                      <FileIcon />
+                      Attach files
+                    </button>
+                  )}
+                  {tools.map((tool) => {
+                    const on = activeTools.includes(tool.id);
+                    return (
+                      <button
+                        key={tool.id}
+                        type="button"
+                        role="menuitemcheckbox"
+                        aria-checked={on}
+                        className={menuItemClass}
+                        onClick={() => {
+                          setActiveTools((t) => (on ? t.filter((x) => x !== tool.id) : [...t, tool.id]));
+                          setPlusOpen(false);
+                          textareaRef.current?.focus();
+                        }}
+                      >
+                        {tool.icon}
+                        <span className="flex-1">{tool.label}</span>
+                        {on && (
+                          <span className="text-primary [&_svg]:!text-primary">
+                            <CheckIcon />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
+              <input
+                ref={fileRef}
+                type="file"
+                multiple
+                hidden
+                onChange={(event) => {
+                  const picked = Array.from(event.target.files ?? []);
+                  setFiles((f) => [...f, ...picked]);
+                  event.target.value = "";
+                  textareaRef.current?.focus();
+                }}
+              />
             </div>
-            
-            {/* Model Selection Button and Dropdown */}
-            <div className="relative" ref={modelRef}>
-              <button onClick={() => setModelOpen(!isModelOpen)} className="flex items-center justify-center h-12 px-4 lg:px-5 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-800/30 hover:from-blue-100 hover:to-indigo-200 dark:hover:from-blue-800/40 dark:hover:to-indigo-700/40 text-gray-800 dark:text-gray-200 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl border border-blue-200/50 dark:border-blue-700/30">
-                <Brain size={18} className="text-blue-600 dark:text-blue-400" />
-                <span className="font-semibold ml-2 hidden lg:block">{selectedModel}</span>
-                <ChevronDown size={16} className="ml-2 hidden lg:block" />
-              </button>
-               {isModelOpen && (
-                 <div className="absolute bottom-full left-0 mb-3 w-64 bg-white/95 backdrop-blur-xl dark:bg-gray-900/95 rounded-2xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 z-10">
-                  <ul>
-                    {models.map((model) => (
-                       <li key={model} onClick={() => handleModelSelect(model)} className="p-4 hover:bg-gray-50/80 dark:hover:bg-gray-800/80 cursor-pointer font-medium text-gray-700 dark:text-gray-200 rounded-xl transition-colors duration-200 first:rounded-t-2xl last:rounded-b-2xl">
-                         {model}
-                       </li>
+          )}
+
+          {/* Active tool chips */}
+          {activeTools.map((tid) => {
+            const tool = toolById(tid);
+            if (!tool) return null;
+            return (
+              <span
+                key={tid}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary/10 pr-1.5 pl-3 text-sm font-medium text-primary [&_svg]:size-4"
+              >
+                {tool.icon}
+                <span className="hidden sm:inline">{tool.label}</span>
+                <button
+                  type="button"
+                  aria-label={`Turn off ${tool.label}`}
+                  onClick={() => {
+                    setActiveTools((t) => t.filter((x) => x !== tid));
+                    textareaRef.current?.focus();
+                  }}
+                  className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-primary/15 [&_svg]:size-3.5"
+                >
+                  <XIcon />
+                </button>
+              </span>
+            );
+          })}
+
+          <div className="ml-auto flex items-center gap-1.5">
+            {/* Model picker */}
+            {models.length > 0 && (
+              <div ref={modelRef} className="relative">
+                <button
+                  type="button"
+                  aria-label={`Model: ${model}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={modelOpen}
+                  disabled={disabled}
+                  onClick={() => setModelOpen((o) => !o)}
+                  className="flex h-9 cursor-pointer items-center gap-1 rounded-lg px-3 text-sm font-medium text-title outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-3.5 [&_svg]:text-muted-foreground"
+                >
+                  {model}
+                  <ChevronIcon />
+                </button>
+                {modelOpen && (
+                  <ul role="listbox" aria-label="Model" className={cn(menuClass, "right-0")}>
+                    {models.map((m) => (
+                      <li key={m} role="option" aria-selected={m === model}>
+                        <button
+                          type="button"
+                          className={menuItemClass}
+                          onClick={() => {
+                            setModel(m);
+                            setModelOpen(false);
+                            textareaRef.current?.focus();
+                          }}
+                        >
+                          <span className="flex-1">{m}</span>
+                          {m === model && (
+                            <span className="[&_svg]:!text-primary">
+                              <CheckIcon />
+                            </span>
+                          )}
+                        </button>
+                      </li>
                     ))}
                   </ul>
-                </div>
-              )}
-            </div>
-          </div>
-          {/* Right side controls */}
-          <div className="flex items-center gap-3">
-            <button onClick={() => console.log("Mic clicked")} className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 hover:from-gray-100 hover:to-gray-200 dark:hover:from-gray-800 dark:hover:to-gray-700 text-gray-600 dark:text-gray-300 rounded-full transition-all duration-200 shadow-lg hover:shadow-xl border border-gray-200/50 dark:border-gray-700/50">
-                <Mic size={22} />
-            </button>
-            <button onClick={handleUpload} className={`flex items-center justify-center w-12 h-12 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl ${
-              prompt.trim() 
-                ? 'bg-gradient-to-br from-gray-800 to-gray-900 hover:from-gray-900 hover:to-black dark:from-blue-600 dark:to-blue-700 dark:hover:from-blue-500 dark:hover:to-blue-600 text-white' 
-                : 'bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-800 dark:to-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
-            }`}>
-              <ArrowUp size={22} />
-            </button>
+                )}
+              </div>
+            )}
+
+            {/* Send / stop */}
+            {loading ? (
+              <button
+                type="button"
+                aria-label="Stop generating"
+                onClick={onStop}
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg bg-title text-background outline-none hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-3.5"
+              >
+                <StopIcon />
+              </button>
+            ) : (
+              <button
+                type="button"
+                aria-label="Send message"
+                disabled={!canSend}
+                onClick={submit}
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg bg-linear-to-b from-brand-400 to-brand-500 text-white outline-none transition-opacity hover:brightness-105 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:from-muted disabled:to-muted disabled:text-muted-foreground [&_svg]:size-[18px]"
+              >
+                <ArrowUpIcon />
+              </button>
+            )}
           </div>
         </div>
       </div>
+      {footer && <p className="mt-2 text-center text-xs text-muted-foreground">{footer}</p>}
     </div>
   );
-};
+}
 
-export default PromptComponent;
+export default PromptInput;
