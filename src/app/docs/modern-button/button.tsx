@@ -1,193 +1,118 @@
 "use client";
 
-import React, { useState } from "react";
+import * as React from "react";
 
-// Utility function to merge Tailwind CSS classes conditionally.
-// This is a simplified version of the 'clsx' or 'tailwind-merge' library.
-const cn = (...classes: (string | boolean | undefined | null)[]): string => {
-  return classes.filter(Boolean).join(" ");
+import { cn } from "@/lib/utils";
+import { Button, type ButtonProps } from "@/components/ui/button";
+
+const icon = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
 };
 
-// --- Icon Components (replaces lucide-react) ---
-
-// Check icon component using inline SVG
-const Check = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const CheckIcon = () => (
+  <svg {...icon}>
     <path d="M20 6 9 17l-5-5" />
   </svg>
 );
 
-// Copy icon component using inline SVG
-const Copy = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const CopyIcon = () => (
+  <svg {...icon} className="transition-transform duration-200 group-hover/copy:scale-110 group-hover/copy:rotate-6">
     <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
     <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
   </svg>
 );
 
-// --- UI Components (replaces custom component library) ---
-
-// A simple, reusable Button component.
-const Button = React.forwardRef<
-  HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement> & {
-    className?: string;
+async function writeClipboard(text: string) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
   }
->(({ className, children, ...props }, ref) => {
-  return (
-    <button
-      className={cn(
-        "inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-        "h-10 px-4 py-2", // Default size
-        className
-      )}
-      ref={ref}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-});
-Button.displayName = "Button";
-
-// --- The Main Button Component from your request ---
-
-interface CopyButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  className?: string;
-  textToCopy?: string;
-  successDuration?: number;
+  // Fallback for older browsers and non-secure pages.
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(textArea);
+  return ok;
 }
 
-function CopyButton({
+export interface CopyButtonProps extends Omit<ButtonProps, "children"> {
+  /** Text to copy. Defaults to the current page URL. */
+  textToCopy?: string;
+  /** How long the "Copied!" state stays, in ms. */
+  successDuration?: number;
+  label?: string;
+  copiedLabel?: string;
+}
+
+export function CopyButton({
   className,
-  textToCopy = "https://gemini.google.com/",
+  textToCopy,
   successDuration = 2000,
+  label = "Copy code",
+  copiedLabel = "Copied!",
+  onClick,
   ...props
 }: CopyButtonProps) {
-  const [isCopied, setIsCopied] = useState(false);
+  const [isCopied, setIsCopied] = React.useState(false);
 
-  async function handleCopy() {
+  React.useEffect(() => {
+    if (!isCopied) return;
+    const timer = setTimeout(() => setIsCopied(false), successDuration);
+    return () => clearTimeout(timer);
+  }, [isCopied, successDuration]);
+
+  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
     try {
-      // Use modern Clipboard API if available
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(textToCopy);
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), successDuration);
-      } else {
-        // Fallback for older browsers
-        const textArea = document.createElement("textarea");
-        textArea.value = textToCopy;
-        textArea.style.position = "fixed";
-        textArea.style.top = "-9999px";
-        textArea.style.left = "-9999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        const successful = document.execCommand("copy");
-        if (successful) {
-          setIsCopied(true);
-          setTimeout(() => setIsCopied(false), successDuration);
-        }
-        document.body.removeChild(textArea);
-      }
+      const ok = await writeClipboard(textToCopy ?? window.location.href);
+      if (ok) setIsCopied(true);
     } catch (err) {
       console.error("Failed to copy text:", err);
     }
-  }
+  };
 
   return (
     <Button
+      variant="outline"
       className={cn(
-        "min-w-40 relative group transition-all duration-300 ease-in-out",
-        "bg-emerald-50 dark:bg-emerald-950",
-        "hover:bg-emerald-100 dark:hover:bg-emerald-900",
-        "text-emerald-600 dark:text-emerald-300",
-        "border border-emerald-200 dark:border-emerald-800",
-        // When isCopied is true, apply the animation class
-        isCopied && "bg-emerald-100 dark:bg-emerald-900 animate-jiggle",
+        "group/copy min-w-36 border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/15 dark:hover:bg-success/20",
+        isCopied && "animate-jiggle bg-success/15",
         className
       )}
-      onClick={handleCopy}
+      iconLeft={isCopied ? <CheckIcon /> : <CopyIcon />}
+      onClick={handleClick}
       {...props}
     >
-      <div
-        className={cn(
-          "w-full flex items-center justify-center gap-2",
-          "transition-transform duration-300",
-          isCopied && "scale-105"
-        )}
-      >
-        {isCopied ? (
-          <>
-            <Check className="w-4 h-4 text-emerald-500 transition-all duration-300" />
-            <span className="font-semibold">Copied!</span>
-          </>
-        ) : (
-          <>
-            <Copy
-              className={cn(
-                "w-4 h-4 transition-transform duration-200",
-                "group-hover:scale-110 group-hover:rotate-6"
-              )}
-            />
-            <span>Copy code</span>
-          </>
-        )}
-      </div>
+      <span className={cn(isCopied && "font-semibold")}>{isCopied ? copiedLabel : label}</span>
+      {/* Announces the result to screen readers. */}
+      <span role="status" aria-live="polite" className="sr-only">
+        {isCopied ? "Copied to clipboard" : ""}
+      </span>
     </Button>
   );
 }
 
-// --- Main App Component to display the button ---
-
 export default function CopyButtonView() {
   return (
-    <div className="flex flex-col items-center justify-center p-4 font-sans">
-      {/* Injecting keyframe animation directly with a style tag */}
-      <style>
-        {`
-          @keyframes jiggle {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-2px) rotate(-1deg); }
-            75% { transform: translateX(2px) rotate(1deg); }
-          }
-          .animate-jiggle {
-            animation: jiggle 0.4s ease-in-out;
-          }
-        `}
-      </style>
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">
-           Copy Button
-        </h1>
-        <p className="text-gray-400">
-          Click the button below to copy the text to your clipboard.
+    <div className="flex flex-col items-center gap-6 p-4">
+      <div className="text-center">
+        <h3 className="text-2xl font-semibold text-title">Copy Button</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Click the button to copy the install command to your clipboard.
         </p>
       </div>
-      <CopyButton />
+      <CopyButton textToCopy="npx shadcn@latest add button" />
     </div>
   );
 }

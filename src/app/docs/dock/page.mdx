@@ -53,6 +53,7 @@ import SimpleDock from "./simple-dock.tsx"
 import ColorfulDock from "./colorful-dock.tsx"
 import MinimalDock from "./minimal-dock.tsx"
 import FloatingDock from "./floating-dock.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
 
@@ -299,12 +300,14 @@ A floating dock with enhanced shadow effects and rounded corners.
 
 ## Animation Properties
 
+<MdxTable>
 | Property | Value | Description |
 |----------|-------|-------------|
 | **Icon Size** | 36px | Default size of dock icons |
 | **Magnification** | 60px | Maximum size when magnified |
 | **Distance** | 140px | Mouse proximity distance for magnification |
 | **Spring Config** | mass: 0.1, stiffness: 150, damping: 12 | Animation spring physics |
+</MdxTable>
 
 ### Visual Effects
 - **Backdrop Blur**: 16px blur effect with `backdrop-blur-lg` class

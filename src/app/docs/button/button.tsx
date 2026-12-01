@@ -1,191 +1,158 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2Icon } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
-const Loader2: React.FC<{ className?: string }> = ({ className }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={cn("animate-spin", className)}
-  >
-    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-  </svg>
+const buttonVariants = cva(
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-[10px] text-sm font-medium outline-none transition-[color,background-color,box-shadow,filter,transform] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        // Figma: Colors/Brand/400 (#6A9EFF) -> Colors/Brand/500 (#2A7CFF), shadow 0 1px 2px #0000000D
+        default:
+          "bg-linear-to-b from-brand-400 to-brand-500 text-primary-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] hover:brightness-105 active:brightness-95",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+        success:
+          "bg-success text-success-foreground shadow-xs hover:bg-success/90 focus-visible:ring-success/20 dark:focus-visible:ring-success/40",
+        outline:
+          "border border-input bg-background text-title shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:hover:bg-input/50",
+        secondary: "bg-secondary text-title hover:bg-accent",
+        ghost: "text-title hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-[38px] px-3 py-2.5 has-[>svg]:px-2.5 has-data-[icon=inline-start]:pl-2.5",
+        sm: "h-8 rounded-lg px-2.5 text-xs has-[>svg]:px-2 has-data-[icon=inline-start]:pl-2",
+        lg: "h-11 rounded-xl px-6 text-base has-[>svg]:px-4 has-data-[icon=inline-start]:pl-5.5",
+        icon: "size-[38px]",
+        "icon-sm": "size-8 rounded-lg",
+        "icon-lg": "size-11 rounded-xl",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
 );
 
-type ButtonVariant =
-  | "default"
-  | "destructive"
-  | "outline"
-  | "secondary"
-  | "ghost"
-  | "link";
-type ButtonSize = "default" | "sm" | "lg";
+type Ripple = { x: number; y: number; size: number; id: number };
+
+const rippleColor: Record<string, string> = {
+  default: "bg-white/30",
+  destructive: "bg-white/30",
+  success: "bg-white/30",
+};
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+  extends React.ComponentProps<"button">,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
   loading?: boolean;
   iconLeft?: React.ReactNode;
   iconRight?: React.ReactNode;
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  (
-    {
-      className,
-      variant = "default",
-      size = "default",
-      children,
-      loading,
-      onClick,
-      iconLeft,
-      iconRight,
-      ...props
-    },
-    ref
-  ) => {
-    const [ripples, setRipples] = useState<Ripple[]>([]);
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  asChild = false,
+  loading = false,
+  iconLeft,
+  iconRight,
+  disabled,
+  onClick,
+  children,
+  ...props
+}: ButtonProps) {
+  const [ripples, setRipples] = React.useState<Ripple[]>([]);
 
-    const iconOnly = !Boolean(children) && Boolean(iconLeft || iconRight);
+  // Icon-only buttons become square in the matching size.
+  const iconOnly = !children && Boolean(iconLeft || iconRight);
+  const resolvedSize =
+    iconOnly && (size === "default" || size === "sm" || size === "lg")
+      ? size === "default"
+        ? "icon"
+        : (`icon-${size}` as const)
+      : size;
 
-    useEffect(() => {
-      const styleId = "ripple-animation-style";
-      if (document.getElementById(styleId)) return;
+  const classes = cn(
+    buttonVariants({ variant, size: resolvedSize, className })
+  );
 
-      const style = document.createElement("style");
-      style.id = styleId;
-      style.innerHTML = `
-            @keyframes ripple-effect {
-                from {
-                    transform: scale(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: scale(2);
-                    opacity: 0;
-                }
-            }
-            .animate-ripple {
-                animation: ripple-effect 0.7s ease-out forwards;
-            }
-        `;
-      document.head.appendChild(style);
-    }, []);
-
-    const createRipple = (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (loading) return;
-
-      const button = event.currentTarget;
-      const rect = button.getBoundingClientRect();
-      const rippleSize = Math.max(rect.width, rect.height);
-      const x = event.clientX - rect.left - rippleSize / 2;
-      const y = event.clientY - rect.top - rippleSize / 2;
-
-      const newRipple: Ripple = { x, y, size: rippleSize, id: Date.now() };
-
-      setRipples((currentRipples) => [...currentRipples, newRipple]);
-
-      setTimeout(() => {
-        setRipples((currentRipples) => currentRipples.slice(1));
-      }, 700);
-
-      onClick?.(event);
-    };
-
-    const rippleColor =
-      variant === "default" || variant === "destructive"
-        ? "bg-white/30 dark:bg-slate-900/20"
-        : "bg-slate-900/10 dark:bg-white/10";
-
-    const baseClasses =
-      "relative inline-flex items-center justify-center rounded-md text-sm font-medium transition-transform duration-75 focus:outline-none disabled:opacity-50 disabled:pointer-events-none overflow-hidden active:scale-[0.97] cursor-pointer";
-
-    const variantClasses = {
-      default:
-        "bg-slate-900 text-slate-50 hover:bg-slate-900/90 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-50/90",
-      destructive:
-        "bg-red-500 text-white hover:bg-red-600 dark:bg-red-600 dark:text-white dark:hover:bg-red-700",
-      outline:
-        "border border-slate-200 bg-transparent hover:bg-slate-100 text-slate-900 dark:border-slate-800 dark:hover:bg-slate-800 dark:text-slate-50",
-      secondary:
-        "bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-50 dark:hover:bg-slate-700",
-      ghost:
-        "hover:bg-slate-100 text-slate-900 dark:hover:bg-slate-800 dark:text-slate-50",
-      link: "text-slate-900 underline-offset-4 hover:underline dark:text-slate-50",
-    };
-
-    const sizeClasses = {
-      default: iconOnly ? "h-10 w-10 p-0" : "h-10 py-2 px-4",
-      sm: iconOnly ? "h-9 w-9 p-0" : "h-9 px-3 rounded-md",
-      lg: iconOnly ? "h-11 w-11 p-0" : "h-11 px-8 rounded-md",
-    };
-
+  if (asChild) {
     return (
-      <button
-        className={cn(
-          baseClasses,
-          variantClasses[variant],
-          sizeClasses[size],
-          className
-        )}
-        onClick={createRipple}
-        disabled={loading}
-        ref={ref}
-        {...props}
-      >
-        <span className="relative z-10 flex items-center gap-2">
-          {loading && <Loader2 className="h-4 w-4" />}
-          {!loading && iconLeft && (
-            <span className="flex items-center justify-center">{iconLeft}</span>
-          )}
-          {children}
-          {!loading && iconRight && (
-            <span className="flex items-center justify-center">
-              {iconRight}
-            </span>
-          )}
-        </span>
-
-        {!loading && (
-          <div className="absolute inset-0 z-0">
-            {ripples.map((ripple) => (
-              <span
-                key={ripple.id}
-                className={cn(
-                  "absolute rounded-full animate-ripple",
-                  rippleColor
-                )}
-                style={{
-                  left: ripple.x,
-                  top: ripple.y,
-                  width: ripple.size,
-                  height: ripple.size,
-                }}
-              />
-            ))}
-          </div>
-        )}
-      </button>
+      <Slot data-slot="button" className={classes} {...props}>
+        {children}
+      </Slot>
     );
   }
-);
 
-interface Ripple {
-  x: number;
-  y: number;
-  size: number;
-  id: number;
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const rippleSize = Math.max(rect.width, rect.height);
+    const ripple: Ripple = {
+      x: event.clientX - rect.left - rippleSize / 2,
+      y: event.clientY - rect.top - rippleSize / 2,
+      size: rippleSize,
+      id: Date.now(),
+    };
+    setRipples((current) => [...current, ripple]);
+    setTimeout(() => setRipples((current) => current.slice(1)), 700);
+    onClick?.(event);
+  };
+
+  return (
+    <button
+      data-slot="button"
+      data-variant={variant}
+      data-size={resolvedSize}
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      onClick={handleClick}
+      {...props}
+    >
+      {loading ? (
+        <Loader2Icon className="relative z-10 animate-spin" />
+      ) : (
+        iconLeft && (
+          <span data-icon="inline-start" className="relative z-10 inline-flex">
+            {iconLeft}
+          </span>
+        )
+      )}
+      {children != null && <span className="relative z-10">{children}</span>}
+      {!loading && iconRight && (
+        <span className="relative z-10 inline-flex">{iconRight}</span>
+      )}
+
+      <span aria-hidden className="pointer-events-none absolute inset-0">
+        {ripples.map((ripple) => (
+          <span
+            key={ripple.id}
+            className={cn(
+              "absolute animate-ripple rounded-full",
+              rippleColor[variant ?? "default"] ?? "bg-foreground/10"
+            )}
+            style={{
+              left: ripple.x,
+              top: ripple.y,
+              width: ripple.size,
+              height: ripple.size,
+            }}
+          />
+        ))}
+      </span>
+    </button>
+  );
 }
 
-Button.displayName = "Button";
-
+export { Button, buttonVariants };
 export default Button;

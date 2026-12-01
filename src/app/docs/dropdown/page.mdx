@@ -50,25 +50,26 @@ import {
 import { PropsTable } from "@/components/site/props-table.tsx";
 import { Table, StatusBadge } from "@/components/ui/table";
 
-import Dropdown from "./dropdown.tsx"
+import Dropdown from "./basic-dropdown.tsx"
 import SimpleDropdown from "./simple-dropdown.tsx"
 import UserProfileDropdown from "./user-profile-dropdown.tsx"
 import NotificationDropdown from "./notification-dropdown.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
 
 # Dropdown Menu <AI dir="left"/>
 
-A flexible and accessible dropdown menu component with customizable triggers, items, and styling. Perfect for navigation menus, user profiles, settings panels, and action lists.
+A menu of actions or options that opens from a button. It has the same API as the shadcn/ui Dropdown Menu but needs no extra packages: plain React and Tailwind CSS, with full keyboard support.
 
 ## Features
 
-- **Accessible**: Built with proper ARIA attributes and keyboard navigation support
-- **Customizable**: Flexible trigger and content options with full styling control
-- **Click Outside**: Automatically closes when clicking outside the dropdown
-- **Responsive**: Adapts to different screen sizes and positions
-- **Dark Mode**: Full support for light and dark themes
-- **Animations**: Smooth fade-in and zoom animations
+- **Keyboard support**: Enter, Space or ↓ opens the menu; ↑ ↓ Home End move between items; typing a letter jumps to an item; Enter or Space chooses; ESC closes and returns focus to the button
+- **Closes when done**: choosing an item, pressing Tab or clicking outside closes the menu
+- **Accessible**: the button announces that it opens a menu and whether it is open; items use menu roles
+- **Composable**: labels, groups, separators, keyboard shortcuts, disabled and destructive items
+- **Theme aware**: uses your theme tokens in light and dark mode
+- **No dependencies**: just React and the `cn` helper
 
 ## Basic Example
 
@@ -81,7 +82,7 @@ A flexible and accessible dropdown menu component with customizable triggers, it
     <ComponentRenderer component={<Dropdown />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dropdown/dropdown.tsx" />
+    <CodeBlock filePath="src/app/docs/dropdown/basic-dropdown.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -154,179 +155,100 @@ A notification center dropdown with badges and action items.
 
 ## Basic Usage
 
-Here's how to use the dropdown component in your project:
-
 ```tsx
-import React from 'react';
-import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from './dropdown';
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
-function MyComponent() {
+export function DropdownMenuDemo() {
   return (
-    <DropdownMenu
-      trigger={
-        <button className="px-4 py-2 bg-blue-500 text-white rounded">
-          Open Menu
-        </button>
-      }
-    >
-      <DropdownMenuItem onClick={() => console.log('Item 1')}>
-        Item 1
-      </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => console.log('Item 2')}>
-        Item 2
-      </DropdownMenuItem>
-      <DropdownMenuSeparator />
-      <DropdownMenuItem onClick={() => console.log('Item 3')}>
-        Item 3
-      </DropdownMenuItem>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Open</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-56" align="start">
+        <DropdownMenuLabel>My Account</DropdownMenuLabel>
+        <DropdownMenuItem onSelect={() => console.log("profile")}>
+          Profile
+          <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled>API</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+      </DropdownMenuContent>
     </DropdownMenu>
   );
 }
 ```
 
+To keep the menu open after choosing an item (for example a toggle), call `event.preventDefault()` in `onSelect`.
+
 ## API Reference
 
 ### DropdownMenu
 
-The main dropdown container component.
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | - | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | - | Called when the menu opens or closes |
+</MdxTable>
 
-<table border="1" cellspacing="0" cellpadding="8">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>children</code></td>
-      <td><code>ReactNode</code></td>
-      <td>-</td>
-      <td>The dropdown menu items and content</td>
-    </tr>
-    <tr>
-      <td><code>trigger</code></td>
-      <td><code>ReactNode</code></td>
-      <td>-</td>
-      <td>The element that triggers the dropdown when clicked</td>
-    </tr>
-  </tbody>
-</table>
+### DropdownMenuTrigger
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Use your own element (such as a `Button`) as the trigger |
+</MdxTable>
+
+### DropdownMenuContent
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Horizontal alignment to the trigger |
+| `side` | `"bottom" \| "top"` | `"bottom"` | Opens below or above the trigger |
+| `sideOffset` | `number` | `4` | Gap to the trigger in pixels |
+</MdxTable>
 
 ### DropdownMenuItem
 
-Individual menu item component.
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSelect` | `(event: Event) => void` | - | Called when the item is chosen by click or keyboard |
+| `variant` | `"default" \| "destructive"` | `"default"` | Red style for dangerous actions |
+| `disabled` | `boolean` | `false` | Skipped by the keyboard and not clickable |
+| `inset` | `boolean` | `false` | Adds left padding to line up with items that have icons |
+</MdxTable>
 
-<table border="1" cellspacing="0" cellpadding="8">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>children</code></td>
-      <td><code>ReactNode</code></td>
-      <td>-</td>
-      <td>The content of the menu item</td>
-    </tr>
-    <tr>
-      <td><code>onClick</code></td>
-      <td><code>() =&gt; void</code></td>
-      <td>-</td>
-      <td>Function called when the item is clicked</td>
-    </tr>
-    <tr>
-      <td><code>active</code></td>
-      <td><code>boolean</code></td>
-      <td><code>false</code></td>
-      <td>Whether the item should appear in an active/highlighted state</td>
-    </tr>
-  </tbody>
-</table>
+### Other parts
 
-### DropdownMenuSeparator
+- **`DropdownMenuLabel`**: a heading inside the menu (`inset` supported)
+- **`DropdownMenuGroup`**: groups related items
+- **`DropdownMenuSeparator`**: a line between groups
+- **`DropdownMenuShortcut`**: a keyboard shortcut hint on the right of an item
 
-A visual separator between menu items.
+## Keyboard
 
-<table border="1" cellspacing="0" cellpadding="8">
-  <thead>
-    <tr>
-      <th>Prop</th>
-      <th>Type</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>-</td>
-      <td>-</td>
-      <td>-</td>
-      <td>No props required</td>
-    </tr>
-  </tbody>
-</table>
-
-## Usage Guidelines
-
-### Best Practices
-
-- **Clear Triggers**: Use descriptive button text or recognizable icons for dropdown triggers
-- **Logical Grouping**: Group related items together and use separators to create visual sections
-- **Consistent Styling**: Maintain consistent styling across all dropdown instances in your application
-- **Keyboard Navigation**: The component supports keyboard navigation out of the box
-- **Mobile Friendly**: Ensure dropdown content is appropriately sized for mobile devices
-
-### Accessibility
-
-The dropdown component includes several accessibility features:
-
-- **ARIA Attributes**: Proper `role`, `aria-orientation`, and `aria-expanded` attributes
-- **Keyboard Support**: Navigate with arrow keys, close with Escape
-- **Focus Management**: Proper focus handling when opening and closing
-- **Screen Reader Support**: Semantic markup for assistive technologies
-
-### Common Patterns
-
-#### Navigation Menu
-Use dropdowns for secondary navigation items or sub-menus.
-
-#### User Account Menu
-Perfect for user profile actions, settings, and sign-out functionality.
-
-#### Action Menus
-Ideal for context-sensitive actions like edit, delete, share, etc.
-
-#### Filter/Sort Options
-Great for providing filtering and sorting options in data tables or lists.
-
-## Styling Customization
-
-The dropdown uses Tailwind CSS classes and can be easily customized:
-
-```tsx
-// Custom dropdown with different styling
-<DropdownMenu
-  trigger={
-    <button className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full">
-      Custom Trigger
-    </button>
-  }
->
-  {/* Menu items */}
-</DropdownMenu>
-```
-
-The dropdown menu container uses these default classes:
-- `origin-top-right absolute right-0 mt-2 w-64 rounded-2xl shadow-xl`
-- `bg-white dark:bg-zinc-900`
-- `ring-1 ring-black ring-opacity-5`
-- `animate-in fade-in-0 zoom-in-95`
-
-You can override these by modifying the component's CSS classes directly.
+<MdxTable>
+| Key | Action |
+| --- | --- |
+| `Enter` / `Space` / `↓` | Open the menu and focus the first item |
+| `↑` | Open the menu and focus the last item |
+| `↓` / `↑` | Move to the next / previous item |
+| `Home` / `End` | Move to the first / last item |
+| Letter | Jump to the next item that starts with it |
+| `Enter` / `Space` | Choose the focused item |
+| `Esc` | Close and return focus to the trigger |
+| `Tab` | Close the menu |
+</MdxTable>

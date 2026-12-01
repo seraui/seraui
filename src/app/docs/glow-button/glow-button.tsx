@@ -135,11 +135,34 @@ const GlowButton: React.FC<GlowButtonProps> = ({
         style={{ boxShadow: `0 0 30px ${colors.outerGlow}` }}
       ></div>
 
+      {/* Border glow that travels all the way around the button */}
+      <style>{`
+        @keyframes sera-glow-around {
+          from { offset-distance: 0%; }
+          to { offset-distance: 100%; }
+        }
+      `}</style>
+      {/* Bright light, clipped to the 2px border */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+        <div
+          className="absolute left-0 top-0 size-[70px] rounded-full motion-reduce:hidden"
+          style={{
+            offsetPath: "inset(0 round 16px)",
+            offsetRotate: "0deg",
+            animation: "sera-glow-around 4s linear infinite",
+            background: `radial-gradient(circle, ${colors.blobHighlight}, ${colors.blobGlow} 45%, transparent 70%)`,
+          }}
+        ></div>
+      </div>
+
+      {/* Soft glow outside the button that follows the light */}
       <div
-        className="absolute bottom-0 left-0 h-full w-[70px] rounded-2xl"
+        className="pointer-events-none absolute left-0 top-0 -z-10 size-[70px] rounded-full blur-xl motion-reduce:hidden"
         style={{
-          boxShadow: `-10px 10px 30px ${colors.blobShadow}`,
-          background: `radial-gradient(circle 60px at 0% 100%, ${colors.blobHighlight}, ${colors.blobGlow}, transparent)`,
+          offsetPath: "inset(0 round 16px)",
+          offsetRotate: "0deg",
+          animation: "sera-glow-around 4s linear infinite",
+          background: colors.blobShadow,
         }}
       ></div>
 

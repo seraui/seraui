@@ -27,6 +27,7 @@
     "@mdx-js/react": "^3.1.0",
     "@next/mdx": "^15.3.2",
     "@radix-ui/react-scroll-area": "^1.2.8",
+    "@radix-ui/react-slot": "^1.5.0",
     "@radix-ui/react-tabs": "^1.1.11",
     "@vercel/analytics": "^1.5.0",
     "class-variance-authority": "^0.7.1",

@@ -4,76 +4,95 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* CSS Variables for theming */
+/* CSS Variables for theming (Tailgrids palette, shadcn token names) */
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: 210 40% 98%;
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.52 0.017 264.418);
+  --title: oklch(0.21 0.034 263.436);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.52 0.017 264.418);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.52 0.017 264.418);
+  --primary: oklch(0.544 0.241 267.876);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.967 0.003 264.542);
+  --secondary-foreground: oklch(0.52 0.017 264.418);
+  --muted: oklch(0.967 0.003 264.542);
+  --muted-foreground: oklch(0.551 0.027 264.328);
+  --accent: oklch(0.21 0.034 263.436 / 5%);
+  --accent-foreground: oklch(0.21 0.034 263.436);
+  --destructive: oklch(0.583 0.239 28.476);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.632 0.186 147.369);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.667 0.169 53.381);
+  --warning-foreground: oklch(1 0 0);
+  --info: oklch(0.593 0.151 245.368);
+  --info-foreground: oklch(1 0 0);
+  --border: oklch(0.928 0.006 264.531);
+  --input: oklch(0.872 0.011 261.787);
+  --ring: oklch(0.544 0.241 267.876);
+  /* Brand button gradient (Figma: Colors/Brand/400 -> Colors/Brand/500) */
+  --brand-400: #6a9eff;
+  --brand-500: #2a7cff;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.52 0.017 264.418);
+  --sidebar-primary: oklch(0.544 0.241 267.876);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.21 0.034 263.436 / 5%);
+  --sidebar-accent-foreground: oklch(0.21 0.034 263.436);
+  --sidebar-border: oklch(0.928 0.006 264.531);
+  --sidebar-ring: oklch(0.544 0.241 267.876);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: 210 40% 98%;
-  --border: oklch(1 0 0 / 10%);
+  --background: oklch(0.13 0.027 261.692);
+  --foreground: oklch(0.707 0.022 261.749);
+  --title: oklch(1 0 0 / 90%);
+  --card: oklch(0.21 0.034 263.436);
+  --card-foreground: oklch(0.707 0.022 261.749);
+  --popover: oklch(0.26 0.028 263.891);
+  --popover-foreground: oklch(0.707 0.022 261.749);
+  --primary: oklch(0.544 0.241 267.876);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.21 0.034 263.436);
+  --secondary-foreground: oklch(0.707 0.022 261.749);
+  --muted: oklch(0.13 0.027 261.692);
+  --muted-foreground: oklch(0.551 0.027 264.328);
+  --accent: oklch(1 0 0 / 7%);
+  --accent-foreground: oklch(1 0 0 / 90%);
+  --destructive: oklch(0.638 0.237 25.436);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.729 0.212 147.822);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.772 0.173 65.367);
+  --warning-foreground: oklch(1 0 0);
+  --info: oklch(0.692 0.16 240.379);
+  --info-foreground: oklch(1 0 0);
+  --border: oklch(0.373 0.034 260.169 / 70%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.646 0.183 267.813);
+  --brand-400: #6a9eff;
+  --brand-500: #2a7cff;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.13 0.027 261.692);
+  --sidebar-foreground: oklch(0.707 0.022 261.749);
+  --sidebar-primary: oklch(0.544 0.241 267.876);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0 / 7%);
+  --sidebar-accent-foreground: oklch(1 0 0 / 90%);
+  --sidebar-border: oklch(0.373 0.034 260.169 / 70%);
+  --sidebar-ring: oklch(0.646 0.183 267.813);
 }
 
 /* Shiki theme switching */
@@ -126,12 +145,12 @@ html.dark .shiki span {
 }
 
 .shiki::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
+  background: var(--border);
   border-radius: 4px;
 }
 
 .shiki::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
+  background: var(--muted-foreground);
 }
 
 /* Ensure proper theme switching for site components */
@@ -235,26 +254,6 @@ html.dark .shiki span {
   --default-mono-font-feature-settings: normal;
   --default-mono-font-variation-settings: normal;
 
-  /* Color palette for markdown elements */
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
 }
 /* Grid background with light/dark mode and more visible lines */
 .grid-bg {
@@ -434,6 +433,16 @@ input[type="range"]:focus::-moz-range-thumb {
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-title: var(--title);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -458,6 +467,46 @@ input[type="range"]:focus::-moz-range-thumb {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@theme {
+  --animate-ripple: ripple 0.7s ease-out forwards;
+  --animate-jiggle: jiggle 0.4s ease-in-out;
+  --animate-pop: pop 0.3s ease-in-out;
+
+  @keyframes jiggle {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-2px) rotate(-1deg);
+    }
+    75% {
+      transform: translateX(2px) rotate(1deg);
+    }
+  }
+
+  @keyframes pop {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      transform: scale(0);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2);
+      opacity: 0;
+    }
   }
 }
 
@@ -500,3 +549,110 @@ input[type="range"]:focus::-moz-range-thumb {
   animation: glow 2s ease-in-out infinite;
 }
 
+/* Shimmer text utilities (same API as shadcn/ui "shimmer", MIT) */
+@property --shimmer-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 20deg;
+}
+
+@property --shimmer-image {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --shimmer-text-fill {
+  syntax: "*";
+  inherits: false;
+}
+
+@keyframes tw-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+
+@utility shimmer {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px));
+  --_base: currentColor;
+  --_highlight: var(
+    --shimmer-color,
+    oklch(from currentColor l c h / calc(alpha* 0.2))
+  );
+
+  background-image: var(
+    --shimmer-image,
+    linear-gradient(
+      calc(90deg + var(--shimmer-angle)),
+      var(--_base) calc(50% - var(--_spread)),
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% - var(--_spread) * 0.5),
+      var(--_highlight) 50%,
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% + var(--_spread) * 0.5),
+      var(--_base) calc(50% + var(--_spread))
+    )
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--_spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--shimmer-text-fill, transparent);
+  animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
+
+  @variant dark {
+    --_highlight: var(
+      --shimmer-color,
+      oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))
+    );
+  }
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    animation-direction: reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@utility shimmer-once {
+  animation-iteration-count: 1;
+}
+
+@utility shimmer-reverse {
+  animation-direction: reverse;
+}
+
+@utility shimmer-none {
+  --shimmer-image: none;
+  --shimmer-text-fill: currentColor;
+}
+
+@utility shimmer-color-* {
+  --shimmer-color: --value(--color, [color]);
+  --shimmer-color: color-mix(
+    in oklch,
+    --value(--color, [color]) calc(--modifier(integer) * 1%),
+    transparent
+  );
+}
+
+@utility shimmer-duration-* {
+  --shimmer-duration: calc(--value(integer) * 1ms);
+}
+
+@utility shimmer-spread-* {
+  --shimmer-spread: calc(var(--spacing) * --value(integer));
+  --shimmer-spread: --value([length], [percentage]);
+}
+
+@utility shimmer-angle-* {
+  --shimmer-angle: calc(--value(integer) * 1deg);
+}

@@ -1,0 +1,11 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)"
+    }
+  }
+}

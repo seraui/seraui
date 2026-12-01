@@ -45,7 +45,7 @@ export const Cli = ({ command }: CliProps) => {
   return (
     <div className="w-full rounded-lg bg-zinc-100 dark:bg-zinc-950 relative overflow-hidden border border-zinc-200 dark:border-zinc-800">
       {/* PM Selector */}
-      <div className="flex items-center justify-between py-2 bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex items-center justify-between px-2 py-2 bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex items-center gap-1 sm:gap-2">
           {(Object.keys(PM_COMMANDS) as PackageManager[]).map((name) => {
             const isActive = name === pm;
@@ -104,7 +104,7 @@ export const Cli = ({ command }: CliProps) => {
         </button>
       </div>
 
-      <div className="text-sm text-left font-mono text-nowrap font-medium bg-white dark:bg-zinc-950 py-4 overflow-x-auto max-w-full min-w-0">
+      <div className="text-sm text-left font-mono text-nowrap font-medium bg-white dark:bg-zinc-950 px-4 py-4 overflow-x-auto max-w-full min-w-0">
         <span className="text-amber-400">{PM_COMMANDS[pm]}</span>{" "}
         <span className="text-teal-500">shadcn@latest</span>{" "}
         <span className="text-zinc-700 dark:text-zinc-300">{finalCommand}</span>

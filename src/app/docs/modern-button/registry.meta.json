@@ -1,0 +1,40 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-jiggle": "jiggle 0.4s ease-in-out",
+      "animate-pop": "pop 0.3s ease-in-out"
+    },
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)",
+      "success": "oklch(0.632 0.186 147.369)",
+      "success-foreground": "oklch(1 0 0)"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)",
+      "success": "oklch(0.729 0.212 147.822)",
+      "success-foreground": "oklch(1 0 0)"
+    }
+  },
+  "css": {
+    "@keyframes jiggle": {
+      "0%, 100%": {
+        "transform": "translateX(0)"
+      },
+      "25%": {
+        "transform": "translateX(-2px) rotate(-1deg)"
+      },
+      "75%": {
+        "transform": "translateX(2px) rotate(1deg)"
+      }
+    },
+    "@keyframes pop": {
+      "0%, 100%": {
+        "transform": "scale(1)"
+      },
+      "50%": {
+        "transform": "scale(1.06)"
+      }
+    }
+  }
+}

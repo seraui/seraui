@@ -49,6 +49,7 @@ import {
 } from "@/components/site/tabs.tsx";
 import { PropsTable } from "@/components/site/props-table.tsx";
 import Search from "./search.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
 # Search Component <AI dir="left"/>
@@ -102,11 +103,13 @@ function App() {
 
 The search component includes built-in keyboard shortcuts for enhanced user experience:
 
+<MdxTable>
 | Shortcut | Action |
 |----------|--------|
 | `Ctrl+K` / `Cmd+K` | Focus the search input |
 | `Escape` | Clear search input (when focused) |
 | `Enter` | Select highlighted search result |
+</MdxTable>
 
 ## Customization
 

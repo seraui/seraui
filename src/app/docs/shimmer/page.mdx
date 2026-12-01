@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Shimmer Component | Sera UI',
-    description: 'Animated shimmer loading effect component with customizable colors and directions. Perfect for skeleton loaders and loading states.',
+    description: 'Shimmer button and shimmer text utilities for React and Tailwind CSS. A highlight sweeps across the text, with options for color, speed, spread, angle, direction and play-once.',
     keywords: [
         'React shimmer component',
         'shimmer effect',
@@ -48,11 +48,22 @@ import {
   TabsContent,
 } from "@/components/site/tabs.tsx";
 import ShimmerButton from "./shimmer"
+import {
+  ShimmerColor,
+  ShimmerDuration,
+  ShimmerSpread,
+  ShimmerAngle,
+  ShimmerReverse,
+  ShimmerOnce,
+  ShimmerNone,
+  ShimmerButtonOptions,
+} from "./shimmer-examples"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
 
 # Shimmer Button <AI dir="left"/>
-A modern, responsive, and user-friendly shimmer button with a focus on security and ease of use. Features a sleek design with a green color scheme and smooth animations.
+A button and text utility with a shimmer highlight that sweeps across the label. The effect is pure CSS, follows the text color, and works with the same `shimmer` classes as shadcn/ui.
 
 
 <Tabs defaultValue="preview" className="">
@@ -67,3 +78,211 @@ A modern, responsive, and user-friendly shimmer button with a focus on security 
     <CodeBlock filePath="src/app/docs/shimmer/shimmer.tsx" />
   </TabsContent>
 </Tabs>
+
+## Installation
+
+The shimmer utilities live in your global CSS file. Copy the `/* Shimmer text utilities */` block from Sera UI's `globals.css` into yours (it is the same CSS that ships with shadcn/ui, so projects created with `npx shadcn@latest init` already have it). Then copy `shimmer.tsx` for the button.
+
+## Usage
+
+Add `shimmer` to any text element. The highlight is derived from the text color, so it works on `text-muted-foreground`, brand colors and dark mode without extra setup.
+
+```tsx
+<p className="shimmer text-muted-foreground">Generating response&hellip;</p>
+
+<ShimmerButton>Shimmer Button</ShimmerButton>
+<ShimmerButton variant="outline" shimmerClassName="shimmer-duration-1000">
+  Fast shimmer
+</ShimmerButton>
+```
+
+<MdxTable>
+| Class | What it does |
+| --- | --- |
+| `shimmer` | Sweeps a highlight across the text in a loop (2s) |
+| `shimmer-color-<color>` / `shimmer-color-[<value>]` | Sets the highlight color, with optional opacity like `/60` |
+| `shimmer-duration-<number>` | Length of one sweep in milliseconds |
+| `shimmer-spread-<number>` / `shimmer-spread-[<value>]` | Width of the highlight band |
+| `shimmer-angle-<number>` | Tilt of the band in degrees (default 20) |
+| `shimmer-reverse` | Sweeps in the opposite direction |
+| `shimmer-once` | Plays a single sweep instead of looping |
+| `shimmer-none` | Turns the effect off, e.g. `md:shimmer-none` |
+</MdxTable>
+
+## Button Options
+
+Sizes, variants and shimmer options can be combined. Pass shimmer utilities to the label with `shimmerClassName`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerButtonOptions />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<ShimmerButton size="sm">Small</ShimmerButton>
+<ShimmerButton shimmerClassName="shimmer-duration-1000">Fast</ShimmerButton>
+<ShimmerButton variant="outline" size="lg" shimmerClassName="shimmer-color-brand-500">
+  Brand highlight
+</ShimmerButton>
+<ShimmerButton disabled>Disabled</ShimmerButton>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Color
+
+Use `shimmer-color-<color>` to set the highlight color. It accepts theme colors with an optional opacity modifier, or any arbitrary color.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerColor />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-color-blue-500/60">Generating response&hellip;</p>
+<p className="shimmer shimmer-color-[#378ADD]">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Duration
+
+Use `shimmer-duration-<number>` to set one sweep in milliseconds. The default is 2000.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerDuration />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-duration-1000">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Spread
+
+Use `shimmer-spread-<number>` to set the width of the highlight band on the spacing scale, or an arbitrary value like `shimmer-spread-[5rem]`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerSpread />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-spread-24">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Angle
+
+Use `shimmer-angle-<number>` to tilt the highlight band. The default is 20 degrees.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerAngle />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-angle-45">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Reverse
+
+Use `shimmer-reverse` to sweep in the opposite direction. In right-to-left layouts the sweep already follows the reading direction.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerReverse />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-reverse">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Play Once
+
+Use `shimmer-once` to play a single sweep, useful as a reveal when content finishes loading.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerOnce />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer shimmer-duration-1100 shimmer-once">Response generated.</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Disabling the Shimmer
+
+Use `shimmer-none` to turn the effect off. It works in any class order, so it is handy for responsive or state-based styles.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShimmerNone />}/>
+  </TabsContent>
+  <TabsContent value="code">
+
+```tsx
+<p className="shimmer md:shimmer-none">Generating response&hellip;</p>
+```
+
+  </TabsContent>
+</Tabs>
+
+## Reduced Motion
+
+When the user prefers reduced motion, the animation turns off automatically and the text renders normally.

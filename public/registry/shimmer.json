@@ -5,17 +5,102 @@
   "description": "A minimalistic shimmer component designed with React and Tailwind CSS.",
   "author": "Reche Soares",
   "type": "registry:ui",
-  "dependencies": [],
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    }
+  },
+  "css": {
+    "@property --shimmer-angle": {
+      "syntax": "\"<angle>\"",
+      "inherits": "true",
+      "initial-value": "20deg"
+    },
+    "@property --shimmer-image": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@property --shimmer-text-fill": {
+      "syntax": "\"*\"",
+      "inherits": "false"
+    },
+    "@keyframes tw-shimmer": {
+      "from": {
+        "background-position": "100% 0"
+      },
+      "to": {
+        "background-position": "0 0"
+      }
+    },
+    "@utility shimmer": {
+      "--_spread": "var(--shimmer-spread, calc(3ch + 40px))",
+      "--_base": "currentColor",
+      "--_highlight": "var( --shimmer-color, oklch(from currentColor l c h / calc(alpha* 0.2)) )",
+      "background-image": "var( --shimmer-image, linear-gradient( calc(90deg + var(--shimmer-angle)), var(--_base) calc(50% - var(--_spread)), color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% - var(--_spread) * 0.5), var(--_highlight) 50%, color-mix(in oklch, var(--_highlight), var(--_base) 50%) calc(50% + var(--_spread) * 0.5), var(--_base) calc(50% + var(--_spread)) ) )",
+      "background-repeat": "no-repeat",
+      "background-size": "calc(200% + var(--_spread) * 2) 100%",
+      "background-position": "0 0",
+      "background-clip": "text",
+      "-webkit-background-clip": "text",
+      "-webkit-text-fill-color": "var(--shimmer-text-fill, transparent)",
+      "animation": "tw-shimmer var(--shimmer-duration, 2s) linear infinite",
+      "@variant dark": {
+        "--_highlight": "var( --shimmer-color, oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4)) )"
+      },
+      "&:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+        "animation-direction": "reverse"
+      },
+      "@media (prefers-reduced-motion: reduce)": {
+        "animation": "none",
+        "background-image": "none",
+        "-webkit-text-fill-color": "currentColor"
+      }
+    },
+    "@utility shimmer-once": {
+      "animation-iteration-count": "1"
+    },
+    "@utility shimmer-reverse": {
+      "animation-direction": "reverse"
+    },
+    "@utility shimmer-none": {
+      "--shimmer-image": "none",
+      "--shimmer-text-fill": "currentColor"
+    },
+    "@utility shimmer-color-*": {
+      "--shimmer-color": "--value(--color, [color]); --shimmer-color: color-mix( in oklch, --value(--color, [color]) calc(--modifier(integer) * 1%), transparent )"
+    },
+    "@utility shimmer-duration-*": {
+      "--shimmer-duration": "calc(--value(integer) * 1ms)"
+    },
+    "@utility shimmer-spread-*": {
+      "--shimmer-spread": "calc(var(--spacing) * --value(integer)); --shimmer-spread: --value([length], [percentage])"
+    },
+    "@utility shimmer-angle-*": {
+      "--shimmer-angle": "calc(--value(integer) * 1deg)"
+    }
   },
   "files": [
     {
       "path": "shimmer.tsx",
-      "content": "'use client'\r\nimport React from 'react';\r\n\r\n// The main App component that renders our ShimmerButton\r\nexport default function ShimmerButton() {\r\n  const customCss = `\r\n    /* This is the key to the seamless animation.\r\n      The @property rule tells the browser that '--angle' is a custom property\r\n      of type <angle>. This allows the browser to smoothly interpolate it\r\n      during animations, preventing the \"jump\" at the end of the loop.\r\n    */\r\n    @property --angle {\r\n      syntax: '<angle>';\r\n      initial-value: 0deg;\r\n      inherits: false;\r\n    }\r\n\r\n    /* The keyframe animation simply transitions the --angle property\r\n      from its start (0deg) to its end (360deg).\r\n    */\r\n    @keyframes shimmer-spin {\r\n      to {\r\n        --angle: 360deg;\r\n      }\r\n    }\r\n  `;\r\n\r\n  return (\r\n    // Main container to center the button on the page\r\n    <div className=\"flex items-center justify-center font-sans\">\r\n      <style>{customCss}</style>\r\n      <button className=\"relative inline-flex items-center justify-center p-[1.5px] bg-gray-300 dark:bg-black rounded-full overflow-hidden group\">\r\n        <div \r\n          className=\"absolute inset-0\"\r\n          style={{\r\n            background: 'conic-gradient(from var(--angle), transparent 25%, #06b6d4, transparent 50%)',\r\n            animation: 'shimmer-spin 2.5s linear infinite',\r\n          }}\r\n        />\r\n        <span className=\"relative z-10 inline-flex items-center justify-center w-full h-full px-8 py-3 text-gray-900 dark:text-white bg-white dark:bg-gray-900 rounded-full group-hover:bg-gray-100 dark:group-hover:bg-gray-800 transition-colors duration-300\">\r\n          Shimmer Button\r\n        </span>\r\n      </button>\r\n    </div>\r\n  );\r\n}\r\n",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Slot } from \"@radix-ui/react-slot\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/lib/utils\";\n\n// Uses the `shimmer` utility from globals.css (same API as shadcn/ui):\n// shimmer, shimmer-color-*, shimmer-duration-*, shimmer-spread-*,\n// shimmer-angle-*, shimmer-reverse, shimmer-once, shimmer-none.\nconst shimmerButtonVariants = cva(\n  \"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium outline-none transition-[color,background-color,box-shadow] disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        default:\n          \"bg-linear-to-b from-brand-400 to-brand-500 text-primary-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] hover:brightness-105\",\n        outline:\n          \"border border-input bg-background text-title shadow-xs hover:bg-accent dark:bg-input/30 dark:hover:bg-input/50\",\n        ghost: \"text-muted-foreground hover:bg-accent hover:text-accent-foreground\",\n      },\n      size: {\n        default: \"h-[38px] px-5\",\n        sm: \"h-8 px-3.5 text-xs\",\n        lg: \"h-11 px-7 text-base\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"default\",\n    },\n  }\n);\n\nexport interface ShimmerButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof shimmerButtonVariants> {\n  asChild?: boolean;\n  /** Extra shimmer utilities for the label, e.g. \"shimmer-duration-1000\". */\n  shimmerClassName?: string;\n}\n\nfunction ShimmerButton({\n  className,\n  variant,\n  size,\n  asChild = false,\n  shimmerClassName,\n  children,\n  ...props\n}: ShimmerButtonProps) {\n  const Comp = asChild ? Slot : \"button\";\n  return (\n    <Comp\n      data-slot=\"shimmer-button\"\n      className={cn(shimmerButtonVariants({ variant, size, className }))}\n      {...props}\n    >\n      {asChild ? (\n        children\n      ) : (\n        <span\n          className={cn(\n            \"shimmer\",\n            !shimmerClassName?.includes(\"shimmer-color\") &&\n              labelHighlight[variant ?? \"default\"],\n            shimmerClassName\n          )}\n        >\n          {children}\n        </span>\n      )}\n    </Comp>\n  );\n}\n\n// Light text (white / near-white) can't get a brighter highlight in dark mode,\n// so those variants use a faded band instead, the same look as light mode.\nconst labelHighlight: Record<string, string> = {\n  default: \"shimmer-color-white/20\",\n  outline: \"dark:shimmer-color-white/20\",\n  ghost: \"\",\n};\n\nexport { ShimmerButton, shimmerButtonVariants };\n\nexport default function ShimmerButtonDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <div className=\"flex flex-wrap items-center justify-center gap-4\">\n        <ShimmerButton>Shimmer Button</ShimmerButton>\n        <ShimmerButton variant=\"outline\">Shimmer Button</ShimmerButton>\n        <ShimmerButton variant=\"ghost\">Shimmer Button</ShimmerButton>\n      </div>\n      <p className=\"shimmer text-sm text-muted-foreground\">\n        Generating response&hellip;\n      </p>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "shimmer-examples.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { ShimmerButton } from \"./shimmer\";\n\nfunction Labeled({ label, children }: { label: string; children: React.ReactNode }) {\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      {children}\n      <code className=\"text-xs text-muted-foreground\">{label}</code>\n    </div>\n  );\n}\n\nexport function ShimmerColor() {\n  return (\n    <div className=\"flex flex-col items-center gap-3 text-sm text-muted-foreground\">\n      <p className=\"shimmer shimmer-color-blue-500/60\">Generating response&hellip;</p>\n      <p className=\"shimmer shimmer-color-[#378ADD]\">Generating response&hellip;</p>\n    </div>\n  );\n}\n\nexport function ShimmerDuration() {\n  return (\n    <div className=\"grid w-full max-w-lg gap-6 text-center text-sm text-muted-foreground sm:grid-cols-2\">\n      <Labeled label=\"shimmer\">\n        <p className=\"shimmer\">Generating response&hellip;</p>\n      </Labeled>\n      <Labeled label=\"shimmer-duration-1000\">\n        <p className=\"shimmer shimmer-duration-1000\">Generating response&hellip;</p>\n      </Labeled>\n    </div>\n  );\n}\n\nexport function ShimmerSpread() {\n  return (\n    <div className=\"grid w-full max-w-lg gap-6 text-center text-sm text-muted-foreground sm:grid-cols-2\">\n      <Labeled label=\"shimmer-spread-4\">\n        <p className=\"shimmer shimmer-spread-4\">Generating response&hellip;</p>\n      </Labeled>\n      <Labeled label=\"shimmer-spread-24\">\n        <p className=\"shimmer shimmer-spread-24\">Generating response&hellip;</p>\n      </Labeled>\n    </div>\n  );\n}\n\nexport function ShimmerAngle() {\n  return (\n    <div className=\"grid w-full max-w-lg gap-6 text-center text-sm text-muted-foreground sm:grid-cols-2\">\n      <Labeled label=\"shimmer\">\n        <p className=\"shimmer\">Generating response&hellip;</p>\n      </Labeled>\n      <Labeled label=\"shimmer-angle-45\">\n        <p className=\"shimmer shimmer-angle-45\">Generating response&hellip;</p>\n      </Labeled>\n    </div>\n  );\n}\n\nexport function ShimmerReverse() {\n  return (\n    <p className=\"shimmer shimmer-reverse text-sm text-muted-foreground\">\n      Generating response&hellip;\n    </p>\n  );\n}\n\nexport function ShimmerOnce() {\n  const [key, setKey] = React.useState(0);\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <p key={key} className=\"shimmer shimmer-duration-1100 shimmer-once text-sm text-muted-foreground\">\n        Response generated.\n      </p>\n      <ShimmerButton variant=\"outline\" size=\"sm\" onClick={() => setKey((k) => k + 1)}>\n        Replay\n      </ShimmerButton>\n    </div>\n  );\n}\n\nexport function ShimmerNone() {\n  return (\n    <Labeled label=\"shimmer md:shimmer-none\">\n      <p className=\"shimmer md:shimmer-none text-sm text-muted-foreground\">\n        Generating response&hellip;\n      </p>\n    </Labeled>\n  );\n}\n\nexport function ShimmerButtonOptions() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-4\">\n      <ShimmerButton size=\"sm\">Small</ShimmerButton>\n      <ShimmerButton shimmerClassName=\"shimmer-duration-1000\">Fast</ShimmerButton>\n      <ShimmerButton variant=\"outline\" size=\"lg\" shimmerClassName=\"shimmer-color-brand-500\">\n        Brand highlight\n      </ShimmerButton>\n      <ShimmerButton disabled>Disabled</ShimmerButton>\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

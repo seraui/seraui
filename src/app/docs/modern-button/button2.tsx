@@ -1,259 +1,136 @@
 "use client";
 
-import React, {
-  useState,
-  forwardRef,
-  ButtonHTMLAttributes,
-  ReactNode,
-} from "react";
+import * as React from "react";
 
-// Utility function to merge Tailwind CSS classes conditionally.
-const cn = (
-  ...classes: (string | boolean | undefined | null | Record<string, boolean>)[]
-): string => {
-  return classes
-    .map((cls) => {
-      if (typeof cls === "string") return cls;
-      if (typeof cls === "object" && cls !== null) {
-        return Object.entries(cls)
-          .filter(([, condition]) => condition)
-          .map(([className]) => className)
-          .join(" ");
-      }
-      return "";
-    })
-    .filter(Boolean)
-    .join(" ");
+import { cn } from "@/lib/utils";
+import { Button, type ButtonProps } from "@/components/ui/button";
+
+const icon = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
 };
 
-// --- Icon Components (replaces lucide-react) ---
-
-// Correctly define the type for IconProps
-type IconProps = {
-  className?: string;
-};
-
-const Check = ({ className }: IconProps) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const CheckIcon = () => (
+  <svg {...icon}>
     <path d="M20 6 9 17l-5-5" />
   </svg>
 );
-
-const X = ({ className }: IconProps) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const XIcon = () => (
+  <svg {...icon}>
     <path d="M18 6 6 18" />
     <path d="m6 6 12 12" />
   </svg>
 );
-
-const Download = ({ className }: IconProps) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
+const DownloadIcon = ({ className }: { className?: string }) => (
+  <svg {...icon} className={className}>
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
     <polyline points="7 10 12 15 17 10" />
     <line x1="12" x2="12" y1="15" y2="3" />
   </svg>
 );
 
-// --- UI Components ---
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-}
-
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, children, ...props }, ref) => {
-    return (
-      <button
-        className={cn(
-          "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border",
-          "h-10 px-4 py-2",
-          className
-        )}
-        ref={ref}
-        {...props}
-      >
-        {children}
-      </button>
-    );
-  }
-);
-Button.displayName = "Button";
-
-// --- The Main Reusable Processing Button Component ---
-
 type State = "idle" | "processing" | "success" | "error";
 
-interface ProcessingButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+const stateClasses: Record<State, string> = {
+  idle: "border-primary/30 bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary",
+  processing: "border-primary/30 bg-primary/10 text-primary cursor-wait",
+  success: "border-success/30 bg-success/10 text-success hover:bg-success/10 hover:text-success",
+  error: "border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/10 hover:text-destructive",
+};
+
+export interface ProcessingButtonProps extends Omit<ButtonProps, "onClick"> {
+  /** Runs the task. Resolve to true for success, false (or throw) for failure. */
   onProcess: () => Promise<boolean>;
-  children: ReactNode;
+  processingLabel?: string;
+  successLabel?: string;
+  errorLabel?: string;
+  /** How long the result stays before the button resets, in ms. */
+  resetAfter?: number;
 }
 
-const ProcessingButton: React.FC<ProcessingButtonProps> = ({
+export function ProcessingButton({
   className,
   onProcess,
   children,
+  processingLabel = "Processing...",
+  successLabel = "Complete!",
+  errorLabel = "Failed",
+  resetAfter = 2000,
   ...props
-}) => {
-  const [state, setState] = useState<State>("idle");
-  const [isScaling, setIsScaling] = useState(false);
+}: ProcessingButtonProps) {
+  const [state, setState] = React.useState<State>("idle");
 
-  async function handleClick() {
+  React.useEffect(() => {
+    if (state !== "success" && state !== "error") return;
+    const timer = setTimeout(() => setState("idle"), resetAfter);
+    return () => clearTimeout(timer);
+  }, [state, resetAfter]);
+
+  const handleClick = async () => {
     if (state !== "idle") return;
-
     setState("processing");
-
     try {
-      const success = await onProcess();
-      setState(success ? "success" : "error");
+      setState((await onProcess()) ? "success" : "error");
     } catch (error) {
-      console.error("An error occurred during the process:", error);
+      console.error("The task failed:", error);
       setState("error");
-    }
-
-    setIsScaling(true);
-
-    // Reset the button to its idle state after a delay
-    setTimeout(() => {
-      setState("idle");
-      setIsScaling(false);
-    }, 2000);
-  }
-
-  const isProcessing = state === "processing";
-
-  return (
-    <Button
-      className={cn(
-        "min-w-40 relative group overflow-hidden",
-        "transition-all duration-300",
-        {
-          "bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-800/30 text-blue-700 dark:text-blue-200 border-blue-200 dark:border-blue-700":
-            state === "idle" || state === "processing",
-          "bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-200 border-green-200 dark:border-green-700":
-            state === "success",
-          "bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-200 border-red-200 dark:border-red-700":
-            state === "error",
-        },
-        isProcessing && "cursor-wait",
-        className
-      )}
-      onClick={handleClick}
-      disabled={isProcessing}
-      {...props}
-    >
-      <div
-        className={cn(
-          "relative w-full flex items-center justify-center gap-2",
-          isScaling && "animate-scale-in-out"
-        )}
-      >
-        {state === "idle" && (
-          <>
-            <Download className="w-4 h-4 transition-transform duration-200 group-hover:scale-110" />
-            <span>{children}</span>
-          </>
-        )}
-        {state === "processing" && (
-          <>
-            <Download className="w-4 h-4 animate-bounce" />
-            <span>Processing...</span>
-          </>
-        )}
-        {state === "success" && (
-          <>
-            <Check className="w-4 h-4" />
-            <span className="font-semibold">Complete!</span>
-          </>
-        )}
-        {state === "error" && (
-          <>
-            <X className="w-4 h-4" />
-            <span className="font-semibold">Failed</span>
-          </>
-        )}
-      </div>
-    </Button>
-  );
-};
-
-// --- Main App Component to display the button ---
-
-export default function CopyButtonView2() {
-  // EXAMPLE: Define the asynchronous task you want the button to perform.
-  const handleDownload = async (): Promise<boolean> => {
-    console.log("Starting download process...");
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    const isSuccess = Math.random() > 0.5;
-    if (isSuccess) {
-      console.log("Download successful!");
-      return true;
-    } else {
-      console.log("Download failed.");
-      return false;
     }
   };
 
+  const content = {
+    idle: { icon: <DownloadIcon className="transition-transform duration-200 group-hover/process:scale-110" />, label: children },
+    processing: { icon: <DownloadIcon className="animate-bounce" />, label: processingLabel },
+    success: { icon: <CheckIcon />, label: successLabel },
+    error: { icon: <XIcon />, label: errorLabel },
+  }[state];
+
   return (
-    <div className="flex flex-col items-center justify-center p-4 font-sans">
-      <style>
-        {`
-          @keyframes scale-in-out {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-          }
-          .animate-scale-in-out {
-            animation: scale-in-out 300ms ease-in-out;
-          }
-        `}
-      </style>
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Professional Processing Button
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          This button is now reusable, type-safe, and ready for any project.
+    <Button
+      variant="outline"
+      className={cn(
+        "group/process min-w-40",
+        stateClasses[state],
+        (state === "success" || state === "error") && "animate-pop",
+        className
+      )}
+      aria-busy={state === "processing" || undefined}
+      iconLeft={content.icon}
+      onClick={handleClick}
+      {...props}
+    >
+      <span className={cn(state !== "idle" && "font-semibold")}>{content.label}</span>
+      <span role="status" aria-live="polite" className="sr-only">
+        {state === "idle" ? "" : String(content.label)}
+      </span>
+    </Button>
+  );
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export default function ProcessingButtonView() {
+  return (
+    <div className="flex flex-col items-center gap-6 p-4">
+      <div className="text-center">
+        <h3 className="text-2xl font-semibold text-title">Processing Button</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Shows progress while a task runs, then its result.
         </p>
       </div>
-
-      <ProcessingButton onProcess={handleDownload}>
-        Download File
-      </ProcessingButton>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <ProcessingButton onProcess={async () => (await wait(1500), true)}>
+          Download file
+        </ProcessingButton>
+        <ProcessingButton onProcess={async () => (await wait(1500), false)}>
+          Download (fails)
+        </ProcessingButton>
+      </div>
     </div>
   );
 }

@@ -16,9 +16,13 @@ export interface RegistryFile {
 }
 
 export interface CssVars {
+  theme?: Record<string, string>;
   light: Record<string, string>;
   dark: Record<string, string>;
 }
+
+// Nested CSS rules for the registry "css" field, e.g. { "@utility shimmer": { ... } }
+export type RegistryCss = { [key: string]: string | RegistryCss };
 
 export interface RegistryItemSchema {
   $schema: string;
@@ -31,5 +35,6 @@ export interface RegistryItemSchema {
   dependencies?: string[];
   devDependencies?: string[];
   cssVars?: CssVars;
+  css?: RegistryCss;
   files: RegistryFile[];
 }

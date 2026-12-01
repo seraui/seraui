@@ -89,10 +89,11 @@ export function MdxTable({
     // Parse headers
     const parseTableRow = (line: string): string[] => {
       // Remove leading/trailing pipes and split
-      const cleaned = line.replace(/^\s*\|/, '').replace(/\|\s*$/, '');
+      const cleaned = line.replace(/^\s*\|/, '').replace(/(?<!\\)\|\s*$/, '');
+      // Split on unescaped pipes only, so `'a' \| 'b'` stays in one cell.
       return cleaned
-        .split('|')
-        .map(cell => cell.trim())
+        .split(/(?<!\\)\|/)
+        .map(cell => cell.replace(/\\\|/g, '|').trim())
         .filter((cell, index, arr) => {
           // Keep all cells, even empty ones in the middle
           return index < arr.length;

@@ -1,255 +1,374 @@
 "use client";
-import React, {
-  useEffect,
-  createContext,
-  useContext,
-  HTMLAttributes,
-  ReactNode,
-} from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
-type DrawerSide = "top" | "bottom" | "left" | "right";
+import * as React from "react";
+import { createPortal } from "react-dom";
 
-interface DrawerContextProps {
+import { cn } from "@/lib/utils";
+
+// A dependency-free drawer with the shadcn/ui Drawer API.
+// Plain React + CSS: portal, slide transition, ESC / overlay to close,
+// focus trap, focus restore and scroll lock.
+
+type DrawerDirection = "top" | "bottom" | "left" | "right";
+
+type DrawerContextValue = {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
-  side: DrawerSide;
-}
-
-interface DrawerProps {
-  children: ReactNode;
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  side?: DrawerSide;
-}
-
-const DrawerContext = createContext<DrawerContextProps | undefined>(undefined);
-
-const useDrawerContext = () => {
-  const context = useContext(DrawerContext);
-  if (!context) {
-    throw new Error("useDrawerContext must be used within a DrawerProvider");
-  }
-  return context;
+  setOpen: (open: boolean) => void;
+  direction: DrawerDirection;
+  dismissible: boolean;
+  contentId: string;
+  titleId: string;
+  descriptionId: string;
 };
 
-const Drawer: React.FC<DrawerProps> = ({
+const DrawerContext = React.createContext<DrawerContextValue | null>(null);
+
+function useDrawer() {
+  const ctx = React.useContext(DrawerContext);
+  if (!ctx) throw new Error("Drawer components must be used inside <Drawer>.");
+  return ctx;
+}
+
+const DURATION = 300;
+
+type DrawerProps = {
+  children: React.ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  direction?: DrawerDirection;
+  /** Sera UI alias for `direction`. */
+  side?: DrawerDirection;
+  /** Allow closing with ESC and overlay click. Default true. */
+  dismissible?: boolean;
+};
+
+function Drawer({
   children,
-  open,
+  open: openProp,
+  defaultOpen = false,
   onOpenChange,
-  side = "right",
-}) => {
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onOpenChange(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [onOpenChange]);
-
-  return (
-    <DrawerContext.Provider value={{ open, onOpenChange, side }}>
-      <AnimatePresence>{open && <>{children}</>}</AnimatePresence>
-    </DrawerContext.Provider>
+  direction,
+  side,
+  dismissible = true,
+}: DrawerProps) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultOpen);
+  const open = openProp ?? uncontrolled;
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (openProp === undefined) setUncontrolled(next);
+      onOpenChange?.(next);
+    },
+    [openProp, onOpenChange]
   );
-};
-
-const DrawerOverlay = React.forwardRef<
-  HTMLDivElement,
-  Omit<
-    HTMLAttributes<HTMLDivElement>,
-    | "onDrag"
-    | "onDragStart"
-    | "onDragEnd"
-    | "onAnimationStart"
-    | "onAnimationEnd"
-    | "onAnimationIteration"
-  >
->(({ className, ...props }, ref) => {
-  const { onOpenChange } = useDrawerContext();
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
-      className={`fixed inset-0 z-50 bg-black/50 dark:bg-black/70 ${className}`}
-      onClick={() => onOpenChange(false)}
-      {...props}
-    />
-  );
-});
-DrawerOverlay.displayName = "DrawerOverlay";
-
-const DrawerContent = React.forwardRef<
-  HTMLDivElement,
-  Omit<
-    HTMLAttributes<HTMLDivElement>,
-    | "onDrag"
-    | "onDragStart"
-    | "onDragEnd"
-    | "onAnimationStart"
-    | "onAnimationEnd"
-    | "onAnimationIteration"
-  >
->(({ className, children, ...props }, ref) => {
-  const { onOpenChange, side } = useDrawerContext();
-
-  const sideClasses: Record<DrawerSide, string> = {
-    top: "inset-x-0 top-0 w-full h-auto max-h-[80vh] border-b border-gray-200 dark:border-gray-800 items-center",
-    bottom:
-      "inset-x-0 bottom-0 w-full h-auto max-h-[80vh] border-t border-gray-200 dark:border-gray-800 items-center",
-    left: "inset-y-0 left-0 h-full w-80 max-w-[90vw] border-r border-gray-200 dark:border-gray-800 justify-center",
-    right:
-      "inset-y-0 right-0 h-full w-80 max-w-[90vw] border-l border-gray-200 dark:border-gray-800 justify-center",
-  };
-
-  const getMotionProps = () => {
-    switch (side) {
-      case "top":
-        return {
-          initial: { y: "-100%" },
-          animate: { y: 0 },
-          exit: { y: "-100%" },
-        };
-      case "bottom":
-        return {
-          initial: { y: "100%" },
-          animate: { y: 0 },
-          exit: { y: "100%" },
-        };
-      case "left":
-        return {
-          initial: { x: "-100%" },
-          animate: { x: 0 },
-          exit: { x: "-100%" },
-        };
-      case "right":
-        return {
-          initial: { x: "100%" },
-          animate: { x: 0 },
-          exit: { x: "100%" },
-        };
-      default:
-        return {
-          initial: { x: "100%" },
-          animate: { x: 0 },
-          exit: { x: "100%" },
-        };
-    }
-  };
+  const id = React.useId();
 
   return (
-    <motion.div
-      ref={ref}
-      className={`fixed z-50 bg-white dark:bg-black text-gray-900 dark:text-gray-50 shadow-lg flex flex-col ${sideClasses[side]} ${className}`}
-      {...getMotionProps()}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      {...props}
+    <DrawerContext.Provider
+      value={{
+        open,
+        setOpen,
+        direction: direction ?? side ?? "bottom",
+        dismissible,
+        contentId: `${id}-content`,
+        titleId: `${id}-title`,
+        descriptionId: `${id}-description`,
+      }}
     >
       {children}
-      <button
-        onClick={() => onOpenChange(false)}
-        className="absolute top-3 right-3 rounded-full p-1 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 dark:focus:ring-gray-500"
-        aria-label="Close"
-      >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M6 18L18 6M6 6l12 12"
-          />
-        </svg>
-      </button>
-    </motion.div>
+    </DrawerContext.Provider>
   );
-});
-DrawerContent.displayName = "DrawerContent";
-
-const DrawerHeader = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={`grid gap-1.5 p-6 text-center sm:text-left ${className}`}
-    {...props}
-  />
-);
-DrawerHeader.displayName = "DrawerHeader";
-
-const DrawerFooter = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={`mt-auto flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 p-6 ${className}`}
-    {...props}
-  />
-);
-DrawerFooter.displayName = "DrawerFooter";
-
-const DrawerTitle = React.forwardRef<
-  HTMLHeadingElement,
-  HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h2
-    ref={ref}
-    className={`text-lg font-semibold leading-none tracking-tight ${className}`}
-    {...props}
-  />
-));
-DrawerTitle.displayName = "DrawerTitle";
-
-const DrawerDescription = React.forwardRef<
-  HTMLParagraphElement,
-  HTMLAttributes<HTMLParagraphElement>
->(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={`text-sm text-gray-500 dark:text-gray-400 ${className}`}
-    {...props}
-  />
-));
-DrawerDescription.displayName = "DrawerDescription";
-
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "default" | "outline";
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "default", ...props }, ref) => (
-    <button
-      ref={ref}
-      className={`inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2
-        ${
-          variant === "outline"
-            ? "border border-gray-200 dark:border-gray-700 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800"
-            : "bg-gray-900 text-gray-50 hover:bg-gray-900/90 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-50/90"
-        } 
-        ${className}`}
+type AsChildProps = { asChild?: boolean };
+
+// Minimal asChild: merges props into the single child element.
+function renderAsChild(
+  asChild: boolean | undefined,
+  children: React.ReactNode,
+  props: React.ComponentProps<"button">
+) {
+  if (asChild && React.isValidElement<React.ComponentProps<"button">>(children)) {
+    const child = children;
+    return React.cloneElement(child, {
+      ...props,
+      ...child.props,
+      className: cn(props.className, child.props.className),
+      onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+        child.props.onClick?.(event);
+        if (!event.defaultPrevented) props.onClick?.(event);
+      },
+    });
+  }
+  return <button type="button" {...props}>{children}</button>;
+}
+
+function DrawerTrigger({
+  asChild,
+  children,
+  onClick,
+  ...props
+}: React.ComponentProps<"button"> & AsChildProps) {
+  const { open, setOpen, contentId } = useDrawer();
+  return renderAsChild(asChild, children, {
+    ...props,
+    "data-slot": "drawer-trigger",
+    "data-state": open ? "open" : "closed",
+    "aria-haspopup": "dialog",
+    "aria-expanded": open,
+    "aria-controls": contentId,
+    onClick: (event) => {
+      onClick?.(event);
+      if (!event.defaultPrevented) setOpen(true);
+    },
+  } as React.ComponentProps<"button">);
+}
+
+function DrawerClose({
+  asChild,
+  children,
+  onClick,
+  ...props
+}: React.ComponentProps<"button"> & AsChildProps) {
+  const { setOpen } = useDrawer();
+  return renderAsChild(asChild, children, {
+    ...props,
+    "data-slot": "drawer-close",
+    onClick: (event) => {
+      onClick?.(event);
+      if (!event.defaultPrevented) setOpen(false);
+    },
+  } as React.ComponentProps<"button">);
+}
+
+function DrawerPortal({ children }: { children: React.ReactNode }) {
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  return mounted ? createPortal(children, document.body) : null;
+}
+
+// Keeps the drawer mounted while it animates out, and adds one frame
+// before "visible" so it animates in.
+function usePresence(open: boolean) {
+  const [present, setPresent] = React.useState(open);
+  const [visible, setVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true);
+      const frame = requestAnimationFrame(() =>
+        requestAnimationFrame(() => setVisible(true))
+      );
+      return () => cancelAnimationFrame(frame);
+    }
+    setVisible(false);
+    const timer = setTimeout(() => setPresent(false), DURATION);
+    return () => clearTimeout(timer);
+  }, [open]);
+
+  return { present, visible };
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+// z-[9999] keeps the drawer above sticky site headers (the Sera UI header uses z-[9998]).
+function DrawerOverlay({ className, ...props }: React.ComponentProps<"div">) {
+  const { open, setOpen, dismissible } = useDrawer();
+  return (
+    <div
+      data-slot="drawer-overlay"
+      data-state={open ? "open" : "closed"}
+      aria-hidden
+      className={cn(
+        "fixed inset-0 z-[9999] bg-black/50 transition-opacity duration-300 motion-reduce:transition-none",
+        className
+      )}
+      onClick={() => dismissible && setOpen(false)}
       {...props}
     />
-  )
-);
-Button.displayName = "Button";
+  );
+}
+
+const hiddenTransform: Record<DrawerDirection, string> = {
+  top: "-translate-y-full",
+  bottom: "translate-y-full",
+  left: "-translate-x-full",
+  right: "translate-x-full",
+};
+
+const directionClasses: Record<DrawerDirection, string> = {
+  top: "inset-x-0 top-0 mb-24 max-h-[80vh] rounded-b-lg border-b",
+  bottom: "inset-x-0 bottom-0 mt-24 max-h-[80vh] rounded-t-lg border-t",
+  right: "inset-y-0 right-0 w-3/4 border-l sm:max-w-sm",
+  left: "inset-y-0 left-0 w-3/4 border-r sm:max-w-sm",
+};
+
+function DrawerContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: React.ComponentProps<"div"> & { showCloseButton?: boolean }) {
+  const { open, setOpen, direction, dismissible, contentId, titleId, descriptionId } =
+    useDrawer();
+  const { present, visible } = usePresence(open);
+  const contentRef = React.useRef<HTMLDivElement>(null);
+
+  // ESC to close, focus trap, focus restore, scroll lock.
+  React.useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
+    const frame = requestAnimationFrame(() => {
+      const node = contentRef.current;
+      const first = node?.querySelector<HTMLElement>(FOCUSABLE);
+      (first ?? node)?.focus();
+    });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && dismissible) {
+        event.stopPropagation();
+        setOpen(false);
+      }
+      if (event.key === "Tab" && contentRef.current) {
+        const items = [...contentRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+        if (items.length === 0) return event.preventDefault();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = overflow;
+      previouslyFocused?.focus?.();
+    };
+  }, [open, dismissible, setOpen]);
+
+  if (!present) return null;
+
+  return (
+    <DrawerPortal>
+      <DrawerOverlay className={visible ? "opacity-100" : "opacity-0"} />
+      <div
+        ref={contentRef}
+        id={contentId}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        tabIndex={-1}
+        data-slot="drawer-content"
+        data-state={open ? "open" : "closed"}
+        data-direction={direction}
+        className={cn(
+          "group/drawer-content fixed z-[9999] flex h-auto flex-col bg-background text-foreground outline-none",
+          "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+          directionClasses[direction],
+          visible ? "translate-x-0 translate-y-0" : hiddenTransform[direction],
+          className
+        )}
+        {...props}
+      >
+        <div className="mx-auto mt-4 hidden h-2 w-[100px] shrink-0 rounded-full bg-muted group-data-[direction=bottom]/drawer-content:block" />
+        {children}
+        {showCloseButton && (
+          <button
+            type="button"
+            data-slot="drawer-close"
+            onClick={() => setOpen(false)}
+            className="absolute top-4 right-4 cursor-pointer rounded-xs opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 group-data-[direction=bottom]/drawer-content:hidden"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-4"
+              aria-hidden
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+            <span className="sr-only">Close</span>
+          </button>
+        )}
+      </div>
+    </DrawerPortal>
+  );
+}
+
+function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-header"
+      className={cn(
+        "flex flex-col gap-0.5 p-4 group-data-[direction=bottom]/drawer-content:text-center group-data-[direction=top]/drawer-content:text-center md:gap-1.5 md:text-left",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-footer"
+      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
+      {...props}
+    />
+  );
+}
+
+function DrawerTitle({ className, ...props }: React.ComponentProps<"h2">) {
+  const { titleId } = useDrawer();
+  return (
+    <h2
+      id={titleId}
+      data-slot="drawer-title"
+      className={cn("font-semibold text-title", className)}
+      {...props}
+    />
+  );
+}
+
+function DrawerDescription({ className, ...props }: React.ComponentProps<"p">) {
+  const { descriptionId } = useDrawer();
+  return (
+    <p
+      id={descriptionId}
+      data-slot="drawer-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  );
+}
 
 export {
   Drawer,
+  DrawerPortal,
   DrawerOverlay,
+  DrawerTrigger,
+  DrawerClose,
   DrawerContent,
   DrawerHeader,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription,
-  Button,
 };

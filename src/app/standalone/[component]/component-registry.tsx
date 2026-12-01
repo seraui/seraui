@@ -31,7 +31,7 @@ import SimpleDock from "@/app/docs/dock/simple-dock";
 import DocTabs from "@/app/docs/doctabs/doctabs";
 import { GradientTabsDemo } from "@/app/docs/doctabs/doctabs-gradient";
 import { VerticalTabsDemo } from "@/app/docs/doctabs/doctabs-vertical";
-import Dropdown from "@/app/docs/dropdown/dropdown";
+import Dropdown from "@/app/docs/dropdown/basic-dropdown";
 import NotificationDropdown from "@/app/docs/dropdown/notification-dropdown";
 import SimpleDropdown from "@/app/docs/dropdown/simple-dropdown";
 import UserProfileDropdown from "@/app/docs/dropdown/user-profile-dropdown";
