@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Animated Badge Component | Sera UI',
-    description: 'Dynamic animated badge components with pulse effects, color transitions, and interactive animations. Perfect for status indicators and notifications.',
+    description: 'A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.',
     keywords: [
         'React animated badge',
         'animated status badge',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Animated Badge Component | Sera UI',
-        description: 'Dynamic React animated badge components with pulse effects, color transitions, and interactive animations.',
+        description: 'A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.',
         type: 'article',
         url: '/docs/animatedbadge',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Animated Badge Component | Sera UI',
-        description: 'Dynamic React animated badge components with pulse effects, color transitions, and interactive animations.',
+        description: 'A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.',
         images: ["/og-image.png"],
     },
     alternates: {
@@ -47,13 +47,17 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import AnimatedBadgeView from "./animatedbadge.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import AnimatedBadgeView from "./animatedbadge-view"
+import AnimatedBadgeColors from "./examples/colors"
+import AnimatedBadgeSizes from "./examples/sizes"
+import AnimatedBadgeIcons from "./examples/with-icons"
+import AnimatedBadgeSpeed from "./examples/speed"
+import AnimatedBadgeLink from "./examples/as-link"
 
+# Animated Badge <AI dir="left"/>
 
-
-# Animated Badges <AI dir="left"/>
-A collection of animated badges with a linear gradient border.
-
+A pill badge with a light that travels around its border. Use it to draw attention to announcements, new features or live states, for example above a hero heading. The color follows your theme in light and dark mode.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -64,21 +68,162 @@ A collection of animated badges with a linear gradient border.
     <ComponentRenderer component={<AnimatedBadgeView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/animatedbadge/animatedbadge.tsx" />
+    <CodeBlock filePath="src/app/docs/animatedbadge/animatedbadge-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add animatedbadge.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Install the dependency and add the animation to your global CSS file.
+
+```bash
+npm install class-variance-authority
+```
+
+```css
+@theme {
+  --animate-border-travel: border-travel 8s linear infinite;
+
+  @keyframes border-travel {
+    to {
+      background-position: 400% 0;
+    }
+  }
+}
+```
+
+Then copy the component into your project.
+
+<CodeBlock filePath="src/app/docs/animatedbadge/animatedbadge.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Usage
 
 ```tsx
-import { AnimatedBadge } from './animatedbadge'
+import { AnimatedBadge } from "@/components/ui/animatedbadge";
 
-const AnimatedBadgeView = () => {
-  return (
-    <>
-      <AnimatedBadge text="Sera UI" icon={<FlowerIcon />} borderColor="via-white" />
-    </>
-  )
+export function AnimatedBadgeDemo() {
+  return <AnimatedBadge color="brand">New</AnimatedBadge>;
 }
 ```
+
+## Examples
+
+### Colors
+
+The `color` prop picks the color of the light: `default`, `brand`, `success`, `warning`, `destructive`, `info` and `neutral`. Any CSS color also works.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnimatedBadgeColors />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/animatedbadge/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Sizes
+
+Three sizes: `sm`, `md` (default) and `lg`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnimatedBadgeSizes />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/animatedbadge/examples/sizes.tsx" />
+  </TabsContent>
+</Tabs>
+
+### With Icons
+
+Add an icon before or after the text with `leadingIcon` and `trailingIcon`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnimatedBadgeIcons />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/animatedbadge/examples/with-icons.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Speed
+
+`speed` sets how many seconds one pass of the light takes. Lower is faster.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnimatedBadgeSpeed />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/animatedbadge/examples/speed.tsx" />
+  </TabsContent>
+</Tabs>
+
+### As a Link
+
+Use `asChild` to put the badge styles on your own element, such as a link to an announcement. It gets a hover state and a keyboard focus ring.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnimatedBadgeLink />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/animatedbadge/examples/as-link.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### AnimatedBadge
+
+Extends the `span` element props.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `'default' \| 'brand' \| 'success' \| 'warning' \| 'destructive' \| 'info' \| 'neutral' \| string` | `'default'` | Color of the traveling light |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Sets the badge size |
+| `speed` | `number` | `8` | Seconds for one pass of the light |
+| `leadingIcon` | `React.ReactNode` | - | Icon before the text |
+| `trailingIcon` | `React.ReactNode` | - | Icon after the text |
+| `asChild` | `boolean` | `false` | Apply the badge to your own element, such as a link |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+## Notes
+
+- The animation stops for users who prefer reduced motion; the badge keeps a plain border.
+- Icons are sized to 14px automatically unless they set their own `size-*` class.

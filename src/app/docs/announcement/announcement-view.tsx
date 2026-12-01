@@ -1,64 +1,24 @@
-"use client";
-import React, { useCallback } from "react";
-import Announcement from "./announcement";
+import { Announcement, AnnouncementBanner } from "./announcement";
 
-function AnnouncementView() {
-  const handleAnnouncementClick = useCallback((variant: string) => {
-    console.log(`${variant} announcement clicked!`);
-  }, []);
-
+export default function AnnouncementView() {
   return (
-    <div className="w-full flex flex-col items-center justify-center font-sans space-y-6 p-4">
-  
-      <div className="flex flex-wrap gap-4 justify-center">
-        <Announcement
-          variant="default"
-          onClick={() => handleAnnouncementClick("Default")}
-        >
-          New feature added
-        </Announcement>
-
-        <Announcement
-          variant="success"
-          onClick={() => handleAnnouncementClick("Success")}
-        >
-          Update successful
-        </Announcement>
-
-        <Announcement
-          variant="error"
-          onClick={() => handleAnnouncementClick("Error")}
-        >
-          Action failed
-        </Announcement>
-
-        <Announcement
-          variant="warning"
-          onClick={() => handleAnnouncementClick("Warning")}
-        >
-          Please check input
-        </Announcement>
-
-        <Announcement
-          variant="info"
-          onClick={() => handleAnnouncementClick("Info")}
-        >
-          For your information
-        </Announcement>
-
-        <Announcement
+    <div className="flex w-full flex-col items-center gap-8">
+      <div className="w-full overflow-hidden rounded-lg border">
+        <AnnouncementBanner
           variant="gradient"
-          onClick={() => handleAnnouncementClick("Gradient")}
+          action={{ label: "Learn more", href: "#" }}
         >
-          Announcing Gradients!
-        </Announcement>
-
-        <Announcement variant="default" disabled>
-          Disabled state
-        </Announcement>
+          Sera UI 2.0 is here, with 40 new components.
+        </AnnouncementBanner>
+        <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
+          <Announcement tag="New" href="#">
+            Introducing the Toast component
+          </Announcement>
+          <p className="max-w-md text-3xl font-semibold tracking-tight text-title">
+            Build beautiful interfaces faster
+          </p>
+        </div>
       </div>
     </div>
   );
 }
-
-export default AnnouncementView;

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Toast Component | Sera UI',
-    description: 'Modern toast notification components with animations, multiple variants, and auto-dismiss functionality. Perfect for user feedback and alerts.',
+    description: 'Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.',
     keywords: [
         'React toast component',
         'toast notifications',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Toast Component | Sera UI',
-        description: 'Modern React toast notification components with animations, multiple variants, and auto-dismiss functionality for user feedback.',
+        description: 'Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.',
         type: 'article',
         url: '/docs/toast',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Toast Component | Sera UI',
-        description: 'Modern React toast notification components with animations, multiple variants, and auto-dismiss functionality for user feedback.',
+        description: 'Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,14 +47,20 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 import ToastView from "./toast-view.tsx"
+import ToastTypes from "./examples/types"
+import ToastDescription from "./examples/description"
+import ToastAction from "./examples/action"
+import ToastPromise from "./examples/promise"
+import ToastPositions from "./examples/positions"
+import ToastDuration from "./examples/duration"
+import ToastMessage from "./examples/message"
+import ToastCustomIcon from "./examples/custom-icon"
 
+# Toast Notification <AI dir="left"/>
 
-# Toast <AI dir="left"/>
-A modern, customizable toast notification system with support for multiple types, positions, and animations. Features automatic dismissal, progress bars, and seamless dark mode integration.
-
-## Preview
+Short, temporary messages about the result of an action. The API matches the shadcn/ui toast (Sonner): add `<Toaster />` once, then call `toast()` from anywhere. It needs no extra packages: plain React and Tailwind CSS.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -62,7 +68,7 @@ A modern, customizable toast notification system with support for multiple types
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ToastView />} componentName="toast" />
+    <ComponentRenderer component={<ToastView />} />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/toast/toast-view.tsx" />
@@ -70,8 +76,6 @@ A modern, customizable toast notification system with support for multiple types
 </Tabs>
 
 ## Installation
-
-You can add this component to your project using the CLI or by manually copying the code.
 
 <Tabs defaultValue="cli" className="">
   <TabsList>
@@ -81,389 +85,227 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add toast.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
-    <CodeBlock filePath="src/app/docs/toast/toast.tsx" />
+
+Copy the component into your project. It has no dependencies beyond React and the `cn` helper.
+
+<CodeBlock filePath="src/app/docs/toast/toast.tsx" />
   </TabsContent>
 </Tabs>
 
-## Basic Usage
+## Usage
 
-### Simple Toast Notifications
-
-```tsx
-import Notification from './toast';
-
-// Success notification
-<Notification
-  type="success"
-  title="Success!"
-  message="Operation completed successfully."
-  showIcon={true}
-  duration={3000}
-  onClose={() => console.log('Closed')}
-/>
-
-// Error notification
-<Notification
-  type="error"
-  title="Error!"
-  message="Something went wrong."
-  showIcon={true}
-  duration={5000}
-  onClose={() => console.log('Closed')}
-/>
-```
-
-### Available Notification Types
-
-- **`success`** - Green notification for successful operations
-- **`error`** - Red notification for errors and failures
-- **`warning`** - Yellow notification for warnings
-- **`info`** - Blue notification for informational messages
-- **`loading`** - Gray notification with spinning animation
-
-## Advanced Usage
-
-### Toast Manager Hook
-
-Create a custom hook for easy toast management:
+Add the `Toaster` once, for example in your root layout:
 
 ```tsx
-import { useState, useRef } from 'react';
-import Notification, { NotificationType } from './toast';
+import { Toaster } from "@/components/ui/toast";
 
-export function useToast() {
-  const [notifications, setNotifications] = useState([]);
-  const nextIdRef = useRef(1);
-
-  const addToast = (type: NotificationType, title: string, message?: string, duration?: number) => {
-    const id = nextIdRef.current++;
-    const newToast = {
-      id,
-      type,
-      title,
-      message,
-      showIcon: true,
-      duration,
-    };
-
-    setNotifications(prev => [...prev, newToast]);
-  };
-
-  const removeToast = (id: number) => {
-    setNotifications(prev => prev.filter(toast => toast.id !== id));
-  };
-
-  const success = (title: string, message?: string, duration = 3000) =>
-    addToast('success', title, message, duration);
-
-  const error = (title: string, message?: string, duration = 5000) =>
-    addToast('error', title, message, duration);
-
-  const warning = (title: string, message?: string, duration = 4000) =>
-    addToast('warning', title, message, duration);
-
-  const info = (title: string, message?: string, duration = 4000) =>
-    addToast('info', title, message, duration);
-
-  const loading = (title: string, message?: string) =>
-    addToast('loading', title, message);
-
-  return {
-    notifications,
-    success,
-    error,
-    warning,
-    info,
-    loading,
-    removeToast,
-  };
-}
-```
-
-### Usage with Hook
-
-```tsx
-function MyComponent() {
-  const { notifications, success, error, warning, info, loading, removeToast } = useToast();
-
-  const handleSubmit = async () => {
-    try {
-      loading('Processing...', 'Please wait');
-
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      success('Success!', 'Data saved successfully');
-    } catch (err) {
-      error('Error!', 'Failed to save data');
-    }
-  };
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div>
-      <button onClick={handleSubmit}>Submit</button>
-
-      {/* Toast Container */}
-      <div className="fixed top-4 right-4 z-50 space-y-2">
-        {notifications.map(toast => (
-          <Notification
-            key={toast.id}
-            {...toast}
-            onClose={() => removeToast(toast.id)}
-          />
-        ))}
-      </div>
-    </div>
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
   );
 }
 ```
 
-### Loading with Success Transition
-
-For operations that show loading state and then success:
+Then show a toast from anywhere:
 
 ```tsx
-const handlePayment = () => {
-  const loadingId = addToast('loading', 'Processing Payment', 'Please wait...');
+import { toast } from "@/components/ui/toast";
 
-  // Simulate payment processing
-  setTimeout(() => {
-    // Replace loading with success
-    setNotifications(prev =>
-      prev.map(toast =>
-        toast.id === loadingId
-          ? { ...toast, type: 'success', title: 'Payment Successful!', duration: 4000 }
-          : toast
-      )
-    );
-  }, 3000);
-};
+toast.success("Profile updated");
 ```
 
-## Positioning
+## Examples
 
-### Available Positions
+### Types
 
-```tsx
-type NotificationPosition =
-  | 'top-left'
-  | 'top-right'
-  | 'top-center'
-  | 'bottom-left'
-  | 'bottom-right'
-  | 'bottom-center';
-```
+`toast()`, `toast.success()`, `toast.info()`, `toast.warning()`, `toast.error()` and `toast.loading()`. Loading toasts stay open until you update or dismiss them.
 
-### Position Styling
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastTypes />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/types.tsx" />
+  </TabsContent>
+</Tabs>
 
-```tsx
-const getPositionClasses = (position: NotificationPosition) => {
-  switch (position) {
-    case 'top-left': return 'top-4 left-4';
-    case 'top-right': return 'top-4 right-4';
-    case 'top-center': return 'top-4 left-1/2 -translate-x-1/2';
-    case 'bottom-left': return 'bottom-4 left-4';
-    case 'bottom-right': return 'bottom-4 right-4';
-    case 'bottom-center': return 'bottom-4 left-1/2 -translate-x-1/2';
-    default: return 'bottom-4 right-4';
-  }
-};
-```
+### Description
 
-## Styling & Customization
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastDescription />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/description.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Custom Colors
+### Action
 
-```tsx
-// Custom notification with different colors
-<Notification
-  type="success"
-  title="Custom Success"
-  message="With custom styling"
-  className="bg-purple-500 border-purple-600"
-/>
-```
+Add a button, for example to undo. Clicking it runs `onClick` and closes the toast. Add `cancel` for a quiet second button.
 
-### Dark Mode Support
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastAction />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/action.tsx" />
+  </TabsContent>
+</Tabs>
 
-The component automatically supports dark mode with Tailwind's `dark:` prefix:
+### Custom Icon
 
-```tsx
-// Dark mode classes are included by default
-className="bg-white/80 dark:bg-gray-900/80 border-gray-200/50 dark:border-gray-700/50"
-```
+Replace the type icon with `icon`, or hide it with `icon: null`.
 
-## Best Practices
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastCustomIcon />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/custom-icon.tsx" />
+  </TabsContent>
+</Tabs>
 
-### 1. **Keep Messages Concise**
-```tsx
-// ✅ Good
-success('Saved!', 'Your changes have been saved');
+### Message
 
-// ❌ Avoid
-success('Success!', 'Your changes have been successfully saved to the database and are now available for all users');
-```
+`toast.custom()` renders your own content in the toast frame, for example a chat message with an avatar.
 
-### 2. **Use Appropriate Durations**
-```tsx
-// Quick success messages
-success('Saved!', undefined, 2000);
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastMessage />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/message.tsx" />
+  </TabsContent>
+</Tabs>
 
-// Important errors - longer duration
-error('Connection Failed', 'Please check your internet connection', 8000);
+### Promise
 
-// Loading - no auto-dismiss
-loading('Processing...', 'This may take a few minutes');
-```
+`toast.promise()` shows a loading toast and turns it into success or error when the promise settles.
 
-### 3. **Provide Context**
-```tsx
-// ✅ Good - provides context
-error('Upload Failed', 'File size exceeds 10MB limit');
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastPromise />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/promise.tsx" />
+  </TabsContent>
+</Tabs>
 
-// ❌ Avoid - too generic
-error('Error', 'Something went wrong');
-```
+### Position
 
-### 4. **Use Icons Appropriately**
-```tsx
-// ✅ Good - success with icon
-success('Payment Complete', 'Transaction processed successfully', 4000);
+Set `position` on the `Toaster` for all toasts, or on a single toast.
 
-// ✅ Good - simple info without icon
-info('New message', undefined, 3000);
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastPositions />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/positions.tsx" />
+  </TabsContent>
+</Tabs>
 
-### 5. **Handle Multiple Notifications**
-```tsx
-// Limit concurrent notifications
-const MAX_NOTIFICATIONS = 3;
+### Duration
 
-const addToast = (type, title, message) => {
-  if (notifications.length >= MAX_NOTIFICATIONS) {
-    // Remove oldest notification
-    setNotifications(prev => prev.slice(1));
-  }
-  // Add new notification
-  setNotifications(prev => [...prev, newToast]);
-};
-```
+Toasts close after 4 seconds by default. Hovering or focusing a toast pauses the timer. Use `duration: Infinity` to keep it open, and `toast.dismiss()` to close toasts yourself.
 
-## Common Use Cases
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ToastDuration />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/toast/examples/duration.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Form Submissions
-```tsx
-const handleFormSubmit = async (data) => {
-  try {
-    loading('Submitting...', 'Please wait');
-    await submitForm(data);
-    success('Success!', 'Form submitted successfully');
-  } catch (error) {
-    error('Error!', error.message);
-  }
-};
-```
+## API Reference
 
-### File Uploads
-```tsx
-const handleFileUpload = async (file) => {
-  const loadingId = loading('Uploading...', 'Please wait');
+### toast(title, options)
 
-  try {
-    await uploadFile(file);
-    // Replace loading with success
-    success('Upload Complete!', 'File uploaded successfully');
-  } catch (error) {
-    error('Upload Failed', error.message);
-  }
-};
-```
+Returns the toast `id`. Also available as `toast.success`, `toast.info`, `toast.warning`, `toast.error` and `toast.loading`.
 
-### API Calls
-```tsx
-const fetchData = async () => {
-  try {
-    loading('Loading...', 'Fetching data');
-    const data = await api.getData();
-    success('Data Loaded', `${data.length} items loaded`);
-  } catch (error) {
-    error('Failed to Load', 'Please try again later');
-  }
-};
-```
+<MdxTable>
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `description` | `React.ReactNode` | - | Second line under the title |
+| `action` | `{ label: string; onClick: () => void }` | - | Button inside the toast |
+| `cancel` | `{ label: string; onClick?: () => void }` | - | Quiet second button that closes the toast |
+| `icon` | `React.ReactNode` | type icon | Custom icon; `null` hides it |
+| `duration` | `number` | `4000` | Milliseconds before closing; `Infinity` keeps it open |
+| `position` | `ToastPosition` | Toaster position | Where this toast appears |
+| `id` | `string \| number` | auto | Pass an existing id to update that toast |
+| `dismissible` | `boolean` | `true` | Show the close button |
+| `onDismiss` | `() => void` | - | Called when the toast closes |
+</MdxTable>
 
-## Props Reference
+### toast.promise(promise, messages, options)
 
+<MdxTable>
+| Field | Type | Description |
+| --- | --- | --- |
+| `loading` | `React.ReactNode` | Shown while the promise is pending |
+| `success` | `React.ReactNode \| (data) => React.ReactNode` | Shown when it resolves |
+| `error` | `React.ReactNode \| (error) => React.ReactNode` | Shown when it rejects |
+</MdxTable>
 
-<div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black p-2">
-  <table class="min-w-full text-sm text-left text-gray-700 dark:text-gray-200">
-    <thead class="text-xs uppercase text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
-      <tr>
-        <th class="px-4 py-2 font-medium">Prop</th>
-        <th class="px-4 py-2 font-medium">Type</th>
-        <th class="px-4 py-2 font-medium">Default</th>
-        <th class="px-4 py-2 font-medium">Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="border-b border-gray-100 dark:border-gray-800">
-        <td class="px-4 py-2 font-mono text-sm">`type`</td>
-        <td class="px-4 py-2 font-mono text-xs">'success' | 'error' | 'warning' | 'info' | 'loading'</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">-</td>
-        <td class="px-4 py-2">Notification type</td>
-      </tr>
-      <tr class="border-b border-gray-100 dark:border-gray-800">
-        <td class="px-4 py-2 font-mono text-sm">`title`</td>
-        <td class="px-4 py-2 font-mono text-xs">string</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">-</td>
-        <td class="px-4 py-2">Main notification text</td>
-      </tr>
-      <tr class="border-b border-gray-100 dark:border-gray-800">
-        <td class="px-4 py-2 font-mono text-sm">`message`</td>
-        <td class="px-4 py-2 font-mono text-xs">string</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">-</td>
-        <td class="px-4 py-2">Optional description</td>
-      </tr>
-      <tr class="border-b border-gray-100 dark:border-gray-800">
-        <td class="px-4 py-2 font-mono text-sm">`showIcon`</td>
-        <td class="px-4 py-2 font-mono text-xs">boolean</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">true</td>
-        <td class="px-4 py-2">Whether to show the type icon</td>
-      </tr>
-      <tr class="border-b border-gray-100 dark:border-gray-800">
-        <td class="px-4 py-2 font-mono text-sm">`duration`</td>
-        <td class="px-4 py-2 font-mono text-xs">number</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">-</td>
-        <td class="px-4 py-2">Auto-dismiss duration in ms</td>
-      </tr>
-      <tr>
-        <td class="px-4 py-2 font-mono text-sm">`onClose`</td>
-        <td class="px-4 py-2 font-mono text-xs">() =&gt; void</td>
-        <td class="px-4 py-2 text-gray-500 dark:text-gray-400">-</td>
-        <td class="px-4 py-2">Callback when notification is closed</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+### toast.custom(render, options)
 
+Renders `render(id)` inside the toast frame. Use the `id` with `toast.dismiss(id)` to close it from your content.
 
+### toast.dismiss(id?)
 
+Closes one toast, or all toasts when called without an id.
 
+### Toaster
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-right'` | Default position for toasts |
+| `visibleToasts` | `number` | `3` | Most toasts shown at once per position |
+| `className` | `string` | - | Classes for the toast list |
+</MdxTable>
 
 ## Accessibility
 
-- **Screen Reader Support**: Proper ARIA labels and roles
-- **Keyboard Navigation**: Close button is keyboard accessible
-- **Focus Management**: Maintains focus context
-- **Color Contrast**: Meets WCAG guidelines for text contrast
-- **Motion Preferences**: Respects `prefers-reduced-motion`
-
-## Performance Tips
-
-1. **Limit Concurrent Notifications**: Don't show too many at once
-2. **Use Appropriate Durations**: Balance visibility with user experience
-3. **Cleanup Timeouts**: Clear timeouts when components unmount
-4. **Memoize Callbacks**: Use `useCallback` for `onClose` handlers
-5. **Virtual Scrolling**: For many notifications, consider virtualization
+- Toasts are announced to screen readers: errors as alerts, others as status messages.
+- The timer pauses while a toast is hovered or has keyboard focus, so there is time to read it or use its action.
+- Toasts slide in from the side they appear on, and the others move smoothly to make room. The motion is turned off for users who prefer reduced motion.

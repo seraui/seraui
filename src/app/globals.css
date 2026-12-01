@@ -472,6 +472,13 @@ input[type="range"]:focus::-moz-range-thumb {
 
 @theme {
   --animate-ripple: ripple 0.7s ease-out forwards;
+  --animate-border-travel: border-travel 8s linear infinite;
+
+  @keyframes border-travel {
+    to {
+      background-position: 400% 0;
+    }
+  }
   --animate-jiggle: jiggle 0.4s ease-in-out;
   --animate-pop: pop 0.3s ease-in-out;
 

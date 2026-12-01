@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Verify Badge Component | Sera UI',
-    description: 'A customizable verification badge component featuring SVG icons, glassmorphism effects, and variants for basic, gold, and premium statuses for profile, statement, and more verification types.',
+    description: 'Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.',
     keywords: [
         'React verify badge component',
         'verify badge',
@@ -14,7 +14,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Verify Badge Component | Sera UI',
-        description: 'A customizable verification badge component featuring SVG icons, glassmorphism effects, and variants for basic, gold, and premium statuses for profile, statement, and more verification types.',
+        description: 'Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.',
         type: 'article',
         url: '/docs/verify-badge',
         images: [
@@ -29,7 +29,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Verify Badge Component | Sera UI',
-        description: 'A customizable verification badge component featuring SVG icons, glassmorphism effects, and variants for basic, gold, and premium statuses.',
+        description: 'Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -39,109 +39,192 @@ export const metadata = {
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import VerifyBadgeView from "./verify-badge-view";
-import VerifyProfileExample from "./verify-profile-example.tsx"
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import VerifyBadgeView from "./verify-badge-view"
+import VerifyProfileExample from "./verify-profile-example"
+import VerifyBadgeSizes from "./examples/sizes"
+import VerifyIconExample from "./examples/icon"
+import VerifyBadgeLabels from "./examples/labels"
+import VerifyBadgeClickable from "./examples/clickable"
 
-# Verify Badge
+# Verify Badge <AI dir="left"/>
 
-A customizable verification badge component featuring SVG icons, glassmorphism effects, and variants for basic, gold, and premium statuses for profile, statement, and more verification types.
+Verification marks for profiles, sellers and partners, in three tiers: `basic`, `gold` and `premium`. Use `VerifyIcon` for the seal next to a name, and `VerifyBadge` for a labeled pill. Both have accessible names and follow your theme in light and dark mode.
 
-<Tabs defaultValue="preview">
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
     <ComponentRenderer component={<VerifyBadgeView />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/verify-badge/verify-badge.tsx" />
+    <CodeBlock filePath="src/app/docs/verify-badge/verify-badge-view.tsx" />
   </TabsContent>
 </Tabs>
 
-{/* Optional */}
-#### Verify Profile
-<Tabs defaultValue="preview">
+## Installation
 
-  <TabsContent value="preview">
-    <ComponentRenderer component={<VerifyProfileExample />} />
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add verify-badge.json`} />
   </TabsContent>
+  <TabsContent value="manual">
 
+Install the dependency, then copy the component into your project.
+
+```bash
+npm install class-variance-authority
+```
+
+<CodeBlock filePath="src/app/docs/verify-badge/verify-badge.tsx" />
+  </TabsContent>
 </Tabs>
 
 ## Usage
 
 ```tsx
-import { VerifyBadge, VerifyIcon, FloatingVerifyBadge } from './verify-badge';
+import { VerifyBadge, VerifyIcon } from "@/components/ui/verify-badge";
 
 export function Example() {
   return (
-    <div>
-      <VerifyBadge type="basic" />
-      <VerifyIcon type="gold" size="lg" />
-      <FloatingVerifyBadge type="premium" position="top-right" showLabel={false} />
-    </div>
+    <>
+      <VerifyBadge type="gold" />
+      <span>Sarah Chen <VerifyIcon type="basic" /></span>
+    </>
   );
 }
 ```
 
-## Props
+## Examples
 
-<PropsTable props={[
-  {
-    name: "type",
-    type: "'basic' | 'gold' | 'premium'",
-    description: "Badge variant to represent different user tiers"
-  },
-  {
-    name: "size",
-    type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-    default: "'md'",
-    description: "Defines the size of the badge"
-  },
-  {
-    name: "showLabel",
-    type: "boolean",
-    default: "true",
-    description: "Toggle visibility of the badge's label text"
-  },
-  {
-    name: "animate",
-    type: "boolean",
-    default: "true",
-    description: "Enables animation effects on hover"
-  },
-  {
-    name: "className",
-    type: "string",
-    description: "Additional Tailwind CSS classes for customization"
-  },
-  {
-    name: "onClick",
-    type: "() => void",
-    description: "Callback function triggered on badge click"
-  },
-  {
-    name: "position",
-    type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'",
-    default: "'top-right'",
-    description: "Floating position for the badge"
-  }
-]} />
+### Sizes
+
+`VerifyBadge` comes in `sm`, `md` (default) and `lg`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerifyBadgeSizes />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/verify-badge/examples/sizes.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Seal Next to a Name
+
+`VerifyIcon` scales with the surrounding text, so it fits any heading size.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerifyIconExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/verify-badge/examples/icon.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Custom Labels and Icon Only
+
+Change the text with `label`, or hide it with `showLabel={false}`. Without a label the seal still has an accessible name.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerifyBadgeLabels />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/verify-badge/examples/labels.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Clickable
+
+Pass `onClick` to render the badge as a button, for example to explain what the verification means.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerifyBadgeClickable />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/verify-badge/examples/clickable.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Profile Card
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerifyProfileExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/verify-badge/verify-profile-example.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### VerifyBadge
+
+Extends the `span` element props (a `button` when `onClick` is set).
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'basic' \| 'gold' \| 'premium'` | `'basic'` | Verification tier |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Badge size |
+| `label` | `React.ReactNode` | tier name | Text next to the seal |
+| `showLabel` | `boolean` | `true` | Show the text or only the seal |
+| `onClick` | `(event) => void` | - | Renders the badge as a button |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+### VerifyIcon
+
+Extends the `svg` element props.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'basic' \| 'gold' \| 'premium'` | `'basic'` | Verification tier |
+| `label` | `string` | tier name | Accessible name; pass `""` when visible text already says it |
+| `className` | `string` | - | Size it with `size-*` classes; default follows the text size |
+</MdxTable>
+
+`verifyBadgeVariants` is also exported. `FloatingVerifyBadge` is kept for older code that pins a seal to a corner.
 
 ## Accessibility
 
-- Semantic `div` with `role="button"` and `tabIndex` for clickable badges
-- ARIA-compatible for screen readers
-- Keyboard navigation support with `onClick`
-
-## Styling
-
-- Uses Tailwind CSS for responsive design
-- Supports dark mode with `dark:` classes
-- Glassmorphic effects with `backdrop-blur-md`
-- Smooth hover animations with `transition-all`
+- The seal has `role="img"` and a name such as "Gold verified", so screen readers announce it.
+- Clickable badges are real buttons: they work with the keyboard and show a focus ring.

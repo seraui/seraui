@@ -1,312 +1,177 @@
 "use client";
-import React from 'react';
-import { cn } from '@/lib/utils';
 
-// Custom SVG Icons for Verification Badges
-const BasicVerifyIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    className={className}
-  >
-    <path 
-      d="M12 2L4 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-8-4z" 
-      fill="currentColor" 
-      fillOpacity="0.1"
-    />
-    <path 
-      d="M12 2L4 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-8-4z" 
-      stroke="currentColor" 
-      strokeWidth="1.5" 
-      fill="none"
-    />
-    <path 
-      d="m9 12 2 2 4-4" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 
-const GoldVerifyIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    className={className}
-  >
-    <circle 
-      cx="12" 
-      cy="12" 
-      r="11" 
-      fill="url(#goldGradient)" 
-      fillOpacity="0.2"
-    />
-    <circle 
-      cx="12" 
-      cy="12" 
-      r="11" 
-      stroke="url(#goldGradient)" 
-      strokeWidth="1.5" 
-      fill="none"
-    />
-    <path 
-      d="M12 3.5L5.5 6.5v5.5c0 4.44 3.07 8.59 7.2 9.6 4.13-1.01 7.2-5.16 7.2-9.6V6.5l-6.5-3z" 
-      fill="url(#goldGradient)" 
-      fillOpacity="0.3"
-    />
-    <path 
-      d="M12 3.5L5.5 6.5v5.5c0 4.44 3.07 8.59 7.2 9.6 4.13-1.01 7.2-5.16 7.2-9.6V6.5l-6.5-3z" 
-      stroke="url(#goldGradient)" 
-      strokeWidth="1.5" 
-      fill="none"
-    />
-    <path 
-      d="M8 10l1.5-2L12 9.5 14.5 8 16 10l-1 3H9l-1-3z" 
-      fill="url(#goldGradient)" 
-      fillOpacity="0.6"
-    />
-    <path 
-      d="m9.5 13.5 1.5 1.5 3-3" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round"
-    />
-    <defs>
-      <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#FFD700" />
-        <stop offset="25%" stopColor="#FFA500" />
-        <stop offset="50%" stopColor="#FFD700" />
-        <stop offset="75%" stopColor="#FFED4A" />
-        <stop offset="100%" stopColor="#FFA500" />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+import { cn } from "@/lib/utils";
 
-const PremiumVerifyIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    className={className}
-  >
-    <circle 
-      cx="12" 
-      cy="12" 
-      r="11" 
-      fill="url(#premiumGradient)" 
-      fillOpacity="0.1"
-    />
-    <circle 
-      cx="12" 
-      cy="12" 
-      r="11" 
-      stroke="url(#premiumGradient)" 
-      strokeWidth="2" 
-      fill="none"
-      strokeDasharray="2 2"
-      className="animate-spin"
-      style={{ animationDuration: '8s' }}
-    />
-    <path 
-      d="M12 2L8 8h8l-4-6zM8 8l4 14 4-14H8z" 
-      fill="url(#premiumGradient)" 
-      fillOpacity="0.4"
-    />
-    <path 
-      d="M12 2L8 8h8l-4-6zM8 8l4 14 4-14H8z" 
-      stroke="url(#premiumGradient)" 
-      strokeWidth="1.5" 
-      fill="none"
-    />
-    <g fill="url(#premiumGradient)" fillOpacity="0.8">
-      <circle cx="7" cy="5" r="0.8" />
-      <circle cx="17" cy="5" r="0.8" />
-      <circle cx="19" cy="12" r="0.8" />
-      <circle cx="5" cy="12" r="0.8" />
-      <circle cx="7" cy="19" r="0.8" />
-      <circle cx="17" cy="19" r="0.8" />
-    </g>
-    <circle 
-      cx="12" 
-      cy="12" 
-      r="3" 
-      fill="url(#premiumGradient)" 
-      fillOpacity="0.6"
-    />
-    <path 
-      d="m10.5 12 1 1 2-2" 
-      stroke="white" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round"
-    />
-    <defs>
-      <linearGradient id="premiumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#8B5CF6" />
-        <stop offset="25%" stopColor="#A855F7" />
-        <stop offset="50%" stopColor="#EC4899" />
-        <stop offset="75%" stopColor="#F59E0B" />
-        <stop offset="100%" stopColor="#10B981" />
-      </linearGradient>
-      <filter id="glow">
-        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-        <feMerge> 
-          <feMergeNode in="coloredBlur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
-  </svg>
-);
+// Verification marks in three tiers: basic, gold and premium.
+// - VerifyIcon: the seal on its own, sized to the text around it (next to a name).
+// - VerifyBadge: the seal with a label, in a pill.
 
-// Verification Badge Types
-type VerifyBadgeType = 'basic' | 'gold' | 'premium';
+export type VerifyType = "basic" | "gold" | "premium";
 
-interface VerifyBadgeProps extends React.HTMLAttributes<HTMLDivElement> {
-  type: VerifyBadgeType;
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  showLabel?: boolean;
-  animate?: boolean;
-}
-
-// Badge Configuration
-const badgeConfig = {
-  basic: {
-    icon: BasicVerifyIcon,
-    label: 'Verified',
-    colors: {
-      bg: 'bg-blue-50/80 dark:bg-blue-900/20',
-      border: 'border-blue-200/50 dark:border-blue-600/30',
-      text: 'text-blue-700 dark:text-blue-300',
-      glow: 'shadow-blue-500/20',
-    },
-  },
-  gold: {
-    icon: GoldVerifyIcon,
-    label: 'Gold Verified',
-    colors: {
-      bg: 'bg-yellow-50/80 dark:bg-yellow-900/20',
-      border: 'border-yellow-300/50 dark:border-yellow-600/30',
-      text: 'text-yellow-700 dark:text-yellow-300',
-      glow: 'shadow-yellow-500/30',
-    },
-  },
-  premium: {
-    icon: PremiumVerifyIcon,
-    label: 'Premium Verified',
-    colors: {
-      bg: 'bg-purple-50/80 dark:bg-purple-900/20',
-      border: 'border-purple-300/50 dark:border-purple-600/30',
-      text: 'text-purple-700 dark:text-purple-300',
-      glow: 'shadow-purple-500/30',
-    },
-  },
+const defaultLabels: Record<VerifyType, string> = {
+  basic: "Verified",
+  gold: "Gold verified",
+  premium: "Premium verified",
 };
 
-// Size configurations
-const sizeConfig = {
-  xs: {
-    badge: 'px-2 py-1 text-xs',
-    icon: 'w-3 h-3',
-    gap: 'gap-1',
-  },
-  sm: {
-    badge: 'px-2.5 py-1.5 text-xs',
-    icon: 'w-4 h-4',
-    gap: 'gap-1.5',
-  },
-  md: {
-    badge: 'px-3 py-2 text-sm',
-    icon: 'w-5 h-5',
-    gap: 'gap-2',
-  },
-  lg: {
-    badge: 'px-4 py-2.5 text-base',
-    icon: 'w-6 h-6',
-    gap: 'gap-2',
-  },
-  xl: {
-    badge: 'px-5 py-3 text-lg',
-    icon: 'w-7 h-7',
-    gap: 'gap-2.5',
-  },
+const seal =
+  "M12 1.5l2.36 1.73 2.9-.24.94 2.76 2.47 1.53-.6 2.85L21.5 12l-1.43 2.37.6 2.85-2.47 1.53-.94 2.76-2.9-.24L12 22.5l-2.36-1.73-2.9.24-.94-2.76-2.47-1.53.6-2.85L2.5 12l1.43-2.37-.6-2.85 2.47-1.53.94-2.76 2.9.24z";
+
+const fills: Record<VerifyType, [string, string]> = {
+  basic: ["var(--primary)", "var(--primary)"],
+  gold: ["#fbbf24", "#d97706"],
+  premium: ["#a78bfa", "#db2777"],
 };
 
-// Main VerifyBadge Component
-const VerifyBadge = React.forwardRef<HTMLDivElement, VerifyBadgeProps>(({
-  type,
-  size = 'md',
-  showLabel = true,
-  animate = true,
-  className,
-  ...props
-}, ref) => {
-  const config = badgeConfig[type];
-  const sizes = sizeConfig[size];
-  const IconComponent = config.icon;
+export type VerifyIconProps = Omit<React.ComponentProps<"svg">, "type"> & {
+  type?: VerifyType;
+  /** Accessible name. Defaults to the tier name; pass "" if a visible label already says it. */
+  label?: string;
+};
+
+export function VerifyIcon({ type = "basic", label, className, ...props }: VerifyIconProps) {
+  const id = React.useId();
+  const [from, to] = fills[type];
+  const name = label ?? defaultLabels[type];
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        'inline-flex items-center rounded-full font-medium transition-all duration-300',
-        'backdrop-blur-md border shadow-lg',
-        animate && 'hover:scale-105 hover:shadow-xl hover:rotate-1',
-        sizes.badge,
-        sizes.gap,
-        config.colors.bg,
-        config.colors.border,
-        config.colors.text,
-        config.colors.glow,
-        className
-      )}
-      role={props.onClick ? 'button' : undefined}
-      tabIndex={props.onClick ? 0 : undefined}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="1.5 1 21 22"
+      data-slot="verify-icon"
+      data-type={type}
+      role={name ? "img" : undefined}
+      aria-label={name || undefined}
+      aria-hidden={name ? undefined : true}
+      className={cn("inline-block size-[1.1em] shrink-0 align-[-0.15em]", className)}
       {...props}
     >
-      <IconComponent className={sizes.icon} />
-      {showLabel && <span className="font-semibold">{config.label}</span>}
-    </div>
+      {name && <title>{name}</title>}
+      <defs>
+        <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={from} />
+          <stop offset="100%" stopColor={to} />
+        </linearGradient>
+      </defs>
+      <path d={seal} fill={`url(#${id}-fill)`} />
+      <path
+        d="m8.5 12.2 2.4 2.4 4.6-4.8"
+        fill="none"
+        stroke="white"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
-});
-VerifyBadge.displayName = 'VerifyBadge';
-
-// Icon-only variant
-const VerifyIcon = React.forwardRef<HTMLDivElement, Omit<VerifyBadgeProps, 'showLabel'>>((props, ref) => (
-  <VerifyBadge {...props} showLabel={false} ref={ref} />
-));
-VerifyIcon.displayName = 'VerifyIcon';
-
-// Floating Badge variant
-interface FloatingVerifyBadgeProps extends VerifyBadgeProps {
-  position?: 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left';
 }
-const FloatingVerifyBadge = React.forwardRef<HTMLDivElement, FloatingVerifyBadgeProps>(({
-  position = 'top-right',
-  className,
-  ...props
-}, ref) => {
-  const positionClasses = {
-    'top-right': 'absolute -top-1 -right-1',
-    'top-left': 'absolute -top-1 -left-1',
-    'bottom-right': 'absolute -bottom-1 -right-1',
-    'bottom-left': 'absolute -bottom-1 -left-1',
+
+export const verifyBadgeVariants = cva(
+  "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border font-medium whitespace-nowrap transition-colors",
+  {
+    variants: {
+      type: {
+        basic: "border-primary/20 bg-primary/10 text-primary dark:bg-primary/15",
+        gold: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+        premium: "border-violet-500/25 bg-violet-500/10 text-violet-700 dark:text-violet-300",
+      },
+      size: {
+        sm: "py-0.5 pr-2 pl-1 text-xs [&_[data-slot=verify-icon]]:size-3.5",
+        md: "py-0.5 pr-2.5 pl-1.5 text-sm [&_[data-slot=verify-icon]]:size-4",
+        lg: "py-1 pr-3 pl-2 text-sm [&_[data-slot=verify-icon]]:size-5",
+      },
+      iconOnly: {
+        true: "border-transparent bg-transparent p-0 pr-0 pl-0 dark:bg-transparent",
+        false: "",
+      },
+    },
+    defaultVariants: { type: "basic", size: "md", iconOnly: false },
+  }
+);
+
+export type VerifyBadgeProps = Omit<React.ComponentProps<"span">, "type"> &
+  Omit<VariantProps<typeof verifyBadgeVariants>, "iconOnly"> & {
+    type?: VerifyType;
+    /** Text next to the seal. Defaults to the tier name. */
+    label?: React.ReactNode;
+    /** Hide the text and show only the seal (it keeps an accessible name). */
+    showLabel?: boolean;
+    /** Render as a button, for example to open details about the verification. */
+    onClick?: React.MouseEventHandler<HTMLElement>;
   };
 
+export function VerifyBadge({
+  type = "basic",
+  size,
+  label,
+  showLabel = true,
+  className,
+  onClick,
+  ...props
+}: VerifyBadgeProps) {
+  const text = label ?? defaultLabels[type];
+  const classes = cn(
+    verifyBadgeVariants({ type, size, iconOnly: !showLabel }),
+    onClick &&
+      "cursor-pointer outline-none hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:brightness-110",
+    className
+  );
+  const content = (
+    <>
+      <VerifyIcon
+        type={type}
+        label={showLabel ? "" : typeof text === "string" ? text : defaultLabels[type]}
+      />
+      {showLabel && text}
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        data-slot="verify-badge"
+        data-type={type}
+        className={classes}
+        onClick={onClick}
+        {...(props as React.ComponentProps<"button">)}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <span data-slot="verify-badge" data-type={type} className={classes} {...props}>
+      {content}
+    </span>
+  );
+}
+
+/** Kept for older code: a seal pinned to a corner of a `relative` parent. */
+export function FloatingVerifyBadge({
+  position = "top-right",
+  className,
+  ...props
+}: VerifyBadgeProps & {
+  position?: "top-right" | "top-left" | "bottom-right" | "bottom-left";
+}) {
+  const positions = {
+    "top-right": "-top-1 -right-1",
+    "top-left": "-top-1 -left-1",
+    "bottom-right": "-right-1 -bottom-1",
+    "bottom-left": "-bottom-1 -left-1",
+  };
   return (
     <VerifyBadge
-      ref={ref}
+      showLabel={false}
       {...props}
-      className={cn(positionClasses[position], 'z-10', className)}
+      className={cn("absolute z-10 rounded-full bg-background p-0.5", positions[position], className)}
     />
   );
-});
-FloatingVerifyBadge.displayName = 'FloatingVerifyBadge';
+}
 
-export { VerifyBadge, VerifyIcon, FloatingVerifyBadge };
+export default VerifyBadge;

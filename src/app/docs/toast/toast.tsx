@@ -1,152 +1,387 @@
-'use client';
-import React from 'react';
-import { motion } from 'framer-motion';
+"use client";
 
-// Define the props for our Icon components
-interface IconProps {
-  className?: string;
-}
+import * as React from "react";
+import { createPortal } from "react-dom";
 
-// Information Icon SVG
-const InfoIcon: React.FC<IconProps> = ({ className }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
+import { cn } from "@/lib/utils";
 
-// Success Icon SVG
-const SuccessIcon: React.FC<IconProps> = ({ className }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
+// Toasts with the Sonner / shadcn API and no dependencies:
+//   1. Render <Toaster /> once, near the root of your app.
+//   2. Call toast("Saved"), toast.success(...), toast.error(...), toast.promise(...)
+//      from anywhere, including event handlers outside React components.
 
-// Warning Icon SVG
-const WarningIcon: React.FC<IconProps> = ({ className }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-  </svg>
-);
+export type ToastType = "default" | "success" | "info" | "warning" | "error" | "loading";
+export type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right";
 
-// Error Icon SVG
-const ErrorIcon: React.FC<IconProps> = ({ className }) => (
-  <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
-// Close Icon SVG
-const CloseIcon: React.FC<IconProps> = ({ className }) => (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-    </svg>
-);
-
-// Loading Spinner SVG
-const LoadingSpinner: React.FC<IconProps> = ({ className }) => (
-  <svg className={`animate-spin ${className}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-  </svg>
-);
-
-// Define the types for the notification variants
-export type NotificationType = 'info' | 'success' | 'warning' | 'error' | 'loading';
-
-// Define the notification position types
-export type NotificationPosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top-center' | 'bottom-center';
-
-// Define the props for the Notification component
-interface NotificationProps {
-  type: NotificationType;
-  title: string;
-  message?: string; // Message is now optional
-  showIcon?: boolean; // New prop to control icon visibility
-  duration?: number; // New prop for auto-dismissal duration in milliseconds
-  onClose: () => void;
-}
-
-// A map to store styles and icons for each notification type
-const notificationConfig = {
-  info: {
-    bgColor: 'bg-blue-50 dark:bg-blue-950/20',
-    borderColor: 'border-blue-200 dark:border-blue-800/50',
-    iconColor: 'text-blue-500 dark:text-blue-400',
-    icon: <InfoIcon className="h-6 w-6" />,
-    gradient: 'from-blue-100/60 to-transparent dark:from-blue-900/20 dark:to-transparent',
-  },
-  success: {
-    bgColor: 'bg-green-50 dark:bg-green-950/20',
-    borderColor: 'border-green-200 dark:border-green-800/50',
-    iconColor: 'text-green-500 dark:text-green-400',
-    icon: <SuccessIcon className="h-6 w-6" />,
-    gradient: 'from-green-100/60 to-transparent dark:from-green-900/20 dark:to-transparent',
-  },
-  warning: {
-    bgColor: 'bg-yellow-50 dark:bg-yellow-950/20',
-    borderColor: 'border-yellow-200 dark:border-yellow-800/50',
-    iconColor: 'text-yellow-500 dark:text-yellow-400',
-    icon: <WarningIcon className="h-6 w-6" />,
-    gradient: 'from-yellow-100/60 to-transparent dark:from-yellow-900/20 dark:to-transparent',
-  },
-  error: {
-    bgColor: 'bg-red-50 dark:bg-red-950/20',
-    borderColor: 'border-red-200 dark:border-red-800/50',
-    iconColor: 'text-red-500 dark:text-red-400',
-    icon: <ErrorIcon className="h-6 w-6" />,
-    gradient: 'from-red-100/60 to-transparent dark:from-red-900/20 dark:to-transparent',
-  },
-  loading: { // New loading configuration
-    bgColor: 'bg-gray-50 dark:bg-gray-950/20',
-    borderColor: 'border-gray-200 dark:border-gray-800/50',
-    iconColor: 'text-gray-500 dark:text-gray-400',
-    icon: <LoadingSpinner className="h-6 w-6" />,
-    gradient: 'from-gray-100/60 to-transparent dark:from-gray-900/20 dark:to-transparent',
-  },
+export type ToastOptions = {
+  id?: string | number;
+  description?: React.ReactNode;
+  /** Milliseconds before closing. `Infinity` keeps it open. Default 4000. */
+  duration?: number;
+  /** Overrides the Toaster position for this toast. */
+  position?: ToastPosition;
+  action?: { label: string; onClick: () => void };
+  /** A quiet second button, e.g. "Dismiss". Clicking it closes the toast. */
+  cancel?: { label: string; onClick?: () => void };
+  /** Replaces the type icon. Pass `null` to hide it. */
+  icon?: React.ReactNode;
+  /** Show the close button. Default true. */
+  dismissible?: boolean;
+  onDismiss?: () => void;
 };
 
-const Notification: React.FC<NotificationProps> = ({ type, title, message, showIcon = true, duration, onClose }) => {
-  const config = notificationConfig[type];
+type ToastData = ToastOptions & {
+  id: string | number;
+  type: ToastType;
+  title: React.ReactNode;
+  createdAt: number;
+  /** Set by toast.custom(): renders your own content inside the toast frame. */
+  render?: (id: string | number) => React.ReactNode;
+};
+
+// ---- store -------------------------------------------------------------
+
+let toasts: ToastData[] = [];
+const listeners = new Set<() => void>();
+let counter = 0;
+
+const emit = () => listeners.forEach((listener) => listener());
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+const getSnapshot = () => toasts;
+const emptyToasts: ToastData[] = [];
+const getServerSnapshot = () => emptyToasts;
+
+function upsert(type: ToastType, title: React.ReactNode, options: ToastOptions = {}) {
+  const id = options.id ?? ++counter;
+  const existing = toasts.find((t) => t.id === id);
+  const next: ToastData = { ...existing, ...options, id, type, title, createdAt: Date.now() };
+  toasts = existing ? toasts.map((t) => (t.id === id ? next : t)) : [...toasts, next];
+  emit();
+  return id;
+}
+
+function dismiss(id?: string | number) {
+  const removed = id === undefined ? toasts : toasts.filter((t) => t.id === id);
+  toasts = id === undefined ? [] : toasts.filter((t) => t.id !== id);
+  removed.forEach((t) => t.onDismiss?.());
+  emit();
+}
+
+type PromiseMessages<T> = {
+  loading: React.ReactNode;
+  success: React.ReactNode | ((data: T) => React.ReactNode);
+  error: React.ReactNode | ((error: unknown) => React.ReactNode);
+};
+
+export const toast = Object.assign(
+  (title: React.ReactNode, options?: ToastOptions) => upsert("default", title, options),
+  {
+    success: (title: React.ReactNode, options?: ToastOptions) => upsert("success", title, options),
+    info: (title: React.ReactNode, options?: ToastOptions) => upsert("info", title, options),
+    warning: (title: React.ReactNode, options?: ToastOptions) => upsert("warning", title, options),
+    error: (title: React.ReactNode, options?: ToastOptions) => upsert("error", title, options),
+    loading: (title: React.ReactNode, options?: ToastOptions) =>
+      upsert("loading", title, { duration: Infinity, ...options }),
+    /** Shows a loading toast, then turns it into success or error when the promise settles. */
+    promise<T>(
+      promise: Promise<T> | (() => Promise<T>),
+      messages: PromiseMessages<T>,
+      options?: ToastOptions
+    ) {
+      const id = upsert("loading", messages.loading, { ...options, duration: Infinity });
+      const run = typeof promise === "function" ? promise() : promise;
+      run.then(
+        (data) => {
+          const title =
+            typeof messages.success === "function" ? messages.success(data) : messages.success;
+          upsert("success", title, { ...options, id, duration: options?.duration ?? 4000 });
+        },
+        (error) => {
+          const title =
+            typeof messages.error === "function" ? messages.error(error) : messages.error;
+          upsert("error", title, { ...options, id, duration: options?.duration ?? 4000 });
+        }
+      );
+      return run;
+    },
+    /** Render your own content, e.g. a message with an avatar. Receives the toast id. */
+    custom: (render: (id: string | number) => React.ReactNode, options?: ToastOptions) =>
+      upsert("default", null, { ...options, render } as ToastOptions),
+    dismiss,
+  }
+);
+
+// ---- icons -------------------------------------------------------------
+
+const svg = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const icons: Record<ToastType, React.ReactNode> = {
+  default: null,
+  success: (
+    <svg {...svg}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  ),
+  info: (
+    <svg {...svg}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 16v-4M12 8h.01" />
+    </svg>
+  ),
+  warning: (
+    <svg {...svg}>
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+      <path d="M12 9v4M12 17h.01" />
+    </svg>
+  ),
+  error: (
+    <svg {...svg}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m15 9-6 6M9 9l6 6" />
+    </svg>
+  ),
+  loading: (
+    <svg {...svg} className="animate-spin motion-reduce:animate-none">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+    </svg>
+  ),
+};
+
+// Soft colored square behind the icon, like the Tailgrids toast.
+const iconBox: Record<ToastType, string> = {
+  default: "bg-primary/10 text-primary",
+  success: "bg-success/10 text-success",
+  info: "bg-info/10 text-info",
+  warning: "bg-warning/10 text-warning",
+  error: "bg-destructive/10 text-destructive",
+  loading: "bg-muted text-muted-foreground",
+};
+
+// Where a toast comes from and goes to, per position.
+const hiddenFrom: Record<ToastPosition, string> = {
+  "top-left": "-translate-x-6",
+  "bottom-left": "-translate-x-6",
+  "top-right": "translate-x-6",
+  "bottom-right": "translate-x-6",
+  "top-center": "-translate-y-4",
+  "bottom-center": "translate-y-4",
+};
+
+// ---- one toast ---------------------------------------------------------
+
+function ToastItem({ data, position }: { data: ToastData; position: ToastPosition }) {
+  const [shown, setShown] = React.useState(false);
+  const [leaving, setLeaving] = React.useState(false);
+  const [paused, setPaused] = React.useState(false);
+  const remaining = React.useRef(data.duration ?? 4000);
+
+  const close = React.useCallback(() => {
+    setLeaving(true);
+    // Matches the exit transition below.
+    setTimeout(() => dismiss(data.id), 250);
+  }, [data.id]);
+
+  const ref = React.useRef<HTMLLIElement>(null);
+
+  // Start hidden, make the browser apply that hidden style (reading layout
+  // forces it), then switch to shown, so the enter transition always runs.
+  React.useLayoutEffect(() => {
+    void ref.current?.getBoundingClientRect();
+    setShown(true);
+  }, []);
+
+  // Restart the timer when the toast is updated (e.g. loading -> success).
+  React.useEffect(() => {
+    remaining.current = data.duration ?? 4000;
+  }, [data.createdAt, data.duration]);
+
+  // Auto-close, paused while hovered or focused.
+  React.useEffect(() => {
+    if (paused || leaving || !Number.isFinite(remaining.current)) return;
+    const startedAt = Date.now();
+    const timer = setTimeout(close, remaining.current);
+    return () => {
+      clearTimeout(timer);
+      remaining.current -= Date.now() - startedAt;
+    };
+  }, [paused, leaving, close, data.createdAt, data.duration]);
+
+  const visible = shown && !leaving;
+  const icon = data.icon !== undefined ? data.icon : icons[data.type];
 
   return (
-    // Wrap with motion.div for animations and apply glassy styles with dark mode support
-    <motion.div
-      initial={{ opacity: 0, x: 100 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 100 }}
-      transition={{ duration: 0.3 }}
-      className={`relative w-full max-w-sm rounded-xl p-4 backdrop-blur-xl bg-white/15 dark:bg-black/15 border border-gray-300/60 dark:border-gray-700/60 overflow-hidden ring-1 ring-gray-200/40 dark:ring-gray-700/40 drop-shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105`}
+    // The outer grid row grows from 0 to its height (and back on close), so
+    // the other toasts glide into place instead of jumping.
+    <li
+      ref={ref}
+      role={data.type === "error" ? "alert" : "status"}
+      aria-atomic="true"
+      data-slot="toast"
+      data-type={data.type}
+      data-state={visible ? "open" : "closed"}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={cn(
+        "pointer-events-auto grid w-full",
+        "transition-[grid-template-rows,opacity,translate,scale] motion-reduce:transition-none",
+        visible
+          ? "grid-rows-[1fr] translate-x-0 translate-y-0 scale-100 opacity-100 duration-300 ease-[cubic-bezier(0.21,1.02,0.73,1)]"
+          : cn("grid-rows-[0fr] scale-95 opacity-0 duration-250 ease-in", hiddenFrom[position])
+      )}
     >
-        <div className={`absolute top-0 left-0 h-full w-full bg-gradient-to-br ${config.gradient} opacity-50`}></div>
-        <div className="relative z-10 flex items-center space-x-4">
-            {showIcon && (
-                <div className={`flex-shrink-0 ${config.iconColor}`}>
-                    {config.icon}
-                </div>
-            )}
-            <div className="flex-1">
-                <p className="font-normal text-gray-900 dark:text-gray-100 text-lg">{title}</p>
-                {message && (
-                    <p className="text-sm text-gray-800 dark:text-gray-300 mt-1">{message}</p>
+      <div className={cn("min-h-0", visible ? "overflow-visible" : "overflow-hidden")}>
+        <div className="pb-2">
+          <div className="relative flex w-full items-start gap-3 rounded-lg border bg-popover p-3 text-sm text-popover-foreground shadow-lg">
+            {data.render ? (
+              <div className="min-w-0 flex-1">{data.render(data.id)}</div>
+            ) : (
+              <>
+                {icon && (
+                  <span
+                    className={cn(
+                      "grid size-9 shrink-0 place-items-center rounded-md [&_svg]:size-5",
+                      iconBox[data.type]
+                    )}
+                  >
+                    {icon}
+                  </span>
                 )}
-            </div>
-            <button onClick={onClose} className="flex-shrink-0 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
-                <CloseIcon className="h-5 w-5" />
-            </button>
+                <div className={cn("min-w-0 flex-1", icon ? "py-0.5" : "py-0.5 pl-1")}>
+                  <p className="font-semibold text-title">{data.title}</p>
+                  {data.description && (
+                    <p className="mt-0.5 text-muted-foreground">{data.description}</p>
+                  )}
+                  {(data.action || data.cancel) && (
+                    <div className="mt-2.5 flex items-center gap-2">
+                      {data.action && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            data.action?.onClick();
+                            close();
+                          }}
+                          className="cursor-pointer rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        >
+                          {data.action.label}
+                        </button>
+                      )}
+                      {data.cancel && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            data.cancel?.onClick?.();
+                            close();
+                          }}
+                          className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                        >
+                          {data.cancel.label}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+            {data.dismissible !== false && (
+              <button
+                type="button"
+                aria-label="Close notification"
+                onClick={close}
+                className="shrink-0 cursor-pointer rounded-md p-1 text-muted-foreground opacity-70 outline-none hover:bg-accent hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <svg {...svg} className="size-3.5">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
         </div>
-        {duration && ( // Render progress bar only if duration is provided
-            <div className="absolute bottom-0 left-0 h-1 w-full bg-gray-300/50 dark:bg-gray-600/50 rounded-b-xl overflow-hidden">
-                <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: duration / 1000, ease: "linear" }}
-                    onAnimationComplete={() => onClose()} // Call onClose when progress bar animation completes
-                    className={`h-full bg-gradient-to-r from-green-400 via-blue-400 to-sky-400 dark:from-green-500 dark:via-blue-500 dark:to-sky-500`}
-                ></motion.div>
-            </div>
-        )}
-    </motion.div>
+      </div>
+    </li>
   );
+}
+
+// ---- toaster -----------------------------------------------------------
+
+const positionClasses: Record<ToastPosition, string> = {
+  "top-left": "top-4 left-4",
+  "top-center": "top-4 left-1/2 -translate-x-1/2",
+  "top-right": "top-4 right-4",
+  "bottom-left": "bottom-4 left-4",
+  "bottom-center": "bottom-4 left-1/2 -translate-x-1/2",
+  "bottom-right": "bottom-4 right-4",
 };
 
-export default Notification;
+export type ToasterProps = {
+  position?: ToastPosition;
+  /** Most toasts shown at once per position. Default 3. */
+  visibleToasts?: number;
+  className?: string;
+};
+
+export function Toaster({ position = "bottom-right", visibleToasts = 3, className }: ToasterProps) {
+  const all = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+
+  const groups = new Map<ToastPosition, ToastData[]>();
+  for (const t of all) {
+    const p = t.position ?? position;
+    groups.set(p, [...(groups.get(p) ?? []), t]);
+  }
+
+  return createPortal(
+    <section aria-label="Notifications" data-slot="toaster">
+      {[...groups].map(([p, list]) => {
+        const top = p.startsWith("top");
+        // Newest first: at the top for top positions, at the bottom for bottom positions.
+        const newestFirst = list.slice(-visibleToasts).reverse();
+        return (
+          <ol
+            key={p}
+            data-position={p}
+            className={cn(
+              // z-[10000] keeps toasts above sticky headers and drawers.
+              "pointer-events-none fixed z-[10000] flex w-[calc(100%-2rem)] max-w-sm",
+              top ? "flex-col" : "flex-col-reverse",
+              positionClasses[p],
+              className
+            )}
+          >
+            {newestFirst.map((t) => (
+              <ToastItem key={t.id} data={t} position={p} />
+            ))}
+          </ol>
+        );
+      })}
+    </section>,
+    document.body
+  );
+}
+
+export default Toaster;

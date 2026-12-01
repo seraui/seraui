@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Announcement Component | Sera UI',
-    description: 'Modern announcement banner components with dismissible functionality and customizable styling. Perfect for displaying important messages and notifications.',
+    description: 'Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.',
     keywords: [
         'React announcement component',
         'announcement banner',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Announcement Component | Sera UI',
-        description: 'Modern React announcement banner components with dismissible functionality for displaying important messages.',
+        description: 'Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.',
         type: 'article',
         url: '/docs/announcement',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Announcement Component | Sera UI',
-        description: 'Modern React announcement banner components with dismissible functionality for displaying important messages.',
+        description: 'Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -49,11 +49,14 @@ import {
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 import AnnouncementView from "./announcement-view"
+import AnnouncementVariants from "./examples/variants"
+import AnnouncementTag from "./examples/with-tag"
+import AnnouncementStates from "./examples/states"
+import AnnouncementBanners from "./examples/banner"
 
+# Announcement Banner <AI dir="left"/>
 
-# Announcement <AI dir="left"/>
-
-A versatile announcement component that displays important messages with different visual styles and states. Perfect for notifications, alerts, and call-to-action messages.
+Tell visitors about launches, offers and status updates. Use `Announcement` for a pill, for example above a hero heading, and `AnnouncementBanner` for a full-width bar at the top of the page. Both use your theme colors in light and dark mode.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -78,102 +81,139 @@ A versatile announcement component that displays important messages with differe
   <TabsContent value="cli">
     <Cli command={`add announcement.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
-    <CodeBlock filePath="src/app/docs/announcement/announcement.tsx" />
+
+Install the dependency, then copy the component into your project.
+
+```bash
+npm install class-variance-authority
+```
+
+<CodeBlock filePath="src/app/docs/announcement/announcement.tsx" />
   </TabsContent>
 </Tabs>
-
-
 
 ## Usage
 
 ```tsx
-import Announcement from "@/components/seraui/Announcement";
+import { Announcement, AnnouncementBanner } from "@/components/ui/announcement";
 
-function AnnouncementView() {
+export function Example() {
   return (
-        <Announcement variant="default">
-          New feature added
-        </Announcement>
+    <>
+      <AnnouncementBanner action={{ label: "Learn more", href: "/blog" }}>
+        Sera UI 2.0 is here.
+      </AnnouncementBanner>
+      <Announcement tag="New" href="/changelog">
+        Introducing the Toast component
+      </Announcement>
+    </>
   );
 }
 ```
 
+## Examples
 
-## Features
+### Variants
 
-- Multiple variants (default, success, error, warning, info, gradient)
-- Dark mode support
-- Keyboard accessibility
-- Disabled state
-- Click interactions
-- Smooth animations and transitions
+`default`, `success`, `warning`, `error`, `info` and `gradient`.
 
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnnouncementVariants />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/announcement/examples/variants.tsx" />
+  </TabsContent>
+</Tabs>
 
+### With Tag
 
-## variant
-The visual style variant of the announcement. Can be one of the following:
+`tag` adds a short label at the start, such as "New" or a version number.
 
-- `"default"`: Default style
-- `"success"`: Success style
-- `"error"`: Error style
-- `"warning"`: Warning style
-- `"info"`: Info style
-- `"gradient"`: Gradient style
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnnouncementTag />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/announcement/examples/with-tag.tsx" />
+  </TabsContent>
+</Tabs>
 
-```tsx
-<Announcement
-  variant="default"
->
-  New feature added
-</Announcement>
+### Link, Button and Static
 
-<Announcement
-  variant="success"
->
-  Update successful
-</Announcement>
+With `href` the announcement is a link, with `onClick` a button, and otherwise plain text. The arrow shows only when it can be clicked; set `showArrow` to change that.
 
-<Announcement
-  variant="error"
->
-  Action failed
-</Announcement>
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnnouncementStates />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/announcement/examples/states.tsx" />
+  </TabsContent>
+</Tabs>
 
-<Announcement
-  variant="warning"
->
-  Please check input
-</Announcement>
+### Banner
 
-<Announcement
-  variant="info"
->
-  For your information
-</Announcement>
+`AnnouncementBanner` spans the full width. Add an `action` link and an `icon`, and turn off the close button with `dismissible={false}`. With `storageKey`, a closed banner stays closed on the next visit.
 
-<Announcement
-  variant="gradient"
->
-  Announcing Gradients!
-</Announcement>
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AnnouncementBanners />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/announcement/examples/banner.tsx" />
+  </TabsContent>
+</Tabs>
 
-<Announcement variant="default" disabled>
-  Disabled state
-</Announcement>
-```
+## API Reference
 
-
-## Props
+### Announcement
 
 <MdxTable>
-| Name | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `"default"` \| `"success"` \| `"error"` \| `"warning"` \| `"info"` \| `"gradient"` | `"default"` | The visual style variant of the announcement |
-| `children` | `React.ReactNode` | - | The content to display inside the announcement |
-| `onClick` | `(e: React.MouseEvent \| React.KeyboardEvent) => void` | - | Callback function triggered when the announcement is clicked |
-| `className` | `string` | `""` | Additional CSS classes to apply to the component |
-| `disabled` | `boolean` | `false` | Whether the announcement is disabled and non-interactive |
-
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'gradient'` | `'default'` | Color style |
+| `tag` | `React.ReactNode` | - | Short label at the start |
+| `href` | `string` | - | Renders a link |
+| `target` | `string` | - | Link target, e.g. `'_blank'` |
+| `onClick` | `(event) => void` | - | Renders a button |
+| `showArrow` | `boolean` | `true` when clickable | Show the arrow |
+| `disabled` | `boolean` | `false` | Faded and not clickable |
+| `className` | `string` | - | Additional CSS classes |
 </MdxTable>
+
+### AnnouncementBanner
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'primary' \| 'gradient' \| 'success' \| 'warning' \| 'destructive'` | `'default'` | Color style |
+| `action` | `{ label: ReactNode; href: string; target?: string }` | - | Link after the text |
+| `icon` | `React.ReactNode` | - | Icon before the text |
+| `dismissible` | `boolean` | `true` | Show the close button |
+| `onDismiss` | `() => void` | - | Called when the banner is closed |
+| `storageKey` | `string` | - | Remember the close in `localStorage` |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+## Accessibility
+
+- Clickable announcements are real links or buttons, so they work with the keyboard and show a focus ring.
+- The banner is a labeled region ("Announcement"), and its close button is named "Dismiss announcement".

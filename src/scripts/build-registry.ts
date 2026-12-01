@@ -48,11 +48,12 @@ for (const component of components) {
       const dirContents = fs.readdirSync(componentDir);
 
       // Find the main component file (usually matches the component name)
-      const mainComponentFile = dirContents.find(file =>
-        file === `${component.name}.tsx` ||
-        file === `${component.name}-view.tsx` ||
-        file === `${component.name.split('-')[0]}.tsx`
-      );
+      // Prefer the exact component file over a "-view" demo file.
+      const mainComponentFile = [
+        `${component.name}.tsx`,
+        `${component.name}-view.tsx`,
+        `${component.name.split('-')[0]}.tsx`,
+      ].find(name => dirContents.includes(name));
 
       if (mainComponentFile) {
         const mainContent = fs.readFileSync(path.join(componentDir, mainComponentFile), "utf-8");
