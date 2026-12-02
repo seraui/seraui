@@ -472,6 +472,26 @@ input[type="range"]:focus::-moz-range-thumb {
 
 @theme {
   --animate-ripple: ripple 0.7s ease-out forwards;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 40s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap, 1rem)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap, 1rem)));
+    }
+  }
   --animate-border-travel: border-travel 8s linear infinite;
 
   @keyframes border-travel {

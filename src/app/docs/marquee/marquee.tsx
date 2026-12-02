@@ -1,128 +1,85 @@
-'use client'
-import React, { useRef, useEffect, useCallback } from "react";
+"use client";
 
-// cn utility function (similar to clsx or classnames)
-function cn(...classes: (string | boolean | undefined | null)[]): string {
-  return classes.filter(Boolean).join(' ');
-}
+import * as React from "react";
 
-const useAnimationFrame = (callback: (time: number, delta: number) => void) => {
-  const requestRef = useRef<number | null>(null);
-  const previousTimeRef = useRef<number | null>(null);
+import { cn } from "@/lib/utils";
 
-  const animate = useCallback((time: number) => {
-    if (previousTimeRef.current !== null && previousTimeRef.current !== undefined) {
-      const delta = time - previousTimeRef.current;
-      callback(time, delta);
-    }
-    previousTimeRef.current = time;
-    requestRef.current = requestAnimationFrame(animate);
-  }, [callback]);
+// An endless scrolling strip. The motion is pure CSS (the `animate-marquee`
+// utilities in globals.css), so it runs on the GPU and costs no JavaScript.
 
-  useEffect(() => {
-    requestRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (requestRef.current) {
-        cancelAnimationFrame(requestRef.current);
-      }
-    };
-  }, [animate]);
+export type MarqueeProps = React.ComponentProps<"div"> & {
+  /** Scroll up instead of sideways. */
+  vertical?: boolean;
+  /** Reverse the direction. */
+  reverse?: boolean;
+  /** Pause while the pointer is over it or something inside has focus. */
+  pauseOnHover?: boolean;
+  /** Seconds for one full loop. Lower is faster. Default 40. */
+  duration?: number;
+  /** Space between items, as a CSS length. Default "1rem". */
+  gap?: string;
+  /** How many times the content is repeated. Raise it if the content is short. Default 4. */
+  repeat?: number;
+  /** Fade the edges out. Default false. */
+  fade?: boolean;
 };
 
-interface MarqueeProps extends React.ComponentPropsWithoutRef<"div"> {
-  className?: string;
-  reverse?: boolean;
-  pauseOnHover?: boolean;
-  children: React.ReactNode;
-  speed?: number;
-  vertical?: boolean;
-  repeat?: number;
-}
-
-function Marquee({
+export function Marquee({
+  children,
   className,
+  vertical = false,
   reverse = false,
   pauseOnHover = false,
-  children,
-  speed = 50,
-  vertical = false,
+  duration = 40,
+  gap = "1rem",
   repeat = 4,
+  fade = false,
+  style,
   ...props
 }: MarqueeProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
-  const singleContentBlockRef = useRef<HTMLDivElement | null>(null);
-  const animX = useRef<number>(0);
-  const isPaused = useRef<boolean>(false);
-
-  useAnimationFrame((t, delta) => {
-    if (!containerRef.current || !contentRef.current || !singleContentBlockRef.current) return;
-    
-    if (pauseOnHover && isPaused.current) {
-      return;
-    }
-
-    const singleContentBlockSize = vertical 
-      ? singleContentBlockRef.current.offsetHeight 
-      : singleContentBlockRef.current.offsetWidth;
-
-    const contentStyle = window.getComputedStyle(contentRef.current);
-    const computedGap = parseFloat(vertical ? contentStyle.rowGap || '0' : contentStyle.columnGap || '0');
-    const loopDistance = singleContentBlockSize + computedGap;
-    const dx = (speed * delta) / 1000;
-    const effectiveDx = reverse ? dx : -dx;
-    animX.current += effectiveDx;
-
-    if (Math.abs(animX.current) >= loopDistance) {
-      animX.current = animX.current % loopDistance;
-    }
-
-    if (vertical) {
-      contentRef.current.style.transform = `translateY(${animX.current}px)`;
-    } else {
-      contentRef.current.style.transform = `translateX(${animX.current}px)`;
-    }
-  });
-
-  const handleMouseEnter = useCallback(() => {
-    if (pauseOnHover) {
-      isPaused.current = true;
-    }
-  }, [pauseOnHover]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (pauseOnHover) {
-      isPaused.current = false;
-    }
-  }, [pauseOnHover]);
+  const dir = vertical ? "to bottom" : "to right";
 
   return (
     <div
+      data-slot="marquee"
+      data-orientation={vertical ? "vertical" : "horizontal"}
       {...props}
-      ref={containerRef}
       className={cn(
-        "group flex overflow-hidden p-2 [--gap:2rem] [gap:var(--gap)]" +
-          (vertical ? " flex-col" : " flex-row"),
-        className,
+        "group/marquee flex overflow-hidden",
+        vertical ? "flex-col" : "flex-row",
+        className
       )}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      style={
+        {
+          "--gap": gap,
+          gap,
+          ...(fade && {
+            maskImage: `linear-gradient(${dir}, transparent, black 10%, black 90%, transparent)`,
+            WebkitMaskImage: `linear-gradient(${dir}, transparent, black 10%, black 90%, transparent)`,
+          }),
+          ...style,
+        } as React.CSSProperties
+      }
     >
-      <div
-        ref={contentRef}
-        className={cn(
-          "flex shrink-0 justify-around [gap:var(--gap)]" +
-            (vertical ? " flex-col" : " flex-row")
-        )}
-      >
-        {Array(repeat)
-          .fill(0)
-          .map((_, i) => (
-            <div key={i} ref={i === 0 ? singleContentBlockRef : null} className="flex gap-8">
-              {children}
-            </div>
-          ))}
-      </div>
+      {Array.from({ length: repeat }, (_, i) => (
+        <div
+          key={i}
+          // Only the first copy is read by screen readers; the rest are repeats.
+          aria-hidden={i > 0 || undefined}
+          className={cn(
+            "flex shrink-0 justify-around",
+            vertical ? "animate-marquee-vertical flex-col" : "animate-marquee flex-row",
+            reverse && "[animation-direction:reverse]",
+            pauseOnHover &&
+              "group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]",
+            "motion-reduce:animate-none"
+          )}
+          // Set the duration here: a var() inside the theme value would resolve once at the root.
+          style={{ gap, animationDuration: `${duration}s` }}
+        >
+          {children}
+        </div>
+      ))}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-'use client';
+// Server component: it reads the table text from its children, which are only fully available on the server.
 
 import React from 'react';
 

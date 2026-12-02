@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Marquee Component | Sera UI',
-    description: 'Smooth scrolling marquee components with customizable speed, direction, and content. Perfect for displaying logos, testimonials, and continuous content.',
+    description: 'An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.',
     keywords: [
         'React marquee component',
         'scrolling marquee',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Marquee Component | Sera UI',
-        description: 'Smooth scrolling React marquee components with customizable speed and direction for displaying logos and continuous content.',
+        description: 'An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.',
         type: 'article',
         url: '/docs/marquee',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Marquee Component | Sera UI',
-        description: 'Smooth scrolling React marquee components with customizable speed and direction for displaying logos and continuous content.',
+        description: 'An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,36 +47,17 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 import MarqueeView from "./marquee-view"
-import MarqueeTextView from "./marqueeText"
-import Logomarquee from "./logomarquee"
+import MarqueeLogosRows from "./examples/logos-rows"
+import MarqueeCards from "./examples/cards"
+import MarqueeVertical from "./examples/vertical"
+import MarqueeText from "./examples/text"
+import MarqueeSpeed from "./examples/speed"
 
+# Marquee Scroller <AI dir="left"/>
 
-
-# Logo Marquee <AI dir="left"/>
-A beautiful logomarquee component with smooth animations and customizable logos. Perfect for creating a dynamic and engaging header for your website.
-
----
-
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Logomarquee />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/marquee/logomarquee.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-
-## 🏁 Marquee Component
-
-> **Effortlessly create eye-catching, animated marquees for your site.**
+An endless scrolling strip for logos, cards, quotes and text. It scrolls sideways or up, can reverse, pause on hover and fade at the edges. The motion is a CSS animation, so it stays smooth and uses no JavaScript or extra packages.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -87,12 +68,66 @@ A beautiful logomarquee component with smooth animations and customizable logos.
     <ComponentRenderer component={<MarqueeView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/marquee/marquee.tsx" />
+    <CodeBlock filePath="src/app/docs/marquee/marquee-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## Marquee Text loop
-> **Effortlessly create eye-catching, animated marquees for your site.**
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add marquee.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the animation to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 40s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap, 1rem))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/marquee/marquee.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Marquee } from "@/components/ui/marquee";
+
+export function Logos() {
+  return (
+    <Marquee fade pauseOnHover>
+      <img src="/a.svg" alt="Acme" />
+      <img src="/b.svg" alt="Globex" />
+    </Marquee>
+  );
+}
+```
+
+If the content is shorter than the container, raise `repeat` so there is no gap.
+
+## Examples
+
+### Logos in Two Rows
+
+Two rows scrolling in opposite directions with `reverse`.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -100,62 +135,99 @@ A beautiful logomarquee component with smooth animations and customizable logos.
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<MarqueeTextView />} />
+    <ComponentRenderer component={<MarqueeLogosRows />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/marquee/marqueeText.tsx" />
+    <CodeBlock filePath="src/app/docs/marquee/examples/logos-rows.tsx" />
   </TabsContent>
 </Tabs>
 
----
+### Cards
 
-## ✨ Features
-- Smooth, customizable scrolling text or content
-- Supports any React node (not just text!)
-- Adjustable speed, direction, and pause on hover
-- Perfect for announcements, tickers, or creative UI
+Use `pauseOnHover` so people can read a card, and `fade` to soften the edges.
 
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MarqueeCards />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/marquee/examples/cards.tsx" />
+  </TabsContent>
+</Tabs>
 
----
+### Vertical
 
-<div className="overflow-x-auto mt-6">
-  <table className="min-w-full text-left text-sm border border-gray-700 bg-[#0F172B] text-white">
-    <thead className="bg-gray-800 text-white">
-      <tr>
-        <th className="px-4 py-3 border-b border-gray-700">Prop</th>
-        <th className="px-4 py-3 border-b border-gray-700">Type</th>
-        <th className="px-4 py-3 border-b border-gray-700">Default</th>
-        <th className="px-4 py-3 border-b border-gray-700">Description</th>
-      </tr>
-    </thead>
-    <tbody className="divide-y divide-gray-700">
-      <tr>
-        <td className="px-4 py-2">speed</td>
-        <td className="px-4 py-2">number</td>
-        <td className="px-4 py-2">50</td>
-        <td className="px-4 py-2">Scrolling speed</td>
-      </tr>
-      <tr>
-        <td className="px-4 py-2">direction</td>
-        <td className="px-4 py-2">'left' | 'right'</td>
-        <td className="px-4 py-2">'left'</td>
-        <td className="px-4 py-2">Scroll direction</td>
-      </tr>
-      <tr>
-        <td className="px-4 py-2">pauseOnHover</td>
-        <td className="px-4 py-2">boolean</td>
-        <td className="px-4 py-2">false</td>
-        <td className="px-4 py-2">Pause animation on mouse hover</td>
-      </tr>
-      <tr>
-        <td className="px-4 py-2">children</td>
-        <td className="px-4 py-2">ReactNode</td>
-        <td className="px-4 py-2">—</td>
-        <td className="px-4 py-2">Content to scroll</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MarqueeVertical />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/marquee/examples/vertical.tsx" />
+  </TabsContent>
+</Tabs>
 
+### Text
 
-> 💡 **Tip:** Combine with icons, links, or any React elements for creative effects!
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MarqueeText />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/marquee/examples/text.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Speed
+
+`duration` is the seconds one loop takes. Lower is faster.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MarqueeSpeed />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/marquee/examples/speed.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### Marquee
+
+Extends the `div` element props.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `duration` | `number` | `40` | Seconds for one loop; lower is faster |
+| `gap` | `string` | `'1rem'` | Space between items (any CSS length) |
+| `reverse` | `boolean` | `false` | Reverse the direction |
+| `vertical` | `boolean` | `false` | Scroll up instead of sideways (give it a height) |
+| `pauseOnHover` | `boolean` | `false` | Pause on hover or keyboard focus |
+| `fade` | `boolean` | `false` | Fade out the edges |
+| `repeat` | `number` | `4` | How many times the content repeats |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+## Accessibility
+
+- Only the first copy of the content is read by screen readers; the repeats are hidden from them.
+- The animation stops for users who prefer reduced motion.
+- With `pauseOnHover`, it also pauses while something inside has keyboard focus.
+- Don't put essential information only in a marquee: moving content is hard to read for some people.
