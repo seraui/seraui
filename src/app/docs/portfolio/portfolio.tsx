@@ -1,228 +1,246 @@
 "use client";
-import React from "react"
 
-// Self-contained SVG icon for the "Welcome" badge
-const DotIcon = () => (
-    <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="4" cy="4" r="4" fill="currentColor"/>
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+// A portfolio hero section. Pass your details as props and pick a layout:
+// "split" puts the text beside a slot (a code card, image, stats...), and
+// "centered" stacks an avatar above the text.
+
+const icon = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  "aria-hidden": true,
+};
+const socialIcons = {
+  github: (
+    <svg {...icon} fill="currentColor">
+      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
     </svg>
-);
-
-
-
-// The data for the code snippet
-const coderData = {
-  name: 'Zane Whitaker',
-  role: 'Frontend Developer',
-  seniority: 'Mid-Level',
-  location: 'Bangladesh',
-  skills: [
-    'React', 'Next.js', 'JavaScript', 'TypeScript',
-    'TailwindCSS', 'CSS', 'Figma', 'GitHub', 'HTML',
-    'Astro', 'Node.js', 'Express', 'MongoDB', 'Firebase',
-    'Git'
-  ],
+  ),
+  linkedin: (
+    <svg {...icon} fill="currentColor">
+      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+    </svg>
+  ),
+  x: (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden fill="currentColor">
+      <path d="M9.352,6.913L14.72,0h-1.32L9.014,6.082L5.432,0H0l5.626,8.125L0,15.1h1.32l4.634-5.594L10.01,15.1h5.432L9.352,6.913z M7.91,8.455l-0.64-0.908L2.26,1.077h2.05l3.87,5.52l0.64,0.908l5.24,7.47h-2.05L7.91,8.455z" />
+    </svg>
+  ),
+  mail: (
+    <svg {...icon} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  ),
 };
 
-// The styled code window component
-const CoderProfileCard = () => {
+export type PortfolioSocial = {
+  /** Accessible name, e.g. "GitHub". */
+  label: string;
+  href: string;
+  /** A built-in icon name, or your own icon. */
+  icon: keyof typeof socialIcons | React.ReactNode;
+};
+
+export type PortfolioAction = { label: string; href: string };
+
+export type PortfolioAvatar = {
+  src?: string;
+  alt?: string;
+  /** Shown when there is no image or it fails to load. */
+  initials?: string;
+};
+
+export type PortfolioHeroProps = {
+  name: string;
+  /** Your job title, shown above the headline. */
+  role?: string;
+  /** Replaces the default "Hi, I'm {name}" headline. */
+  headline?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Small pill above the headline, e.g. "Open to work". */
+  badge?: React.ReactNode;
+  /** Short skill or interest chips. */
+  tags?: string[];
+  avatar?: PortfolioAvatar;
+  socials?: PortfolioSocial[];
+  primaryAction?: PortfolioAction;
+  secondaryAction?: PortfolioAction;
+  /** "split": text beside the aside slot. "centered": avatar on top. Default "split". */
+  layout?: "split" | "centered";
+  /** Content on the other side in the split layout: a code card, an image, stats... */
+  aside?: React.ReactNode;
+  /** Fade the content in on load. Default true. */
+  animate?: boolean;
+  /** Element for the headline. Keep "h1" if this is the main heading of the page. Default "h1". */
+  headingAs?: "h1" | "h2" | "h3" | "div";
+  className?: string;
+};
+
+function Avatar({ avatar, name, className }: { avatar?: PortfolioAvatar; name: string; className?: string }) {
+  const [failed, setFailed] = React.useState(false);
+  const initials =
+    avatar?.initials ??
+    name
+      .split(" ")
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+
   return (
-    // Main container with gradient, border, and shadow - theme-aware
-    <div className="w-full mx-auto bg-gradient-to-r from-zinc-100 to-zinc-200 dark:from-[#000000] dark:to-[#0a0d37] border-zinc-300 dark:border-[#1b2c68a0] relative rounded-lg border shadow-lg">
-
-      {/* Top gradient border element */}
-      <div className="flex flex-row">
-        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
-        <div className="h-[2px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
-      </div>
-
-      {/* Window Header */}
-      <div className="px-4 lg:px-8 py-5 flex justify-between items-center bg-zinc-200 dark:bg-[#000000]">
-        <div className="flex flex-row space-x-2">
-          <div className="h-3 w-3 rounded-full bg-red-500"></div>
-          <div className="h-3 w-3 rounded-full bg-orange-400"></div>
-          <div className="h-3 w-3 rounded-full bg-green-400"></div>
-        </div>
-        <div className="text-xs text-zinc-600 dark:text-gray-400 font-mono">coder.js</div>
-      </div>
-
-      {/* Code Content Area */}
-      <div className="overflow-hidden border-t-[2px] border-zinc-300 dark:border-indigo-900 px-4 lg:px-8 py-4 lg:py-8 relative">
-        {/* Background blur effects */}
-        <div className="absolute -top-24 -left-24 w-56 h-56 bg-blue-600 rounded-full opacity-10 filter blur-3xl"></div>
-        <div className="absolute -bottom-24 -right-24 w-56 h-56 bg-pink-600 rounded-full opacity-10 filter blur-3xl"></div>
-
-        <div className="relative flex">
-          {/* Line Numbers */}
-          <div className="hidden md:flex flex-col items-end pr-4 text-zinc-600 dark:text-gray-500 font-mono text-xs">
-            {Array.from({ length: 12 }, (_, i) => (
-              <div key={i} className="leading-relaxed select-none opacity-70">{i + 1}</div>
-            ))}
-          </div>
-
-          {/* Code Snippet with theme-aware colors */}
-          <code className="font-mono text-xs md:text-sm lg:text-base w-full">
-            <div>
-              <span className="mr-2 text-pink-500 dark:text-pink-400">const</span>
-              <span className="mr-2 text-violet-500 dark:text-violet-400">coder</span>
-              <span className="mr-2 text-pink-500 dark:text-pink-400">=</span>
-              <span className="text-zinc-600 dark:text-gray-400">{'{'}</span>
-            </div>
-            <div className="pl-6">
-              <span className="text-zinc-800 dark:text-white">name:</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-              <span className="text-green-600 dark:text-green-400">{coderData.name}</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;,</span>
-            </div>
-            <div className="pl-6">
-              <span className="text-zinc-800 dark:text-white">role:</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-              <span className="text-green-600 dark:text-green-400">{coderData.role}</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;,</span>
-            </div>
-            <div className="pl-6">
-              <span className="text-zinc-800 dark:text-white">seniority:</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-              <span className="text-green-600 dark:text-green-400">{coderData.seniority}</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;,</span>
-            </div>
-            <div className="pl-6">
-              <span className="text-zinc-800 dark:text-white">location:</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-              <span className="text-green-600 dark:text-green-400">{coderData.location}</span>
-              <span className="text-zinc-600 dark:text-gray-400">&#39;,</span>
-            </div>
-            <div className="pl-6">
-              <span className="text-zinc-800 dark:text-white">skills:</span>
-              <span className="text-zinc-600 dark:text-gray-400">{'['}</span>
-              <div className="pl-6 flex flex-wrap">
-                {coderData.skills.map((skill, index) => (
-                  <span key={skill} className="mr-1">
-                    <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-                    <span className="text-cyan-600 dark:text-cyan-400">{skill}</span>
-                    <span className="text-zinc-600 dark:text-gray-400">&#39;</span>
-                    {index < coderData.skills.length - 1 && <span className="text-zinc-600 dark:text-gray-400">, </span>}
-                  </span>
-                ))}
-              </div>
-              <span className="text-zinc-600 dark:text-gray-400">{'],'}</span>
-            </div>
-            <div>
-              <span className="text-zinc-600 dark:text-gray-400">{'};'}</span>
-            </div>
-          </code>
-        </div>
-      </div>
-
-      {/* Window Footer */}
-      <div className="px-4 lg:px-8 pb-4 mt-4 border-t border-zinc-300 dark:border-gray-800 pt-3 text-xs text-zinc-600 dark:text-gray-500 flex justify-between items-center">
-        <span>UTF-8</span>
-        <span>JavaScript</span>
-        <span>Ln 12, Col 2</span>
-      </div>
-    </div>
+    <span
+      className={cn(
+        "relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-b from-brand-400 to-brand-500 text-3xl font-semibold text-white ring-4 ring-background",
+        className
+      )}
+    >
+      {avatar?.src && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={avatar.src}
+          alt={avatar.alt ?? name}
+          onError={() => setFailed(true)}
+          className="size-full object-cover"
+        />
+      ) : (
+        <span aria-hidden>{initials}</span>
+      )}
+    </span>
   );
-};
-
-// Main component
-const Portfolio = () => {
-  return (
-    <div className="min-h-screen w-full relative flex items-center justify-center font-sans p-4 sm:p-6 lg:p-8">
-      {/* Light mode Azure Depths */}
-      <div
-        className="absolute inset-0 z-0 dark:hidden"
-        style={{
-          background: "radial-gradient(125% 125% at 50% 100%, #ffffff 40%, #3b82f6 100%)",
-        }}
-      />
-
-      {/* Dark mode Azure Depths */}
-      <div
-        className="absolute inset-0 z-0 hidden dark:block"
-        style={{
-          background: "radial-gradient(125% 125% at 50% 100%, #000000 40%, #010133 100%)",
-        }}
-      />
-
-      {/* Main Content Container */}
-      <div className="container mx-auto max-w-7xl relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 xl:gap-16 items-center">
-
-          {/* Left Column: Text Content */}
-          <div className="flex flex-col gap-4 sm:gap-6 items-start text-left order-2 lg:order-1 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-900/80 dark:bg-white/10 border border-gray-700 dark:border-gray-600 rounded-full text-xs sm:text-sm text-gray-200 dark:text-gray-300 backdrop-blur-sm hover:bg-gray-800 dark:hover:bg-white/20 transition-all duration-300">
-              <DotIcon />
-              Welcome to my universe
-            </div>
-
-            <div className="relative">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold leading-tight text-gray-900 dark:text-white">
-                    Hello <br />
-                    I&apos;m{' '}
-                    <span className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
-                        Zane Whitaker
-                    </span>
-                </h1>
-            </div>
-
-            <div className="flex flex-wrap gap-2 sm:gap-3 my-2 sm:my-4">
-                <span className="px-3 sm:px-4 py-1 sm:py-2 bg-gray-900/80 dark:bg-white/10 border border-gray-700 dark:border-gray-600 rounded-full text-gray-200 dark:text-gray-300 text-sm sm:text-base backdrop-blur-sm hover:bg-gray-800 dark:hover:bg-white/20 transition-all duration-300 cursor-default">Learning MARN Stack</span>
-                <span className="px-3 sm:px-4 py-1 sm:py-2 bg-gray-900/80 dark:bg-white/10 border border-gray-700 dark:border-gray-600 rounded-full text-gray-200 dark:text-gray-300 text-sm sm:text-base backdrop-blur-sm hover:bg-gray-800 dark:hover:bg-white/20 transition-all duration-300 cursor-default">Clean Code</span>
-                <span className="px-3 sm:px-4 py-1 sm:py-2 bg-gray-900/80 dark:bg-white/10 border border-gray-700 dark:border-gray-600 rounded-full text-gray-200 dark:text-gray-300 text-sm sm:text-base backdrop-blur-sm hover:bg-gray-800 dark:hover:bg-white/20 transition-all duration-300 cursor-default">Innovation</span>
-            </div>
-
-            <p className="text-gray-600 dark:text-gray-300 text-base sm:text-lg lg:text-xl max-w-lg leading-relaxed">
-              JavaScript lover 🖋️ | Olovals creator ⚡ | Crafting frameworks and coding the future ✨
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-4 sm:mt-6 w-full sm:w-auto">
-              <button className="px-6 py-3 bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 rounded-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95">
-                Learn More
-              </button>
-              <button className="px-6 py-3 bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-lg font-semibold transition-all duration-300 hover:scale-105 active:scale-95">
-                Get Resume
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Code Editor */}
-          <div className="order-1 lg:order-2 animate-fade-in-up">
-            <CoderProfileCard />
-          </div>
-
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default Portfolio;
-
-// Add custom CSS for animations
-const styles = `
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
-  }
-
-  .hover\\:shadow-3xl:hover {
-    box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25);
-  }
-`;
-
-// Inject styles
-if (typeof document !== 'undefined') {
-  const styleSheet = document.createElement('style');
-  styleSheet.textContent = styles;
-  document.head.appendChild(styleSheet);
 }
+
+export function PortfolioHero({
+  name,
+  role,
+  headline,
+  description,
+  badge,
+  tags = [],
+  avatar,
+  socials = [],
+  primaryAction,
+  secondaryAction,
+  layout = "split",
+  aside,
+  animate = true,
+  headingAs: Heading = "h1",
+  className,
+}: PortfolioHeroProps) {
+  const centered = layout === "centered";
+  // Each block fades in a little after the one before it.
+  let step = 0;
+  const reveal = (extra?: string) => ({
+    className: cn(extra, animate && "animate-fade-in-up motion-reduce:animate-none"),
+    style: animate ? { animationDelay: `${step++ * 90}ms` } : undefined,
+  });
+
+  const text = (
+    <div className={cn("flex min-w-0 flex-col gap-5", centered ? "items-center text-center" : "items-start")}>
+      {centered && (
+        <div {...reveal()}>
+          <Avatar avatar={avatar} name={name} />
+        </div>
+      )}
+      {badge && (
+        <p {...reveal("inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-sm text-muted-foreground")}>
+          <span aria-hidden className="size-1.5 rounded-full bg-success" />
+          {badge}
+        </p>
+      )}
+      <Heading {...reveal("text-3xl leading-[1.15] font-bold tracking-tight text-balance text-title @xl:text-4xl @4xl:text-5xl")}>
+        {headline ?? (
+          <>
+            Hi, I&apos;m <span className="inline-block text-primary">{name}</span>
+          </>
+        )}
+      </Heading>
+      {role && (
+        <p {...reveal("text-lg font-medium text-muted-foreground")}>
+          {role}
+        </p>
+      )}
+      {description && (
+        <p {...reveal("max-w-xl text-base leading-7 text-muted-foreground")}>
+          {description}
+        </p>
+      )}
+      {tags.length > 0 && (
+        <ul aria-label="Skills" {...reveal(cn("flex flex-wrap gap-2", centered && "justify-center"))}>
+          {tags.map((tag) => (
+            <li key={tag} className="rounded-full border bg-background px-3 py-1 text-sm font-medium text-title">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+      {(primaryAction || secondaryAction || socials.length > 0) && (
+        <div {...reveal(cn("flex flex-wrap items-center gap-3", centered && "justify-center"))}>
+          {primaryAction && (
+            <a
+              href={primaryAction.href}
+              className="inline-flex h-10 items-center rounded-[10px] bg-linear-to-b from-brand-400 to-brand-500 px-5 text-sm font-medium text-white shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] outline-none hover:brightness-105 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              {primaryAction.label}
+            </a>
+          )}
+          {secondaryAction && (
+            <a
+              href={secondaryAction.href}
+              className="inline-flex h-10 items-center rounded-[10px] border bg-background px-5 text-sm font-medium text-title shadow-xs outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              {secondaryAction.label}
+            </a>
+          )}
+          {socials.length > 0 && (
+            <ul className="flex items-center gap-1" aria-label="Social links">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    aria-label={s.label}
+                    target={s.href.startsWith("http") ? "_blank" : undefined}
+                    rel={s.href.startsWith("http") ? "noreferrer" : undefined}
+                    className="flex size-10 items-center justify-center rounded-[10px] text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-title focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-[18px]"
+                  >
+                    {typeof s.icon === "string" ? socialIcons[s.icon as keyof typeof socialIcons] : s.icon}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <section
+      data-slot="portfolio-hero"
+      data-layout={layout}
+      aria-label={`${name}, portfolio`}
+      className={cn("@container relative w-full overflow-hidden rounded-2xl border bg-card px-6 py-12 @xl:px-10 @xl:py-16", className)}
+    >
+      <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 size-80 rounded-full bg-primary/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-32 size-80 rounded-full bg-pink-500/10 blur-3xl" />
+
+      {centered ? (
+        <div className="relative mx-auto max-w-2xl">{text}</div>
+      ) : (
+        <div className="relative mx-auto grid max-w-5xl items-center gap-10 @2xl:grid-cols-[1.15fr_1fr]">
+          {text}
+          {aside && (
+            <div className={cn("min-w-0", animate && "animate-fade-in-up motion-reduce:animate-none")} style={animate ? { animationDelay: "300ms" } : undefined}>
+              {aside}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default PortfolioHero;

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Portfolio Components | Sera UI',
-    description: 'Modern portfolio showcase components with project cards, image galleries, and professional layouts. Perfect for developer portfolios and creative showcases.',
+    description: 'A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.',
     keywords: [
         'React portfolio component',
         'portfolio showcase',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Portfolio Components - Sera UI',
-        description: 'Modern React portfolio showcase components with project cards, image galleries, and professional layouts for developer portfolios.',
+        description: 'A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.',
         type: 'article',
         url: '/docs/portfolio',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Portfolio Components - Sera UI',
-        description: 'Modern React portfolio showcase components with project cards, image galleries, and professional layouts for developer portfolios.',
+        description: 'A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,107 +47,157 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { VitePressTable } from "@/components/ui/vitepress-table";
-import { HideTOC } from "@/components/site/hide-toc";
-import Portfolio from "./portfolio.tsx"
-import Portfolio2Page from "./portfolio2.tsx"
-import Portfolio3Page from "./portfolio3.tsx"
-import Portfolio4Page from "./portfolio4.tsx"
-import PortfolioHero from "./portfolio5.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import PortfolioView from "./portfolio-view"
+import PortfolioWithCodeCard from "./examples/with-code-card"
+import PortfolioCentered from "./examples/centered"
+import PortfolioMinimal from "./examples/minimal"
 
+# Portfolio Showcase <AI dir="left"/>
 
-<HideTOC /> <AI dir="left"/>
+A hero section for a portfolio. Pass your name, role, skills, links and buttons as props, and pick a layout: `split` puts the text next to a slot for a card, image or stats, and `centered` stacks an avatar above the text. It fades in on load and follows your theme in light and dark mode.
 
-# Portfolio Hero section
-A collection of beautifully designed portfolio hero sections with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
-
-## Portfolio 
-A beautifully designed portfolio hero section with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
-
-<Tabs defaultValue="preview" className="mt-6">
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Portfolio />} componentName="CoderProfileCard" />
+    <ComponentRenderer component={<PortfolioView />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/portfolio/portfolio.tsx" />
+    <CodeBlock filePath="src/app/docs/portfolio/portfolio-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
 
-## Portfolio 2
-A beautifully designed portfolio hero section with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add portfolio.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
 
-<Tabs defaultValue="preview" className="mt-6">
+Add the fade-in animation to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-fade-in-up: fade-in-up 0.6s ease-out both;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/portfolio/portfolio.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PortfolioHero } from "@/components/ui/portfolio";
+
+export function Hero() {
+  return (
+    <PortfolioHero
+      name="Your Name"
+      role="Frontend Developer"
+      description="What you do, in a sentence or two."
+      tags={["React", "TypeScript"]}
+      primaryAction={{ label: "Let's talk", href: "#contact" }}
+      socials={[{ label: "GitHub", href: "https://github.com/you", icon: "github" }]}
+    />
+  );
+}
+```
+
+## Examples
+
+### With a Code Card
+
+Put any content in `aside`, such as the [Code Profile Card](/docs/codeprofile). Use `headline` to write your own heading.
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Portfolio2Page />} componentName="Portfolio2Page" />
+    <ComponentRenderer component={<PortfolioWithCodeCard />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/portfolio/portfolio2.tsx" />
+    <CodeBlock filePath="src/app/docs/portfolio/examples/with-code-card.tsx" />
   </TabsContent>
 </Tabs>
 
-## Portfolio 3
-A beautifully designed portfolio hero section with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
+### Centered
 
-<Tabs defaultValue="preview" className="mt-6">
+An avatar above centered text. Without an image it shows your initials; give `avatar.src` to use a photo (it falls back to initials if the image fails to load).
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Portfolio3Page />} componentName="Portfolio3Page" />
+    <ComponentRenderer component={<PortfolioCentered />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/portfolio/portfolio3.tsx" />
+    <CodeBlock filePath="src/app/docs/portfolio/examples/centered.tsx" />
   </TabsContent>
 </Tabs>
 
-## Portfolio 4
-A beautifully designed portfolio hero section with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
+### Minimal
 
-<Tabs defaultValue="preview" className="mt-6">
+Just a headline, a sentence and one button, with `animate={false}`.
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Portfolio4Page />} componentName="Portfolio4Page" />
+    <ComponentRenderer component={<PortfolioMinimal />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/portfolio/portfolio4.tsx" />
+    <CodeBlock filePath="src/app/docs/portfolio/examples/minimal.tsx" />
   </TabsContent>
 </Tabs>
 
-## Portfolio Hero
-A beautifully designed portfolio hero section with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
+## API Reference
 
-<Tabs defaultValue="preview" className="mt-6">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
+### PortfolioHero
 
-  <TabsContent value="preview">
-    <ComponentRenderer component={<PortfolioHero />} componentName="PortfolioHero" />
-  </TabsContent>
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | - | Your name (also used for the default headline and labels) |
+| `role` | `string` | - | Job title under the headline |
+| `headline` | `React.ReactNode` | `Hi, I'm {name}` | Replaces the default heading |
+| `description` | `React.ReactNode` | - | A short intro |
+| `badge` | `React.ReactNode` | - | Small pill above the headline |
+| `tags` | `string[]` | `[]` | Skill or interest chips |
+| `avatar` | `{ src?, alt?, initials? }` | - | Photo or initials (centered layout) |
+| `socials` | `{ label, href, icon }[]` | `[]` | Icon links; `icon` is `'github'`, `'linkedin'`, `'x'`, `'mail'` or your own icon |
+| `primaryAction` | `{ label, href }` | - | Main button |
+| `secondaryAction` | `{ label, href }` | - | Quiet second button |
+| `layout` | `'split' \| 'centered'` | `'split'` | Layout |
+| `aside` | `React.ReactNode` | - | Content on the other side in the split layout |
+| `animate` | `boolean` | `true` | Fade the content in on load |
+| `headingAs` | `'h1' \\| 'h2' \\| 'h3' \\| 'div'` | `'h1'` | Element for the headline; use `'h1'` when it is the page's main heading |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
 
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/portfolio/portfolio4.tsx" />
-  </TabsContent>
-</Tabs>
+## Accessibility
+
+- The section is labeled with your name, the title is a real `h1`, and the skill chips and social links are lists.
+- Each social link has a name such as "GitHub", since it shows only an icon.
+- The fade-in is turned off for users who prefer reduced motion.
+- On the split layout the heading comes first, so screen readers read your name before the side card.

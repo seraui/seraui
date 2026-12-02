@@ -1,0 +1,32 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-fade-in-up": "fade-in-up 0.6s ease-out both"
+    },
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)",
+      "success": "oklch(0.632 0.186 147.369)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)",
+      "success": "oklch(0.729 0.212 147.822)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    }
+  },
+  "css": {
+    "@keyframes fade-in-up": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(16px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    }
+  }
+}
