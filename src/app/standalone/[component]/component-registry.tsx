@@ -18,7 +18,7 @@ import Carousel from "@/app/docs/carousel/carousel";
 import CarouselCards from "@/app/docs/carousel/carousel2";
 import EnhancedCarousel from "@/app/docs/carousel/enhanced-carousel";
 import ImageCarousel from "@/app/docs/carousel/imagecarousel";
-import CodeProfile from "@/app/docs/codeprofile/codeprofile";
+import CodeProfile from "@/app/docs/codeprofile/codeprofile-view";
 import ComboBoxView from "@/app/docs/combo-box/combo-box-view";
 import CopyButton from "@/app/docs/copybutton/copybutton";
 import CopyButton2 from "@/app/docs/copybutton/copybutton2";

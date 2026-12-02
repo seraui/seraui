@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)",
+      "success": "oklch(0.632 0.186 147.369)",
+      "warning": "oklch(0.667 0.169 53.381)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)",
+      "success": "oklch(0.729 0.212 147.822)",
+      "warning": "oklch(0.772 0.173 65.367)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    }
+  }
+}
