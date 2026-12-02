@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Network Component | Sera UI',
-    description: 'Interactive network visualization component with nodes, connections, and dynamic layouts. Perfect for displaying relationships, graphs, and network diagrams.',
+    title: 'React Network Visualization | Sera UI',
+    description: 'A responsive network visualization with a central hub, concentric rings of avatars, animated connections, initials fallback and keyboard support.',
     keywords: [
         'React network component',
         'network visualization',
@@ -14,7 +14,7 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Network Component | Sera UI',
+        title: 'React Network Visualization | Sera UI',
         description: 'Interactive React network visualization component with nodes, connections, and dynamic layouts for displaying relationships.',
         type: 'article',
         url: '/docs/network',
@@ -47,13 +47,15 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
-import NetworkVisualization from "./network.tsx"
+import NetworkView from "./network-view";
+import NetworkInitialsExample from "./examples/initials";
+import NetworkSelectableExample from "./examples/selectable";
 
+# Network Visualization <AI dir="left" />
 
-
-# Network Visualization <AI dir="left"/>
-This is a network visualization component that displays a network of avatars in a circular layout.
+A hub with concentric rings of people, services or teams. Every node joins the ring inside it, a highlighted connection steps through the network, and hovering or focusing a node shows its label and link. The layout scales with its own width, so it behaves the same in a narrow preview, a sidebar or a full page.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -61,9 +63,133 @@ This is a network visualization component that displays a network of avatars in 
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<NetworkVisualization />} />
+    <ComponentRenderer component={<NetworkView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/network/network.tsx" />
+    <CodeBlock filePath="src/app/docs/network/network-view.tsx" />
   </TabsContent>
 </Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add network.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the animations to your global CSS file, then copy the component. The pulse animation is shared with the Orbiting Circles component.
+
+```css
+@theme {
+  --animate-network-draw: network-draw 0.9s ease-out both;
+  --animate-orbit-pulse: orbit-pulse 3.5s ease-in-out infinite;
+
+  @keyframes network-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes orbit-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent); }
+    50% { box-shadow: 0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/network/network.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Network } from "@/components/ui/network";
+
+export function Team() {
+  return (
+    <Network
+      center={{ name: "Zane Whitaker", image: "/zane.jpg" }}
+      rings={[
+        [{ name: "Morgan", role: "Design" }, { name: "Taylor", role: "Product" }],
+        [{ name: "Maya", role: "Marketing" }, { name: "Jordan", role: "Sales" }, { name: "Zara", role: "Legal" }],
+      ]}
+    />
+  );
+}
+```
+
+## Examples
+
+### Initials Only
+
+Nodes without a photo fall back to initials, so the network also works for teams or services. This one has a single ring and a faster highlight.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NetworkInitialsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/network/examples/initials.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Selectable Nodes
+
+Turn off `autoPlay` and pass `onSelect` to use the network as a picker. Hovering or focusing a node highlights its connection, and nodes are real buttons.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NetworkSelectableExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/network/examples/selectable.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### Network
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `center` | `NetworkNode` | - | The hub in the middle |
+| `rings` | `NetworkNode[][]` | - | Rings of nodes, innermost first |
+| `links` | `boolean` | `true` | Draw faint lines from every node to the node it connects to |
+| `autoPlay` | `boolean \| number` | `true` | Step a highlighted connection through the network (`true` = 2400ms, or pass milliseconds) |
+| `radii` | `number[]` | spread evenly | Radius of each ring as a percentage of the box width |
+| `onSelect` | `(node: NetworkNode) => void` | - | Called when a node or the hub is clicked |
+| `label` | `string` | `'Network of connected people'` | Accessible name for the whole network |
+| `className` | `string` | - | Additional CSS classes, for example `max-w-[460px]` |
+</MdxTable>
+
+### NetworkNode
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | - | Label text and accessible name |
+| `image` | `string` | - | Photo URL. Initials show when it is missing or fails to load |
+| `role` | `string` | - | Second line in the label |
+| `href` | `string` | - | Renders the node as a link |
+| `id` | `string` | `name` | Optional unique key |
+</MdxTable>
+
+## Accessibility
+
+- The network is a labeled `figure`, and every node is a `button` (or `a` with `href`) with an accessible name that includes its role.
+- Labels and the highlighted connection also appear on keyboard focus, not only on hover.
+- Auto-play pauses while a node is hovered or focused, and it stops for people who prefer reduced motion.
+- Decorative photos and lines are hidden from screen readers.

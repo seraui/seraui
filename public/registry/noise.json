@@ -9,18 +9,50 @@
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "theme": {
+      "animate-noise-shift": "noise-shift 0.9s steps(1) infinite"
+    }
+  },
+  "css": {
+    "@keyframes noise-shift": {
+      "0%": {
+        "transform": "translate(0, 0)"
+      },
+      "12.5%": {
+        "transform": "translate(-5%, -10%)"
+      },
+      "25%": {
+        "transform": "translate(-10%, 5%)"
+      },
+      "37.5%": {
+        "transform": "translate(5%, -15%)"
+      },
+      "50%": {
+        "transform": "translate(-5%, 15%)"
+      },
+      "62.5%": {
+        "transform": "translate(-10%, 5%)"
+      },
+      "75%": {
+        "transform": "translate(15%, 0)"
+      },
+      "87.5%": {
+        "transform": "translate(0, 10%)"
+      },
+      "100%": {
+        "transform": "translate(0, 0)"
+      }
+    }
   },
   "files": [
     {
       "path": "noise.tsx",
-      "content": "\"use client\";\r\nimport React, { FC } from \"react\";\r\nimport DeepOceanCard from \"./cards/deep-ocean-card\";\r\nimport ElectricPurpleCard from \"./cards/electric-purple-card\";\r\nimport ForestGreenCard from \"./cards/forest-green-card\";\r\nimport ClassicBlackCard from \"./cards/classic-black-card\";\r\nimport CrimsonRedCard from \"./cards/crimson-red-card\";\r\nimport VibrantOrangeCard from \"./cards/vibrant-orange-card\";\r\n\r\n// The main App component demonstrates a gallery of NoiseCards with different colors.\r\nconst App: FC = () => {\r\n  return (\r\n    <div className=\"min-h-screen w-full bg-gray-800 flex items-center justify-center p-8 font-sans\">\r\n      <div className=\"flex flex-wrap gap-8 justify-center\">\r\n        <DeepOceanCard />\r\n        <ElectricPurpleCard />\r\n        <ForestGreenCard />\r\n        <ClassicBlackCard />\r\n        <CrimsonRedCard />\r\n        <VibrantOrangeCard />\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default App;\r\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface NoiseProps extends React.HTMLAttributes<HTMLElement> {\n  /** Grain strength, from 0 to 1. */\n  intensity?: number;\n  /** Grain size. 1 is fine, larger is coarser. */\n  grainSize?: number;\n  /** Shift the grain like film. Off for reduced motion. */\n  animated?: boolean;\n  /** How the grain mixes with the background. */\n  blend?: \"overlay\" | \"soft-light\" | \"multiply\" | \"normal\";\n  as?: React.ElementType;\n}\n\nconst BLEND = {\n  overlay: \"mix-blend-overlay\",\n  \"soft-light\": \"mix-blend-soft-light\",\n  multiply: \"mix-blend-multiply\",\n  normal: \"mix-blend-normal\",\n} as const;\n\nfunction Noise({\n  intensity = 0.35,\n  grainSize = 1,\n  animated = false,\n  blend = \"overlay\",\n  as: Component = \"div\",\n  className,\n  children,\n  style,\n  ...props\n}: NoiseProps) {\n  // A small tiling noise image made by the browser, so there is no canvas loop.\n  const tile = React.useMemo(() => {\n    const freq = (0.9 / Math.max(grainSize, 0.25)).toFixed(3);\n    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-0.7'/><feFuncG type='linear' slope='2.4' intercept='-0.7'/><feFuncB type='linear' slope='2.4' intercept='-0.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;\n    return `url(\"data:image/svg+xml,${encodeURIComponent(svg)}\")`;\n  }, [grainSize]);\n\n  return (\n    <Component\n      data-slot=\"noise\"\n      className={cn(\"relative isolate overflow-hidden\", className)}\n      style={style}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"pointer-events-none absolute z-0\",\n          BLEND[blend],\n          animated\n            ? \"-inset-1/2 animate-noise-shift motion-reduce:animate-none\"\n            : \"inset-0\"\n        )}\n        style={{\n          backgroundImage: tile,\n          backgroundSize: `${200 * grainSize}px ${200 * grainSize}px`,\n          opacity: intensity,\n        }}\n      />\n      <div className=\"relative z-10 h-full\">{children}</div>\n    </Component>\n  );\n}\n\nexport { Noise };\nexport default Noise;\n",
       "type": "registry:ui"
     },
     {
-      "path": "noise-card.tsx",
-      "content": "\"use client\";\r\nimport React, { useEffect, useRef, FC, ReactNode } from \"react\";\r\n\r\ninterface NoiseCardProps {\r\n  width?: string;\r\n  height?: string;\r\n  children: ReactNode;\r\n  className?: string;\r\n  animated?: boolean;\r\n  noiseOpacity?: number;\r\n  grainSize?: number;\r\n  bgColor?: string;\r\n}\r\n\r\nconst NoiseCard: FC<NoiseCardProps> = ({\r\n  width = \"w-96\",\r\n  height = \"h-72\",\r\n  children,\r\n  className = \"\",\r\n  animated = true,\r\n  noiseOpacity = 0.1,\r\n  grainSize = 1,\r\n  bgColor = \"bg-[#0014FF]\",\r\n}) => {\r\n  const canvasRef = useRef<HTMLCanvasElement>(null);\r\n  const containerRef = useRef<HTMLDivElement>(null);\r\n\r\n  useEffect(() => {\r\n    const canvas = canvasRef.current;\r\n    const container = containerRef.current;\r\n    if (!canvas || !container) return;\r\n\r\n    const ctx = canvas.getContext(\"2d\");\r\n    if (!ctx) return;\r\n\r\n    let animationFrameId: number;\r\n\r\n    const drawNoise = () => {\r\n      const { width, height } = canvas;\r\n      if (width === 0 || height === 0) return;\r\n\r\n      if (grainSize === 1) {\r\n        const imageData = ctx.createImageData(width, height);\r\n        const data = imageData.data;\r\n        const opacity = Math.floor(noiseOpacity * 255);\r\n\r\n        for (let i = 0; i < data.length; i += 4) {\r\n          const randomValue = Math.floor(Math.random() * 255);\r\n          data[i] = randomValue;\r\n          data[i + 1] = randomValue;\r\n          data[i + 2] = randomValue;\r\n          data[i + 3] = opacity;\r\n        }\r\n\r\n        ctx.putImageData(imageData, 0, 0);\r\n      } else {\r\n        ctx.clearRect(0, 0, width, height);\r\n        for (let y = 0; y < height; y += grainSize) {\r\n          for (let x = 0; x < width; x += grainSize) {\r\n            const randomValue = Math.floor(Math.random() * 255);\r\n            ctx.fillStyle = `rgba(${randomValue}, ${randomValue}, ${randomValue}, ${noiseOpacity})`;\r\n            ctx.fillRect(x, y, grainSize, grainSize);\r\n          }\r\n        }\r\n      }\r\n    };\r\n\r\n    const loop = () => {\r\n      drawNoise();\r\n      animationFrameId = requestAnimationFrame(loop);\r\n    };\r\n\r\n    const resizeObserver = new ResizeObserver((entries) => {\r\n      for (const entry of entries) {\r\n        const { width, height } = entry.contentRect;\r\n        canvas.width = width;\r\n        canvas.height = height;\r\n        drawNoise();\r\n      }\r\n    });\r\n\r\n    resizeObserver.observe(container);\r\n\r\n    if (animated) {\r\n      loop();\r\n    } else {\r\n      drawNoise();\r\n    }\r\n\r\n    return () => {\r\n      if (animated) {\r\n        cancelAnimationFrame(animationFrameId);\r\n      }\r\n      resizeObserver.disconnect();\r\n    };\r\n  }, [animated, noiseOpacity, grainSize]);\r\n\r\n  return (\r\n    <div\r\n      ref={containerRef}\r\n      className={`${width} ${height} ${bgColor} rounded-xl p-8 relative overflow-hidden ${className}`}\r\n    >\r\n      <canvas\r\n        ref={canvasRef}\r\n        className=\"absolute inset-0 w-full h-full pointer-events-none\"\r\n      />\r\n      <div className=\"relative z-10 text-white h-full flex flex-col\">\r\n        {children}\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default NoiseCard;\r\n",
+      "path": "noise-view.tsx",
+      "content": "\"use client\";\n\nimport { Noise } from \"./noise\";\n\nconst cards = [\n  { name: \"Deep Ocean\", bg: \"bg-blue-700\" },\n  { name: \"Electric Purple\", bg: \"bg-violet-600\" },\n  { name: \"Forest Green\", bg: \"bg-emerald-700\" },\n  { name: \"Classic Black\", bg: \"bg-zinc-900\" },\n  { name: \"Crimson Red\", bg: \"bg-red-700\" },\n  { name: \"Vibrant Orange\", bg: \"bg-orange-500\" },\n];\n\nexport default function NoiseView() {\n  return (\n    <div className=\"grid w-full max-w-3xl grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3\">\n      {cards.map((c) => (\n        <Noise\n          key={c.name}\n          className={`${c.bg} flex aspect-[4/3] rounded-xl p-5 text-white shadow-lg`}\n          intensity={0.4}\n        >\n          <div className=\"flex h-full flex-col justify-between\">\n            <p className=\"text-lg font-semibold\">{c.name}</p>\n            <p className=\"text-sm text-white/80\">\n              A flat color with fine grain on top.\n            </p>\n          </div>\n        </Noise>\n      ))}\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

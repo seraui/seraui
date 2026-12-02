@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Divider Component | Sera UI',
-    description: 'Modern divider components with various styles, orientations, and decorative elements. Perfect for separating content sections and improving layout structure.',
+    description: 'Section divider with solid, dashed, dotted and gradient lines, optional labels, horizontal and vertical orientation, and theme colors.',
     keywords: [
         'React divider component',
         'section divider',
@@ -47,14 +47,15 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import DividerView from "./divider-view"
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
+import DividerView from "./divider-view";
+import VariantsExample from "./examples/variants";
+import VerticalExample from "./examples/vertical";
 
+# Divider <AI dir="left" />
 
-# Divider <AI dir="left"/>
-
-A versatile divider component for creating visual separation between content sections with customizable styles and orientations.
+A line that separates content, with an optional label in the middle. It follows your theme's border color and has no built-in margin, so you decide the spacing.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -65,7 +66,7 @@ A versatile divider component for creating visual separation between content sec
     <ComponentRenderer component={<DividerView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/divider/divider.tsx" />
+    <CodeBlock filePath="src/app/docs/divider/divider-view.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -84,244 +85,83 @@ A versatile divider component for creating visual separation between content sec
   </TabsContent>
 </Tabs>
 
-
-
-## Features
-
-- 🎨 **Multiple Variants**: Solid, dashed, dotted, and gradient styles
-- 📐 **Flexible Orientation**: Horizontal and vertical dividers
-- 🎯 **Customizable**: Adjustable thickness, color, and spacing
-- ♿ **Accessible**: Proper ARIA attributes for screen readers
-- 📱 **Responsive**: Works seamlessly across all device sizes
-
-
 ## Usage
 
-### Basic Divider
-
 ```tsx
-import Divider from './divider';
+import { Divider } from "@/components/ui/divider";
 
-<Divider />
+<Divider className="my-6" />
+<Divider className="my-6">Details</Divider>
+<Divider variant="dashed" align="start" className="my-6">Section break</Divider>
 ```
 
-### With Custom Styling
+A vertical divider fills the height of its parent, so put it in a row with a height.
 
 ```tsx
-<Divider
-  variant="dashed"
-  thickness={2}
-  color="blue"
-  className="my-8"
-/>
-```
-
-## Use Cases
-
-### 1. Content Sections
-
-Perfect for separating different content sections in articles or blog posts:
-
-```tsx
-<article>
-  <section>
-    <h2>Introduction</h2>
-    <p>Welcome to our comprehensive guide...</p>
-  </section>
-
-  <Divider variant="solid" className="my-8" />
-
-  <section>
-    <h2>Getting Started</h2>
-    <p>Let's begin with the basics...</p>
-  </section>
-</article>
-```
-
-### 2. Navigation Menus
-
-Separate navigation items or menu sections:
-
-```tsx
-<nav className="flex items-center space-x-4">
+<div className="flex h-6 items-center gap-4">
   <a href="/home">Home</a>
-  <Divider orientation="vertical" height={20} />
+  <Divider orientation="vertical" />
   <a href="/about">About</a>
-  <Divider orientation="vertical" height={20} />
-  <a href="/contact">Contact</a>
-</nav>
-```
-
-### 3. Card Components
-
-Create visual separation within cards:
-
-```tsx
-<div className="bg-white rounded-lg shadow-md p-6">
-  <h3 className="text-xl font-bold">User Profile</h3>
-  <p className="text-gray-600">john.doe@example.com</p>
-
-  <Divider className="my-4" />
-
-  <div className="flex justify-between">
-    <span>Last Login</span>
-    <span>2 hours ago</span>
-  </div>
 </div>
 ```
 
-### 4. Form Sections
+## Examples
 
-Organize form fields into logical groups:
+### Variants
 
-```tsx
-<form className="space-y-6">
-  <div>
-    <h3>Personal Information</h3>
-    <input placeholder="Full Name" />
-    <input placeholder="Email" />
-  </div>
+Solid, dashed, dotted and gradient lines, with your own thickness and color.
 
-  <Divider variant="dashed" />
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/divider/examples/variants.tsx" />
+  </TabsContent>
+</Tabs>
 
-  <div>
-    <h3>Address Details</h3>
-    <input placeholder="Street Address" />
-    <input placeholder="City" />
-  </div>
-</form>
-```
+### Vertical
 
-### 5. Dashboard Widgets
+Use a vertical divider between links, or with a label between two blocks.
 
-Separate different metrics or widgets:
-
-```tsx
-<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-  <div className="bg-blue-50 p-4 rounded">
-    <h4>Total Users</h4>
-    <p className="text-2xl font-bold">1,234</p>
-  </div>
-
-  <Divider orientation="vertical" className="hidden md:block" />
-
-  <div className="bg-green-50 p-4 rounded">
-    <h4>Revenue</h4>
-    <p className="text-2xl font-bold">$45,678</p>
-  </div>
-</div>
-```
-
-### 6. Comment Threads
-
-Separate individual comments or replies:
-
-```tsx
-<div className="space-y-4">
-  <div className="comment">
-    <h5>John Doe</h5>
-    <p>Great article! Very informative.</p>
-  </div>
-
-  <Divider variant="dotted" opacity={0.5} />
-
-  <div className="comment">
-    <h5>Jane Smith</h5>
-    <p>Thanks for sharing this resource.</p>
-  </div>
-</div>
-```
-
-### 7. Pricing Tables
-
-Create clear separation between pricing tiers:
-
-```tsx
-<div className="flex space-x-8">
-  <div className="pricing-card">
-    <h3>Basic</h3>
-    <p className="text-3xl">$9/mo</p>
-    <ul>...</ul>
-  </div>
-
-  <Divider orientation="vertical" height={300} />
-
-  <div className="pricing-card">
-    <h3>Pro</h3>
-    <p className="text-3xl">$29/mo</p>
-    <ul>...</ul>
-  </div>
-</div>
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerticalExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/divider/examples/vertical.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## API Reference
 
+### Divider
+
 <MdxTable>
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'gradient'` | `'solid'` | Visual style of the divider |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the divider |
-| `thickness` | `number` | `1` | Thickness in pixels |
-| `color` | `string` | `'gray'` | Color of the divider |
-| `opacity` | `number` | `1` | Opacity level (0-1) |
-| `height` | `number` | - | Height for vertical dividers |
-| `className` | `string` | - | Additional CSS classes |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the line |
+| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'gradient'` | `'solid'` | Line style. `gradient` fades out at both ends |
+| `thickness` | `number` | `1` | Line thickness in px |
+| `color` | `string` | theme border | Any CSS color, for example `var(--primary)` |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Where the label sits, when there are children |
+| `decorative` | `boolean` | `true` | Hide from screen readers. Set `false` for a real separator |
+| `children` | `ReactNode` | - | Optional label shown in the line |
+| `className` | `string` | - | Classes for the root, for example `my-6` |
 </MdxTable>
 
-## Best Practices
+`dividerVariants` is also exported if you want the line styles on your own element.
 
-1. **Consistent Spacing**: Use consistent margins around dividers
-2. **Semantic Usage**: Use dividers to enhance content hierarchy
-3. **Accessibility**: Ensure sufficient color contrast
-4. **Responsive Design**: Consider how dividers appear on mobile
-5. **Visual Balance**: Don't overuse dividers - they should enhance, not clutter
+## Accessibility
 
-## Examples in Real Applications
-
-### E-commerce Product Page
-
-```tsx
-<div className="product-details">
-  <h1>Product Name</h1>
-  <p className="price">$99.99</p>
-
-  <Divider className="my-6" />
-
-  <div className="description">
-    <h3>Description</h3>
-    <p>Product description here...</p>
-  </div>
-
-  <Divider variant="dashed" className="my-6" />
-
-  <div className="reviews">
-    <h3>Customer Reviews</h3>
-    {/* Reviews content */}
-  </div>
-</div>
-```
-
-### Settings Panel
-
-```tsx
-<div className="settings-panel">
-  <div className="setting-group">
-    <h3>Account Settings</h3>
-    {/* Account settings */}
-  </div>
-
-  <Divider className="my-8" />
-
-  <div className="setting-group">
-    <h3>Privacy Settings</h3>
-    {/* Privacy settings */}
-  </div>
-
-  <Divider className="my-8" />
-
-  <div className="setting-group">
-    <h3>Notification Settings</h3>
-    {/* Notification settings */}
-  </div>
-</div>
-```
+- By default the divider is decorative and ignored by screen readers. Pass `decorative={false}` when it marks a real change of topic, and it becomes a `separator` with its orientation.
+- The lines are hidden from assistive technology. A label stays readable text.
+- Label and lines use theme colors, so contrast follows your light and dark themes.

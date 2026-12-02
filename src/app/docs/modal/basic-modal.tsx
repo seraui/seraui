@@ -1,38 +1,35 @@
 "use client";
 
-import React, { useState } from "react";
-import Modal from "./modal";
-import Button from "../button/button";
+import { useState } from "react";
+import { Modal } from "./modal";
+import { Button } from "@/components/ui/button";
 
-const BasicModalView: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export default function BasicModalView() {
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="space-y-4">
-      <Button onClick={() => setIsOpen(true)} variant="default">
-        Open Basic Modal
-      </Button>
+    <div className="flex justify-center p-4">
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
 
       <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        title="Basic Modal"
-      >
-        <div className="space-y-4">
-          <p className="text-gray-700 dark:text-gray-300">
-            This is a basic modal example. You can put any content here. The
-            modal will close when you click the X button, press ESC, or click
-            outside the modal.
-          </p>
-          <div className="flex justify-end">
-            <Button onClick={() => setIsOpen(false)} variant="secondary">
-              Close
+        open={open}
+        onOpenChange={setOpen}
+        title="Basic modal"
+        description="Press Esc, click outside, or use the buttons to close."
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Cancel
             </Button>
-          </div>
-        </div>
+            <Button onClick={() => setOpen(false)}>Got it</Button>
+          </>
+        }
+      >
+        <p className="text-sm text-muted-foreground">
+          This is a basic modal. Put any content here. Focus stays inside
+          while it is open and returns to the button when it closes.
+        </p>
       </Modal>
     </div>
   );
-};
-
-export default BasicModalView;
+}

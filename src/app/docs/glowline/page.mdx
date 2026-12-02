@@ -42,21 +42,20 @@ import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    TabsContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from "@/components/site/tabs.tsx";
-import { MdxTable } from "@/components/site/mdx-table.tsx"
-import GlowlineView from "./glowline-view"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
+import GlowLineView from "./glowline-view";
+import VerticalExample from "./examples/vertical";
+import CardEdgeExample from "./examples/card-edge";
 
+# Glow Line Effect <AI dir="left" />
 
-# GlowLine <AI dir="left"/>
-
-A customizable glowing line component that creates beautiful neon-like effects. Perfect for adding visual flair to your UI with horizontal or vertical glowing lines in various colors.
-
-## Demo
+A thin neon line with a soft glow, horizontal or vertical, in any color. It can pulse or send a bright spot along the line, and it works as an absolute decoration or as a normal line in your layout.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -64,39 +63,123 @@ A customizable glowing line component that creates beautiful neon-like effects. 
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<GlowlineView />} />
+    <ComponentRenderer component={<GlowLineView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/glowline/glowline.tsx" />
+    <CodeBlock filePath="src/app/docs/glowline/glowline-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## Props
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add glowline.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the animations to your global CSS file, then copy the component. They are only needed for `animation="pulse"` and `animation="sweep"`.
+
+```css
+@theme {
+  --animate-glow-sweep-x: glow-sweep-x 2.8s ease-in-out infinite;
+  --animate-glow-sweep-y: glow-sweep-y 2.8s ease-in-out infinite;
+  --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
+
+  @keyframes glow-sweep-x {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(400%); }
+  }
+  @keyframes glow-sweep-y {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(400%); }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/glowline/glowline.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { GlowLine } from "@/components/ui/glowline";
+
+// Absolute: needs a `relative` parent
+<div className="relative h-64 bg-zinc-950">
+  <GlowLine position="50%" color="#3b82f6" />
+</div>
+
+// In the flow, using your theme color
+<GlowLine animation="pulse" />
+```
+
+The glow shows best on dark backgrounds. The line itself is decorative and does not take clicks.
+
+## Examples
+
+### Vertical Lines
+
+Vertical lines with a sweep and a pulse.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerticalExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/glowline/examples/vertical.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Card Edge
+
+Leave out `position` and the line takes its place in the layout, here as the top edge of a card, in your theme color.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CardEdgeExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/glowline/examples/card-edge.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### GlowLine
 
 <MdxTable>
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `orientation` | `'vertical' \| 'horizontal'` | - | Sets the direction of the glow line |
-| `position` | `string` | - | CSS position value (e.g., '50%', '100px') |
-| `color` | `'purple' \| 'blue' \| 'green' \| 'red'` | - | Color scheme for the glow effect |
-| `className` | `string` | `''` | Additional CSS classes for custom styling |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the line |
+| `position` | `string` | - | CSS offset such as `'50%'`. Makes the line absolute inside a `relative` parent. Without it the line sits in the flow |
+| `color` | `string` | `'var(--primary)'` | Any CSS color, including variables |
+| `thickness` | `number` | `1` | Core line thickness in px |
+| `glow` | `number` | `0.8` | Glow strength from 0 to 1 |
+| `animation` | `'none' \| 'pulse' \| 'sweep'` | `'none'` | `pulse` breathes, `sweep` sends a bright spot along the line |
+| `fade` | `boolean` | `true` | Fade both ends to transparent |
+| `className` | `string` | - | Additional classes |
 </MdxTable>
 
-## Usage Examples
+## Accessibility
 
-### Basic Usage
-
-```tsx
-import { GlowLine } from './components/GlowLine';
-
-export default function Example() {
-  return (
-    <div className="relative w-full h-screen bg-gray-900">
-      <GlowLine
-        orientation="horizontal"
-        position="50%"
-        color="blue"
-      />
-    </div>
-  );
-}
+- The line is purely decorative: it is hidden from screen readers and ignores the pointer.
+- Animations stop for people who prefer reduced motion.
+- Do not use the line to carry meaning, such as a status. Pair it with text.

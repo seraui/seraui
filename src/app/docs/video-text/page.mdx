@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Video Text Component | Sera UI',
-    description: 'Interactive video text component with video backgrounds, text overlays, and customizable styling. Perfect for hero sections and multimedia content displays.',
+    description: 'Video text component that shows a looping video through the letters. It fits its own box, follows your theme, and works without a video too.',
     keywords: [
         'React video text',
         'video background text',
@@ -47,11 +47,15 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import Videotext from "./video-text.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
+import VideoTextView from "./video-text-view";
+import TwoLinesExample from "./examples/two-lines";
+import GradientExample from "./examples/gradient";
 
-# Video Text <AI dir="left"/>
-A text component with a video background.
+# Video Text <AI dir="left" />
+
+Text that plays a video through its letters. The text is fitted to the component's own box, so it looks the same in a narrow card or a full-width hero. Without a video, or if the video fails to load, the letters show a theme gradient instead of disappearing.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -59,21 +63,110 @@ A text component with a video background.
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Videotext />}/>
+    <ComponentRenderer component={<VideoTextView />} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-text/video-text-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add video-text.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/video-text/video-text.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Usage
-```tsx
-import VideoText from "./video-text";
-```
 
 ```tsx
-<div className="relative h-[500px] w-full overflow-hidden">
-  <VideoText src="https://cdn.pixabay.com/video/2024/05/25/213616_large.mp4">Sera UI</VideoText>
-</div>
+import { VideoText } from "@/components/ui/video-text";
+
+export function Hero() {
+  return (
+    <div className="h-64 w-full">
+      <VideoText src="/hero.mp4">Sera UI</VideoText>
+    </div>
+  );
+}
 ```
+
+Give the wrapper a height. The text grows to fill the box, limited by its width and height.
+
+## Examples
+
+### Two Lines
+
+Use `\n` for more lines. The size is fitted to the longest line.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<TwoLinesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-text/examples/two-lines.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Gradient Fallback
+
+Leave out `src` to fill the letters with your theme's primary color.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-text/examples/gradient.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### VideoText
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | - | The text. Use `\n` for line breaks |
+| `src` | `string` | - | Video or `.gif` URL. Without it a theme gradient is used |
+| `sources` | `{ src: string; type: string }[]` | `[]` | Extra sources, such as webm next to mp4 |
+| `poster` | `string` | - | Image shown until the video can play |
+| `fontSize` | `number` | fitted | Fixed size in px. By default the text is fitted to the box |
+| `fontWeight` | `number \| string` | `800` | Font weight |
+| `fontFamily` | `string` | system sans | Font family. Use a font that is already loaded on the page |
+| `letterSpacing` | `number` | `0` | Letter spacing in em |
+| `uppercase` | `boolean` | `false` | Turns the text to upper case |
+| `padding` | `number` | `8` | Space kept around the text, in px, when fitting |
+| `autoPlay` | `boolean` | `true` | Start the video on its own |
+| `muted` | `boolean` | `true` | Mute the video. Browsers only autoplay muted video |
+| `loop` | `boolean` | `true` | Loop the video |
+| `preload` | `'auto' \| 'metadata' \| 'none'` | `'auto'` | Video preload hint |
+| `as` | `ElementType` | `'div'` | Element to render |
+| `onVideoLoad` | `() => void` | - | Called when the first frame is ready |
+| `onVideoError` | `(event: Event) => void` | - | Called when the video fails. The gradient shows instead |
+| `className` | `string` | - | Classes for the box, for example `h-64` |
+</MdxTable>
+
+## Accessibility
+
+- The component is an `img` with the text as its accessible name. The video itself is hidden from screen readers and is not focusable.
+- The video starts paused for people who prefer reduced motion.
+- The video is muted, so it works with browser autoplay rules. Keep the video free of important content, since the text is the message.
+- Fonts inside the mask can't use web fonts that are not loaded. Pick a font already on the page, and keep the weight high so the video stays visible.

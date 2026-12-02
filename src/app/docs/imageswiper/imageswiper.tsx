@@ -1,255 +1,267 @@
-'use client'
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+"use client";
 
-// --- DATA STRUCTURE INTERFACE ---
-interface CardData {
-  id: number;
-  imageUrl: string;
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export interface ImageSwiperItem {
+  src: string;
   title: string;
+  description?: string;
+  /** Alt text. Defaults to the title. */
+  alt?: string;
+  id?: string | number;
 }
 
-// --- PROPS INTERFACE ---
-// Updated to accept an array of CardData objects.
-interface ImageSwiperProps {
-  cards: CardData[];
-  cardWidth?: number;
-  cardHeight?: number;
-  className?: string;
+export interface ImageSwiperProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  items: ImageSwiperItem[];
+  /** Width / height of every card. */
+  aspectRatio?: string;
+  /** How many cards peek out behind the top one. */
+  visible?: number;
+  /** Show previous / next buttons and a counter. */
+  controls?: boolean;
+  /** Auto-advance every N ms (true = 4000). Pauses on hover, focus and drag. */
+  autoPlay?: boolean | number;
+  /** Index of the card that starts on top. */
+  defaultIndex?: number;
+  onChange?: (index: number, item: ImageSwiperItem) => void;
+  label?: string;
 }
 
-export const ImageSwiper: React.FC<ImageSwiperProps> = ({
-  cards,
-  cardWidth = 256,  // 16rem = 256px
-  cardHeight = 352, // 22rem = 352px
-  className = ''
-}) => {
-  // --- STATE AND REFS ---
-  const cardStackRef = useRef<HTMLDivElement>(null);
-  const isSwiping = useRef(false);
-  const startX = useRef(0);
-  const currentX = useRef(0);
-  const animationFrameId = useRef<number | null>(null);
+type Phase = "idle" | "drag" | "out" | "reset";
 
-  // The cardOrder state tracks the visual order of the cards in the stack.
-  const [cardOrder, setCardOrder] = useState<number[]>(() =>
-    Array.from({ length: cards.length }, (_, i) => i)
+function ImageSwiper({
+  items,
+  aspectRatio = "3 / 4",
+  visible = 4,
+  controls = true,
+  autoPlay = false,
+  defaultIndex = 0,
+  onChange,
+  label = "Image swiper",
+  className,
+  ...props
+}: ImageSwiperProps) {
+  const n = items.length;
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const start = React.useRef({ x: 0, id: -1 });
+  const [active, setActive] = React.useState(
+    n ? ((defaultIndex % n) + n) % n : 0
+  );
+  const [dx, setDx] = React.useState(0);
+  const [phase, setPhase] = React.useState<Phase>("idle");
+  const [paused, setPaused] = React.useState(false);
+  const [broken, setBroken] = React.useState<Record<number, boolean>>({});
+  const timers = React.useRef<number[]>([]);
+
+  const go = React.useCallback(
+    (to: number) => {
+      if (!n) return;
+      const next = ((to % n) + n) % n;
+      setActive(next);
+      onChange?.(next, items[next]);
+    },
+    [n, items, onChange]
   );
 
-  // --- HELPER FUNCTIONS (MEMOIZED) ---
+  const flingOut = React.useCallback(
+    (dir: number) => {
+      if (phase === "out" || n < 2) return;
+      const w = rootRef.current?.clientWidth ?? 280;
+      setPhase("out");
+      setDx(dir * w * 1.3);
+      const t = window.setTimeout(() => {
+        go(active + 1);
+        setPhase("reset");
+        setDx(0);
+        const t2 = window.setTimeout(() => setPhase("idle"), 40);
+        timers.current.push(t2);
+      }, 300);
+      timers.current.push(t);
+    },
+    [phase, n, go, active]
+  );
 
-  // Gets all card elements from the DOM.
-  const getCards = useCallback((): HTMLElement[] => {
-    if (!cardStackRef.current) return [];
-    return Array.from(cardStackRef.current.querySelectorAll('.image-card'));
-  }, []);
+  // Previous: the earlier card flies back in from the left.
+  const flingIn = React.useCallback(() => {
+    if (phase === "out" || n < 2) return;
+    const w = rootRef.current?.clientWidth ?? 280;
+    go(active - 1);
+    setPhase("reset");
+    setDx(-w * 1.3);
+    const t = window.setTimeout(() => {
+      setPhase("idle");
+      setDx(0);
+    }, 40);
+    timers.current.push(t);
+  }, [phase, n, go, active]);
 
-  // Gets the topmost card element.
-  const getActiveCard = useCallback((): HTMLElement | null => {
-    return getCards()[0] || null;
-  }, [getCards]);
+  React.useEffect(
+    () => () => timers.current.forEach((t) => window.clearTimeout(t)),
+    []
+  );
 
-  // Updates CSS custom properties for all cards to position them in a stack.
-  const updateCardPositions = useCallback(() => {
-    getCards().forEach((card, i) => {
-      card.style.setProperty('--i', i.toString());
-      card.style.setProperty('--swipe-x', '0px');
-      card.style.setProperty('--swipe-rotate', '0deg');
-      card.style.opacity = '1';
-      card.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
-    });
-  }, [getCards]);
+  // Auto-play, off for reduced motion.
+  React.useEffect(() => {
+    if (!autoPlay || paused || phase !== "idle" || n < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ms = typeof autoPlay === "number" ? autoPlay : 4000;
+    const t = window.setTimeout(() => flingOut(1), ms);
+    return () => window.clearTimeout(t);
+  }, [autoPlay, paused, phase, n, flingOut, active]);
 
-  // Applies instantaneous swipe styles to the active card during a drag.
-  const applySwipeStyles = useCallback((deltaX: number) => {
-    const card = getActiveCard();
-    if (!card) return;
-    const rotation = deltaX * 0.1; // Rotation based on horizontal movement
-    const opacity = 1 - Math.abs(deltaX) / (cardWidth * 1.5); // Fade out as it moves
-    card.style.setProperty('--swipe-x', `${deltaX}px`);
-    card.style.setProperty('--swipe-rotate', `${rotation}deg`);
-    card.style.opacity = opacity.toString();
-  }, [getActiveCard, cardWidth]);
-
-
-  // --- INTERACTION HANDLERS (MEMOIZED) ---
-
-  // Called on pointerdown: captures starting position and disables card transition.
-  const handleStart = useCallback((clientX: number) => {
-    if (isSwiping.current) return;
-    isSwiping.current = true;
-    startX.current = clientX;
-    currentX.current = clientX;
-
-    const card = getActiveCard();
-    if (card) {
-      card.style.transition = 'none'; // Allow direct manipulation
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (phase === "out" || n < 2) return;
+    start.current = { x: e.clientX, id: e.pointerId };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* pointer already gone */
     }
-
-    if (animationFrameId.current) {
-      cancelAnimationFrame(animationFrameId.current);
+    setPhase("drag");
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (phase !== "drag" || e.pointerId !== start.current.id) return;
+    setDx(e.clientX - start.current.x);
+  };
+  const endDrag = (e: React.PointerEvent) => {
+    if (phase !== "drag" || e.pointerId !== start.current.id) return;
+    const w = rootRef.current?.clientWidth ?? 280;
+    if (Math.abs(dx) > w / 4) flingOut(Math.sign(dx));
+    else {
+      setPhase("idle");
+      setDx(0);
     }
-  }, [getActiveCard]);
+  };
 
-  // Called on pointermove: calculates drag distance and applies styles via rAF.
-  const handleMove = useCallback((clientX: number) => {
-    if (!isSwiping.current) return;
-    currentX.current = clientX;
-
-    animationFrameId.current = requestAnimationFrame(() => {
-      const deltaX = currentX.current - startX.current;
-      applySwipeStyles(deltaX);
-    });
-  }, [applySwipeStyles]);
-
-  // Called on pointerup: determines whether to swipe away or snap back.
-  const handleEnd = useCallback(() => {
-    if (!isSwiping.current) return;
-    isSwiping.current = false;
-
-    if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      flingOut(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      flingIn();
     }
+  };
 
-    const deltaX = currentX.current - startX.current;
-    const threshold = cardWidth / 3; // Swipe threshold is 1/3 of the card's width
-    const card = getActiveCard();
-    if (!card) return;
+  const shown = Math.min(visible, n);
+  const cards = Array.from({ length: shown }, (_, k) => {
+    const index = (active + k) % n;
+    return { k, index, item: items[index] };
+  });
 
-    // Re-enable transition for the swipe or snap-back animation.
-    card.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+  if (!n) return null;
 
-    if (Math.abs(deltaX) > threshold) {
-      // --- SWIPE AWAY ---
-      const direction = Math.sign(deltaX);
-      const swipeOutX = direction * (cardWidth * 1.5);
-      card.style.setProperty('--swipe-x', `${swipeOutX}px`);
-      card.style.setProperty('--swipe-rotate', `${direction * 15}deg`);
-      card.style.opacity = '0';
-
-      // After animation, move the card to the back of the stack.
-      setTimeout(() => {
-        setCardOrder(prev => [...prev.slice(1), prev[0]]);
-      }, 300); // Must match transition duration
-
-    } else {
-      // --- SNAP BACK ---
-      applySwipeStyles(0); // Resets to initial state with animation
-    }
-  }, [getActiveCard, applySwipeStyles, cardWidth]);
-
-
-  // --- LIFECYCLE HOOKS ---
-
-  // Effect to add and clean up pointer event listeners.
-  useEffect(() => {
-    const element = cardStackRef.current;
-    if (!element) return;
-
-    const onPointerDown = (e: PointerEvent) => handleStart(e.clientX);
-    const onPointerMove = (e: PointerEvent) => handleMove(e.clientX);
-    const onPointerUp = () => handleEnd();
-    const onPointerLeave = () => handleEnd(); // Also end swipe if cursor leaves element
-
-    element.addEventListener('pointerdown', onPointerDown);
-    element.addEventListener('pointermove', onPointerMove);
-    element.addEventListener('pointerup', onPointerUp);
-    element.addEventListener('pointerleave', onPointerLeave);
-
-    return () => {
-      element.removeEventListener('pointerdown', onPointerDown);
-      element.removeEventListener('pointermove', onPointerMove);
-      element.removeEventListener('pointerup', onPointerUp);
-      element.removeEventListener('pointerleave', onPointerLeave);
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
-      }
-    };
-  }, [handleStart, handleMove, handleEnd]);
-
-  // Effect to update card positions whenever the order changes.
-  useEffect(() => {
-    updateCardPositions();
-  }, [cardOrder, updateCardPositions]);
-
-
-  // --- RENDER ---
   return (
-    <section
-      ref={cardStackRef}
-      className={`relative grid place-content-center select-none ${className}`}
-      style={{
-        width: cardWidth + 32,
-        height: cardHeight + 32,
-        perspective: '1000px',
-        touchAction: 'none', // Disables default touch actions like scrolling
-      } as React.CSSProperties}
+    <div
+      ref={rootRef}
+      data-slot="image-swiper"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={label}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={cn(
+        "relative mx-auto w-64 select-none rounded-2xl pb-10 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:w-72",
+        className
+      )}
+      {...props}
     >
-      {cardOrder.map((originalIndex, displayIndex) => {
-        const card = cards[originalIndex];
-        return (
-          <article
-            key={card.id}
-            className="image-card absolute cursor-grab active:cursor-grabbing
-                         place-self-center border-2 border-slate-700 rounded-2xl
-                         shadow-lg overflow-hidden will-change-transform bg-slate-800"
-            style={{
-              '--i': displayIndex.toString(), // The card's current position in the stack (0 = top)
-              '--swipe-x': '0px', // Managed by JS for horizontal swipe
-              '--swipe-rotate': '0deg', // Managed by JS for rotation
-              width: cardWidth,
-              height: cardHeight,
-              zIndex: cards.length - displayIndex,
-              transform: `
-                translateY(calc(var(--i) * 10px))
-                translateZ(calc(var(--i) * -45px))
-                translateX(var(--swipe-x))
-                rotate(var(--swipe-rotate))
-              `,
-            } as React.CSSProperties}
-          >
-            <img
-              src={card.imageUrl}
-              alt={card.title}
-              className="w-full h-full object-cover pointer-events-none"
-              draggable={false}
-              // Add a fallback for broken image links
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.onerror = null; 
-                target.src=`https://placehold.co/${cardWidth}x${cardHeight}/2d3748/e2e8f0?text=Image+Not+Found`;
+      <div
+        className="relative w-full touch-pan-y"
+        style={{ aspectRatio }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+      >
+        {[...cards].reverse().map(({ k, index, item }) => {
+          const top = k === 0;
+          const x = top ? dx : 0;
+          const drag = top && phase === "drag";
+          const instant = drag || phase === "reset";
+          const fade = top ? 1 - Math.min(Math.abs(dx) / 400, 1) * 0.9 : 1;
+          return (
+            <figure
+              key={item.id ?? index}
+              aria-hidden={!top}
+              aria-label={`${index + 1} of ${n}: ${item.title}`}
+              className={cn(
+                "absolute inset-0 m-0 overflow-hidden rounded-2xl border bg-muted shadow-lg will-change-transform",
+                top && "cursor-grab active:cursor-grabbing"
+              )}
+              style={{
+                zIndex: shown - k,
+                opacity: fade,
+                transform: `translate3d(${x}px, ${k * 22}px, 0) scale(${
+                  1 - k * 0.05
+                }) rotate(${top ? x * 0.06 : 0}deg)`,
+                transition: instant
+                  ? "none"
+                  : "transform 300ms ease, opacity 300ms ease",
               }}
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                <h3 className="font-bold text-xl text-white drop-shadow-lg">{card.title}</h3>
-            </div>
-          </article>
-        )
-      })}
-    </section>
-  );
-};
+            >
+              {broken[index] ? (
+                <div className="flex size-full items-center justify-center p-4 text-center text-sm text-muted-foreground">
+                  {item.title}
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.src}
+                  alt={item.alt ?? item.title}
+                  draggable={false}
+                  loading={k < 2 ? "eager" : "lazy"}
+                  onError={() => setBroken((b) => ({ ...b, [index]: true }))}
+                  className="pointer-events-none size-full object-cover"
+                />
+              )}
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent p-4 text-white">
+                <span className="block text-lg font-semibold leading-tight drop-shadow">
+                  {item.title}
+                </span>
+                {item.description && (
+                  <p className="mt-0.5 text-sm text-white/80">
+                    {item.description}
+                  </p>
+                )}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
 
-
-// --- Main App Component to run the ImageSwiper ---
-function ImageSwiperPage() {
-  // Data for the cards, including image URLs and titles
-  const cardData: CardData[] = [
-    { id: 1, imageUrl: 'https://i.pinimg.com/736x/d6/8a/12/d68a121e960094f99ad8acd37505fb7d.jpg', title: 'Crimson Forest' },
-    { id: 2, imageUrl: 'https://i.pinimg.com/736x/21/16/f7/2116f71f9d51d875e44d809f074ff079.jpg', title: 'Misty Mountains' },
-    { id: 3, imageUrl: 'https://i.pinimg.com/1200x/fe/c2/0d/fec20d2958059b8463bffb138d4eaac6.jpg', title: 'Floating Islands' },
-    { id: 4, imageUrl: 'https://i.pinimg.com/736x/84/dc/62/84dc62de850a34a9d420c97f3a2d58f4.jpg', title: 'Crystal Cave' },
-    { id: 5, imageUrl: 'https://i.pinimg.com/1200x/be/c3/7e/bec37e2c43e703f922f887db2578ce2e.jpg', title: 'Sunset Peaks' },
-    { id: 6, imageUrl: 'https://i.pinimg.com/736x/47/dd/47/47dd47b0d66c2fa641e03e370bcb5433.jpg', title: 'Night Sky' },
-    { id: 7, imageUrl: 'https://i.pinimg.com/736x/05/01/bc/0501bcd327d9df915e83154bbf9456e3.jpg', title: 'Ancient Ruins' },
-    { id: 8, imageUrl: 'https://i.pinimg.com/736x/c1/46/be/c146bebffca026d2c4fa76cc85aac917.jpg', title: 'Magical Tree' },
-    { id: 9, imageUrl: 'https://i.pinimg.com/736x/91/7a/51/917a51df0d444def3cade8d626305a67.jpg', title: 'Celestial Waters' },
-  ];
-
-  return (
-    <div className="text-white w-full flex flex-col items-center justify-center p-4 font-sans overflow-hidden">
-        <ImageSwiper cards={cardData} />
+      {controls && n > 1 && (
+        <div className="mt-12 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            aria-label="Previous image"
+            onClick={flingIn}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background text-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
+            {active + 1} / {n}
+          </span>
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={() => flingOut(1)}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background text-foreground shadow-xs transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
-export default ImageSwiperPage;
+export { ImageSwiper };
+export default ImageSwiper;

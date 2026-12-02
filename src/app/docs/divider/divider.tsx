@@ -1,79 +1,126 @@
-"use client";
-import React from "react";
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
+const lineVariants = cva("border-border", {
+  variants: {
+    variant: {
+      solid: "border-solid",
+      dashed: "border-dashed",
+      dotted: "border-dotted",
+      gradient: "border-0 bg-border",
+    },
+    orientation: {
+      horizontal: "border-t",
+      vertical: "border-l",
+    },
+  },
+  compoundVariants: [
+    {
+      variant: "gradient",
+      orientation: "horizontal",
+      className:
+        "bg-transparent bg-linear-to-r from-transparent via-border to-transparent",
+    },
+    {
+      variant: "gradient",
+      orientation: "vertical",
+      className:
+        "bg-transparent bg-linear-to-b from-transparent via-border to-transparent",
+    },
+  ],
+  defaultVariants: { variant: "solid", orientation: "horizontal" },
+});
+
+export interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
   orientation?: "horizontal" | "vertical";
-  decorative?: boolean;
-  variant?: "solid" | "dashed" | "dotted";
+  variant?: "solid" | "dashed" | "dotted" | "gradient";
+  /** Line thickness in px. */
   thickness?: number;
+  /** Any CSS color. Defaults to the theme border color. */
   color?: string;
-  className?: string;
-  children?: React.ReactNode;
+  /** Where the label sits when there are children. */
+  align?: "start" | "center" | "end";
+  /** Hide from screen readers. Set to false for a real separator. */
+  decorative?: boolean;
 }
 
-const Divider = ({
+function Divider({
   orientation = "horizontal",
-  decorative = true,
   variant = "solid",
   thickness = 1,
   color,
-  className = "",
+  align = "center",
+  decorative = true,
+  className,
   children,
   ...props
-}: DividerProps) => {
-  const baseClasses = "flex items-center";
-  const orientationClasses =
-    orientation === "horizontal" ? "w-full my-8" : "h-full self-stretch mx-8";
+}: DividerProps) {
+  const vertical = orientation === "vertical";
+  const hasLabel = React.Children.count(children) > 0;
 
-  const variantStyles = {
-    solid: "border-solid",
-    dashed: "border-dashed",
-    dotted: "border-dotted",
+  const lineStyle = (): React.CSSProperties => {
+    if (variant === "gradient") {
+      const size = vertical ? { width: thickness } : { height: thickness };
+      return color
+        ? {
+            ...size,
+            backgroundImage: `linear-gradient(${
+              vertical ? "to bottom" : "to right"
+            }, transparent, ${color}, transparent)`,
+          }
+        : size;
+    }
+    return {
+      ...(vertical ? { borderLeftWidth: thickness } : { borderTopWidth: thickness }),
+      ...(color ? { borderColor: color } : {}),
+    };
   };
 
-  const colorStyle = color ? { borderColor: color } : {};
-
-  const thicknessStyle =
-    orientation === "horizontal"
-      ? { borderTopWidth: `${thickness}px` }
-      : { borderLeftWidth: `${thickness}px` };
-
-  const lineClasses = `
-    flex-grow
-    ${orientation === "horizontal" ? "border-t" : "border-l"}
-    ${variantStyles[variant]}
-    ${!color ? "border-border-[#13131d] dark:border-[#13131d]" : ""}
-  `;
+  const line = (extra?: string) => (
+    <span
+      aria-hidden="true"
+      className={cn(
+        lineVariants({ variant, orientation }),
+        vertical ? "w-0 min-h-0 flex-1" : "h-0 min-w-0 flex-1",
+        extra
+      )}
+      style={lineStyle()}
+    />
+  );
 
   return (
     <div
-      className={`${baseClasses} ${orientationClasses} ${className}`}
+      data-slot="divider"
+      data-orientation={orientation}
       role={decorative ? "none" : "separator"}
-      aria-orientation={orientation}
+      aria-orientation={decorative ? undefined : orientation}
+      className={cn(
+        "flex items-center",
+        vertical ? "h-full min-h-4 w-fit flex-col self-stretch" : "w-full",
+        className
+      )}
       {...props}
     >
-      {children ? (
+      {hasLabel ? (
         <>
-          <div
-            className={lineClasses}
-            style={{ ...colorStyle, ...thicknessStyle }}
-          ></div>
-          <span className="flex items-center px-4 text-sm text-zinc-500 font-medium">
+          {line(align === "start" ? (vertical ? "h-6 flex-none" : "w-6 flex-none") : undefined)}
+          <span
+            className={cn(
+              "text-sm font-medium text-muted-foreground",
+              vertical ? "py-3" : "px-4"
+            )}
+          >
             {children}
           </span>
-          <div
-            className={lineClasses}
-            style={{ ...colorStyle, ...thicknessStyle }}
-          ></div>
+          {line(align === "end" ? (vertical ? "h-6 flex-none" : "w-6 flex-none") : undefined)}
         </>
       ) : (
-        <div
-          className={lineClasses}
-          style={{ ...colorStyle, ...thicknessStyle }}
-        ></div>
+        line()
       )}
     </div>
   );
-};
+}
 
+export { Divider, lineVariants as dividerVariants };
 export default Divider;

@@ -59,22 +59,19 @@ import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    TabsContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table";
 
-import Infinitegrid from "./infinite-grid.tsx"
+import InfiniteGridView from "./infinite-grid-view";
+import SelectableExample from "./examples/selectable";
 
+# Infinite Grid <AI dir="left" />
 
-
-
-
-# Infinite Grid <AI dir="left"/>
-
-A high-performance infinite scrolling grid component with smooth drag interactions, momentum physics, and optimized rendering. Perfect for creating photo galleries, image browsers, and infinite content displays with buttery-smooth user experience.
+A grid of images that goes on forever in every direction. Drag it with a mouse or finger, or move it with the arrow keys, and it keeps gliding after you let go. It fills the box you give it, draws only the cards on screen, and does no work while it is still.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -82,102 +79,101 @@ A high-performance infinite scrolling grid component with smooth drag interactio
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Infinitegrid />} />
+    <ComponentRenderer component={<InfiniteGridView />} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/infinite-grid/infinite-grid-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add infinite-grid.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/infinite-grid/infinite-grid.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
-## Features
-
-- **Infinite Scrolling**: Seamlessly browse through unlimited content
-- **Drag to Scroll**: Intuitive mouse and touch drag interactions
-- **Momentum Physics**: Realistic momentum and damping effects
-- **Performance Optimized**: Virtual rendering for smooth performance
-- **Responsive Design**: Works perfectly on desktop and mobile devices
-- **Smooth Animations**: Hardware-accelerated transforms and transitions
-
-## Usage Examples
-
-### Basic Implementation
+## Usage
 
 ```tsx
-import { InfiniteDraggableGrid } from './infinite-grid';
+import { InfiniteGrid } from "@/components/ui/infinite-grid";
 
-const galleryData = [
-  { id: 1, thumb_src: '/image1.jpg', title: 'Image 1' },
-  { id: 2, thumb_src: '/image2.jpg', title: 'Image 2' },
+const items = [
+  { src: "/photos/1.jpg", title: "Mountain lake" },
+  { src: "/photos/2.jpg", title: "City at night" },
   // ... more images
 ];
 
-export default function Gallery() {
+export function Gallery() {
   return (
-    <div className="w-full h-screen">
-      <InfiniteDraggableGrid gallery={galleryData} />
+    <div className="h-[480px] w-full">
+      <InfiniteGrid items={items} />
     </div>
   );
 }
 ```
 
-### Custom Gallery Data
+The grid fills its parent, so give the parent a height. It follows the parent's size, not the window, so it works in a card, a sidebar or a full page.
 
-```tsx
-interface GalleryItem {
-  id?: number;
-  thumb_src: string;
-  title?: string;
-  full_src?: string;
-}
+## Examples
 
-const customGallery: GalleryItem[] = [
-  {
-    id: 1,
-    thumb_src: 'https://example.com/thumb1.jpg',
-    full_src: 'https://example.com/full1.jpg',
-    title: 'Beautiful Landscape'
-  },
-  // Add more items...
-];
-```
+### Selectable Cards
 
-### Responsive Container
+Pass `onSelect` to react to a click. A drag never counts as a click.
 
-```tsx
-export default function ResponsiveGallery() {
-  return (
-    <div className="w-full min-h-[400px] md:h-screen">
-      <InfiniteDraggableGrid gallery={galleryData} />
-    </div>
-  );
-}
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SelectableExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/infinite-grid/examples/selectable.tsx" />
+  </TabsContent>
+</Tabs>
 
-## Props
+## API Reference
+
+### InfiniteGrid
 
 <MdxTable>
-| Prop | Type | Description |
-|------|------|-------------|
-| `gallery` | `GalleryItem[]` | Array of gallery items to display |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `InfiniteGridItem[]` | - | The images. Cards repeat them in a fixed pattern |
+| `cardWidth` | `number` | `256` | Card width in px |
+| `cardHeight` | `number` | `171` | Card height in px |
+| `gap` | `number` | `6` | Space between cards in px |
+| `momentum` | `boolean` | `true` | Keep gliding after you let go. Off for reduced motion |
+| `hint` | `ReactNode` | `'Drag to explore'` | Text shown until the first drag. `null` hides it |
+| `onSelect` | `(item: InfiniteGridItem) => void` | - | Called when a card is clicked |
+| `label` | `string` | `'Draggable image gallery'` | Accessible name |
+| `className` | `string` | - | Classes for the box, for example `h-96` |
 </MdxTable>
 
-### GalleryItem Interface
+### InfiniteGridItem
 
 <MdxTable>
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `id` | `number` | No | Unique identifier for the item |
-| `thumb_src` | `string` | Yes | URL for the thumbnail image |
-| `title` | `string` | No | Alt text and title for the image |
-| `full_src` | `string` | No | URL for the full-size image |    
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | - | Image URL |
+| `title` | `string` | - | Name of the card. Shown as text if the image fails |
+| `id` | `string \| number` | - | Optional unique key |
 </MdxTable>
 
-## Performance Tips
+## Accessibility
 
-- **Image Optimization**: Use optimized images with appropriate sizes
-- **Lazy Loading**: Images are automatically lazy-loaded for better performance
-- **Virtual Rendering**: Only visible cards are rendered to maintain smooth performance
-- **Hardware Acceleration**: Uses CSS transforms for smooth animations
-
+- The grid is a labeled, focusable region. The four arrow keys move it by one card.
+- Cards are decorative images with the title as their name. With `onSelect` they are clickable.
+- Gliding after a drag and the arrow-key motion are off for people who prefer reduced motion. The grid then moves in steps.
+- The hint text is decorative and disappears after the first move.
+- On touch screens, dragging the grid does not scroll the page. Leave room above or below it so people can scroll past.

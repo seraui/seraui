@@ -9,18 +9,47 @@
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "theme": {
+      "animate-glow-sweep-x": "glow-sweep-x 2.8s ease-in-out infinite",
+      "animate-glow-sweep-y": "glow-sweep-y 2.8s ease-in-out infinite",
+      "animate-glow-pulse": "glow-pulse 2.4s ease-in-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes glow-sweep-x": {
+      "from": {
+        "transform": "translateX(-100%)"
+      },
+      "to": {
+        "transform": "translateX(400%)"
+      }
+    },
+    "@keyframes glow-sweep-y": {
+      "from": {
+        "transform": "translateY(-100%)"
+      },
+      "to": {
+        "transform": "translateY(400%)"
+      }
+    },
+    "@keyframes glow-pulse": {
+      "0%, 100%": {
+        "opacity": "0.45"
+      },
+      "50%": {
+        "opacity": "1"
+      }
+    }
   },
   "files": [
     {
       "path": "glowline.tsx",
-      "content": "import GlowLine from './glowline';\r\n\r\n// Main App component\r\nconst GlowlineView: React.FC = () => {\r\n  return (\r\n    <div className=\"relative w-full h-screen overflow-hidden\">\r\n      {/* Glow lines */}\r\n\r\n      <GlowLine orientation=\"horizontal\" position=\"50%\" color=\"blue\" />\r\n      <GlowLine orientation=\"horizontal\" position=\"30%\" color=\"green\" />\r\n      <GlowLine orientation=\"horizontal\" position=\"70%\" color=\"red\" />\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default GlowlineView;\r\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface GlowLineProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n  /**\n   * CSS offset, for example `50%` or `120px`. With it the line is absolutely\n   * positioned inside a `relative` parent. Without it the line sits in the flow.\n   */\n  position?: string;\n  /** Any CSS color, including variables such as `var(--primary)`. */\n  color?: string;\n  /** Core line thickness in px. */\n  thickness?: number;\n  /** Glow strength from 0 to 1. */\n  glow?: number;\n  /** `pulse` breathes, `sweep` sends a bright spot along the line. */\n  animation?: \"none\" | \"pulse\" | \"sweep\";\n  /** Fade both ends to transparent. */\n  fade?: boolean;\n}\n\nfunction GlowLine({\n  orientation = \"horizontal\",\n  position,\n  color = \"var(--primary)\",\n  thickness = 1,\n  glow = 0.8,\n  animation = \"none\",\n  fade = true,\n  className,\n  style,\n  ...props\n}: GlowLineProps) {\n  const vertical = orientation === \"vertical\";\n  const dir = vertical ? \"to bottom\" : \"to right\";\n  const strength = Math.min(Math.max(glow, 0), 1);\n\n  const line = fade\n    ? `linear-gradient(${dir}, transparent, ${color} 15%, ${color} 85%, transparent)`\n    : color;\n  const core = fade\n    ? `linear-gradient(${dir}, transparent, color-mix(in oklab, ${color}, white 70%) 15%, color-mix(in oklab, ${color}, white 70%) 85%, transparent)`\n    : `color-mix(in oklab, ${color}, white 70%)`;\n\n  const size = vertical ? { width: thickness } : { height: thickness };\n  const halo = (blur: number, scale: number, alpha: number): React.CSSProperties => ({\n    ...(vertical\n      ? { width: thickness * scale, left: \"50%\", top: 0, bottom: 0, transform: \"translateX(-50%)\" }\n      : { height: thickness * scale, top: \"50%\", left: 0, right: 0, transform: \"translateY(-50%)\" }),\n    background: line,\n    filter: `blur(${blur}px)`,\n    opacity: alpha * strength,\n  });\n\n  return (\n    <div\n      data-slot=\"glow-line\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none\",\n        position !== undefined\n          ? vertical\n            ? \"absolute inset-y-0 -translate-x-1/2\"\n            : \"absolute inset-x-0 -translate-y-1/2\"\n          : vertical\n            ? \"relative h-full\"\n            : \"relative w-full\",\n        className\n      )}\n      style={{\n        ...size,\n        ...(position !== undefined ? (vertical ? { left: position } : { top: position }) : null),\n        ...style,\n      }}\n      {...props}\n    >\n      <span\n        className={cn(\n          \"absolute inset-0\",\n          animation === \"pulse\" && \"animate-glow-pulse motion-reduce:animate-none\"\n        )}\n      >\n        <span className=\"absolute\" style={halo(14, 14, 0.55)} />\n        <span className=\"absolute\" style={halo(5, 6, 0.9)} />\n      </span>\n      <span className=\"absolute inset-0\" style={{ background: core }} />\n      {animation === \"sweep\" && (\n        <span className=\"absolute inset-0 overflow-hidden\">\n          <span\n            className={cn(\n              \"absolute\",\n              vertical\n                ? \"inset-x-0 top-0 h-1/4 animate-glow-sweep-y\"\n                : \"inset-y-0 left-0 w-1/4 animate-glow-sweep-x\",\n              \"motion-reduce:animate-none\"\n            )}\n            style={{\n              background: `linear-gradient(${dir}, transparent, white, transparent)`,\n            }}\n          />\n        </span>\n      )}\n    </div>\n  );\n}\n\nexport { GlowLine };\nexport default GlowLine;\n",
       "type": "registry:ui"
     },
     {
-      "path": "glowline.tsx",
-      "content": "import React from 'react';\r\n\r\n// Type definitions\r\ntype Orientation = 'vertical' | 'horizontal';\r\ntype ColorScheme = 'purple' | 'blue' | 'green' | 'red';\r\n\r\ninterface GlowLineProps {\r\n  orientation: Orientation;\r\n  position: string;\r\n  className?: string;\r\n  color: ColorScheme;\r\n}\r\n\r\ninterface GlowLayer {\r\n  size: string;\r\n  blur: string;\r\n  opacity: string;\r\n  color: string;\r\n}\r\n\r\ninterface ColorSchemeConfig {\r\n  core: string;\r\n  glow: string[];\r\n}\r\n\r\n// Color schemes configuration\r\nconst COLOR_SCHEMES: Record<ColorScheme, ColorSchemeConfig> = {\r\n  purple: {\r\n    core: 'via-purple-400',\r\n    glow: ['via-purple-400', 'via-purple-500', 'via-purple-400', 'via-purple-300'],\r\n  },\r\n  blue: {\r\n    core: 'via-blue-400',\r\n    glow: ['via-blue-400', 'via-blue-500', 'via-blue-400', 'via-blue-300'],\r\n  },\r\n  green: {\r\n    core: 'via-green-400',\r\n    glow: ['via-green-400', 'via-green-500', 'via-green-400', 'via-green-300'],\r\n  },\r\n  red: {\r\n    core: 'via-red-400',\r\n    glow: ['via-red-400', 'via-red-500', 'via-red-400', 'via-red-300'],\r\n  },\r\n};\r\n\r\nconst GlowLine: React.FC<GlowLineProps> = ({ orientation, position, className = '', color }) => {\r\n  const isVertical = orientation === 'vertical';\r\n  const containerClasses = isVertical ? 'absolute w-px h-full' : 'absolute w-full h-px';\r\n  const positionStyle: React.CSSProperties = isVertical ? { left: position } : { top: position };\r\n  const gradientDirection = isVertical ? 'bg-gradient-to-b' : 'bg-gradient-to-r';\r\n\r\n  const selectedScheme = COLOR_SCHEMES[color];\r\n\r\n  const glowLayers: GlowLayer[] = [\r\n    {\r\n      size: isVertical ? 'w-1 -ml-0.5' : 'h-1 -mt-0.5',\r\n      blur: 'blur-sm',\r\n      opacity: 'opacity-100',\r\n      color: selectedScheme.glow[0],\r\n    },\r\n    {\r\n      size: isVertical ? 'w-2 -ml-1' : 'h-2 -mt-1',\r\n      blur: 'blur-md',\r\n      opacity: 'opacity-80',\r\n      color: selectedScheme.glow[1],\r\n    },\r\n    {\r\n      size: isVertical ? 'w-4 -ml-2' : 'h-4 -mt-2',\r\n      blur: 'blur-lg',\r\n      opacity: 'opacity-60',\r\n      color: selectedScheme.glow[2],\r\n    },\r\n  ];\r\n\r\n  return (\r\n    <div className={`${containerClasses} ${className}`} style={positionStyle}>\r\n      <div\r\n        className={`absolute inset-0 ${gradientDirection} from-transparent ${selectedScheme.core} to-transparent`}\r\n      />\r\n      <div\r\n        className={`absolute inset-0 ${isVertical ? 'w-0.5 -ml-px' : 'h-0.5 -mt-px'} ${gradientDirection} from-transparent via-white to-transparent opacity-60`}\r\n      />\r\n      {glowLayers.map((layer, index) => (\r\n        <div\r\n          key={index}\r\n          className={`absolute inset-0 ${layer.size} ${gradientDirection} from-transparent ${layer.color} to-transparent ${layer.blur} ${layer.opacity}`}\r\n        />\r\n      ))}\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default GlowLine;\r\n",
+      "path": "glowline-view.tsx",
+      "content": "\"use client\";\n\nimport { GlowLine } from \"./glowline\";\n\nconst lines = [\n  { top: \"20%\", color: \"#3b82f6\", animation: \"none\" as const },\n  { top: \"40%\", color: \"#22c55e\", animation: \"sweep\" as const },\n  { top: \"60%\", color: \"#ef4444\", animation: \"pulse\" as const },\n  { top: \"80%\", color: \"#a855f7\", animation: \"none\" as const },\n];\n\nexport default function GlowLineView() {\n  return (\n    <div className=\"relative h-72 w-full overflow-hidden rounded-xl bg-zinc-950\">\n      {lines.map((l) => (\n        <GlowLine\n          key={l.top}\n          position={l.top}\n          color={l.color}\n          animation={l.animation}\n          thickness={2}\n        />\n      ))}\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

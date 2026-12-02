@@ -1,220 +1,211 @@
 "use client";
-import React, {
-  ElementType,
-  ReactNode,
-  useEffect,
-  useState,
-  useRef,
-  useMemo,
-} from "react";
 
-const cn = (...inputs: (string | undefined | null | false)[]) =>
-  inputs.filter(Boolean).join(" ");
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-export interface VideoTextProps {
-  src: string;
-  className?: string;
+export interface VideoTextProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+  /** Text shown through the video. Use "\n" for more than one line. */
+  children: string;
+  /** Video (or .gif) URL. Without it, a theme gradient fills the letters. */
+  src?: string;
+  /** Extra sources, for example webm next to mp4. */
+  sources?: Array<{ src: string; type: string }>;
+  poster?: string;
+  /** Fixed font size in px. By default the text is fitted to the box. */
+  fontSize?: number;
+  fontWeight?: number | string;
+  fontFamily?: string;
+  /** Letter spacing in em. */
+  letterSpacing?: number;
+  uppercase?: boolean;
+  /** Space kept around the text, in px, when fitting. */
+  padding?: number;
   autoPlay?: boolean;
   muted?: boolean;
   loop?: boolean;
   preload?: "auto" | "metadata" | "none";
-  children: ReactNode;
-  fontSize?: string | number;
-  fontWeight?: string | number;
-  textAnchor?: "start" | "middle" | "end";
-  dominantBaseline?:
-    | "auto"
-    | "middle"
-    | "hanging"
-    | "alphabetic"
-    | "ideographic"
-    | "text-bottom"
-    | "text-top";
-  fontFamily?: string;
-  as?: ElementType;
-  letterSpacing?: string | number;
-  lineHeight?: string | number;
-  textTransform?: "none" | "uppercase" | "lowercase" | "capitalize";
+  as?: React.ElementType;
   onVideoLoad?: () => void;
-  onVideoError?: (error: Event) => void;
-  sources?: Array<{ src: string; type: string }>;
-  poster?: string;
+  onVideoError?: (event: Event) => void;
 }
 
-export function VideoText({
-  src,
+const DEFAULT_FONT =
+  "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
+const LINE_HEIGHT = 1.05;
+
+const escapeXml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+function VideoText({
   children,
-  className = "",
+  src,
+  sources = [],
+  poster,
+  fontSize,
+  fontWeight = 800,
+  fontFamily = DEFAULT_FONT,
+  letterSpacing = 0,
+  uppercase = false,
+  padding = 8,
   autoPlay = true,
   muted = true,
   loop = true,
   preload = "auto",
-  fontSize = 18,
-  fontWeight = "bold",
-  textAnchor = "middle",
-  dominantBaseline = "middle",
-  fontFamily = "sans-serif",
   as: Component = "div",
-  letterSpacing,
-  textTransform = "none",
   onVideoLoad,
   onVideoError,
-  sources = [],
-  poster,
+  className,
+  ...props
 }: VideoTextProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const rootRef = React.useRef<HTMLElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [box, setBox] = React.useState({ w: 0, h: 0 });
+  const [loaded, setLoaded] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
 
-  const isGif = src.toLowerCase().endsWith(".gif");
+  const text = uppercase ? children.toUpperCase() : children;
+  const lines = React.useMemo(() => text.split("\n"), [text]);
+  const isGif = !!src && /\.gif($|\?)/i.test(src);
+  const hasMedia = !!src || sources.length > 0;
 
-  const content = useMemo(() => {
-    return React.Children.toArray(children)
-      .map((child) =>
-        typeof child === "string" || typeof child === "number" ? child : ""
+  // Follow the box's own size, not the window.
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const read = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const size = React.useMemo(() => {
+    if (fontSize) return fontSize;
+    if (!box.w || !box.h) return 0;
+    const availW = Math.max(box.w - padding * 2, 1);
+    const availH = Math.max(box.h - padding * 2, 1);
+    let widest = 0;
+    if (typeof document !== "undefined") {
+      const ctx = document.createElement("canvas").getContext("2d");
+      if (ctx) {
+        ctx.font = `${fontWeight} 100px ${fontFamily}`;
+        widest = Math.max(
+          ...lines.map(
+            (l) => ctx.measureText(l).width + letterSpacing * 100 * l.length
+          )
+        );
+      }
+    }
+    if (!widest) widest = Math.max(...lines.map((l) => l.length)) * 60;
+    const byWidth = (availW / widest) * 100;
+    const byHeight = availH / (lines.length * LINE_HEIGHT);
+    return Math.floor(Math.min(byWidth, byHeight));
+  }, [fontSize, box, padding, lines, fontWeight, fontFamily, letterSpacing]);
+
+  const mask = React.useMemo(() => {
+    if (!box.w || !box.h || !size) return undefined;
+    const lh = size * LINE_HEIGHT;
+    const startY = box.h / 2 - ((lines.length - 1) * lh) / 2;
+    const tspans = lines
+      .map(
+        (l, i) =>
+          `<text x='${box.w / 2}' y='${startY + i * lh}' text-anchor='middle' dominant-baseline='central' font-size='${size}' font-weight='${fontWeight}' font-family="${escapeXml(
+            fontFamily
+          )}" letter-spacing='${letterSpacing}em'>${escapeXml(l)}</text>`
       )
       .join("");
-  }, [children]);
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${box.w}' height='${box.h}' viewBox='0 0 ${box.w} ${box.h}'>${tspans}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }, [box, size, lines, fontWeight, fontFamily, letterSpacing]);
 
-  const svgMask = useMemo(() => {
-    const responsiveFontSize =
-      typeof fontSize === "number" ? `${fontSize}vw` : fontSize;
-
-    const escapedContent = content
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-
-    const svgString = `
-      <svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'>
-        <text
-          x='50%'
-          y='50%'
-          font-size='${responsiveFontSize}'
-          font-weight='${fontWeight}'
-          text-anchor='${textAnchor}'
-          dominant-baseline='${dominantBaseline}'
-          font-family='${fontFamily}'
-          ${letterSpacing ? `letter-spacing='${letterSpacing}'` : ""}
-          ${textTransform !== "none" ? `text-transform='${textTransform}'` : ""}
-        >
-          ${escapedContent}
-        </text>
-      </svg>
-    `;
-
-    return `url("data:image/svg+xml,${encodeURIComponent(svgString.trim())}")`;
-  }, [
-    content,
-    fontSize,
-    fontWeight,
-    textAnchor,
-    dominantBaseline,
-    fontFamily,
-    letterSpacing,
-    textTransform,
-  ]);
+  // Respect reduced motion: show the first frame instead of playing.
+  React.useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (autoPlay && !reduce) v.play().catch(() => {});
+    else v.pause();
+  }, [autoPlay, src]);
 
   const handleLoad = () => {
-    setIsLoaded(true);
+    setLoaded(true);
     onVideoLoad?.();
   };
 
-  const handleVideoError = (event: React.SyntheticEvent) => {
-    console.error("Video failed:", event);
-    onVideoError?.(event.nativeEvent);
-  };
-
-  useEffect(() => {
-    if (!isGif && videoRef.current && autoPlay) {
-      videoRef.current.play().catch(() => {});
-    }
-  }, [autoPlay, isGif]);
+  const showMedia = hasMedia && !failed;
 
   return (
     <Component
-      className={cn("relative w-full h-full overflow-hidden", className)}
+      ref={rootRef}
+      data-slot="video-text"
+      role="img"
+      aria-label={children.replace(/\n/g, " ")}
+      className={cn("relative h-full min-h-24 w-full overflow-hidden", className)}
+      {...props}
     >
-      {/* masked media */}
       <div
-        className={cn(
-          "absolute inset-0 flex items-center justify-center",
-          !isLoaded && "opacity-0"
-        )}
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-br from-primary via-primary/70 to-primary/30"
         style={{
-          maskImage: svgMask,
-          WebkitMaskImage: svgMask,
-          maskSize: "contain",
-          WebkitMaskSize: "contain",
+          maskImage: mask,
+          WebkitMaskImage: mask,
           maskRepeat: "no-repeat",
-          maskPosition: "center",
-          opacity: isLoaded ? 1 : 0,
-          transition: "opacity 0.5s ease-in-out",
+          WebkitMaskRepeat: "no-repeat",
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
         }}
       >
-        {isGif ? (
-          <img
-            src={src}
-            onLoad={handleLoad}
-            className="w-full h-full object-cover"
-            alt=""
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="w-full h-full object-cover"
-            autoPlay={autoPlay}
-            muted={muted}
-            loop={loop}
-            preload={preload}
-            playsInline
-            poster={poster}
-            onLoadedData={handleLoad}
-            onError={handleVideoError}
+        {showMedia && (
+          <div
+            className={cn(
+              "absolute inset-0 transition-opacity duration-500",
+              loaded ? "opacity-100" : "opacity-0"
+            )}
           >
-            <source src={src} type="video/mp4" />
-            {sources.map((s, i) => (
-              <source key={i} src={s.src} type={s.type} />
-            ))}
-          </video>
+            {isGif ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={src}
+                alt=""
+                onLoad={handleLoad}
+                onError={() => setFailed(true)}
+                className="size-full object-cover"
+              />
+            ) : (
+              <video
+                ref={videoRef}
+                src={src}
+                poster={poster}
+                autoPlay={autoPlay}
+                muted={muted}
+                loop={loop}
+                preload={preload}
+                playsInline
+                tabIndex={-1}
+                onLoadedData={handleLoad}
+                onError={(e) => {
+                  setFailed(true);
+                  onVideoError?.(e.nativeEvent);
+                }}
+                className="size-full object-cover"
+              >
+                {sources.map((s) => (
+                  <source key={s.src} src={s.src} type={s.type} />
+                ))}
+              </video>
+            )}
+          </div>
         )}
       </div>
-
-      {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center text-white text-opacity-50">
-          Loading...
-        </div>
-      )}
-
-      <span className="sr-only">{content}</span>
     </Component>
   );
 }
 
-// -----------------------------------------------------------------------------
-// Enhanced Example App
-// -----------------------------------------------------------------------------
-export default function Videotext() {
-  return (
-    <main className="text-white flex items-center justify-center w-screen h-[400px] overflow-hidden">
-      <div className="w-full h-1/2 max-w-4xl">
-        <VideoText 
-          src="https://ls29t3z55w.ufs.sh/f/JEKFIJDsOBct0vrmLYJRG8BKHmvZQkWJ9ElIVcNfzPg63Mbo"
-          fontFamily="Helvetica, Arial, sans-serif"
-          fontSize={20}
-          letterSpacing="0.05em"
-          textTransform="uppercase"
-          sources={[
-            { src: "fallback.webm", type: "video/webm" },
-            { src: "fallback.ogv", type: "video/ogg" }
-          ]}
-          onVideoLoad={() => console.log('Video loaded successfully')}
-          onVideoError={(error) => console.error('Video error:', error)}
-        >
-          Sera UI
-        </VideoText>
-      </div>
-    </main>
-  );
-}
+export { VideoText };
+export default VideoText;

@@ -39,22 +39,24 @@ export const metadata = {
     },
 };
 
-import { CodeBlock } from "@/components/site/code-block";
-import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Cli } from "@/components/site/cli";
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
 import {
   Tabs,
   TabsList,
   TabsTrigger,
   TabsContent,
-} from "@/components/site/tabs.tsx";
-import OrbitingSkills from "./orbiting"
+} from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
 
-
+import OrbitingSkillsView from './orbiting-view';
+import SingleRingExample from './examples/single-ring';
+import StaticExample from './examples/static';
 
 # Orbiting Skills <AI dir="left"/>
-A dynamic and visually appealing component that displays a set of skills or technologies in an orbiting pattern. Perfect for showcasing expertise, proficiency, or areas of interest in a creative and engaging way.
 
+Skills and technologies orbiting a central hub. Rotation is pure CSS, tiles stay upright, and the layout scales with its container. Pass any number of rings, each with its own speed, direction and size.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -62,78 +64,161 @@ A dynamic and visually appealing component that displays a set of skills or tech
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<OrbitingSkills />} />
+    <ComponentRenderer component={<OrbitingSkillsView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbiting/orbiting.tsx" />
+    <CodeBlock filePath="src/app/docs/orbiting/orbiting-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add orbiting.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the orbit animation to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-orbit-spin: orbit-spin 24s linear infinite;
+
+  @keyframes orbit-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/orbiting/orbiting.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Usage
 
-Import and use the OrbitingSkills component in your React application:
-
 ```tsx
-import OrbitingSkills from '@/components/orbiting-skills';
+import { OrbitingSkills } from "@/components/ui/orbiting";
 
-export default function Portfolio() {
+export function Skills() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-900">
-      <OrbitingSkills />
-    </div>
+    <OrbitingSkills
+      center={<LogoIcon />}
+      rings={[
+        {
+          duration: 22,
+          skills: [
+            { label: "HTML", icon: <HtmlIcon /> },
+            { label: "CSS", icon: <CssIcon /> },
+            { label: "JavaScript", icon: <JsIcon /> },
+          ],
+        },
+        {
+          duration: 34,
+          reverse: true,
+          skills: [
+            { label: "React", icon: <ReactIcon />, color: "#61DAFB" },
+            { label: "Node.js", icon: <NodeIcon /> },
+          ],
+        },
+      ]}
+    />
   );
 }
 ```
 
-## Customization
+Icons should be inline SVG. Use `currentColor` as the fill or stroke to follow a skill's `color`, or give brand SVGs their own colors.
 
-The component comes with predefined skills configuration. To customize the skills, modify the `skillsConfig` array:
+## Examples
 
-```tsx
-const skillsConfig: SkillConfig[] = [
-  // Inner Orbit
-  {
-    id: 'html',
-    orbitRadius: 100,
-    size: 40,
-    speed: 1,
-    iconType: 'html',
-    phaseShift: 0,
-    glowColor: 'cyan',
-    label: 'HTML5'
-  },
-  // Add more skills...
-];
-```
+### Single Ring
 
-## Configuration Options
+One ring with themed accent colors that glow on hover or focus.
 
-Each skill object supports the following properties:
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SingleRingExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbiting/examples/single-ring.tsx" />
+  </TabsContent>
+</Tabs>
 
-- `id`: Unique identifier for the skill
-- `orbitRadius`: Distance from center (100 for inner, 180 for outer orbit)
-- `size`: Icon size in pixels
-- `speed`: Rotation speed (positive for clockwise, negative for counter-clockwise)
-- `iconType`: Type of icon ('html', 'css', 'javascript', 'react', 'node', 'tailwind')
-- `phaseShift`: Starting position offset in radians
-- `glowColor`: Glow effect color ('cyan' or 'purple')
-- `label`: Text displayed on hover
+### Static Tracks, No Pause
 
-## Features
+Hide the guide circles with `showTracks={false}` and keep the rings turning on hover with `pauseOnHover={false}`.
 
-- **Responsive Design**: Adapts to different screen sizes
-- **Interactive**: Hover effects with skill labels
-- **Pause on Hover**: Animation pauses when hovering over the container
-- **Smooth Animations**: Uses requestAnimationFrame for optimal performance
-- **Customizable**: Easy to modify skills, colors, and orbit configurations
-- **Accessible**: Includes proper hover states and visual feedback
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StaticExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbiting/examples/static.tsx" />
+  </TabsContent>
+</Tabs>
 
-## Styling
+## API Reference
 
-The component uses Tailwind CSS classes and can be customized by modifying:
+### OrbitingSkills
 
-- Background colors and gradients
-- Glow effects and shadows
-- Orbit path styling
-- Icon sizes and spacing
-- Animation timing and easing
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `rings` | `OrbitingRing[]` | required | Rings of skills, inner ring first. |
+| `center` | `ReactNode` | - | Content in the center hub. |
+| `label` | `string` | `"Orbiting skills"` | Accessible label for the figure. |
+| `pauseOnHover` | `boolean` | `true` | Pause rotation on hover and keyboard focus. |
+| `showTracks` | `boolean` | `true` | Draw the dashed guide circles. |
+| `showLabels` | `boolean` | `true` | Show a label pill on hover or focus. |
+| `className` | `string` | - | Classes for the container. Set `max-w-*` to resize it. |
+
+</MdxTable>
+
+### OrbitingRing
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `skills` | `OrbitingSkill[]` | required | Skills placed evenly around the ring. |
+| `size` | `number` | `50`, then `88` | Ring diameter as a percent of the container. |
+| `duration` | `number` | `24` (+10 per ring) | Seconds per revolution. Lower is faster. |
+| `reverse` | `boolean` | `false` | Orbit counter-clockwise. |
+| `startAngle` | `number` | `-90` | First skill's angle in degrees. |
+
+</MdxTable>
+
+### OrbitingSkill
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | required | Accessible name and hover label. |
+| `icon` | `ReactNode` | required | Icon shown in the tile. |
+| `color` | `string` | theme primary | Icon color and hover glow color. |
+| `id` | `string` | `label` | Stable key when labels repeat. |
+
+</MdxTable>
+
+## Accessibility
+
+- Each skill is a focusable button with an `aria-label`; its label pill appears on focus as well as hover.
+- Hover or keyboard focus pauses the rotation so tiles are easy to target.
+- Tiles counter-rotate, so icons never turn upside down.
+- Rotation stops when the user prefers reduced motion.
+- Colors come from theme tokens and work in light and dark mode.

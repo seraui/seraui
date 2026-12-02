@@ -58,11 +58,12 @@ import SuccessModalView from "@/app/docs/modal/success-modal";
 import Header from "@/app/docs/navbar/header";
 import Header2 from "@/app/docs/navbar/header2";
 import Navbar from "@/app/docs/navbar/navbar";
-import Network from "@/app/docs/network/network";
+import Network from "@/app/docs/network/network-view";
 import NftMarketplace from "@/app/docs/nftmarketplace/nftmarketplace";
-import NexusOrb from "@/app/docs/orbits/nexusorb";
-import NexusOrbSup from "@/app/docs/orbits/nexusorbsup";
-import Spider from "@/app/docs/orbits/spider";
+import OrbitsView from "@/app/docs/orbits/orbits-view";
+import OrbitMesh from "@/app/docs/orbits/examples/mesh";
+import OrbitSpider from "@/app/docs/orbits/examples/spider";
+import OrbitSpokes from "@/app/docs/orbits/examples/spokes";
 import PasswordInput from "@/app/docs/password/password-view";
 import StrongPassword from "@/app/docs/password/strongPassword";
 import PortfolioView from "@/app/docs/portfolio/portfolio-view";
@@ -153,9 +154,10 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "doc-tabs": DocTabs,
   "doc-tabs-gradient": GradientTabsDemo,
   "doc-tabs-vertical": VerticalTabsDemo,
-  "nexus-orb": NexusOrb,
-  "nexus-orb-sup": NexusOrbSup,
-  spider: Spider,
+  orbits: OrbitsView,
+  "nexus-orb": OrbitSpokes,
+  "nexus-orb-sup": OrbitMesh,
+  spider: OrbitSpider,
   hero: HeroSection,
   "hero-2": Hero2,
   portfolio: PortfolioView,

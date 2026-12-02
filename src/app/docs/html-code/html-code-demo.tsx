@@ -1,20 +1,13 @@
-"use client"
-import HtmlCodeTabs from './html-code';
+"use client";
 
-export default function HtmlCodeDemo() {
-  const htmlCode = `<body class="h-full antialiased font-sans bg-transparent flex items-center justify-center">
-  <!-- Content -->
-  <button class="relative z-10 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/50">
+import { HtmlCodeTabs } from "./html-code";
+
+const code = `<div class="flex h-full items-center justify-center p-8">
+  <button class="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-blue-700">
     Click me
   </button>
-</body>`;
+</div>`;
 
-  return (
-    <HtmlCodeTabs 
-      htmlContent={htmlCode}
-      title="Demo"
-      fileName="index.html"
-      className="min-h-[600px]"
-    />
-  );
+export default function HtmlCodeDemo() {
+  return <HtmlCodeTabs code={code} title="Preview" fileName="button.html" />;
 }

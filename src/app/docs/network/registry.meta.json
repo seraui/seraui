@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-network-draw": "network-draw 0.9s ease-out both",
+      "animate-orbit-pulse": "orbit-pulse 3.5s ease-in-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes network-draw": {
+      "from": { "stroke-dashoffset": "1" },
+      "to": { "stroke-dashoffset": "0" }
+    },
+    "@keyframes orbit-pulse": {
+      "0%, 100%": { "box-shadow": "0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent)" },
+      "50%": { "box-shadow": "0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent)" }
+    }
+  }
+}

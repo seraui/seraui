@@ -1,20 +1,20 @@
 export const metadata = {
-  title: 'React Orbits | Sera UI',
+  title: 'React Orbiting Circles | Sera UI',
   description:
-    'Orbits components and examples for Sera UI. Includes Nexus Orbit and Spider Orbits etc.',
+    'An orbiting circles showcase with pure CSS multi-ring rotation, counter-rotating nodes, and connected hub modes (spokes, spider web, full mesh). React and Tailwind CSS.',
   keywords: [
+    'React orbiting circles',
+    'orbit animation',
+    'integration showcase',
+    'spider web orbit',
+    'Tailwind CSS orbit',
     'Sera UI orbits',
-    'Nexus Orbit',
-    'Spider orbits',
-    'React orbits',
-    'UI library orbits',
-    'orbit components',
     'Sera UI components',
   ],
   openGraph: {
-    title: 'Orbits - Sera UI',
+    title: 'React Orbiting Circles | Sera UI',
     description:
-      'Orbits components and examples for Sera UI. Includes Nexus Orbit and Spider Orbits etc.',
+      'An orbiting circles showcase with pure CSS multi-ring rotation, counter-rotating nodes, and connected hub modes (spokes, spider web, full mesh). React and Tailwind CSS.',
     type: 'article',
     url: '/docs/orbits',
     images: [
@@ -28,13 +28,13 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Orbits - Sera UI',
+    title: 'React Orbiting Circles | Sera UI',
     description:
-      'Orbits components and examples for Sera UI. Includes Nexus Orbit and Spider Orbits etc.',
+      'An orbiting circles showcase with pure CSS multi-ring rotation, counter-rotating nodes, and connected hub modes (spokes, spider web, full mesh). React and Tailwind CSS.',
     images: ['/og-image.png'],
   },
   alternates: {
-    canonical: '/docs/integrations',
+    canonical: '/docs/orbits',
   },
 };
 
@@ -47,31 +47,17 @@ import {
   TabsTrigger,
   TabsContent,
 } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
 
-import NexusOrb from './nexusorb.tsx';
-import Spider from './spider.tsx';
-import NexusOrbSup from './nexusorbsup.tsx';
+import OrbitsView from './orbits-view';
+import OrbitSpokesExample from './examples/spokes';
+import OrbitSpiderExample from './examples/spider';
+import OrbitMeshExample from './examples/mesh';
+import OrbitInteractiveExample from './examples/interactive';
 
-# Orbit <AI dir="left"/>
+# Orbiting Circles <AI dir="left"/>
 
-A modern, responsive orbit component with a clean design and smooth animations.
-
-<Tabs defaultValue="preview">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<NexusOrb />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbits/nexusorb.tsx" />
-  </TabsContent>
-</Tabs>
-
-# Spider
-
-A modern, responsive spider orbit component with a clean design and smooth animations.
+An orbiting circles showcase for integrations, tech stacks, and ecosystems. Build multi-ring CSS orbits with counter-rotating icons, or switch to connected hub modes (`spokes`, `web`, or `mesh`) with theme-aware tokens and reduced-motion support.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -79,26 +65,215 @@ A modern, responsive spider orbit component with a clean design and smooth anima
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Spider />} />
+    <ComponentRenderer component={<OrbitsView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbits/spider.tsx" />
+    <CodeBlock filePath="src/app/docs/orbits/orbits-view.tsx" />
   </TabsContent>
 </Tabs>
 
-# Nexus Orb Sup
+## Installation
 
-A modern, responsive nexus orbit sup component with a clean design and smooth animations.
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add orbits.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
 
-<Tabs defaultValue="preview">
+Add the orbit animations to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-orbit-spin: orbit-spin 24s linear infinite;
+  --animate-orbit-float: orbit-float 4s ease-in-out infinite;
+  --animate-orbit-pulse: orbit-pulse 3.5s ease-in-out infinite;
+
+  @keyframes orbit-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes orbit-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes orbit-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent); }
+    50% { box-shadow: 0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/orbits/orbits.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+Single-ring shorthand:
+
+```tsx
+import { Orbit } from "@/components/ui/orbits";
+
+export function IntegrationsOrbit() {
+  return (
+    <Orbit
+      center={<Logo />}
+      centerLabel="Core Platform"
+      items={[
+        { label: "GitHub", icon: <GitHubIcon /> },
+        { label: "Slack", icon: <SlackIcon /> },
+        { label: "Linear", icon: <LinearIcon /> },
+      ]}
+    />
+  );
+}
+```
+
+Compose multiple rings with `OrbitRing`:
+
+```tsx
+import { Orbit, OrbitRing } from "@/components/ui/orbits";
+
+export function MultiRingOrbit() {
+  return (
+    <Orbit center={<Logo />}>
+      <OrbitRing items={innerItems} radius={104} duration={20} nodeSize="sm" />
+      <OrbitRing items={outerItems} radius={168} duration={32} reverse track="dashed" />
+    </Orbit>
+  );
+}
+```
+
+## Examples
+
+### Connected Hub
+
+Use `connections="spokes"` with `motion="float"` to link each item back to the central hub. Hover or focus any tile to highlight its spoke and label.
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<NexusOrbSup />} />
+    <ComponentRenderer component={<OrbitSpokesExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbits/nexusorbsup.tsx" />
+    <CodeBlock filePath="src/app/docs/orbits/examples/spokes.tsx" />
   </TabsContent>
 </Tabs>
+
+### Spider Web
+
+Combine `connections="web"` with `motion="orbit"` for a slowly rotating web of spokes and perimeter links.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<OrbitSpiderExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbits/examples/spider.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Auto-Cycling Mesh
+
+Use `connections="mesh"` with `autoCycle` to step the spotlight across every node and its connections, pausing automatically while hovered or focused.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<OrbitMeshExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbits/examples/mesh.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Interactive Nodes
+
+Attach `onClick` or `href` to items to turn orbiting tiles into real buttons or links, with `reverse`, custom `duration`, and a `dashed` track.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<OrbitInteractiveExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbits/examples/interactive.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### Orbit
+
+Root container (`figure`) that renders the center hub, ambient glow, and either `OrbitRing` children or a single shorthand ring via `items`. Also accepts all `OrbitRing` props when `items` is passed directly.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `center` | `React.ReactNode` | - | Content rendered in the center hub |
+| `centerLabel` | `string` | - | Accessible name when `center` is an icon or logo |
+| `centerSize` | `'sm' \| 'default' \| 'lg'` | `'default'` | Size of the center hub tile |
+| `centerGlow` | `boolean` | `true` | Subtle breathing glow around the center hub |
+| `size` | `number \| string` | `400` | Maximum square width of the orbit |
+| `label` | `string` | `'Orbiting circles'` | Accessible label for the `figure` |
+| `pauseOnHover` | `boolean` | `true` | Pause orbit motion on hover or keyboard focus |
+| `items` | `OrbitItem[]` | - | Shorthand items when `children` are omitted |
+| `children` | `React.ReactNode` | - | One or more `OrbitRing` components |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+### OrbitRing
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `OrbitItem[]` | - | Nodes spaced evenly around the ring |
+| `radius` | `number` | `148` | Radius in the normalized 400x400 coordinate space |
+| `duration` | `number` | `24` | Seconds per full revolution; lower is faster |
+| `reverse` | `boolean` | `false` | Orbit counter-clockwise |
+| `startAngle` | `number` | `-90` | Starting angle in degrees (`-90` is top) |
+| `motion` | `'orbit' \| 'float' \| 'none'` | `'orbit'` | Ring animation style |
+| `track` | `'solid' \| 'dashed' \| 'none'` | `'solid'` | Guide circle (`'none'` when `connections` is set) |
+| `connections` | `'none' \| 'spokes' \| 'web' \| 'mesh'` | `'none'` | Connecting lines between hub and nodes |
+| `nodeSize` | `'sm' \| 'default' \| 'lg'` | `'default'` | Size of each orbiting tile |
+| `showLabels` | `boolean` | `true` | Show node label pill on hover or focus |
+| `autoCycle` | `boolean \| number` | `false` | Step active highlight (`true` = 2500ms, or ms) |
+| `pauseOnHover` | `boolean` | `true` | Override `Orbit` hover/focus pause behavior |
+| `className` | `string` | - | Additional CSS classes |
+</MdxTable>
+
+### OrbitItem
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | - | Accessible name and hover/focus tooltip text |
+| `icon` | `React.ReactNode` | - | Icon or logo inside the tile |
+| `id` | `string` | - | Optional unique key |
+| `href` | `string` | - | Optional URL (renders as an `a` element) |
+| `onClick` | `() => void` | - | Optional click handler (renders as a `button`) |
+</MdxTable>
+
+## Accessibility
+
+- The showcase renders inside a labeled `figure` with a semantic `list` of nodes, and each tile carries an `aria-label`.
+- Items with `href` render as links, items with `onClick` render as real `button` elements, and static items stay keyboard-focusable so tooltips and highlights can be inspected via Tab.
+- Orbiting rings pause automatically on hover or when any node inside receives keyboard focus.
+- All orbit, float, pulse, and auto-cycling animations respect `prefers-reduced-motion: reduce`.

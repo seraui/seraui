@@ -1,264 +1,231 @@
-import React, { ReactNode, useEffect } from "react";
+"use client";
+
+import * as React from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  children: ReactNode;
-  title?: string;
+export interface ModalProps {
+  /** Controlled open state. `isOpen` is the older name. */
+  open?: boolean;
+  isOpen?: boolean;
+  /** Called with `false` when the modal asks to close. */
+  onOpenChange?: (open: boolean) => void;
+  /** Called when the modal asks to close. */
+  onClose?: () => void;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  children?: React.ReactNode;
+  /** Buttons shown in a bar below the content. */
+  footer?: React.ReactNode;
   size?: "sm" | "md" | "lg" | "xl";
   animation?: "scale" | "slide" | "fade" | "bounce";
+  /** Allow closing with ESC and a click on the backdrop. */
+  dismissible?: boolean;
+  /** Hide the X button in the header. */
+  hideClose?: boolean;
+  /** Accessible name when there is no `title`. */
+  label?: string;
+  className?: string;
 }
 
-const Modal: React.FC<ModalProps> = ({
+const DURATION = 250;
+
+const SIZES = {
+  sm: "max-w-md",
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+  xl: "max-w-4xl",
+} as const;
+
+// Hidden state of the panel for each animation. Visible is always the neutral state.
+const HIDDEN = {
+  scale: "scale-75 translate-y-5 opacity-0",
+  slide: "-translate-y-12 scale-95 opacity-0",
+  fade: "opacity-0",
+  bounce: "scale-50 -rotate-6 opacity-0",
+} as const;
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function Modal({
+  open: openProp,
   isOpen,
+  onOpenChange,
   onClose,
-  children,
   title,
+  description,
+  children,
+  footer,
   size = "md",
   animation = "scale",
-}) => {
-  // Animation variants based on animation type
-  const getModalVariants = (animationType: string) => {
-    switch (animationType) {
-      case "scale":
-        return {
-          hidden: { opacity: 0, scale: 0.75, y: 20 },
-          visible: {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            transition: {
-              type: "spring" as const,
-              damping: 25,
-              stiffness: 300,
-            },
-          },
-          exit: {
-            opacity: 0,
-            scale: 0.75,
-            y: 20,
-            transition: { duration: 0.2 },
-          },
-        };
+  dismissible = true,
+  hideClose = false,
+  label,
+  className,
+}: ModalProps) {
+  const open = openProp ?? isOpen ?? false;
+  const id = React.useId();
+  const titleId = `${id}-title`;
+  const descId = `${id}-desc`;
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = React.useState(false);
+  const [present, setPresent] = React.useState(open);
+  const [visible, setVisible] = React.useState(false);
 
-      case "slide":
-        return {
-          hidden: { opacity: 0, y: -50, scale: 0.95 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            transition: {
-              type: "spring" as const,
-              damping: 20,
-              stiffness: 300,
-            },
-          },
-          exit: {
-            opacity: 0,
-            y: -30,
-            scale: 0.95,
-            transition: { duration: 0.2 },
-          },
-        };
+  const close = React.useCallback(() => {
+    onOpenChange?.(false);
+    onClose?.();
+  }, [onOpenChange, onClose]);
 
-      case "fade":
-        return {
-          hidden: { opacity: 0 },
-          visible: {
-            opacity: 1,
-            transition: { duration: 0.3, ease: "easeOut" as const },
-          },
-          exit: {
-            opacity: 0,
-            transition: { duration: 0.2 },
-          },
-        };
+  React.useEffect(() => setMounted(true), []);
 
-      case "bounce":
-        return {
-          hidden: { opacity: 0, scale: 0.3, rotate: -10 },
-          visible: {
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            transition: {
-              type: "spring" as const,
-              damping: 15,
-              stiffness: 400,
-              bounce: 0.6,
-            },
-          },
-          exit: {
-            opacity: 0,
-            scale: 0.3,
-            rotate: 10,
-            transition: { duration: 0.2 },
-          },
-        };
-
-      default:
-        return {
-          hidden: { opacity: 0, scale: 0.75, y: 20 },
-          visible: {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            transition: {
-              type: "spring" as const,
-              damping: 25,
-              stiffness: 300,
-            },
-          },
-          exit: {
-            opacity: 0,
-            scale: 0.75,
-            y: 20,
-            transition: { duration: 0.2 },
-          },
-        };
+  // Keep it mounted while it animates out, and wait a frame so it animates in.
+  React.useEffect(() => {
+    if (open) {
+      setPresent(true);
+      const t = setTimeout(() => setVisible(true), 20);
+      return () => clearTimeout(t);
     }
-  };
+    setVisible(false);
+    const t = setTimeout(() => setPresent(false), DURATION);
+    return () => clearTimeout(t);
+  }, [open]);
 
-  const backdropVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1 },
-    exit: { opacity: 0 },
-  };
+  // Scroll lock, focus in, focus restore.
+  React.useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const { overflow, paddingRight } = document.body.style;
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
 
-  const modalVariants = getModalVariants(animation);
-  // Handle body scroll and pointer events
-  useEffect(() => {
-    if (isOpen) {
-      // Store original values
-      const originalOverflow = document.body.style.overflow;
-      const originalPointerEvents = document.body.style.pointerEvents;
+    const f = setTimeout(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const first =
+        panel.querySelector<HTMLElement>("[data-autofocus]") ??
+        Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).find(
+          (el) => !el.hasAttribute("data-modal-close")
+        ) ??
+        panel;
+      first.focus();
+    }, 30);
 
-      // Apply modal styles
-      document.body.style.overflow = "hidden";
-      document.body.style.pointerEvents = "none";
-
-      // Cleanup on modal close or unmount
-      return () => {
-        document.body.style.overflow = originalOverflow || "";
-        document.body.style.pointerEvents = originalPointerEvents || "";
-      };
-    }
-  }, [isOpen]);
-
-  // Handle escape key - only when modal is open
-  useEffect(() => {
-    if (!isOpen) return; // Early return if modal is closed
-
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
+    return () => {
+      clearTimeout(f);
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+      previous?.focus?.();
     };
+  }, [open]);
 
-    // Add listener only when modal is open
-    document.addEventListener("keydown", handleEscape);
-
-    // Cleanup when modal closes or component unmounts
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const sizeClasses = {
-    sm: "max-w-md",
-    md: "max-w-lg",
-    lg: "max-w-2xl",
-    xl: "max-w-4xl",
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && dismissible) {
+      e.stopPropagation();
+      close();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (!items.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || active === panel)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
   };
 
+  if (!mounted || !present) return null;
+
+  // z-[9999] keeps the modal above sticky headers.
   return createPortal(
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center pointer-events-auto"
-          initial="hidden"
-          animate="visible"
-          exit="exit"
-          variants={backdropVariants}
-          transition={{ duration: 0.2 }}
-        >
-          {/* Backdrop */}
-          <motion.div
-            className={cn(
-              "absolute inset-0 backdrop-blur-sm",
-              "bg-black/50 dark:bg-black/70"
-            )}
-            onClick={onClose}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          />
-
-          {/* Modal Content */}
-          <motion.div
-            className={cn(
-              "relative rounded-lg shadow-xl w-full mx-4 max-h-[90vh] overflow-auto",
-              "bg-white dark:bg-gray-900",
-              "border-0 dark:border dark:border-gray-700",
-              sizeClasses[size]
-            )}
-            variants={modalVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-          >
-            {title && (
-              <div
-                className={cn(
-                  "flex items-center justify-between p-4 border-b",
-                  "border-gray-200 dark:border-gray-700"
-                )}
-              >
-                <h3
-                  className={cn(
-                    "text-lg font-semibold",
-                    "text-gray-900 dark:text-white"
-                  )}
-                >
+    <div
+      data-slot="modal"
+      data-state={visible ? "open" : "closed"}
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+      onKeyDown={onKeyDown}
+    >
+      <div
+        aria-hidden="true"
+        data-slot="modal-overlay"
+        onClick={() => dismissible && close()}
+        className={cn(
+          "absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none",
+          visible ? "opacity-100" : "opacity-0"
+        )}
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title ? undefined : label}
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={description ? descId : undefined}
+        tabIndex={-1}
+        data-slot="modal-content"
+        className={cn(
+          "relative flex max-h-[90vh] w-full flex-col rounded-xl border bg-background text-foreground shadow-xl outline-none",
+          "transition-all duration-[250ms] motion-reduce:transition-none",
+          animation === "bounce"
+            ? "ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+            : "ease-out",
+          SIZES[size],
+          visible ? "translate-y-0 scale-100 rotate-0 opacity-100" : HIDDEN[animation],
+          className
+        )}
+      >
+        {(title || description || !hideClose) && (
+          <div className="flex items-start justify-between gap-4 border-b p-4">
+            <div className="min-w-0">
+              {title && (
+                <h2 id={titleId} className="text-lg font-semibold leading-tight">
                   {title}
-                </h3>
-                <button
-                  onClick={onClose}
-                  className={cn(
-                    "p-1 rounded-md transition-colors",
-                    "text-gray-400 hover:text-gray-600",
-                    "dark:text-gray-400 dark:hover:text-gray-200",
-                    "hover:bg-gray-100 dark:hover:bg-gray-800"
-                  )}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
-                </button>
-              </div>
+                </h2>
+              )}
+              {description && (
+                <p id={descId} className="mt-1 text-sm text-muted-foreground">
+                  {description}
+                </p>
+              )}
+            </div>
+            {!hideClose && (
+              <button
+                type="button"
+                data-modal-close
+                aria-label="Close"
+                onClick={close}
+                className="-m-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              >
+                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
             )}
-
-            <div className="p-4">{children}</div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
+          </div>
+        )}
+        <div className="overflow-y-auto p-4">{children}</div>
+        {footer && (
+          <div className="flex flex-col-reverse gap-2 border-t p-4 sm:flex-row sm:justify-end">
+            {footer}
+          </div>
+        )}
+      </div>
+    </div>,
     document.body
   );
-};
+}
 
+export { Modal };
 export default Modal;
