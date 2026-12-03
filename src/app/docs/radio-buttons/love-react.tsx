@@ -1,123 +1,92 @@
 "use client";
 
-import React, { useState, CSSProperties } from "react";
+import * as React from "react";
 
-interface LoveReactProps {
+import { cn } from "@/lib/utils";
+
+// A heart toggle button with a pop and burst animation. Uses aria-pressed, so
+// it reads as a toggle button to assistive tech.
+
+export type LoveReactProps = Omit<React.ComponentProps<"button">, "onChange" | "color"> & {
+  /** Controlled pressed state. */
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  /** Heart color. Any CSS color. Default rgb(255 91 137). */
   color?: string;
+  /** Size in pixels. Default 50. */
   size?: number;
-  onToggle?: (isLiked: boolean) => void;
-}
-
-const LoveReact: React.FC<LoveReactProps> = ({
-  color = "rgb(255, 91, 137)",
-  size = 50,
-  onToggle,
-}) => {
-  const [isLiked, setIsLiked] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-
-  // Style object with CSS variable
-  const style: CSSProperties & { "--heart-color"?: string } = {
-    width: `${size}px`,
-    height: `${size}px`,
-    "--heart-color": color,
-  };
-
-  const handleClick = () => {
-    const newLikedState = !isLiked;
-    setIsLiked(newLikedState);
-    setIsAnimating(true);
-    onToggle?.(newLikedState);
-
-    setTimeout(() => setIsAnimating(false), 700);
-  };
-
-  return (
-    <div
-      className="relative transition duration-300 group cursor-pointer select-none"
-      title={isLiked ? "Unlike" : "Like"}
-      style={style}
-      onClick={handleClick}
-    >
-      {/* Animations */}
-      <style>
-        {`
-          @keyframes heart-fill {
-            0% { transform: scale(0.8); }
-            40% { transform: scale(1.3); filter: brightness(1.3); }
-            70% { transform: scale(0.95); }
-            100% { transform: scale(1); }
-          }
-
-          @keyframes heart-unfill {
-            0% { transform: scale(1); }
-            50% { transform: scale(0.8); }
-            100% { transform: scale(1); }
-          }
-
-          @keyframes heart-celebrate {
-            0% { transform: scale(0.6); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 1; filter: brightness(1.4); }
-            100% { transform: scale(1.8); opacity: 0; }
-          }
-
-          .animate-heart-fill { animation: heart-fill 0.5s ease forwards; }
-          .animate-heart-unfill { animation: heart-unfill 0.3s ease forwards; }
-          .animate-heart-celebrate { animation: heart-celebrate 0.7s ease forwards; }
-        `}
-      </style>
-
-      <div className="w-full h-full flex justify-center items-center">
-        {/* Outline Heart */}
-        {!isLiked && (
-          <svg
-            viewBox="0 0 24 24"
-            className={`fill-transparent stroke-[var(--heart-color)] stroke-2 absolute transition-transform duration-300 group-hover:scale-110 ${
-              !isLiked && isAnimating ? "animate-heart-unfill" : ""
-            }`}
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M17.5,1.917a6.4,6.4,0,0,0-5.5,3.3,6.4,6.4,0,0,0-5.5-3.3A6.8,6.8,0,0,0,0,8.967c0,4.547,4.786,9.513,8.8,12.88a4.974,4.974,0,0,0,6.4,0C19.214,18.48,24,13.514,24,8.967A6.8,6.8,0,0,0,17.5,1.917Z" />
-          </svg>
-        )}
-
-        {/* Filled Heart */}
-        {isLiked && (
-          <svg
-            viewBox="0 0 24 24"
-            className={`fill-[var(--heart-color)] absolute transition-transform duration-300 group-hover:scale-110 ${
-              isAnimating ? "animate-heart-fill" : ""
-            }`}
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M17.5,1.917a6.4,6.4,0,0,0-5.5,3.3,6.4,6.4,0,0,0-5.5-3.3A6.8,6.8,0,0,0,0,8.967c0,4.547,4.786,9.513,8.8,12.88a4.974,4.974,0,0,0,6.4,0C19.214,18.48,24,13.514,24,8.967A6.8,6.8,0,0,0,17.5,1.917Z" />
-          </svg>
-        )}
-
-        {/* Celebration Burst */}
-        {isLiked && isAnimating && (
-          <div className="absolute w-[100px] h-[100px] animate-heart-celebrate pointer-events-none">
-            <svg
-              width="100"
-              height="100"
-              viewBox="0 0 100 100"
-              className="stroke-[var(--heart-color)] fill-transparent stroke-2"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <line x1="10" y1="50" x2="30" y2="50" />
-              <line x1="70" y1="50" x2="90" y2="50" />
-              <line x1="50" y1="10" x2="50" y2="30" />
-              <line x1="50" y1="70" x2="50" y2="90" />
-              <line x1="20" y1="20" x2="35" y2="35" />
-              <line x1="65" y1="65" x2="80" y2="80" />
-              <line x1="20" y1="80" x2="35" y2="65" />
-              <line x1="65" y1="35" x2="80" y2="20" />
-            </svg>
-          </div>
-        )}
-      </div>
-    </div>
-  );
 };
 
+const heartPath =
+  "M17.5,1.917a6.4,6.4,0,0,0-5.5,3.3,6.4,6.4,0,0,0-5.5-3.3A6.8,6.8,0,0,0,0,8.967c0,4.547,4.786,9.513,8.8,12.88a4.974,4.974,0,0,0,6.4,0C19.214,18.48,24,13.514,24,8.967A6.8,6.8,0,0,0,17.5,1.917Z";
+
+function LoveReact({
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  color = "rgb(255 91 137)",
+  size = 50,
+  className,
+  style,
+  onClick,
+  ...props
+}: LoveReactProps) {
+  const [internal, setInternal] = React.useState(defaultPressed);
+  const [animating, setAnimating] = React.useState(false);
+  const timer = React.useRef<number | undefined>(undefined);
+  const isOn = pressed ?? internal;
+
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return (
+    <button
+      type="button"
+      data-slot="love-react"
+      aria-pressed={isOn}
+      aria-label={props["aria-label"] ?? (isOn ? "Unlike" : "Like")}
+      onClick={(e) => {
+        onClick?.(e);
+        const next = !isOn;
+        setInternal(next);
+        onPressedChange?.(next);
+        setAnimating(true);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setAnimating(false), 700);
+      }}
+      style={{ width: size, height: size, "--heart-color": color, ...style } as React.CSSProperties}
+      className={cn(
+        "group focus-visible:ring-ring/50 relative flex cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-[3px]",
+        className,
+      )}
+      {...props}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden
+        className={cn(
+          "size-full transition-transform duration-300 group-hover:scale-110 group-active:scale-90",
+          isOn ? "fill-(--heart-color) stroke-(--heart-color)" : "fill-transparent stroke-(--heart-color)",
+          "stroke-2",
+          animating && (isOn ? "animate-heart-pop" : "animate-heart-unpop"),
+          "motion-reduce:animate-none",
+        )}
+      >
+        <path d={heartPath} />
+      </svg>
+
+      {isOn && animating && (
+        <svg
+          viewBox="0 0 100 100"
+          aria-hidden
+          className="animate-heart-burst pointer-events-none absolute size-[200%] fill-transparent stroke-(--heart-color) stroke-2 motion-reduce:hidden"
+        >
+          <path d="M10 50h20M70 50h20M50 10v20M50 70v20M20 20l15 15M65 65l15 15M20 80l15-15M65 35l15-15" strokeLinecap="round" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
+export { LoveReact };
 export default LoveReact;

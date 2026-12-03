@@ -5,7 +5,7 @@ import { Network, type NetworkNode } from "./network";
 const center: NetworkNode = {
   id: "zane",
   name: "Musharof Chowdhury",
-  role: "Founder",
+  role: "Founder",    
   image: "https://i.ibb.co.com/b5fP00G9/Avatar.png",
 };
 

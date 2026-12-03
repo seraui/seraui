@@ -1,0 +1,30 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-noise-text-shift": "noise-text-shift var(--noise-duration,0.8s) steps(1) infinite"
+    }
+  },
+  "css": {
+    "@keyframes noise-text-shift": {
+      "0%": {
+        "background-position": "0 0"
+      },
+      "20%": {
+        "background-position": "-40px 24px"
+      },
+      "40%": {
+        "background-position": "32px -16px"
+      },
+      "60%": {
+        "background-position": "-24px -40px"
+      },
+      "80%": {
+        "background-position": "48px 32px"
+      },
+      "100%": {
+        "background-position": "0 0"
+      }
+    }
+  }
+}

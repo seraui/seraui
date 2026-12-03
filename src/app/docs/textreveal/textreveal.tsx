@@ -1,59 +1,162 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-// Main App Component
-export default function TextReveal() {
-  const textToAnimate = "Don’t wait for the perfect moment. Take the moment and make it perfect. Consistent effort, even when no one is watching, is what builds greatness over time.";
-  const words = textToAnimate.match(/[\p{L}\p{N}]+[^\s\p{L}\p{N}]?|[^\s]/gu) || [];
+export interface TextRevealProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+  text: string;
+  /**
+   * `blur`: each unit fades and sharpens in once the text is visible.
+   * `scroll`: units light up as the text scrolls through the screen.
+   */
+  variant?: "blur" | "scroll";
+  /** Reveal one word at a time, or one character at a time. */
+  by?: "word" | "character";
+  /** `blur` only. Milliseconds between units. Defaults to 80 for words, 25 for characters. */
+  stagger?: number;
+  /** `blur` only. Seconds for one unit. */
+  duration?: number;
+  /** `blur` only. Play once, or again every time the text re-enters the screen. */
+  once?: boolean;
+  /** `scroll` only. Opacity of units that are not revealed yet, from 0 to 1. */
+  dim?: number;
+  as?: "p" | "h1" | "h2" | "h3" | "div" | "blockquote";
+}
 
-  // Variants for the container to orchestrate the animation
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: (i = 1) => ({
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.04 * i },
-    }),
-  };
+function TextReveal({
+  text,
+  variant = "blur",
+  by = "word",
+  stagger,
+  duration,
+  once = true,
+  dim = 0.2,
+  as: Tag = "p",
+  className,
+  style,
+  ...props
+}: TextRevealProps) {
+  const ref = React.useRef<HTMLElement>(null);
+  const [visible, setVisible] = React.useState(false);
+  const [active, setActive] = React.useState(0);
+  const [reduced, setReduced] = React.useState(false);
 
-  // Variants for each word to create a smoother smoke effect
-  const childVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-      filter: "blur(10px)",
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-    },
-  };
+  const words = text.split(/\s+/).filter(Boolean);
+  const units = by === "word" ? words : words.flatMap((w) => Array.from(w));
+  const total = units.length;
+
+  React.useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  // blur: start when the text enters the screen.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || variant !== "blur") return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        if (entry.isIntersecting) {
+          // Wait a moment first. While the page loads, layout can briefly put the text on
+          // screen before it settles below the fold, which would play the animation unseen.
+          timer = setTimeout(() => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              setVisible(true);
+              if (once) observer.disconnect();
+            }
+          }, 150);
+        } else if (!once) {
+          setVisible(false);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [variant, once]);
+
+  // scroll: reveal units in step with scroll position.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || variant !== "scroll") return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = (vh * 0.85 - rect.top) / (vh * 0.45 + rect.height);
+      setActive(Math.round(Math.min(1, Math.max(0, progress)) * total));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [variant, total]);
+
+  const step = stagger ?? (by === "word" ? 80 : 25);
+  let index = 0;
+  const unitProps = (i: number): { className: string; style: React.CSSProperties } =>
+    variant === "blur"
+      ? {
+          className: cn(
+            "inline-block",
+            visible ? "animate-reveal-word" : "opacity-0",
+            "motion-reduce:animate-none motion-reduce:opacity-100"
+          ),
+          style: {
+            animationDelay: `${i * step}ms`,
+            ...(duration ? ({ "--reveal-duration": `${duration}s` } as React.CSSProperties) : null),
+          },
+        }
+      : {
+          className: "inline-block transition-opacity duration-300 motion-reduce:transition-none",
+          style: { opacity: reduced || i < active ? 1 : dim },
+        };
 
   return (
-    <div className="flex items-center justify-center font-sans p-4">
-      <motion.div
-        style={{ display: "flex", flexWrap: "wrap", justifyContent: 'center' }}
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="text-2xl font-bold text-center mask-r-from-0.5 max-w-5xl leading-relaxed"
-      >
-        {words.map((word, index) => (
-          <motion.span
-            key={index}
-            variants={childVariants}
-            transition={{
-              duration: 0.8,
-              ease: [0.25, 0.46, 0.45, 0.94],
-            }}
-            style={{ marginRight: "12px", marginTop: "10px" }} // Adjust spacing for paragraph
-          >
-            {word}
-          </motion.span>
+    <Tag
+      ref={ref as React.Ref<never>}
+      data-slot="text-reveal"
+      data-variant={variant}
+      className={className}
+      style={style}
+      {...props}
+    >
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((word, w) => (
+          <React.Fragment key={w}>
+            {by === "word" ? (
+              <span {...unitProps(index++)}>{word}</span>
+            ) : (
+              <span className="inline-block whitespace-nowrap">
+                {Array.from(word).map((char, c) => (
+                  <span key={c} {...unitProps(index++)}>
+                    {char}
+                  </span>
+                ))}
+              </span>
+            )}
+            {w < words.length - 1 && " "}
+          </React.Fragment>
         ))}
-      </motion.div>
-    </div>
+      </span>
+    </Tag>
   );
 }
+
+export { TextReveal };
+export default TextReveal;

@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Aurora Component | Sera UI',
-        description: 'Beautiful React aurora background component with animated gradient effects for creating stunning visual backgrounds.',
+        description: 'A moving aurora gradient inside your text. No dependencies, theme-friendly and accessible.',
         type: 'article',
         url: '/docs/aurora',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Aurora Component | Sera UI',
-        description: 'Beautiful React aurora background component with animated gradient effects for creating stunning visual backgrounds.',
+        description: 'A moving aurora gradient inside your text. No dependencies, theme-friendly and accessible.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/aurora',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,24 +48,111 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import AuroraView from "./aurora.tsx"
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import AuroraView from "./aurora-view";
+import GlowExample from "./examples/glow";
+import PalettesExample from "./examples/palettes";
 
 # Aurora Text <AI dir="left"/>
 
-A beautiful Aurora Borealis effect for text, with customizable colors and speed. Perfect for creating a magical, mystical, or futuristic atmosphere in your applications.
+Text filled with a slow, drifting aurora gradient. Pick your own colors and speed, add a soft glow, and keep the words readable for screen readers. It uses one CSS animation with no dependencies, and the gradient stays still for people who prefer reduced motion.
 
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<AuroraView />} />
+    <ComponentRenderer component={<AuroraView />} componentName="aurora" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/aurora/aurora-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add aurora.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/aurora/aurora.tsx" />
   </TabsContent>
 </Tabs>
+
+The CLI also adds the `aurora-text` animation to your CSS.
+
+## Usage
+
+```tsx
+import { AuroraText } from "@/components/ui/aurora";
+
+export function Hero() {
+  return (
+    <h1 className="text-6xl font-bold">
+      Create <AuroraText>beautiful</AuroraText> things
+    </h1>
+  );
+}
+```
+
+`AuroraText` is an inline element, so it works inside any heading or sentence. Set the size and weight on the parent.
+
+## Glow
+
+`glow` adds a blurred copy of the gradient behind the letters.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GlowExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/aurora/examples/glow.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Palettes And Speed
+
+Pass any CSS colors, including theme variables such as `var(--color-primary)`. `speed` multiplies the pace: 2 is twice as fast, 0.5 is half as fast.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PalettesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/aurora/examples/palettes.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Screen readers read the text normally. The painted copy and the glow are hidden with `aria-hidden`.
+- Under `prefers-reduced-motion` the gradient stays still.
+- Pick colors with enough contrast against your background, since the gradient replaces the text color.
+
+## Props
+
+<MdxTable>
+| Prop        | Type        | Default                                    | Description                                       |
+| ----------- | ----------- | ------------------------------------------ | ------------------------------------------------- |
+| `children`  | `ReactNode` | —                                          | The text to color                                 |
+| `colors`    | `string[]`  | `['#FF0080','#7928CA','#0070F3','#38bdf8']` | Two or more CSS colors                           |
+| `speed`     | `number`    | `1`                                        | Higher is faster. 1 is a ten second loop          |
+| `glow`      | `boolean`   | `false`                                    | Soft blurred glow behind the text                 |
+| `animate`   | `boolean`   | `true`                                     | Turn the movement off                             |
+| `className` | `string`    | —                                          | Classes for the wrapper                           |
+</MdxTable>

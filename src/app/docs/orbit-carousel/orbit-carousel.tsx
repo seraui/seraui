@@ -1,266 +1,271 @@
 "use client";
 
-import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
+import * as React from "react";
 
-// --- Data: team members ---
-const people = [
-  {
-    id: 1,
-    name: "Albert Einstein",
-    role: "Theoretical Physicist",
-    email: "einstein@example.com",
-    profile:
-      "https://upload.wikimedia.org/wikipedia/commons/d/d3/Albert_Einstein_Head.jpg",
-  },
-  {
-    id: 2,
-    name: "Isaac Newton",
-    role: "Physicist & Mathematician",
-    email: "newton@example.com",
-    profile:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/1200px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
-  },
-  {
-    id: 3,
-    name: "Marie Curie",
-    role: "Physicist & Chemist",
-    email: "curie@example.com",
-    profile:
-      "https://upload.wikimedia.org/wikipedia/commons/7/7e/Marie_Curie_c1920.jpg",
-  },
-  {
-    id: 4,
-    name: "Nikola Tesla",
-    role: "Inventor & Engineer",
-    email: "tesla@example.com",
-    profile: "https://upload.wikimedia.org/wikipedia/commons/d/d4/N.Tesla.JPG",
-  },
-  {
-    id: 5,
-    name: "Charles Darwin",
-    role: "Naturalist & Biologist",
-    email: "darwin@example.com",
-    profile:
-      "https://hips.hearstapps.com/hmg-prod/images/gettyimages-79035252.jpg?crop=1xw:1.0xh;center,top&resize=640:*",
-  },
-  {
-    id: 6,
-    name: "Galileo Galilei",
-    role: "Astronomer & Physicist",
-    email: "galileo@example.com",
-    profile:
-      "https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/galileo-galilei-gettyimages-51246872?_a=BAVAZGDX0",
-  },
-  {
-    id: 7,
-    name: "Stephen Hawking",
-    role: "Theoretical Physicist",
-    email: "hawking@example.com",
-    profile:
-      "https://upload.wikimedia.org/wikipedia/commons/e/eb/Stephen_Hawking.StarChild.jpg",
-  },
-  {
-    id: 8,
-    name: "Richard Feynman",
-    role: "Theoretical Physicist",
-    email: "feynman@example.com",
-    profile:
-      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiz7DeuUmHN7TiT3xf7cV7UPBJNDtEvjNZcgMmNElTmOJYaec6zQI0UiLU04jZP6hqkeLcrnaC5NP4WC_zRQzP3_QhLumNxyzPOsC-WEmWQyYsadq1Eg_V_jEjDfCdddeQgJjY_OOB1KLMj6o2ShA6ycHwM91I430Yr9tkYTn6759jDmcGAsONOACbi/w1200-h630-p-k-no-nu/richard%20feynman%20quotes%20atheism%20religion%20science.png",
-  },
-];
+import { cn } from "@/lib/utils";
 
-// --- Utility for fallback images ---
-const safeImage = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-  const target = e.target as HTMLImageElement;
-  target.src = "https://placehold.co/100x100/E0E7FF/4338CA?text=Error";
+// Items placed on a circle around a detail card. Selecting an item (click,
+// arrows, autoplay) rotates the ring so it lands at the top. All motion is CSS
+// transitions; sizing follows the container width.
+
+export type OrbitCarouselItem = {
+  id?: string;
+  /** Main text, also the accessible name of the orbit button. */
+  title: string;
+  /** Secondary line, such as a role. */
+  subtitle?: string;
+  /** Longer text shown in the card. */
+  description?: string;
+  /** Small extra line, such as an email address. */
+  meta?: string;
+  /** Image URL for the avatar. Falls back to initials, or `icon`. */
+  image?: string;
+  /** Icon shown instead of the image or initials. Use `currentColor`. */
+  icon?: React.ReactNode;
 };
 
-// --- Custom hook for mobile detection ---
-const useIsMobile = (breakpoint: number = 768): boolean => {
-  const [isMobile, setIsMobile] = React.useState<boolean>(false);
-  
-  React.useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const checkScreenSize = (): void => setIsMobile(window.innerWidth < breakpoint);
-    
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, [breakpoint]);
-  
-  return isMobile;
+export type OrbitCarouselRenderContext = {
+  item: OrbitCarouselItem;
+  index: number;
+  next: () => void;
+  prev: () => void;
 };
 
+export type OrbitCarouselProps = Omit<
+  React.ComponentProps<"section">,
+  "children" | "onChange"
+> & {
+  items: OrbitCarouselItem[];
+  /** Initially active item. Default 0. */
+  defaultIndex?: number;
+  /** Controlled active item. */
+  index?: number;
+  /** Called when the active item changes. */
+  onIndexChange?: (index: number) => void;
+  /** Rotate automatically. `true` is 4000ms, or pass milliseconds. Default false. */
+  autoplay?: boolean | number;
+  /** Replace the default card. Prev/next are provided for custom controls. */
+  renderCard?: (ctx: OrbitCarouselRenderContext) => React.ReactNode;
+  /** Show prev/next buttons in the default card. Default true. */
+  showControls?: boolean;
+  /** Accessible label for the carousel. Default "Orbit carousel". */
+  label?: string;
+};
 
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+}
 
-// --- Main Component ---
-export default function OrbitCarousel() {
-  const [activeIndex, setActiveIndex] = React.useState(0);
-  const isMobile = useIsMobile();
-
-  const containerRadius = isMobile ? 130 : 200;
-  const profileSize = isMobile ? 60 : 80;
-  const containerSize = containerRadius * 2 + 100;
-
-  // Calculate rotation for each profile
-  const getRotation = React.useCallback(
-    (index: number): number => (index - activeIndex) * (360 / people.length),
-    [activeIndex]
-  );
-
-  // Navigation
-  const next = () => setActiveIndex((i) => (i + 1) % people.length);
-  const prev = () => setActiveIndex((i) => (i - 1 + people.length) % people.length);
-
-  const handleProfileClick = React.useCallback((index: number) => {
-    if (index === activeIndex) return;
-    setActiveIndex(index);
-  }, [activeIndex]);
-
-  // Keyboard navigation
-  React.useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'ArrowLeft') prev();
-      else if (event.key === 'ArrowRight') next();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
+function Avatar({ item, className }: { item: OrbitCarouselItem; className?: string }) {
+  const [failed, setFailed] = React.useState(false);
+  React.useEffect(() => setFailed(false), [item.image]);
   return (
-    <div className="flex flex-col items-center p-4 relative min-h-[400px] bg-white dark:bg-black transition-colors duration-300">
-
-      <div
-        className="relative flex items-center justify-center"
-        style={{ width: containerSize, height: containerSize }}
-      >
-        {/* Single orbit circle */}
-        <div
-          className="absolute rounded-full border border-gray-300 dark:border-gray-700"
-          style={{
-            width: containerRadius * 2,
-            height: containerRadius * 2,
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-          }}
+    <span
+      className={cn(
+        "bg-muted text-muted-foreground flex items-center justify-center overflow-hidden rounded-full font-semibold [&_svg]:size-1/2",
+        className,
+      )}
+    >
+      {item.icon ? (
+        item.icon
+      ) : item.image && !failed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={item.image}
+          alt=""
+          draggable={false}
+          onError={() => setFailed(true)}
+          className="size-full object-cover object-top"
         />
-
-        {/* Active Person Card - Smaller size */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={people[activeIndex].id}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ 
-              duration: 0.3,
-              ease: "easeInOut"
-            }}
-            className="z-10 bg-white dark:bg-gray-950 backdrop-blur-sm shadow-xl dark:shadow-2xl dark:shadow-gray-900/50 rounded-xl p-3 md:p-4 w-48 md:w-52 text-center border border-gray-100 dark:border-gray-800"
-          >
-            <motion.img
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-              src={people[activeIndex].profile}
-              alt={people[activeIndex].name}
-              onError={safeImage}
-              className="w-16 h-16 md:w-20 md:h-20 rounded-full mx-auto -mt-10 md:-mt-12 border-4 border-white dark:border-black object-cover shadow-md"
-            />
-            <motion.div
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.15 }}
-            >
-              <h2 className="mt-2 text-base md:text-lg font-bold text-gray-800 dark:text-white">
-                {people[activeIndex].name}
-              </h2>
-              <div className="flex items-center justify-center text-xs md:text-sm text-gray-600 dark:text-gray-400 mt-1">
-                <Briefcase size={12} className="mr-1" /> 
-                <span className="truncate">{people[activeIndex].role}</span>
-              </div>
-              <div className="flex items-center justify-center text-xs text-gray-500 dark:text-gray-500 mt-0.5">
-                <Mail size={12} className="mr-1" /> 
-                <span className="truncate">{people[activeIndex].email}</span>
-              </div>
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.2 }}
-              className="flex justify-center items-center mt-3 space-x-2"
-            >
-              <button
-                onClick={prev}
-                className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-900 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
-              >
-                <ChevronLeft size={16} className="text-gray-700 dark:text-gray-300" />
-              </button>
-              <button className="px-4 py-1 text-sm rounded-full bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors">
-                Connect
-              </button>
-              <button
-                onClick={next}
-                className="p-1.5 rounded-full bg-gray-100 dark:bg-gray-900 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
-              >
-                <ChevronRight size={16} className="text-gray-700 dark:text-gray-300" />
-              </button>
-            </motion.div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Orbiting Profiles with Counter-Rotation */}
-        {people.map((p, i) => {
-          const rotation = getRotation(i);
-          return (
-            <motion.div
-              key={p.id}
-              animate={{
-                transform: `rotate(${rotation}deg) translateY(-${containerRadius}px)`,
-              }}
-              transition={{
-                duration: 0.8,
-                ease: [0.34, 1.56, 0.64, 1],
-              }}
-              style={{
-                width: profileSize,
-                height: profileSize,
-                position: "absolute",
-                top: `calc(50% - ${profileSize / 2}px)`,
-                left: `calc(50% - ${profileSize / 2}px)`,
-              }}
-            >
-              {/* Counter-rotation to keep image upright */}
-              <motion.div
-                animate={{ rotate: -rotation }}
-                transition={{
-                  duration: 0.8,
-                  ease: [0.34, 1.56, 0.64, 1],
-                }}
-                className="w-full h-full"
-              >
-                <motion.img
-                  src={p.profile}
-                  alt={p.name}
-                  onError={safeImage}
-                  onClick={() => handleProfileClick(i)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`w-full h-full object-cover rounded-full cursor-pointer transition-all duration-300 ${
-                    i === activeIndex 
-                      ? "border-4 border-indigo-500 dark:border-indigo-400 shadow-lg" 
-                      : "border-2 border-gray-300 dark:border-gray-600 hover:border-indigo-400 dark:hover:border-indigo-500"
-                  }`}
-                />
-              </motion.div>
-            </motion.div>
-          );
-        })}
-      </div>
-    </div>
+      ) : (
+        <span className="text-[0.9em]">{initials(item.title)}</span>
+      )}
+    </span>
   );
 }
+
+const chevron = (d: string) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4">
+    <path d={d} />
+  </svg>
+);
+
+const iconButton =
+  "bg-secondary text-secondary-foreground hover:bg-accent focus-visible:ring-ring/50 inline-flex size-8 cursor-pointer items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-[3px]";
+
+function OrbitCarousel({
+  items,
+  defaultIndex = 0,
+  index: controlledIndex,
+  onIndexChange,
+  autoplay = false,
+  renderCard,
+  showControls = true,
+  label = "Orbit carousel",
+  className,
+  ...props
+}: OrbitCarouselProps) {
+  const count = items.length;
+  const step = count ? 360 / count : 0;
+  // `turn` is unbounded so wrapping from last to first keeps rotating forward.
+  const [turn, setTurn] = React.useState(defaultIndex);
+  const [paused, setPaused] = React.useState(false);
+  const mod = (n: number) => (count ? ((n % count) + count) % count : 0);
+  const active = mod(controlledIndex ?? turn);
+
+  React.useEffect(() => {
+    if (controlledIndex === undefined) return;
+    setTurn((t) => {
+      const delta = mod(controlledIndex) - mod(t);
+      if (delta === 0) return t;
+      const half = count / 2;
+      return t + (delta > half ? delta - count : delta < -half ? delta + count : delta);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controlledIndex, count]);
+
+  const goBy = React.useCallback(
+    (delta: number) => {
+      setTurn((t) => {
+        const nextTurn = t + delta;
+        onIndexChange?.(mod(nextTurn));
+        return nextTurn;
+      });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [count, onIndexChange],
+  );
+  const next = React.useCallback(() => goBy(1), [goBy]);
+  const prev = React.useCallback(() => goBy(-1), [goBy]);
+
+  const goTo = (i: number) => {
+    let delta = i - active;
+    if (delta > count / 2) delta -= count;
+    else if (delta < -count / 2) delta += count;
+    if (delta !== 0) goBy(delta);
+  };
+
+  const interval = autoplay === true ? 4000 : autoplay || 0;
+  React.useEffect(() => {
+    if (!interval || paused || count < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(next, interval);
+    return () => window.clearInterval(id);
+  }, [interval, paused, next, count]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+  };
+
+  const item = items[active];
+  if (!item) return null;
+
+  return (
+    <section
+      data-slot="orbit-carousel"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      className={cn("@container relative mx-auto aspect-square w-full max-w-[520px]", className)}
+      {...props}
+    >
+      <span
+        aria-hidden
+        className="border-border absolute top-1/2 left-1/2 size-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed"
+      />
+
+      <div
+        key={active}
+        aria-live="polite"
+        data-slot="orbit-carousel-card"
+        className="animate-fade-in-up motion-reduce:animate-none absolute top-1/2 left-1/2 z-10 w-[min(44cqw,15rem)] -translate-x-1/2 -translate-y-1/2"
+      >
+        {renderCard ? (
+          renderCard({ item, index: active, next, prev })
+        ) : (
+          <div className="bg-card text-card-foreground border-border relative mt-6 flex flex-col items-center gap-0.5 rounded-2xl border px-3 pt-10 pb-3 text-center shadow-xl">
+            <Avatar
+              item={item}
+              className="border-background ring-primary/30 absolute -top-8 left-1/2 size-16 -translate-x-1/2 border-4 shadow-md ring-2"
+            />
+            <p className="max-w-full truncate text-base font-semibold">{item.title}</p>
+            {item.subtitle && (
+              <p className="text-primary max-w-full truncate text-sm font-medium">{item.subtitle}</p>
+            )}
+            {item.meta && (
+              <p className="text-muted-foreground max-w-full truncate text-xs">{item.meta}</p>
+            )}
+            {item.description && (
+              <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">{item.description}</p>
+            )}
+            {showControls && count > 1 && (
+              <div className="mt-2 flex items-center gap-2">
+                <button type="button" aria-label="Previous" onClick={prev} className={iconButton}>
+                  {chevron("m15 18-6-6 6-6")}
+                </button>
+                <span className="text-muted-foreground min-w-10 text-xs tabular-nums">
+                  {active + 1} / {count}
+                </span>
+                <button type="button" aria-label="Next" onClick={next} className={iconButton}>
+                  {chevron("m9 18 6-6-6-6")}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {items.map((it, i) => {
+        const angle = i * step - turn * step;
+        const isActive = i === active;
+        return (
+          <div
+            key={it.id ?? it.title}
+            className="absolute top-1/2 left-1/2 size-0 transition-transform duration-700 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none"
+            style={{ transform: `rotate(${angle}deg) translateY(-42cqw)` }}
+          >
+            <div
+              className="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none"
+              style={{ transform: `rotate(${-angle}deg)` }}
+            >
+              <button
+                type="button"
+                aria-label={it.title}
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => goTo(i)}
+                className={cn(
+                  "group focus-visible:ring-ring/50 block overflow-hidden size-[max(2.5rem,13cqw)] cursor-pointer rounded-full border-2 p-0.5 outline-none transition-colors duration-300 focus-visible:ring-[3px]",
+                  isActive ? "border-primary" : "border-border bg-background",
+                )}
+              >
+                <Avatar
+                  item={it}
+                  className="size-full text-[max(0.7rem,3.2cqw)] transition-transform duration-500 ease-out will-change-transform group-hover:scale-110 group-active:scale-95"
+                />
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+export { OrbitCarousel };
+export default OrbitCarousel;

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Text Highlighter Component | Sera UI',
-    description: 'Interactive text highlighter component with customizable colors, selection modes, and highlight effects. Perfect for search results and content emphasis.',
+    description: 'Animated highlighter-pen effect for text. Sweeps on scroll, hover or from code, with any color, no dependencies.',
     keywords: [
         'React text highlighter',
         'text highlighting',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Text Highlighter Component | Sera UI',
-        description: 'Interactive React text highlighter component with customizable colors, selection modes, and highlight effects.',
+        description: 'Animated highlighter-pen text effect with any color, four directions and no dependencies.',
         type: 'article',
         url: '/docs/text-highlighter',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Text Highlighter Component | Sera UI',
-        description: 'Interactive React text highlighter component with customizable colors, selection modes, and highlight effects.',
+        description: 'Animated highlighter-pen text effect with any color, four directions and no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/text-highlighter',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,205 +48,161 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { VitePressTable } from "@/components/ui/vitepress-table";
-import TextHighlighterPage from "./text-highlighter-view"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TextHighlighterView from "./text-highlighter-view";
+import HoverExample from "./examples/hover";
+import DirectionsExample from "./examples/directions";
+import ControlledExample from "./examples/controlled";
+import ColorsExample from "./examples/colors";
 
+# Text Highlighter <AI dir="left"/>
 
-# Text highlighter <AI dir="left"/>
-The text highlighter component is a powerful tool that allows you to highlight specific text within a given text string. It is designed to be used in various scenarios, such as displaying search results, code snippets, or any other text-based content.
+A highlighter pen for text. A color sweeps across a word or phrase when it scrolls into view, on hover, on mount, or when you call it from code. It wraps across lines, takes any CSS color or gradient, and follows your theme by default. It has no dependencies.
 
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TextHighlighterPage />} reTrigger={true} />
+    <ComponentRenderer component={<TextHighlighterView />} componentName="text-highlighter" reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text-highlighter/text-highlighter-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add text-highlighter.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/text-highlighter/text-highlighter.tsx" />
   </TabsContent>
 </Tabs>
 
-
-## How to Use
-
-### Basic Usage
+## Usage
 
 ```tsx
-import TextHighlighter from '@/components/text-highlighter';
+import { TextHighlighter } from "@/components/ui/text-highlighter";
 
-export default function Example() {
+export function Example() {
   return (
     <p>
-      Welcome to <TextHighlighter>Sera UI</TextHighlighter>
+      Welcome to <TextHighlighter highlightClassName="rounded px-1">Sera UI</TextHighlighter>
     </p>
   );
 }
 ```
 
-### Trigger Types
+The color sits behind the text, so use `highlightClassName` to set padding, rounded corners or a text color that fits the highlight.
 
-The component supports different trigger types for animations:
+## Hover
 
-<Tabs defaultValue="inView" className="mt-4">
+`trigger="hover"` highlights while the pointer is over the text and removes it when it leaves.
+
+<Tabs defaultValue="preview">
   <TabsList>
-    <TabsTrigger value="inView">In View</TabsTrigger>
-    <TabsTrigger value="hover">Hover</TabsTrigger>
-    <TabsTrigger value="auto">Auto</TabsTrigger>
-    <TabsTrigger value="ref">Ref Control</TabsTrigger>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
-  <TabsContent value="inView">
-    ```tsx
-    <TextHighlighter triggerType="inView">
-      This text highlights when it comes into view
-    </TextHighlighter>
-    ```
+  <TabsContent value="preview">
+    <ComponentRenderer component={<HoverExample />} />
   </TabsContent>
-
-  <TabsContent value="hover">
-    ```tsx
-    <TextHighlighter triggerType="hover">
-      This text highlights on hover
-    </TextHighlighter>
-    ```
-  </TabsContent>
-
-  <TabsContent value="auto">
-    ```tsx
-    <TextHighlighter triggerType="auto">
-      This text highlights automatically
-    </TextHighlighter>
-    ```
-  </TabsContent>
-
-  <TabsContent value="ref">
-    ```tsx
-    import { useRef } from 'react';
-
-    function Example() {
-      const highlighterRef = useRef(null);
-
-      return (
-        <>
-          <TextHighlighter ref={highlighterRef} triggerType="ref">
-            Controlled text highlighting
-          </TextHighlighter>
-          <button onClick={() => highlighterRef.current?.animate()}>
-            Animate
-          </button>
-        </>
-      );
-    }
-    ```
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text-highlighter/examples/hover.tsx" />
   </TabsContent>
 </Tabs>
 
-### Highlight Directions
+## Directions
 
-Control the direction of the highlight animation:
+`direction` sets where the sweep starts: `ltr`, `rtl`, `ttb` or `btt`.
 
-```tsx
-// Left to right (default)
-<TextHighlighter direction="ltr">Left to right</TextHighlighter>
-
-// Right to left
-<TextHighlighter direction="rtl">Right to left</TextHighlighter>
-
-// Top to bottom
-<TextHighlighter direction="ttb">Top to bottom</TextHighlighter>
-
-// Bottom to top
-<TextHighlighter direction="btt">Bottom to top</TextHighlighter>
-```
-
-### Custom Colors
-
-<Tabs defaultValue="css" className="mt-4">
+<Tabs defaultValue="preview">
   <TabsList>
-    <TabsTrigger value="css">CSS Colors</TabsTrigger>
-    <TabsTrigger value="tailwind">Tailwind Classes</TabsTrigger>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
-  <TabsContent value="css">
-    ```tsx
-    // Solid color
-    <TextHighlighter highlightColor="#3b82f6">
-      Blue highlight
-    </TextHighlighter>
-
-    // Gradient
-    <TextHighlighter highlightColor="linear-gradient(45deg, #3b82f6, #8b5cf6)">
-      Gradient highlight
-    </TextHighlighter>
-    ```
+  <TabsContent value="preview">
+    <ComponentRenderer component={<DirectionsExample />} />
   </TabsContent>
-
-  <TabsContent value="tailwind">
-    ```tsx
-    <TextHighlighter
-      useTailwindClasses={true}
-      highlightColor="bg-gradient-to-r from-blue-500 to-purple-500"
-    >
-      Tailwind gradient
-    </TextHighlighter>
-    ```
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text-highlighter/examples/directions.tsx" />
   </TabsContent>
 </Tabs>
 
-### Animation Transitions
+## Colors
 
-Customize the animation timing and easing:
+`color` takes any CSS color or gradient, including `var(--primary)` and `color-mix()`. Without it, the highlight is a soft tint of the theme's primary color.
 
-```tsx
-<TextHighlighter
-  transition={{
-    duration: 1.2,
-    delay: 0.3,
-    type: 'spring',
-    bounce: 0.2
-  }}
->
-  Custom animation
-</TextHighlighter>
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text-highlighter/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
 
-### InView Options
+## Variants
 
-Configure when the highlight triggers based on viewport intersection:
-
-```tsx
-<TextHighlighter
-  triggerType="inView"
-  useInViewOptions={{
-    once: true,        // Only animate once
-    initial: false,    // Don't animate initially
-    amount: 0.5,       // 50% of element must be visible
-    margin: '100px'    // Trigger 100px before entering viewport
-  }}
->
-  Advanced in-view highlighting
-</TextHighlighter>
-```
-
-### Different HTML Elements
-
-Use different HTML elements as the container:
+`variant` changes the shape of the highlight. The first example above shows all three.
 
 ```tsx
-// As a heading
-<TextHighlighter as="h1">Highlighted Heading</TextHighlighter>
-
-// As a div
-<TextHighlighter as="div" className="text-center">
-  Highlighted block content
-</TextHighlighter>
-
-// As a button
-<TextHighlighter as="button" onClick={handleClick}>
-  Highlighted Button
-</TextHighlighter>
+<TextHighlighter variant="block">Fills the whole text</TextHighlighter>
+<TextHighlighter variant="marker">Covers the lower part</TextHighlighter>
+<TextHighlighter variant="underline" color="var(--primary)">A line below</TextHighlighter>
 ```
+
+## Controlled
+
+With `trigger="ref"`, call `animate()` and `reset()` on the ref. `animate` can take a new direction.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlledExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text-highlighter/examples/controlled.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The text is never changed or duplicated, so screen readers read it as normal.
+- Hover is a visual extra only. Don't rely on it to show important content. Use `inView`, `auto` or `ref` on touch screens.
+- Under `prefers-reduced-motion`, the highlight shows at once with no sweep.
+- Keep enough contrast between the highlight color and the text, in light and dark mode.
+
+## Props
+
+<MdxTable>
+| Prop                 | Type                                        | Default                  | Description                                                    |
+| -------------------- | ------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| `trigger`            | `'inView' \| 'hover' \| 'auto' \| 'ref'`     | `'inView'`               | What starts the highlight                                      |
+| `direction`          | `'ltr' \| 'rtl' \| 'ttb' \| 'btt'`           | `'ltr'`                  | Where the sweep starts                                         |
+| `variant`            | `'block' \| 'marker' \| 'underline'`          | `'block'`                | Shape of the highlight. Horizontal sweeps only                 |
+| `color`              | `string`                                    | tint of `--primary`      | Any CSS color or gradient                                      |
+| `duration`           | `number`                                    | `800`                    | Milliseconds the sweep takes                                   |
+| `delay`              | `number`                                    | `0`                      | Milliseconds before it starts                                  |
+| `once`               | `boolean`                                   | `true`                   | Keep the highlight. When false, it resets when out of view     |
+| `amount`             | `number`                                    | `0.3`                    | Fraction of the text visible before `inView` starts            |
+| `highlightClassName` | `string`                                    | —                        | Classes for the highlighted span, such as `rounded px-1`       |
+| `as`                 | `React.ElementType`                         | `'span'`                 | Wrapper element                                                |
+| `ref`                | `TextHighlighterRef`                        | —                        | Gives `animate(direction?)` and `reset()`                      |
+</MdxTable>

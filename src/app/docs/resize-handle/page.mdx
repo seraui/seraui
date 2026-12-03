@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Resize Handle Component | Sera UI',
-    description: 'Interactive resize handle component for creating resizable panels, dividers, and layout controls. Perfect for dashboard layouts and adjustable interfaces.',
+    description: 'A selection frame with drag handles that really resizes its content. Pointer and keyboard support, size limits and a resize callback. No dependencies.',
     keywords: [
         'React resize handle',
         'resizable component',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Resize Handle Component | Sera UI',
-        description: 'Interactive React resize handle component for creating resizable panels, dividers, and layout controls.',
+        description: 'A draggable selection frame with resize handles. Pointer and keyboard, no dependencies.',
         type: 'article',
         url: '/docs/resize-handle',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Resize Handle Component | Sera UI',
-        description: 'Interactive React resize handle component for creating resizable panels, dividers, and layout controls.',
+        description: 'A draggable selection frame with resize handles. Pointer and keyboard, no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,53 +38,106 @@ export const metadata = {
     },
 };
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    TabsContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import ResizeHandle from "./resize-handle";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import ResizeHandleView from "./resize-handle-view";
+import CornersExample from "./examples/corners";
 
+# Resize Handle <AI dir="left"/>
 
+A selection frame, like the ones in design tools, that really resizes. Drag any corner or edge, or focus the frame and use the arrow keys. The edge opposite the one you drag stays in place, because the frame keeps its starting footprint in the layout and grows over its surroundings. Whatever you put inside fills the frame, so text can scale with it. It has no dependencies and follows your theme.
 
-# Resize Handle Text <AI dir="left"/>
-
-The **Resize Handle Text** component provides an animated, draggable resize handle with a flipping text effect and a stylish blurry transition. It's perfect for interactive layouts where you want to add a dynamic UI element.
-
-It displays an array of vibrant words that flip as the user interacts with the handle—creating a polished, modern feel for your app or website.
-
-<Tabs defaultValue="preview" className="mt-4">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ResizeHandle />} reTrigger={true} />
+    <ComponentRenderer component={<ResizeHandleView />} componentName="resize-handle" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/resize-handle/resize-handle-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add resize-handle.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/resize-handle/resize-handle.tsx" />
   </TabsContent>
 </Tabs>
 
----
-
-## Customizing Your Flipping Words
-
-You can easily replace the text being flipped with your own words by updating the `phrases` array:
+## Usage
 
 ```tsx
-const phrases = [
-  "AWESOME",
-  "BEAUTIFUL",
-  "STUNNING",
-  "COOL",
-  "ELEGANT",
-  "AMAZING",
-  "VIBRANT",
-  "DYNAMIC",
-];
+import { ResizeHandle } from "@/components/ui/resize-handle";
+
+export function Example() {
+  return (
+    <ResizeHandle defaultWidth={420} defaultHeight={160} onResize={(size) => console.log(size)}>
+      <span className="font-black [font-size:min(14cqw,60cqh)]">Resize me</span>
+    </ResizeHandle>
+  );
+}
+```
+
+The frame is a size container, so children can use `cqw` and `cqh` units (1% of the frame's width or height). In the preview above, the text size is `min(14cqw, 60cqh)`, which makes it grow and shrink with the frame.
+
+## Corners Only
+
+`handles="corners"` shows four handles, and `showHandles="active"` hides them until the frame is hovered or focused.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CornersExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/resize-handle/examples/corners.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The frame is focusable and has a label with its current size. The arrow keys change the size by `step` pixels, and Shift makes the step four times larger.
+- The handles are for pointer and touch users. They are hidden from assistive technology, because the keyboard controls cover the same actions.
+- Handles are 12 px. On touch screens, make the frame large enough that they are easy to reach.
+
+## Props
+
+<MdxTable>
+| Prop            | Type                    | Default    | Description                                             |
+| --------------- | ----------------------- | ---------- | ------------------------------------------------------- |
+| `defaultWidth`  | `number`                | `360`      | Starting width in pixels                                |
+| `defaultHeight` | `number`                | `140`      | Starting height in pixels                               |
+| `minWidth`      | `number`                | `80`       | Smallest width                                          |
+| `minHeight`     | `number`                | `48`       | Smallest height                                         |
+| `maxWidth`      | `number`                | `1200`     | Largest width                                           |
+| `maxHeight`     | `number`                | `800`      | Largest height                                          |
+| `handles`       | `'corners' \| 'all'`    | `'all'`    | Four corner handles, or corners plus edges              |
+| `showHandles`   | `'always' \| 'active'`  | `'always'` | Always visible, or only on hover and focus              |
+| `step`          | `number`                | `8`        | Keyboard step in pixels                                 |
+| `onResize`      | `({ width, height }) => void` | —    | Called on every size change                             |
+| `className`     | `string`                | —          | Classes for the frame, such as its corner radius        |
+</MdxTable>

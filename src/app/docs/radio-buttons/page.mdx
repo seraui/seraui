@@ -1,7 +1,7 @@
 export const metadata = {
   title: 'Radio Button & Interactive Selection Components - Sera UI',
   description:
-    'Explore Sera UI’s modern, interactive radio button components with animations, glassmorphism, and sleek designs — including payment methods, star ratings, service selectors, and pattern locks. Perfect for React + Tailwind projects.',
+    'Accessible radio groups for React and Tailwind CSS with default, card, tile and segmented styles, plus a star rating, heart toggle, volume slider and pattern lock.',
   keywords: [
     'React radio button component',
     'modern radio buttons',
@@ -16,7 +16,7 @@ export const metadata = {
   openGraph: {
     title: 'Radio Button & Interactive Selection Components - Sera UI',
     description:
-      'Beautiful, customizable radio buttons and interactive selectors — service toggles, payment methods, star ratings, volume sliders, and pattern locks — built with React, Tailwind, and Framer Motion.',
+      'Accessible radio groups and interactive selectors — cards, tiles, segmented controls, star ratings, volume sliders, and pattern locks — built with React, Tailwind, and Framer Motion.',
     type: 'article',
     url: '/docs/radio-buttons',
     images: [
@@ -41,358 +41,348 @@ export const metadata = {
 };
 
 
-import { CodeBlock } from "@/components/site/code-block";
-import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import LoveReactView from "./love-react-view.tsx";
-import SelectServiceView from "./select-service-view.tsx"
-import PaymentMethod from "./PaymentMethod.tsx"
-import RateStar from "./RateStar.tsx"
-import PlanToggleView from "./PlanToggle.tsx"
-import Volume from "./Volume.tsx"
-import PatternLockDemo from "./PatternLockDemo.tsx"
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
 
+import RadioButtonsView from './radio-buttons-view';
+import PaymentMethodExample from './examples/payment-method';
+import SelectServiceExample from './examples/select-service';
+import PlanToggleExample from './examples/plan-toggle';
+import LoveReactExample from './examples/love-react';
+import RatingExample from './examples/rating';
+import VolumeExample from './examples/volume';
+import PatternLockExample from './examples/pattern-lock';
 
+# Radio Buttons <AI dir="left"/>
 
-# Radio Buttons
+An accessible radio group built on native inputs, with four looks: classic radio, bordered card, icon tile and segmented control. The page also includes a star rating, a heart toggle, a volume slider and a pattern lock.
 
-A collection of sleek, interactive, and fully customizable components —
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<RadioButtonsView />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/radio-buttons/radio-buttons-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add radio-buttons.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the heart animations to your global CSS file (only needed for the heart toggle), then copy the files you need. Each file works on its own.
+
+```css
+@theme {
+  --animate-heart-pop: heart-pop 0.5s ease forwards;
+  --animate-heart-unpop: heart-unpop 0.3s ease forwards;
+  --animate-heart-burst: heart-burst 0.7s ease-out forwards;
+
+  @keyframes heart-pop {
+    0% { transform: scale(0.8); }
+    40% { transform: scale(1.3); filter: brightness(1.3); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heart-unpop {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heart-burst {
+    0% { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/radio-buttons/radio-buttons.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-buttons";
+
+export function Notifications() {
+  return (
+    <RadioGroup defaultValue="mentions" onValueChange={(v) => console.log(v)} aria-label="Notifications">
+      <RadioGroupItem value="all" label="All activity" description="Every comment and update." />
+      <RadioGroupItem value="mentions" label="Mentions only" />
+      <RadioGroupItem value="none" label="Nothing" />
+    </RadioGroup>
+  );
+}
+```
+
+Switch the look with `variant`: `"default"`, `"card"`, `"tile"` or `"segmented"`. Use `orientation="horizontal"` to lay the items in a row.
+
+## Examples
+
+### Payment Method (Card)
+
+The `card` variant puts a border around each option, with an icon, a description and a radio indicator.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PaymentMethodExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/payment-method.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Select Service (Tile)
+
+The `tile` variant stacks the icon above the label and adds a check badge to the chosen tile.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SelectServiceExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/select-service.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Plan Toggle (Segmented)
+
+The `segmented` variant is a compact pill control, in three sizes.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PlanToggleExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/plan-toggle.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Star Rating
+
+A star rating built on radio inputs. Arrow keys change the value, hover previews it, and `readOnly` shows a static score.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<RatingExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/rating.tsx" />
+  </TabsContent>
+</Tabs>
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+<Rating defaultValue={3} onValueChange={(n) => console.log(n)} label="Product rating" />
+```
 
 ## Love React
 
-An interactive heart-shaped reaction button with customizable colors and smooth animations — perfect for likes, favorites, or quick feedback.
+A heart toggle button with a pop and burst animation. It uses `aria-pressed`, so it reads as a toggle.
 
 <Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<LoveReactView />} />
+    <ComponentRenderer component={<LoveReactExample />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/love-react.tsx" />
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/love-react.tsx" />
   </TabsContent>
 </Tabs>
-
-## Usage (Love React)
 
 ```tsx
-import React from "react";
-import LoveReact from "./love-react";
+import { LoveReact } from "@/components/ui/love-react";
 
-export default function LoveReactView() {
-  return (
-    <div className="p-10 flex flex-wrap gap-6 justify-center items-center">
-      {/* Default */}
-      <LoveReact />
-
-      {/* Custom Colors */}
-      <LoveReact color="#ef4444" size={60} />
-      <LoveReact color="#22c55e" size={55} />
-      <LoveReact color="#3b82f6" size={45} />
-      <LoveReact color="#a855f7" size={50} />
-
-    </div>
-  );
-}
+<LoveReact color="#ef4444" size={60} onPressedChange={(liked) => console.log(liked)} />
 ```
 
-## Select Service
+## Volume Slider
 
-Dynamic, mini selectable toggle buttons with icons — ideal for choosing services, categories, or options in a fun and interactive way.
+A volume slider on a native range input, so keyboard and touch work by default. The icon changes with the level.
 
 <Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<SelectServiceView />} />
+    <ComponentRenderer component={<VolumeExample />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/select-service.tsx" />
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/volume.tsx" />
   </TabsContent>
 </Tabs>
-
-## Usage (Select Service)
 
 ```tsx
-import React, { useState } from 'react';
-import SelectVehicle from './select-service';
+import { VolumeSlider } from "@/components/ui/volume-slider";
 
-const SelectServiceViewExample = () => {
-  const [selected, setSelected] = useState('motorbike');
-
-  const options = [
-    { icon: Bike, text: 'Bicycle', value: 'bicycle' },
-    { icon: Motorcycle, text: 'Motorbike', value: 'motorbike' },
-    { icon: Car, text: 'Car', value: 'car' },
-    { icon: TramFront, text: 'Train', value: 'train' },
-  ];
-
-  return (
-    <div className="p-6">
-      <h2 className="text-xl font-semibold mb-4">Choose Your Vehicle</h2>
-      <SelectVehicle
-        options={options}
-        selected={selected}
-        onChange={setSelected}
-      />
-    </div>
-  );
-};
-
-export default SelectServiceViewExample;
+<VolumeSlider defaultValue={60} onValueChange={(v) => console.log(v)} />
 ```
-
-## Props
-
-<PropsTable props={[
-  {
-    name: "icon",
-    type: "keyof typeof LucideIcons",
-    required: "yes",
-    description: "Choose any Lucide icon to represent your option visually"
-  },
-  {
-    name: "text",
-    type: "string",
-    required: "yes",
-    description: ":)"
-  },
-  {
-    name: "value",
-    type: "string",
-    required: "yes",
-    description: "The unique value for identifying which option is selected."
-  }
-]} />
-
-
-## Payment Method
-
-A clean and minimal payment method selector that makes checkout experiences smooth, controlled, and professional.
-
-<Tabs defaultValue="preview">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="preview">
-    <ComponentRenderer component={<PaymentMethod />} />
-  </TabsContent>
-
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/PaymentMethod.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-<PropsTable props={[
-    {
-      name: "PaymentMethod",
-      type: " 'google' | 'apple' | 'paypal' | 'visa' ",
-      description:
-        "The currently selected payment value. Useful for controlled components.",
-    },
-  ]}
-/>
-
-## Rate with Star
-
-A fully interactive 1–5 star rating component with hover effects and real-time feedback — perfect for reviews, products, or services.
-
-
-<Tabs defaultValue="preview">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="preview">
-    <ComponentRenderer component={<RateStar />} />
-  </TabsContent>
-
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/RateStar.tsx" />
-  </TabsContent>
-</Tabs>
-
-### Usage (Rate with Star)
-
-```tsx
-import RateStar from './RateStar';
-
-function App() {
-  return (
-    <div className="p-8">
-      <h1 className="text-xl mb-4">Rate this product:</h1>
-      <RateStar />
-    </div>
-  );
-}
-
-```
-
-
-## Plan Toggle
-
-A stylish toggle to switch between pricing plans (Free, Personal, Team, etc.) with a clear active state and smooth transitions.
-
-<Tabs defaultValue="preview">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="preview">
-    <ComponentRenderer component={<PlanToggleView />} />
-  </TabsContent>
-
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/PlanToggle.tsx" />
-  </TabsContent>
-</Tabs>
-
-### Usage (Plan Toggle)
-
-```tsx
-// Example: Make "Team" the active one
-<button className={`${baseClass} ${inactiveClass}`}>Free</button>
-<button className={`${baseClass} ${inactiveClass}`}>Personal</button>
-<button className={`${baseClass} ${activeClass}`}>Team</button>
-```
-
-
-## Volume Toggle
-A draggable, modern volume control slider designed with fluid animations — sleek, intuitive, and perfect for media players
-
-<Tabs defaultValue="preview">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Volume />} />
-  </TabsContent>
-
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/Volume.tsx" />
-  </TabsContent>
-</Tabs>
-
 
 ## Pattern Lock
 
-A mobile-style pattern lock screen for web apps — adds a unique and secure interactive experience with customizable nodes and lock values.
-
+A pattern lock for set and unlock flows. Draw with a mouse, finger or pen. Dots are numbered from the top left, starting at 0.
 
 <Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<PatternLockDemo />} />
+    <ComponentRenderer component={<PatternLockExample />} />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/radio-buttons/PatternLock.tsx" />
+    <CodeBlock filePath="src/app/docs/radio-buttons/examples/pattern-lock.tsx" />
   </TabsContent>
 </Tabs>
 
-
-### Usage (Pattern Lock)
-
 ```tsx
-"use client";
+import { PatternLock } from "@/components/ui/pattern-lock";
 
-import React, { useState } from "react";
-import PatternLock from "./PatternLock";
+// Save a pattern
+<PatternLock mode="set" onSetPattern={(pattern) => save(pattern)} />
 
-const PatternDemo = () => {
-  const [savedPattern, setSavedPattern] = useState<number[]>([]);
-  const [isUnlocked, setIsUnlocked] = useState<boolean | null>(null);
-
-  return (
-    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center space-y-12 p-6">
-      <h1 className="text-4xl font-bold">🔐 Pattern Lock Demo</h1>
-
-      {/* Step 1: Set Pattern */}
-      <div className="w-full max-w-xl bg-gray-800 p-6 rounded-2xl shadow-lg">
-        <h2 className="text-2xl font-semibold mb-4">Step 1: Set a Pattern</h2>
-        <PatternLock
-          mode="set"
-          onSetPattern={(pattern) => {
-            setSavedPattern(pattern);
-            console.log("Saved Pattern:", pattern);
-          }}
-        />
-      </div>
-
-      {/* Step 2: Unlock */}
-      {savedPattern.length > 0 && (
-        <div className="w-full max-w-xl bg-gray-800 p-6 rounded-2xl shadow-lg">
-          <h2 className="text-2xl font-semibold mb-4">Step 2: Unlock</h2>
-          <PatternLock
-            mode="unlock"
-            initialPattern={savedPattern}
-            onUnlock={(success) => {
-              setIsUnlocked(success);
-              console.log("Unlock status:", success);
-            }}
-          />
-
-          {isUnlocked !== null && (
-            <div className="mt-4 text-lg font-semibold">
-              {isUnlocked ? (
-                <span className="text-green-400">✅ Access Granted</span>
-              ) : (
-                <span className="text-red-400">❌ Access Denied</span>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-};
-
-export default PatternDemo;
-
+// Check a pattern
+<PatternLock mode="unlock" pattern={saved} onUnlock={(ok) => ok && open()} />
 ```
 
-### 🔒 PatternLock – Real World Usage
+Hash the pattern before you store it, like a password, and limit retries on the server.
 
-1.  **Register Pattern**
-    Use `mode="set"` → capture pattern with `onSetPattern` → save (hashed) in your DataBase.
+## API Reference
 
-2.  **Unlock**
-    Use `mode="unlock"` → pass saved pattern as `initialPattern` → check via `onUnlock`.
+### RadioGroup
 
-3.  **Security**
+<MdxTable>
 
-    -   Hash pattern before storing (like a password).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | - | Controlled value. |
+| `defaultValue` | `string` | - | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | - | Called when the selection changes. |
+| `variant` | `"default" \| "card" \| "tile" \| "segmented"` | `"default"` | Visual style of the items. |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` (`"horizontal"` for tile and segmented) | Layout direction. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Indicator and segment size. |
+| `name` | `string` | generated | Input name for form submission. |
+| `disabled` | `boolean` | `false` | Disable every item. |
+| `required` | `boolean` | `false` | Mark the group as required. |
 
-    -   Add retry limits to prevent brute force.
+</MdxTable>
 
-4.  **UI/UX**
+### RadioGroupItem
 
-    -   Works with mouse & touch.
+<MdxTable>
 
-    -   Add “reset pattern” flow if forgotten.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | required | Unique value of the option. |
+| `label` | `ReactNode` | - | Main text and accessible name. |
+| `description` | `ReactNode` | - | Helper text (default and card looks). |
+| `icon` | `ReactNode` | - | Icon for the card, tile and segmented looks. |
+| `disabled` | `boolean` | group value | Disable this option. |
+| `labelClassName` | `string` | - | Classes for the outer label. |
 
-5.  **Enhance**
+</MdxTable>
 
-    -   Confirm twice when setting.
+### Rating
 
-    -   Optionally increase grid size (e.g., 4×4) for stronger locks.
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number` | `0` | Controlled or initial value. |
+| `onValueChange` | `(value: number) => void` | - | Called when the rating changes. |
+| `max` | `number` | `5` | Number of stars. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Star size. |
+| `readOnly` | `boolean` | `false` | Show the score without input. |
+| `label` | `string` | `"Rating"` | Accessible label. |
+
+</MdxTable>
+
+### LoveReact
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pressed` / `defaultPressed` | `boolean` | `false` | Controlled or initial state. |
+| `onPressedChange` | `(pressed: boolean) => void` | - | Called when toggled. |
+| `color` | `string` | `rgb(255 91 137)` | Heart color. |
+| `size` | `number` | `50` | Size in pixels. |
+
+</MdxTable>
+
+### VolumeSlider
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number` | `50` | Controlled or initial level. |
+| `onValueChange` | `(value: number) => void` | - | Called as the slider moves. |
+| `min` / `max` / `step` | `number` | `0` / `100` / `1` | Range settings. |
+| `label` | `string` | `"Volume"` | Accessible label. |
+| `showValue` | `boolean` | `true` | Show the percentage. |
+
+</MdxTable>
+
+### PatternLock
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"set" \| "unlock"` | `"unlock"` | Save a new pattern, or compare with `pattern`. |
+| `pattern` | `number[]` | `[]` | Saved pattern to check in unlock mode. |
+| `size` | `number` | `3` | Grid size (n x n). |
+| `minLength` | `number` | `4` | Minimum dots for a valid pattern. |
+| `onSetPattern` | `(pattern: number[]) => void` | - | Called in set mode. |
+| `onUnlock` | `(success: boolean) => void` | - | Called in unlock mode. |
+| `resetDelay` | `number` | `1200` | Milliseconds before a wrong attempt clears. |
+
+</MdxTable>
+
+## Accessibility
+
+- Radio groups use native radio inputs inside a `radiogroup`, so arrow keys, Tab, form submission and screen readers behave as expected.
+- Give each group an `aria-label` or a visible heading, and keep option labels meaningful.
+- The selected state is shown by the indicator, border and fill, not by color alone. Focus shows a ring on the active option.
+- The rating is a radio group with a label for each star, and a read-only rating is announced as "n out of 5".
+- The heart toggle uses `aria-pressed`. The volume slider is a native range input.
+- The pattern lock is drawn with a pointer, so offer another way to unlock for keyboard and screen reader users.
+- Animations turn off for reduced motion.

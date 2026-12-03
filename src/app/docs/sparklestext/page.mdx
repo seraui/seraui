@@ -38,6 +38,7 @@ export const metadata = {
     },
 };
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
@@ -47,47 +48,110 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import SparklesTextView from "./sparklestext-view.tsx"
-
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import SparklesTextView from "./sparklestext-view";
+import PalettesExample from "./examples/palettes";
+import InlineExample from "./examples/inline";
 
 # Sparkles Text <AI dir="left"/>
-A sparkling text component that creates a glittering effect with customizable sparkle count, size, and colors. Perfect for creating eye-catching, animated text for your applications.
 
-## Preview
+Little four-point stars twinkle on and around your text. Each one fades out and reappears somewhere new, so the glitter never repeats. It uses one CSS animation with no dependencies, keeps the text readable for screen readers, and hides the stars for people who prefer reduced motion.
 
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<SparklesTextView />} />
+    <ComponentRenderer component={<SparklesTextView />} componentName="sparklestext" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/sparklestext/sparklestext-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add sparklestext.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/sparklestext/sparklestext.tsx" />
   </TabsContent>
 </Tabs>
 
-## Usage
-```tsx
-import SparklesText from './sparklestext';
+The CLI also adds the `sparkle-twinkle` animation to your CSS.
 
-function App() {
+## Usage
+
+```tsx
+import { SparklesText } from "@/components/ui/sparklestext";
+
+export function Hero() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8">
-      <SparklesText
-        as="h1"
-        className="text-5xl md:text-7xl font-bold text-white tracking-tight"
-        sparkleCount={15}
-        sparkleSize={18}
-        colors={{ first: '#fde047', second: '#f97316' }}
-      >
-        Starship
-      </SparklesText>
-    </div>
+    <SparklesText as="h1" className="text-6xl font-bold" colors={["#fde047", "#f97316"]}>
+      Starship
+    </SparklesText>
   );
 }
 ```
+
+The text color comes from `className`, so it follows light and dark mode. Only the stars use `colors`.
+
+## Palettes
+
+`colors` takes any CSS colors, including theme variables such as `var(--color-primary)`. Each star picks one at random.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PalettesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/sparklestext/examples/palettes.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Inline
+
+`SparklesText` is an inline element, so you can sparkle a few words inside a sentence. Use fewer, smaller stars for short text.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<InlineExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/sparklestext/examples/inline.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The text is rendered normally. The stars are hidden with `aria-hidden` and ignore the pointer.
+- Under `prefers-reduced-motion` the stars are hidden.
+
+## Props
+
+<MdxTable>
+| Prop           | Type                                              | Default                 | Description                                  |
+| -------------- | ------------------------------------------------- | ----------------------- | -------------------------------------------- |
+| `children`     | `ReactNode`                                       | —                       | The text to sparkle                          |
+| `colors`       | `string[]`                                        | `['#9E7AFF','#FE8BBB']` | Star colors, picked at random                |
+| `sparkleCount` | `number`                                          | `14`                    | Number of stars                              |
+| `sparkleSize`  | `number`                                          | `14`                    | Average star size in pixels                  |
+| `as`           | `'span' \| 'p' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'span'`                | Element to render                            |
+| `className`    | `string`                                          | —                       | Text color, size and other classes           |
+</MdxTable>

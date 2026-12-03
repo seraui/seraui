@@ -38,6 +38,7 @@ export const metadata = {
     },
 };
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
@@ -47,44 +48,33 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import FlipwordsView from "./flipwords-view";
+import GradientExample from "./examples/gradient";
+import AllEffectsExample from "./examples/all-effects";
+import ReserveSpaceExample from "./examples/reserve-space";
 
-import FlipwordsView from "./flipwords-view.tsx"
+# Flip Words <AI dir="left"/>
 
+Cycles through a list of words inside a sentence. The old word blurs and floats away while the new one appears letter by letter. It runs on CSS keyframes with no dependencies, follows your theme, and keeps the sentence readable for screen readers.
 
-
-# FlipWords <AI dir="left"/>
-
-A dynamic text animation component that smoothly transitions between different words with elegant spring animations and blur effects. Perfect for creating engaging hero sections and dynamic content displays.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<FlipwordsView />} componentName="flipwords" />
+    <ComponentRenderer component={<FlipwordsView />} componentName="flipwords" reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/flipwords/flipwords.tsx" />
+    <CodeBlock filePath="src/app/docs/flipwords/flipwords-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## Features
-
-- **Smooth Animations**: Powered by Framer Motion with spring physics for natural movement
-- **Character-by-Character Animation**: Each letter animates individually for a sophisticated effect
-- **Customizable Timing**: Adjustable duration between word transitions
-- **Blur Effects**: Elegant blur transitions during word changes
-- **TypeScript Support**: Fully typed for better development experience
-- **Responsive Design**: Works seamlessly across all screen sizes
-- **Dark Mode Compatible**: Adapts to light and dark themes
-
 ## Installation
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -92,7 +82,6 @@ A dynamic text animation component that smoothly transitions between different w
   <TabsContent value="cli">
     <Cli command={`add flipwords.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/flipwords/flipwords.tsx" />
   </TabsContent>
@@ -100,158 +89,86 @@ A dynamic text animation component that smoothly transitions between different w
 
 ## Usage
 
-After installing the component, import it into your page or component file. The `FlipWords` component requires a `words` array and accepts optional `duration` and `className` props.
-
 ```tsx
-import { FlipWords } from './flipwords';
+import { FlipWords } from "@/components/ui/flipwords";
 
-export default function MyComponent() {
+export function Hero() {
   return (
-    <div className="text-4xl font-bold">
+    <h1 className="text-5xl font-bold">
       I love{" "}
-      <FlipWords
-        words={["creating", "building", "designing", "crafting"]}
-        duration={3000}
-        className="text-blue-600"
-      />
-      {" "}amazing experiences
-    </div>
+      <FlipWords words={["creating", "building", "designing"]} className="text-primary" />
+    </h1>
   );
 }
 ```
 
-## Examples
+## Effects
 
-### Basic Usage
+Four effects: `blur` (default) types each letter in, `flip` turns the word over, `slide` rolls it up, and `fade` cross-fades.
 
-```tsx
-<FlipWords words={["React", "Next.js", "TypeScript", "Tailwind"]} />
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AllEffectsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/flipwords/examples/all-effects.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Custom Duration
+## Gradient Words
 
-```tsx
-<FlipWords
-  words={["fast", "smooth", "elegant", "responsive"]}
-  duration={2000}
-/>
-```
+`className` is applied to the visible words, so a gradient only needs `bg-clip-text text-transparent`.
 
-### Styled with Custom Classes
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/flipwords/examples/gradient.tsx" />
+  </TabsContent>
+</Tabs>
 
-```tsx
-<FlipWords
-  words={["beautiful", "modern", "sleek", "professional"]}
-  className="text-purple-600 dark:text-purple-400 font-semibold"
-  duration={4000}
-/>
-```
+## Reserve Space
 
-## API Reference
+Words have different widths, so the text after them can jump. `reserveSpace` keeps the width of the longest word.
 
-<PropsTable
-  props={[
-    {
-      name: "words",
-      type: "string[]",
-      description: "Array of words to cycle through in the animation",
-      required: true,
-    },
-    {
-      name: "duration",
-      type: "number",
-      default: "3000",
-      description: "Duration in milliseconds between word transitions",
-      required: false,
-    },
-    {
-      name: "className",
-      type: "string",
-      default: "undefined",
-      description: "Additional CSS classes to apply to the component",
-      required: false,
-    },
-  ]}
-/>
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ReserveSpaceExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/flipwords/examples/reserve-space.tsx" />
+  </TabsContent>
+</Tabs>
 
-## Animation Details
+## Accessibility
 
-The FlipWords component uses sophisticated animation techniques:
+- Screen readers read all the words once, as a comma-separated list. The animated letters are hidden with `aria-hidden`.
+- With `prefers-reduced-motion`, the letter and exit animations are turned off and the words swap directly.
+- The cycle pauses while the pointer is over the words (`pauseOnHover`, on by default) and while the words are off screen.
 
-### Entry Animation
-- **Opacity**: Fades in from 0 to 1
-- **Y Position**: Slides up from 10px offset
-- **Spring Physics**: Uses stiffness: 150, damping: 15, mass: 0.8
+## Props
 
-### Exit Animation
-- **Opacity**: Fades out to 0
-- **Position**: Moves up (-40px) and right (40px)
-- **Scale**: Scales up to 2x size
-- **Blur**: Applies 8px blur effect
-- **Spring Physics**: Uses stiffness: 200, damping: 20
-
-### Character Animation
-- **Individual Letters**: Each character animates independently
-- **Staggered Timing**: Letters appear with 0.05s delay between each
-- **Word Staggering**: Multiple words have 0.3s delay between them
-- **Blur to Focus**: Characters start blurred and sharpen on entry
-
-## Customization
-
-### Styling
-
-The component accepts a `className` prop for custom styling:
-
-```tsx
-<FlipWords
-  words={["custom", "styled", "beautiful"]}
-  className="text-6xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-/>
-```
-
-### Animation Timing
-
-Adjust the `duration` prop to control how long each word is displayed:
-
-```tsx
-// Fast transitions (1.5 seconds)
-<FlipWords words={["quick", "fast", "rapid"]} duration={1500} />
-
-// Slow transitions (5 seconds)
-<FlipWords words={["slow", "steady", "deliberate"]} duration={5000} />
-```
-
-## Dependencies
-
-This component requires the following dependencies:
-
-- **framer-motion**: For smooth animations and transitions
-- **react**: React 18 or higher
-- **clsx** or **tailwind-merge**: For conditional class names (via utils)
-
-## Best Practices
-
-1. **Word Length**: Keep words relatively similar in length for better visual consistency
-2. **Duration**: Use 2-4 seconds for optimal readability
-3. **Context**: Works best in hero sections, headings, and call-to-action areas
-4. **Accessibility**: Consider users with motion sensitivity - provide reduced motion alternatives
-5. **Performance**: Limit to 3-6 words for optimal performance
-
-## Troubleshooting
-
-### Common Issues
-
-**Animation not working**: Ensure Framer Motion is properly installed and imported.
-
-**Layout shifts**: Use consistent word lengths or set a fixed width container.
-
-**Performance issues**: Reduce the number of words or increase duration for better performance.
-
-## Browser Support
-
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-The component gracefully degrades in older browsers by showing static text without animations.
+<MdxTable>
+| Prop           | Type       | Default | Description                                              |
+| -------------- | ---------- | ------- | -------------------------------------------------------- |
+| `words`        | `string[]` | —       | Words to cycle through                                   |
+| `effect`       | `'blur' \| 'flip' \| 'slide' \| 'fade'` | `'blur'` | How words enter and leave                    |
+| `duration`     | `number`   | `3000`  | Milliseconds each word stays                             |
+| `stagger`      | `number`   | `40`    | Milliseconds between letters (`blur` effect only)           |
+| `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word                       |
+| `pauseOnHover` | `boolean`  | `true`  | Stop cycling while the pointer is over the words         |
+| `className`    | `string`   | —       | Classes for the words, such as color or gradient         |
+</MdxTable>

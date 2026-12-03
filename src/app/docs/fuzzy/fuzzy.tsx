@@ -1,178 +1,171 @@
 "use client";
-import React, { useRef, useEffect, useMemo } from "react";
 
-interface HoverGlitchProps {
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export interface FuzzyTextProps
+  extends Omit<React.CanvasHTMLAttributes<HTMLCanvasElement>, "children"> {
   text: string;
+  /** Font size in pixels. The canvas shrinks to fit narrow containers. */
+  fontSize?: number;
+  fontWeight?: number | string;
+  /** Defaults to the font of the surrounding element. */
   fontFamily?: string;
-  fontSize?: string;
-  fontWeight?: number;
+  /** Any CSS color. Defaults to the current text color, so it follows light and dark mode. */
   color?: string;
+  /** Horizontal shake in pixels while idle. */
   baseIntensity?: number;
+  /** Horizontal shake in pixels while hovered or focused. */
   hoverIntensity?: number;
-  letterSpacing?: string;
-  wordSpacing?: string;
+  /** Maximum redraws per second. */
+  fps?: number;
+  /** Raise the shake on hover and focus. */
+  interactive?: boolean;
 }
 
-const HoverGlitch: React.FC<HoverGlitchProps> = ({
+function FuzzyText({
   text,
-  fontFamily = "'Major Mono Display', monospace",
-  fontSize = "10rem",
-  fontWeight = 400,
-  color = "#33ffcc",
-  baseIntensity = 1,
-  hoverIntensity = 15,
-  letterSpacing = "0px",
-  wordSpacing = "0px",
-}) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationFrameId = useRef<number | null>(null);
-  const currentIntensity = useRef(baseIntensity);
+  fontSize = 96,
+  fontWeight = 800,
+  fontFamily,
+  color,
+  baseIntensity = 4,
+  hoverIntensity = 18,
+  fps = 30,
+  interactive = true,
+  className,
+  ...props
+}: FuzzyTextProps) {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const target = React.useRef(baseIntensity);
+  const [themeKey, setThemeKey] = React.useState(0);
 
-  const font = useMemo(
-    () => `${fontWeight} ${fontSize} ${fontFamily}`,
-    [fontWeight, fontSize, fontFamily]
-  );
-
-  useEffect(() => {
-    currentIntensity.current = baseIntensity;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-
-    let isCancelled = false;
-
-    const offscreenCanvas = document.createElement("canvas");
-    const offscreenCtx = offscreenCanvas.getContext("2d", {
-      willReadFrequently: true,
+  // Redraw when the theme class on <html> changes, so the color stays in sync.
+  React.useEffect(() => {
+    const observer = new MutationObserver(() => setThemeKey((k) => k + 1));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "style"],
     });
-    if (!offscreenCtx) return;
+    return () => observer.disconnect();
+  }, []);
 
-    const setupAndAnimate = async () => {
+  React.useEffect(() => {
+    target.current = baseIntensity;
+  }, [baseIntensity]);
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const computed = getComputedStyle(canvas);
+    const family = fontFamily ?? computed.fontFamily;
+    const fill = color ?? computed.color;
+    const font = `${fontWeight} ${fontSize * dpr}px ${family}`;
+
+    let cancelled = false;
+    let raf = 0;
+    let inView = true;
+    let current = baseIntensity;
+    let last = 0;
+    let observer: IntersectionObserver | undefined;
+
+    const start = async () => {
       await document.fonts.ready;
-      if (isCancelled) return;
+      if (cancelled) return;
 
-      offscreenCtx.font = font;
-      const metrics = offscreenCtx.measureText(text);
-      const textWidth = Math.ceil(metrics.width);
-      const textHeight = Math.ceil(
-        metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
-      );
+      const probe = document.createElement("canvas").getContext("2d");
+      if (!probe) return;
+      probe.font = font;
+      const metrics = probe.measureText(text);
+      const padX = Math.ceil(hoverIntensity * dpr) + 4;
+      const padY = Math.ceil(fontSize * dpr * 0.2);
+      const width = Math.ceil(metrics.width) + padX * 2;
+      const ascent = Math.ceil(metrics.actualBoundingBoxAscent);
+      const descent = Math.ceil(metrics.actualBoundingBoxDescent);
+      const height = ascent + descent + padY * 2;
 
-      const horizontalPadding = hoverIntensity * 2;
-      const verticalPadding = 20;
-      const canvasWidth = textWidth + horizontalPadding;
-      const canvasHeight = textHeight + verticalPadding;
+      canvas.width = width;
+      canvas.height = height;
+      canvas.style.aspectRatio = `${width} / ${height}`;
+      canvas.style.width = `${width / dpr}px`;
 
-      canvas.width = offscreenCanvas.width = canvasWidth;
-      canvas.height = offscreenCanvas.height = canvasHeight;
+      const source = document.createElement("canvas");
+      source.width = width;
+      source.height = height;
+      const sctx = source.getContext("2d");
+      if (!sctx) return;
+      sctx.font = font;
+      sctx.fillStyle = fill;
+      sctx.textBaseline = "alphabetic";
+      sctx.fillText(text, padX, padY + ascent);
 
-      offscreenCtx.font = font;
-      offscreenCtx.fillStyle = color;
-      offscreenCtx.textBaseline = "top";
-      offscreenCtx.fillText(text, horizontalPadding / 2, verticalPadding / 2);
-
-      const sourceImageData = offscreenCtx.getImageData(
-        0,
-        0,
-        canvasWidth,
-        canvasHeight
-      );
-      const sourcePixels = sourceImageData.data;
-
-      const renderLoop = () => {
-        if (isCancelled || !ctx) return;
-
-        const destinationImageData = ctx.createImageData(
-          canvasWidth,
-          canvasHeight
-        );
-        const destinationPixels = destinationImageData.data;
-
-        for (let y = 0; y < canvasHeight; y++) {
-          const rowOffset = (Math.random() - 0.5) * currentIntensity.current;
-          for (let x = 0; x < canvasWidth; x++) {
-            const sourceX = Math.round(x + rowOffset);
-            if (sourceX >= 0 && sourceX < canvasWidth) {
-              const destIndex = (y * canvasWidth + x) * 4;
-              const sourceIndex = (y * canvasWidth + sourceX) * 4;
-
-              destinationPixels[destIndex] = sourcePixels[sourceIndex];
-              destinationPixels[destIndex + 1] = sourcePixels[sourceIndex + 1];
-              destinationPixels[destIndex + 2] = sourcePixels[sourceIndex + 2];
-              destinationPixels[destIndex + 3] = sourcePixels[sourceIndex + 3];
-            }
-          }
+      const draw = (intensity: number) => {
+        ctx.clearRect(0, 0, width, height);
+        if (intensity <= 0.01) {
+          ctx.drawImage(source, 0, 0);
+          return;
         }
-
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-        ctx.putImageData(destinationImageData, 0, 0);
-        animationFrameId.current = requestAnimationFrame(renderLoop);
+        // Shift each pixel row by a random amount.
+        for (let y = 0; y < height; y++) {
+          const offset = Math.round((Math.random() - 0.5) * intensity * dpr);
+          ctx.drawImage(source, 0, y, width, 1, offset, y, width, 1);
+        }
       };
 
-      renderLoop();
-    };
-
-    const handleMouseEnter = () => {
-      currentIntensity.current = hoverIntensity;
-    };
-    const handleMouseLeave = () => {
-      currentIntensity.current = baseIntensity;
-    };
-
-    const handleTouchStart = () => {
-      currentIntensity.current = hoverIntensity;
-    };
-    const handleTouchEnd = () => {
-      currentIntensity.current = baseIntensity;
-    };
-
-    canvas.addEventListener("mouseenter", handleMouseEnter);
-    canvas.addEventListener("mouseleave", handleMouseLeave);
-    canvas.addEventListener("touchstart", handleTouchStart, { passive: true });
-    canvas.addEventListener("touchend", handleTouchEnd, { passive: true });
-
-    setupAndAnimate();
-
-    return () => {
-      isCancelled = true;
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
+      if (reduced) {
+        draw(0);
+        return;
       }
-      canvas.removeEventListener("mouseenter", handleMouseEnter);
-      canvas.removeEventListener("mouseleave", handleMouseLeave);
-      canvas.removeEventListener("touchstart", handleTouchStart);
-      canvas.removeEventListener("touchend", handleTouchEnd);
+
+      observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+      });
+      observer.observe(canvas);
+
+      const frame = (time: number) => {
+        raf = requestAnimationFrame(frame);
+        if (!inView || time - last < 1000 / fps) return;
+        last = time;
+        current += (target.current - current) * 0.25;
+        draw(current);
+      };
+      raf = requestAnimationFrame(frame);
     };
-  }, [
-    text,
-    font,
-    color,
-    baseIntensity,
-    hoverIntensity,
-    letterSpacing,
-    wordSpacing,
-  ]);
 
-  return <canvas ref={canvasRef} style={{ maxWidth: "100%" }} />;
-};
+    start();
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+    };
+  }, [text, fontSize, fontWeight, fontFamily, color, baseIntensity, hoverIntensity, fps, themeKey]);
 
-export default function FuzzyText() {
+  const raise = () => interactive && (target.current = hoverIntensity);
+  const settle = () => (target.current = baseIntensity);
+
   return (
-    <div className="w-full flex flex-col items-center justify-center p-4 text-center font-mono select-none">
-      <HoverGlitch
-        text="HOVER"
-        fontFamily="'Major Mono Display', monospace"
-        fontSize="clamp(5rem, 20vw, 17rem)"
-        fontWeight={700}
-        color="#D7D00F"
-        baseIntensity={6}
-        hoverIntensity={20}
-        letterSpacing="-0.05em"
-        wordSpacing="-0.1em"
-      />
-    </div>
+    <canvas
+      ref={canvasRef}
+      data-slot="fuzzy-text"
+      role="img"
+      aria-label={text}
+      tabIndex={interactive ? 0 : undefined}
+      className={cn(
+        "block h-auto max-w-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        className
+      )}
+      onPointerEnter={raise}
+      onPointerLeave={settle}
+      onFocus={raise}
+      onBlur={settle}
+      {...props}
+    />
   );
 }
+
+export { FuzzyText };
+export default FuzzyText;

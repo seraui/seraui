@@ -1,110 +1,136 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+
+import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export const FlipWords = ({
-  words,
-  duration = 3000,
-  className,
-}: {
+const effects = {
+  /** Letters blur in one by one, the old word floats away. */
+  blur: { enter: "", exit: "animate-flip-word-out", letters: true },
+  /** The word turns over like a split-flap sign. */
+  flip: { enter: "animate-flip-3d-in", exit: "animate-flip-3d-out", letters: false },
+  /** The word rolls up like a slot machine. */
+  slide: { enter: "animate-flip-slide-in", exit: "animate-flip-slide-out", letters: false },
+  /** A plain cross-fade. */
+  fade: { enter: "animate-flip-fade-in", exit: "animate-flip-fade-out", letters: false },
+} as const;
+
+export type FlipWordsEffect = keyof typeof effects;
+
+export interface FlipWordsProps extends React.HTMLAttributes<HTMLSpanElement> {
   words: string[];
+  effect?: FlipWordsEffect;
+  /** Milliseconds each word stays on screen. */
   duration?: number;
-  className?: string;
-}) => {
-  const [currentWord, setCurrentWord] = useState(words[0]);
-  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  /** Milliseconds between letters when `effect="blur"`. */
+  stagger?: number;
+  /** Reserve the width of the longest word so the text after it never moves. */
+  reserveSpace?: boolean;
+  /** Stop cycling while the pointer is over the words. */
+  pauseOnHover?: boolean;
+}
 
-  const startAnimation = useCallback(() => {
-    const word = words[words.indexOf(currentWord) + 1] || words[0];
-    setCurrentWord(word);
-    setIsAnimating(true);
-  }, [currentWord, words]);
+function Letters({ word, stagger }: { word: string; stagger: number }) {
+  let index = 0;
+  return (
+    <>
+      {word.split(" ").map((part, w, parts) => (
+        <React.Fragment key={w}>
+          <span className="inline-block whitespace-nowrap">
+            {Array.from(part).map((char) => (
+              <span
+                key={index}
+                className="inline-block animate-flip-letter-in motion-reduce:animate-none"
+                style={{ animationDelay: `${index++ * stagger}ms` }}
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+          {w < parts.length - 1 && " "}
+        </React.Fragment>
+      ))}
+    </>
+  );
+}
 
-  useEffect(() => {
-    if (!isAnimating)
-      setTimeout(() => {
-        startAnimation();
-      }, duration);
-  }, [isAnimating, duration, startAnimation]);
+function FlipWords({
+  words,
+  effect = "blur",
+  duration = 3000,
+  stagger = 40,
+  reserveSpace = false,
+  pauseOnHover = true,
+  className,
+  ...props
+}: FlipWordsProps) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = React.useState(0);
+  const [leaving, setLeaving] = React.useState<{ id: number; word: string } | null>(null);
+  const [hovered, setHovered] = React.useState(false);
+  const [inView, setInView] = React.useState(true);
+  const count = words.length;
+  const paused = (pauseOnHover && hovered) || !inView;
+  const style = effects[effect];
+
+  // Only cycle while the words are on screen.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    if (count < 2 || paused) return;
+    const timer = setTimeout(() => {
+      setLeaving({ id: index, word: words[index % count] });
+      setIndex((i) => (i + 1) % count);
+    }, duration);
+    return () => clearTimeout(timer);
+  }, [index, count, duration, paused, words]);
+
+  if (count === 0) return null;
+  const current = words[index % count];
+  // `className` goes on every word layer, so gradients and colors apply to the visible text only.
+  const layer = cn("whitespace-nowrap motion-reduce:animate-none", className);
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setIsAnimating(false);
-      }}
+    <span
+      ref={ref}
+      data-slot="flip-words"
+      className="relative inline-grid px-1 text-left [perspective:600px]"
+      onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
+      onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
+      {...props}
     >
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 10,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 150,
-          damping: 15,
-          mass: 0.8,
-        }}
-        exit={{
-          opacity: 0,
-          y: -40,
-          x: 40,
-          filter: "blur(8px)",
-          scale: 2,
-          position: "absolute",
-          transition: {
-            type: "spring",
-            stiffness: 200,
-            damping: 20,
-            duration: 0.4,
-          },
-        }}
-        className={cn(
-          "z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100 px-2",
-          className
-        )}
-        key={currentWord}
-      >
-        {currentWord.split(" ").map((word, wordIndex) => (
-          <motion.span
-            key={word + wordIndex}
-            initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              delay: wordIndex * 0.3,
-              duration: 0.4,
-              type: "spring",
-              stiffness: 120,
-              damping: 12,
-            }}
-            className="inline-block whitespace-nowrap"
-          >
-            {word.split("").map((letter, letterIndex) => (
-              <motion.span
-                key={word + letterIndex}
-                initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{
-                  delay: wordIndex * 0.3 + letterIndex * 0.05,
-                  duration: 0.3,
-                  type: "spring",
-                  stiffness: 140,
-                  damping: 14,
-                  ease: [0.25, 0.46, 0.45, 0.94],
-                }}
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-            <span className="inline-block">&nbsp;</span>
-          </motion.span>
+      <span className="sr-only">{words.join(", ")}</span>
+      {reserveSpace &&
+        words.map((word) => (
+          <span key={word} aria-hidden="true" className={cn("invisible col-start-1 row-start-1", layer)}>
+            {word}
+          </span>
         ))}
-      </motion.div>
-    </AnimatePresence>
+      <span key={index} aria-hidden="true" className={cn("col-start-1 row-start-1", layer, style.enter)}>
+        {style.letters ? <Letters word={current} stagger={stagger} /> : current}
+      </span>
+      {leaving && (
+        <span
+          key={`leaving-${leaving.id}`}
+          aria-hidden="true"
+          onAnimationEnd={() => setLeaving(null)}
+          className={cn(
+            "pointer-events-none absolute left-1 top-0 motion-reduce:hidden",
+            layer,
+            style.exit
+          )}
+        >
+          {leaving.word}
+        </span>
+      )}
+    </span>
   );
-};
+}
+
+export { FlipWords };
+export default FlipWords;

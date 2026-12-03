@@ -9,18 +9,108 @@
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "theme": {
+      "animate-flip-letter-in": "flip-letter-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-word-out": "flip-word-out 0.5s ease-in both",
+      "animate-flip-3d-in": "flip-3d-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-3d-out": "flip-3d-out 0.4s ease-in both",
+      "animate-flip-slide-in": "flip-slide-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-slide-out": "flip-slide-out 0.4s ease-in both",
+      "animate-flip-fade-in": "flip-fade-in var(--flip-duration,0.5s) ease-out both",
+      "animate-flip-fade-out": "flip-fade-out 0.4s ease-in both"
+    }
+  },
+  "css": {
+    "@keyframes flip-letter-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(0.4em)",
+        "filter": "blur(8px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)",
+        "filter": "blur(0)"
+      }
+    },
+    "@keyframes flip-word-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "translate(0, 0) scale(1)",
+        "filter": "blur(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "translate(0.6em, -0.6em) scale(1.8)",
+        "filter": "blur(8px)"
+      }
+    },
+    "@keyframes flip-3d-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "rotateX(-90deg) translateY(0.3em)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "rotateX(0) translateY(0)"
+      }
+    },
+    "@keyframes flip-3d-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "rotateX(0) translateY(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "rotateX(90deg) translateY(-0.3em)"
+      }
+    },
+    "@keyframes flip-slide-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(100%)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes flip-slide-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "translateY(-100%)"
+      }
+    },
+    "@keyframes flip-fade-in": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes flip-fade-out": {
+      "from": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    }
   },
   "files": [
     {
       "path": "flipwords.tsx",
-      "content": "import { FlipWords } from \"./flipwords\"\r\n\r\nexport default function FlipwordsView() {\r\n  return (\r\n    <div className=\"w-full max-w-4xl mx-auto p-8\">\r\n      {/* Hero Section */}\r\n      <div className=\"text-center space-y-6\">\r\n        <h1 className=\"text-4xl md:text-6xl font-bold text-gray-900 dark:text-white\">\r\n          I love{\" \"}\r\n          <FlipWords\r\n            words={[\"creating\", \"building\", \"designing\", \"crafting\", \"developing\", \"coding\"]}\r\n            className=\"text-blue-600 dark:text-blue-400\"\r\n            duration={2500}\r\n          />\r\n          <br />\r\n          amazing experiences\r\n        </h1>\r\n        <p className=\"text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto\">\r\n          A powerful and customizable text animation component with smooth transitions\r\n        </p>\r\n      </div>\r\n    </div>\r\n  )\r\n}\r\n",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst effects = {\n  /** Letters blur in one by one, the old word floats away. */\n  blur: { enter: \"\", exit: \"animate-flip-word-out\", letters: true },\n  /** The word turns over like a split-flap sign. */\n  flip: { enter: \"animate-flip-3d-in\", exit: \"animate-flip-3d-out\", letters: false },\n  /** The word rolls up like a slot machine. */\n  slide: { enter: \"animate-flip-slide-in\", exit: \"animate-flip-slide-out\", letters: false },\n  /** A plain cross-fade. */\n  fade: { enter: \"animate-flip-fade-in\", exit: \"animate-flip-fade-out\", letters: false },\n} as const;\n\nexport type FlipWordsEffect = keyof typeof effects;\n\nexport interface FlipWordsProps extends React.HTMLAttributes<HTMLSpanElement> {\n  words: string[];\n  effect?: FlipWordsEffect;\n  /** Milliseconds each word stays on screen. */\n  duration?: number;\n  /** Milliseconds between letters when `effect=\"blur\"`. */\n  stagger?: number;\n  /** Reserve the width of the longest word so the text after it never moves. */\n  reserveSpace?: boolean;\n  /** Stop cycling while the pointer is over the words. */\n  pauseOnHover?: boolean;\n}\n\nfunction Letters({ word, stagger }: { word: string; stagger: number }) {\n  let index = 0;\n  return (\n    <>\n      {word.split(\" \").map((part, w, parts) => (\n        <React.Fragment key={w}>\n          <span className=\"inline-block whitespace-nowrap\">\n            {Array.from(part).map((char) => (\n              <span\n                key={index}\n                className=\"inline-block animate-flip-letter-in motion-reduce:animate-none\"\n                style={{ animationDelay: `${index++ * stagger}ms` }}\n              >\n                {char}\n              </span>\n            ))}\n          </span>\n          {w < parts.length - 1 && \" \"}\n        </React.Fragment>\n      ))}\n    </>\n  );\n}\n\nfunction FlipWords({\n  words,\n  effect = \"blur\",\n  duration = 3000,\n  stagger = 40,\n  reserveSpace = false,\n  pauseOnHover = true,\n  className,\n  ...props\n}: FlipWordsProps) {\n  const ref = React.useRef<HTMLSpanElement>(null);\n  const [index, setIndex] = React.useState(0);\n  const [leaving, setLeaving] = React.useState<{ id: number; word: string } | null>(null);\n  const [hovered, setHovered] = React.useState(false);\n  const [inView, setInView] = React.useState(true);\n  const count = words.length;\n  const paused = (pauseOnHover && hovered) || !inView;\n  const style = effects[effect];\n\n  // Only cycle while the words are on screen.\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));\n    observer.observe(el);\n    return () => observer.disconnect();\n  }, []);\n\n  React.useEffect(() => {\n    if (count < 2 || paused) return;\n    const timer = setTimeout(() => {\n      setLeaving({ id: index, word: words[index % count] });\n      setIndex((i) => (i + 1) % count);\n    }, duration);\n    return () => clearTimeout(timer);\n  }, [index, count, duration, paused, words]);\n\n  if (count === 0) return null;\n  const current = words[index % count];\n  // `className` goes on every word layer, so gradients and colors apply to the visible text only.\n  const layer = cn(\"whitespace-nowrap motion-reduce:animate-none\", className);\n\n  return (\n    <span\n      ref={ref}\n      data-slot=\"flip-words\"\n      className=\"relative inline-grid px-1 text-left [perspective:600px]\"\n      onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}\n      onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}\n      {...props}\n    >\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      {reserveSpace &&\n        words.map((word) => (\n          <span key={word} aria-hidden=\"true\" className={cn(\"invisible col-start-1 row-start-1\", layer)}>\n            {word}\n          </span>\n        ))}\n      <span key={index} aria-hidden=\"true\" className={cn(\"col-start-1 row-start-1\", layer, style.enter)}>\n        {style.letters ? <Letters word={current} stagger={stagger} /> : current}\n      </span>\n      {leaving && (\n        <span\n          key={`leaving-${leaving.id}`}\n          aria-hidden=\"true\"\n          onAnimationEnd={() => setLeaving(null)}\n          className={cn(\n            \"pointer-events-none absolute left-1 top-0 motion-reduce:hidden\",\n            layer,\n            style.exit\n          )}\n        >\n          {leaving.word}\n        </span>\n      )}\n    </span>\n  );\n}\n\nexport { FlipWords };\nexport default FlipWords;\n",
       "type": "registry:ui"
     },
     {
-      "path": "flipwords.tsx",
-      "content": "\"use client\";\r\nimport React, { useCallback, useEffect, useState } from \"react\";\r\nimport { AnimatePresence, motion } from \"framer-motion\";\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport const FlipWords = ({\r\n  words,\r\n  duration = 3000,\r\n  className,\r\n}: {\r\n  words: string[];\r\n  duration?: number;\r\n  className?: string;\r\n}) => {\r\n  const [currentWord, setCurrentWord] = useState(words[0]);\r\n  const [isAnimating, setIsAnimating] = useState<boolean>(false);\r\n\r\n  const startAnimation = useCallback(() => {\r\n    const word = words[words.indexOf(currentWord) + 1] || words[0];\r\n    setCurrentWord(word);\r\n    setIsAnimating(true);\r\n  }, [currentWord, words]);\r\n\r\n  useEffect(() => {\r\n    if (!isAnimating)\r\n      setTimeout(() => {\r\n        startAnimation();\r\n      }, duration);\r\n  }, [isAnimating, duration, startAnimation]);\r\n\r\n  return (\r\n    <AnimatePresence\r\n      onExitComplete={() => {\r\n        setIsAnimating(false);\r\n      }}\r\n    >\r\n      <motion.div\r\n        initial={{\r\n          opacity: 0,\r\n          y: 10,\r\n        }}\r\n        animate={{\r\n          opacity: 1,\r\n          y: 0,\r\n        }}\r\n        transition={{\r\n          type: \"spring\",\r\n          stiffness: 150,\r\n          damping: 15,\r\n          mass: 0.8,\r\n        }}\r\n        exit={{\r\n          opacity: 0,\r\n          y: -40,\r\n          x: 40,\r\n          filter: \"blur(8px)\",\r\n          scale: 2,\r\n          position: \"absolute\",\r\n          transition: {\r\n            type: \"spring\",\r\n            stiffness: 200,\r\n            damping: 20,\r\n            duration: 0.4,\r\n          },\r\n        }}\r\n        className={cn(\r\n          \"z-10 inline-block relative text-left text-neutral-900 dark:text-neutral-100 px-2\",\r\n          className\r\n        )}\r\n        key={currentWord}\r\n      >\r\n        {currentWord.split(\" \").map((word, wordIndex) => (\r\n          <motion.span\r\n            key={word + wordIndex}\r\n            initial={{ opacity: 0, y: 10, filter: \"blur(8px)\" }}\r\n            animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\r\n            transition={{\r\n              delay: wordIndex * 0.3,\r\n              duration: 0.4,\r\n              type: \"spring\",\r\n              stiffness: 120,\r\n              damping: 12,\r\n            }}\r\n            className=\"inline-block whitespace-nowrap\"\r\n          >\r\n            {word.split(\"\").map((letter, letterIndex) => (\r\n              <motion.span\r\n                key={word + letterIndex}\r\n                initial={{ opacity: 0, y: 10, filter: \"blur(8px)\" }}\r\n                animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\r\n                transition={{\r\n                  delay: wordIndex * 0.3 + letterIndex * 0.05,\r\n                  duration: 0.3,\r\n                  type: \"spring\",\r\n                  stiffness: 140,\r\n                  damping: 14,\r\n                  ease: [0.25, 0.46, 0.45, 0.94],\r\n                }}\r\n                className=\"inline-block\"\r\n              >\r\n                {letter}\r\n              </motion.span>\r\n            ))}\r\n            <span className=\"inline-block\">&nbsp;</span>\r\n          </motion.span>\r\n        ))}\r\n      </motion.div>\r\n    </AnimatePresence>\r\n  );\r\n};\r\n",
+      "path": "flipwords-view.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { FlipWords, type FlipWordsEffect } from \"./flipwords\";\n\nconst effects: FlipWordsEffect[] = [\"blur\", \"flip\", \"slide\", \"fade\"];\n\nexport default function FlipwordsView() {\n  const [effect, setEffect] = React.useState<FlipWordsEffect>(\"blur\");\n\n  return (\n    <div className=\"mx-auto flex w-full max-w-4xl flex-col items-center gap-8 p-8 text-center\">\n      <div className=\"flex gap-2\" role=\"group\" aria-label=\"Effect\">\n        {effects.map((name) => (\n          <button\n            key={name}\n            type=\"button\"\n            aria-pressed={effect === name}\n            onClick={() => setEffect(name)}\n            className={cn(\n              \"cursor-pointer rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50\",\n              effect === name\n                ? \"border-primary bg-primary text-primary-foreground\"\n                : \"border-border bg-card text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {name}\n          </button>\n        ))}\n      </div>\n      <p className=\"text-4xl font-bold leading-tight text-foreground md:text-6xl md:leading-tight\">\n        I love{\" \"}\n        <FlipWords\n          key={effect}\n          effect={effect}\n          words={[\"creating\", \"building\", \"designing\", \"crafting\", \"coding\"]}\n          className=\"text-primary\"\n          duration={2200}\n          reserveSpace\n        />\n        <br />\n        amazing experiences\n      </p>\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

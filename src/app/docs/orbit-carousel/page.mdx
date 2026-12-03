@@ -37,22 +37,25 @@ export const metadata = {
   },
 };
 
-import { CodeBlock } from "@/components/site/code-block";
-import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Cli } from "@/components/site/cli";
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
 import {
   Tabs,
   TabsList,
   TabsTrigger,
   TabsContent,
-} from "@/components/site/tabs.tsx";
-import OrbitCarousel from "./orbit-carousel"
-import OrbitCarousel2 from "./orbit-carousel2"
+} from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
 
+import OrbitCarouselView from './orbit-carousel-view';
+import AutoplayPhotosExample from './examples/autoplay-photos';
+import AutoplayIconsExample from './examples/autoplay-icons';
+import CustomCardExample from './examples/custom-card';
 
 # Orbiting Carousel <AI dir="left"/>
 
-The Orbiting Carousel is a stunning visual component that arranges items in a circular path, creating a captivating orbiting effect. It's perfect for showcasing logos, skills, or featured products in a dynamic and engaging way.
+A carousel that places items on a circle around a detail card. Click an item, use the arrows or let it autoplay, and the ring rotates so the chosen item lands at the top. Motion is CSS-only and the size follows its container.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -60,17 +63,65 @@ The Orbiting Carousel is a stunning visual component that arranges items in a ci
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<OrbitCarousel />} />
+    <ComponentRenderer component={<OrbitCarouselView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbit-carousel/orbit-carousel.tsx" />
+    <CodeBlock filePath="src/app/docs/orbit-carousel/orbit-carousel-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
 
-## Orbiting Carousel with Animated Icons
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add orbit-carousel.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
 
-This variation of the Orbiting Carousel adds a layer of interactivity with animated icons. Each item in the carousel not only orbits but also features its own animation, drawing attention and adding a playful touch to your UI.
+Add the fade animation to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-fade-in-up: fade-in-up 0.6s ease-out both;
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/orbit-carousel/orbit-carousel.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { OrbitCarousel } from "@/components/ui/orbit-carousel";
+
+const team = [
+  { title: "Ada Lovelace", subtitle: "Mathematician", image: "/ada.jpg" },
+  { title: "Alan Turing", subtitle: "Computer Scientist" },
+  { title: "Grace Hopper", subtitle: "Rear Admiral" },
+];
+
+export function Team() {
+  return <OrbitCarousel items={team} label="Team members" />;
+}
+```
+
+Items without an `image` show initials, or an `icon` if you pass one. A broken image falls back to initials.
+
+## Examples
+
+### Autoplay With Photos
+
+Pass `autoplay` (milliseconds) to rotate on its own. It pauses on hover and focus, and never runs when the user prefers reduced motion.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -78,9 +129,87 @@ This variation of the Orbiting Carousel adds a layer of interactivity with anima
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<OrbitCarousel2 />} />
+    <ComponentRenderer component={<AutoplayPhotosExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/orbit-carousel/orbit-carousel2.tsx" />
+    <CodeBlock filePath="src/app/docs/orbit-carousel/examples/autoplay-photos.tsx" />
   </TabsContent>
 </Tabs>
+
+### Icons Instead Of Photos
+
+Pass an `icon` on each item for features, skills or products.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AutoplayIconsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbit-carousel/examples/autoplay-icons.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Custom Card
+
+Use `renderCard` to replace the center card. It receives the active `item`, its `index`, and `next` / `prev`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CustomCardExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/orbit-carousel/examples/custom-card.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### OrbitCarousel
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `OrbitCarouselItem[]` | required | Items placed evenly around the ring. |
+| `defaultIndex` | `number` | `0` | Initially active item. |
+| `index` | `number` | - | Controlled active item. |
+| `onIndexChange` | `(index: number) => void` | - | Called when the active item changes. |
+| `autoplay` | `boolean \| number` | `false` | Rotate automatically. `true` is 4000ms. |
+| `renderCard` | `(ctx) => ReactNode` | - | Replace the center card. |
+| `showControls` | `boolean` | `true` | Prev/next buttons in the default card. |
+| `label` | `string` | `"Orbit carousel"` | Accessible label. |
+| `className` | `string` | - | Container classes. Set `max-w-*` to resize. |
+
+</MdxTable>
+
+### OrbitCarouselItem
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | required | Main text and accessible name. |
+| `subtitle` | `string` | - | Secondary line, such as a role. |
+| `description` | `string` | - | Longer text shown in the card. |
+| `meta` | `string` | - | Small extra line, such as an email. |
+| `image` | `string` | - | Avatar image URL. |
+| `icon` | `ReactNode` | - | Icon shown instead of image or initials. |
+| `id` | `string` | `title` | Stable key when titles repeat. |
+
+</MdxTable>
+
+## Accessibility
+
+- The carousel is a labeled group; each orbit item is a button with `aria-current` on the active one.
+- Left and right arrow keys move between items while focus is inside.
+- The card is a polite live region, so changes are announced.
+- Autoplay pauses on hover and focus and is off for reduced motion, where the ring also stops animating.
+- Colors come from theme tokens for light and dark mode.

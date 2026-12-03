@@ -9,18 +9,41 @@
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "theme": {
+      "animate-noise-text-shift": "noise-text-shift var(--noise-duration,0.8s) steps(1) infinite"
+    }
+  },
+  "css": {
+    "@keyframes noise-text-shift": {
+      "0%": {
+        "background-position": "0 0"
+      },
+      "20%": {
+        "background-position": "-40px 24px"
+      },
+      "40%": {
+        "background-position": "32px -16px"
+      },
+      "60%": {
+        "background-position": "-24px -40px"
+      },
+      "80%": {
+        "background-position": "48px 32px"
+      },
+      "100%": {
+        "background-position": "0 0"
+      }
+    }
   },
   "files": [
     {
       "path": "noisetext.tsx",
-      "content": "import NoiseText from './noisetext';\r\n\r\nexport default function NoisetextView() {\r\n  return (\r\n    <NoiseText className=\"z-20\">\r\n      <span className=\"bg-gradient-to-t from-green-300 to-green-600 bg-clip-text text-transparent text-7xl font-bold font-mono\">\r\n        SERA UI\r\n      </span>\r\n    </NoiseText>\r\n  );\r\n}\r\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n// Grain drawn by the browser itself, so there is no image file or network request.\nconst NOISE =\n  \"url(\\\"data:image/svg+xml,\" +\n  encodeURIComponent(\n    \"<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'>\" +\n      \"<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/>\" +\n      \"<feColorMatrix type='saturate' values='0'/></filter>\" +\n      \"<rect width='100%' height='100%' filter='url(#n)'/></svg>\"\n  ) +\n  \"\\\")\";\n\nexport interface NoiseTextProps extends React.HTMLAttributes<HTMLElement> {\n  children: React.ReactNode;\n  /** Strength of the grain, from 0 to 1. */\n  intensity?: number;\n  /** Show the frosted glass plate behind the text. */\n  glass?: boolean;\n  /** Roughen the letters themselves with speckled grain. */\n  grainyText?: boolean;\n  /** Make the plate grain flicker like TV static. Needs `glass`. */\n  animated?: boolean;\n  as?: \"span\" | \"div\" | \"p\" | \"h1\" | \"h2\" | \"h3\";\n}\n\nfunction NoiseText({\n  children,\n  intensity = 0.25,\n  glass = true,\n  grainyText = false,\n  animated = false,\n  as: Tag = \"span\",\n  className,\n  ...props\n}: NoiseTextProps) {\n  // Each instance needs its own filter id. Colons from useId are not valid inside url(#...).\n  const filterId = `noise-text-${React.useId().replace(/[^a-zA-Z0-9]/g, \"\")}`;\n  const strength = Math.min(1, Math.max(0, intensity));\n\n  return (\n    <Tag\n      data-slot=\"noise-text\"\n      className={cn(\n        \"relative inline-block w-fit text-foreground\",\n        glass &&\n          \"rounded-xl border border-border/70 bg-background/50 px-4 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_30px_rgb(0_0_0/0.12)] backdrop-blur-xl backdrop-saturate-150\",\n        className\n      )}\n      {...props}\n    >\n      {glass && (\n        <span\n          aria-hidden=\"true\"\n          data-slot=\"noise-text-grain\"\n          className={cn(\n            \"pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-overlay\",\n            animated && \"animate-noise-text-shift motion-reduce:animate-none\"\n          )}\n          style={{ backgroundImage: NOISE, backgroundSize: \"160px 160px\", opacity: strength }}\n        />\n      )}\n      {grainyText && (\n        <svg aria-hidden=\"true\" focusable=\"false\" width=\"0\" height=\"0\" className=\"absolute\">\n          <filter id={filterId} x=\"0\" y=\"0\" width=\"100%\" height=\"100%\">\n            <feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" result=\"noise\" />\n            {/* Turn the noise into a mask. More strength means more letter pixels are removed. */}\n            <feColorMatrix\n              in=\"noise\"\n              type=\"matrix\"\n              values={`0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 ${(-6 + 1.6 - strength * 1.2).toFixed(2)}`}\n              result=\"mask\"\n            />\n            <feComposite in=\"SourceGraphic\" in2=\"mask\" operator=\"in\" />\n          </filter>\n        </svg>\n      )}\n      <span className=\"relative z-10 inline-block\" style={grainyText ? { filter: `url(#${filterId})` } : undefined}>\n        {children}\n      </span>\n    </Tag>\n  );\n}\n\nexport { NoiseText };\nexport default NoiseText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "noisetext.tsx",
-      "content": "'use client';\r\nimport React from 'react';\r\n\r\nconst NoiseText = ({\r\n  children,\r\n  className = '',\r\n}: React.PropsWithChildren<{ className?: string }>) => (\r\n  <span\r\n    className={`\r\n      relative inline-block w-fit rounded-lg px-4 py-2\r\n      backdrop-blur-md\r\n\r\n      /* Glass background */\r\n      bg-white/60  dark:bg-white/10\r\n\r\n      /* Border */\r\n      border border-black/10 dark:border-white/20\r\n\r\n      /* Shadow */\r\n      shadow-lg shadow-black/10 dark:shadow-black/40\r\n      ${className}\r\n    `}\r\n  >\r\n    {/* noise overlay */}\r\n    <span\r\n      aria-hidden\r\n      style={{ opacity: 0.06 }}\r\n      className=\"\r\n        absolute inset-0 pointer-events-none\r\n        bg-[url('https://i0.wp.com/css-tricks.com/wp-content/uploads/2022/11/tv-static-gif-7.gif')]\r\n        mix-blend-overlay dark:mix-blend-soft-light\r\n      \"\r\n    />\r\n\r\n    {/* actual payload */}\r\n    <span className=\"relative z-10 text-slate-900 dark:text-white font-medium text-sm\">\r\n      {children}\r\n    </span>\r\n  </span>\r\n);\r\n\r\nexport default NoiseText;\r\n",
+      "path": "noisetext-view.tsx",
+      "content": "import { NoiseText } from \"./noisetext\";\n\nexport default function NoisetextView() {\n  return (\n    <div className=\"relative flex w-full items-center justify-center overflow-hidden py-16\">\n      {/* Colorful blobs behind the glass, so the blur and grain are visible. */}\n      <div aria-hidden=\"true\" className=\"absolute left-1/4 top-6 size-40 rounded-full bg-emerald-400/60 blur-2xl\" />\n      <div aria-hidden=\"true\" className=\"absolute bottom-4 right-1/4 size-44 rounded-full bg-fuchsia-400/50 blur-2xl\" />\n      <NoiseText grainyText className=\"px-8 py-4\">\n        <span className=\"bg-gradient-to-t from-green-300 to-green-600 bg-clip-text font-mono text-6xl font-bold text-transparent\">\n          SERA UI\n        </span>\n      </NoiseText>\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

@@ -36,24 +36,24 @@ export const metadata = {
     },
 };
 
-import { CodeBlock } from "@/components/site/code-block";
-import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Cli } from "@/components/site/cli";
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
 import {
   Tabs,
   TabsList,
   TabsTrigger,
   TabsContent,
-} from "@/components/site/tabs.tsx";
-import TimelinePage from "./timeline"
-import TimelinePage2 from "./timeline2"
-import TimelinePage3 from "./timeline3"
+} from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
+
+import TimelineView from './timeline-view';
+import AlternateExample from './examples/alternate';
+import RoadmapExample from './examples/roadmap';
 
 # Timeline <AI dir="left"/>
-A React timeline component visually represents a sequence of events in chronological order. It’s ideal for project milestones, historical events, or user activity feeds. Below are three timeline variants—Professional, Simple, and Modern—each with a live preview and code example. Use the tabs to switch between preview and code.
 
-## Professional Timeline 
-A Professional, clean, and effective timeline component. Perfect for showcasing events in a straightforward, easy-to-read format.
+A vertical timeline for work history, milestones and roadmaps. Items can carry status markers, bullet details and tags, collapse like an accordion, and switch to a center-axis layout on wide screens.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -61,17 +61,55 @@ A Professional, clean, and effective timeline component. Perfect for showcasing 
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TimelinePage3 />}/>
+    <ComponentRenderer component={<TimelineView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/timeline/timeline3.tsx" />
+    <CodeBlock filePath="src/app/docs/timeline/timeline-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
 
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add timeline.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
 
-## Simple Timeline
-A simple, clean, and effective timeline component. Perfect for showcasing events in a straightforward, easy-to-read format.
+Copy the component into your project. It needs no extra packages or CSS.
+
+<CodeBlock filePath="src/app/docs/timeline/timeline.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Timeline } from "@/components/ui/timeline";
+
+export function Milestones() {
+  return (
+    <Timeline
+      aria-label="Milestones"
+      items={[
+        { title: "Kickoff", date: "Jan", status: "completed", description: "Project started." },
+        { title: "Beta", date: "Mar", status: "current", details: ["Invite testers", "Fix bugs"] },
+        { title: "Launch", date: "May", status: "upcoming" },
+      ]}
+    />
+  );
+}
+```
+
+## Examples
+
+### Alternating Layout
+
+Use `layout="alternate"` for a center axis. Below the `md` breakpoint it falls back to a single column.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -79,16 +117,16 @@ A simple, clean, and effective timeline component. Perfect for showcasing events
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TimelinePage />}/>
+    <ComponentRenderer component={<AlternateExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/timeline/timeline.tsx" />
+    <CodeBlock filePath="src/app/docs/timeline/examples/alternate.tsx" />
   </TabsContent>
 </Tabs>
 
+### Roadmap With Status
 
-## Modern Timeline
-A modern, visually appealing timeline with a central axis. Ideal for portfolios, company histories, or any scenario where a strong visual narrative is desired.
+Set `status` to `completed`, `current` or `upcoming` to change the marker and line. The current marker pulses, and stops when the user prefers reduced motion.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -96,9 +134,53 @@ A modern, visually appealing timeline with a central axis. Ideal for portfolios,
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TimelinePage2 />}/>
+    <ComponentRenderer component={<RoadmapExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/timeline/timeline2.tsx" />
+    <CodeBlock filePath="src/app/docs/timeline/examples/roadmap.tsx" />
   </TabsContent>
 </Tabs>
+
+## API Reference
+
+### Timeline
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TimelineItem[]` | required | Items in chronological order. |
+| `layout` | `"left" \| "alternate"` | `"left"` | Axis on the left, or centered from `md` up. |
+| `expandable` | `boolean` | `false` | Make items with details or tags collapsible. |
+| `expandMode` | `"multi" \| "single"` | `"multi"` | Allow several open items, or one at a time. |
+| `defaultExpanded` | `string[] \| "all"` | `"all"` | Ids (or titles) open at first. |
+| `className` | `string` | - | Classes for the list. |
+
+</MdxTable>
+
+### TimelineItem
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | required | Item heading. |
+| `subtitle` | `string` | - | Secondary line, such as a company. |
+| `date` | `string` | - | Date or range next to the subtitle. |
+| `description` | `string` | - | Short text under the heading. |
+| `details` | `string[]` | - | Bullet list in the expandable panel. |
+| `tags` | `string[]` | - | Chips shown under the details. |
+| `icon` | `ReactNode` | check or dot | Icon inside the marker. |
+| `status` | `"completed" \| "current" \| "upcoming"` | - | Marker and line state. |
+| `content` | `ReactNode` | - | Custom content at the end of the card. |
+| `id` | `string` | `title` | Stable key and expand id. |
+
+</MdxTable>
+
+## Accessibility
+
+- The timeline is an ordered list, so screen readers announce the order and count.
+- Expandable headers are buttons with `aria-expanded` and `aria-controls`; collapsed panels are inert, so their content can't be focused.
+- The status is added as hidden text next to the item, not only shown by color.
+- The pulse and the expand animation turn off for reduced motion.
+- Colors come from theme tokens for light and dark mode.

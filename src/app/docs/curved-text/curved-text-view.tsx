@@ -1,22 +1,17 @@
-import CanvasCurvedLoop from "./curved-text"
+"use client";
 
-export default function CanvasCurvedLoopExample() {
+import { CurvedText } from "./curved-text";
+
+export default function CurvedTextView() {
   return (
-    <div className="flex flex-col items-center w-full font-sans">
-      <div className="w-full max-w-7xl px-4">
-        <CanvasCurvedLoop
-          text="A helpful UI library for design engineers. Use cool animations and components with just a copy and paste. Free and open source"
-          speed={1}
-          curveHeight={50}
-          fontSize={64}
-          height={200}
-          gap={0.5}
-          easing={0.05}
-          direction="left"
-          interactive={true}
-          className="rounded-lg overflow-hidden text-black dark:text-white"
-        />
-      </div>
+    <div className="w-full px-4">
+      <CurvedText
+        text="A helpful UI library for design engineers. Copy, paste, and make it yours."
+        curveHeight={50}
+        fontSize={56}
+        height={200}
+      />
+      <p className="pb-2 text-center text-sm text-muted-foreground">Drag the text to move it.</p>
     </div>
   );
 }

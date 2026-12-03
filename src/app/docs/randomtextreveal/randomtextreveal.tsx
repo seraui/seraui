@@ -1,67 +1,159 @@
-'use client'
-import { motion } from "framer-motion"
-import { forwardRef, useState, useEffect } from "react";
+"use client";
 
-interface RandomTextRevealProps{
-  text:string;
-  duration?:number;
-  onHover?:boolean;
-  onScroll?:boolean;
-  className?:string;
-  onClick?:() => void;
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
+const LOWER = "abcdefghijklmnopqrstuvwxyz";
+const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DIGITS = "0123456789";
+
+export interface RandomTextRevealProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+  text: string;
+  /** What starts the reveal. */
+  trigger?: "hover" | "click" | "view" | "mount";
+  /** Total milliseconds for the reveal. */
+  duration?: number;
+  /** Milliseconds between scramble updates. */
+  interval?: number;
+  /** Custom scramble characters. By default letters keep their case and digits stay digits. */
+  characters?: string;
+  /** Classes for the letters that are still scrambled. */
+  scrambledClassName?: string;
+  onComplete?: () => void;
+  as?: "span" | "p" | "div" | "h1" | "h2" | "h3";
 }
-const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-const RandomTextReveal = forwardRef<HTMLHeadingElement, RandomTextRevealProps>(({ text,onScroll = false,onHover = true, duration = 50, ...props }, ref) => {
+function randomFor(char: string, custom?: string) {
+  if (!char.trim()) return char;
+  if (custom) return custom[Math.floor(Math.random() * custom.length)];
+  const pool = LOWER.includes(char) ? LOWER : UPPER.includes(char) ? UPPER : DIGITS.includes(char) ? DIGITS : null;
+  // Punctuation and symbols are left alone, so the text keeps its shape.
+  return pool ? pool[Math.floor(Math.random() * pool.length)] : char;
+}
 
-  const [displayText, setDisplayText] =  useState(text);
-  const [isClient, setIsClient] = useState(false);
+function RandomTextReveal({
+  text,
+  trigger = "hover",
+  duration = 800,
+  interval = 40,
+  characters,
+  scrambledClassName = "text-primary",
+  onComplete,
+  as: Tag = "span",
+  className,
+  onClick,
+  onKeyDown,
+  ...props
+}: RandomTextRevealProps) {
+  const ref = React.useRef<HTMLElement>(null);
+  const [cells, setCells] = React.useState<{ char: string; done: boolean }[] | null>(null);
+  const timer = React.useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+  const onCompleteRef = React.useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
-  useEffect(() => {
-    setIsClient(true);
-    // Ensure display text is set correctly on client
-    setDisplayText(text);
-  }, [text]);
+  const stop = React.useCallback(() => clearInterval(timer.current), []);
 
-  const randomText = () => {
-    if (!isClient) return;
-    
-    let iteration = 0;
-    const interval = setInterval(() => {
-      setDisplayText(
-          text.split("").map((char,index) => {
-            if(iteration > index){
-              return text[index]
-            }
-            if(char == " "){ // if there is a white space in the original text return a white space no change
-              return " "
-            }
-            return letters[Math.floor(Math.random() * 26)]//return a random character from the string array [letter]
-          }).join("")
-      );
-      iteration += 1 / 2;//speed control
-      if(iteration >= text.length){
-        //Return to the original letter
-        clearInterval(interval)
-        setDisplayText(text)
+  const play = React.useCallback(() => {
+    stop();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const chars = Array.from(text);
+    const start = performance.now();
+    const step = () => {
+      const progress = (performance.now() - start) / duration;
+      if (progress >= 1) {
+        stop();
+        setCells(null);
+        onCompleteRef.current?.();
+        return;
       }
-    
-    },duration) //duration
-  }
+      const resolved = progress * chars.length;
+      setCells(
+        chars.map((char, i) =>
+          i < resolved || !char.trim()
+            ? { char, done: true }
+            : { char: randomFor(char, characters), done: false }
+        )
+      );
+    };
+    step();
+    timer.current = setInterval(step, interval);
+  }, [text, duration, interval, characters, stop]);
+
+  React.useEffect(() => stop, [stop]);
+
+  React.useEffect(() => {
+    if (trigger === "mount") play();
+  }, [trigger, play]);
+
+  // trigger="view": start once the text is really on screen.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || trigger !== "view") return;
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(wait);
+        if (!entry.isIntersecting) return;
+        // Wait a moment: while the page loads, layout can briefly put the text on screen.
+        wait = setTimeout(() => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            observer.disconnect();
+            play();
+          }
+        }, 150);
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => {
+      clearTimeout(wait);
+      observer.disconnect();
+    };
+  }, [trigger, play]);
+
+  const interactive = trigger === "hover" || trigger === "click";
 
   return (
-    
-      <motion.span
-      ref={ref}
-      onHoverStart={() => onHover && randomText()}
-      onAnimationStart={() => !onHover && randomText()}
-      onViewportEnter={() => onScroll && randomText()}
+    <Tag
+      ref={ref as React.Ref<never>}
+      data-slot="random-text-reveal"
+      tabIndex={interactive ? 0 : undefined}
+      className={cn(
+        "inline-grid outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        interactive && "cursor-pointer",
+        className
+      )}
+      onPointerEnter={trigger === "hover" ? play : undefined}
+      onFocus={trigger === "hover" ? play : undefined}
+      onClick={(event) => {
+        if (trigger === "click") play();
+        onClick?.(event as React.MouseEvent<HTMLElement>);
+      }}
+      onKeyDown={(event) => {
+        if (trigger === "click" && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          play();
+        }
+        onKeyDown?.(event as React.KeyboardEvent<HTMLElement>);
+      }}
       {...props}
-      >
-        {displayText}
-      </motion.span>
-  )
-})
-RandomTextReveal.displayName = "RandomTextReveal";
-export default RandomTextReveal
+    >
+      {/* The real text always sets the width and is what screen readers read. */}
+      <span className={cn("col-start-1 row-start-1", cells && "opacity-0")}>{text}</span>
+      {cells && (
+        <span aria-hidden="true" className="col-start-1 row-start-1">
+          {cells.map((cell, i) => (
+            <span key={i} className={cn(!cell.done && scrambledClassName)}>
+              {cell.char}
+            </span>
+          ))}
+        </span>
+      )}
+    </Tag>
+  );
+}
+
+export { RandomTextReveal };
+export default RandomTextReveal;

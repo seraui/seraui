@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Curved Text Component | Sera UI",
-    description: "A React component to render text along a curved path, perfect for creating visually appealing headlines, logos, and decorative text elements.",
+    description: "Text that loops along a curved path. Sharp SVG, draggable, no dependencies.",
     keywords: [
         "React curved text",
         "text on a curve",
@@ -37,6 +37,7 @@ export const metadata = {
 };
 
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
@@ -46,23 +47,40 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import CanvasCurvedLoopExample from "./curved-text-view";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import CurvedTextView from "./curved-text-view";
+import SmileExample from "./examples/smile";
+import StaticExample from "./examples/static";
 
+# Curved Text <AI dir="left"/>
 
+Text that loops along a curve, like a banner on a wave. It is drawn as SVG, so it stays sharp on every screen, follows your text color and font, and fills the width of its container. People can drag it, and it keeps drifting the way they threw it. It has no dependencies.
 
-# Curved Text Component <AI dir="left"/>
-A React component to render text along a curved path, perfect for creating visually appealing headlines, logos, and decorative text elements
-
-
-<Tabs defaultValue="preview" className="mb-8">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<CanvasCurvedLoopExample />} />
+    <ComponentRenderer component={<CurvedTextView />} componentName="curved-text" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/curved-text/curved-text-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add curved-text.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/curved-text/curved-text.tsx" />
   </TabsContent>
 </Tabs>
@@ -70,27 +88,69 @@ A React component to render text along a curved path, perfect for creating visua
 ## Usage
 
 ```tsx
-import { CurvedText } from "@/components/curved-text";
+import { CurvedText } from "@/components/ui/curved-text";
 
-export default function CanvasCurvedLoopExample() {
-  return (
-    <div className="flex flex-col items-center w-full font-sans">
-      <div className="w-full max-w-7xl px-4">
-        <CanvasCurvedLoop
-          text="A helpful UI library for design engineers. Use cool animations and components with just a copy and paste. Free and open source"
-          speed={1}
-          curveHeight={50}
-          fontSize={64}
-          color=""
-          height={200}
-          gap={0.5}
-          easing={0.05}
-          direction="left"
-          interactive={true}
-          className="rounded-lg overflow-hidden text-black dark:text-white"
-        />
-      </div>
-    </div>
-  );
+export function Banner() {
+  return <CurvedText text="Free and open source" curveHeight={50} fontSize={56} />;
 }
 ```
+
+The text takes its color from `text-*` classes and its font from the parent. Set `height` large enough for the curve plus the font size.
+
+## Smile Curve
+
+A negative `curveHeight` bends the text the other way. `direction="right"` moves it to the right.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SmileExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/curved-text/examples/smile.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Fixed
+
+Turn off dragging with `interactive={false}`, and change the gap between repeats with `separator`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StaticExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/curved-text/examples/static.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The text is added once for screen readers. The moving SVG copy is hidden from them.
+- Under `prefers-reduced-motion`, the text doesn't move. Dragging still works.
+- The animation pauses while the text is off screen.
+- Dragging works with a mouse or finger. Vertical swipes still scroll the page.
+
+## Props
+
+<MdxTable>
+| Prop                | Type                        | Default      | Description                                            |
+| ------------------- | --------------------------- | ------------ | ------------------------------------------------------ |
+| `text`              | `string`                    | —            | The text to loop                                       |
+| `speed`             | `number`                    | `60`         | Pixels per second                                      |
+| `curveHeight`       | `number`                    | `50`         | How far the middle rises. Negative bends it down       |
+| `direction`         | `'left' \| 'right'`          | `'left'`     | Which way the text moves                               |
+| `interactive`       | `boolean`                   | `true`       | Allow dragging                                         |
+| `fontSize`          | `number`                    | `64`         | Font size in pixels                                    |
+| `fontWeight`        | `CSSProperties['fontWeight']` | `700`      | Font weight                                            |
+| `height`            | `number`                    | `200`        | Height of the area in pixels                           |
+| `separator`         | `string`                    | three spaces | Text between each repeat                               |
+| `onDirectionChange` | `(dir) => void`             | —            | Called when a drag changes the direction               |
+</MdxTable>

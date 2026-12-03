@@ -1,80 +1,59 @@
-"use client";
-import React, { memo } from "react";
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-interface AuroraTextProps {
+export interface AuroraTextProps extends React.HTMLAttributes<HTMLSpanElement> {
   children: React.ReactNode;
-  className?: string;
+  /** Two or more CSS colors. The first is repeated at the end for a seamless loop. */
   colors?: string[];
+  /** Higher is faster. 1 is a ten second loop. */
   speed?: number;
+  /** Add a soft blurred glow behind the text. */
+  glow?: boolean;
+  /** Turn the movement off and keep the gradient still. */
+  animate?: boolean;
 }
 
-export const AuroraText = memo(
-  ({
-    children,
-    className = "",
+function AuroraText({
+  children,
+  colors = ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"],
+  speed = 1,
+  glow = false,
+  animate = true,
+  className,
+  style,
+  ...props
+}: AuroraTextProps) {
+  const gradient: React.CSSProperties = {
+    backgroundImage: `linear-gradient(100deg, ${[...colors, colors[0]].join(", ")})`,
+    ["--aurora-duration" as string]: `${10 / Math.max(speed, 0.1)}s`,
+  };
+  const layer =
+    "bg-[length:200%_auto] bg-clip-text text-transparent" +
+    (animate ? " animate-aurora-text motion-reduce:animate-none" : "");
 
-    colors = ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"],
-
-    speed = 1,
-  }: AuroraTextProps) => {
-    const gradientStyle = {
-      backgroundImage: `linear-gradient(135deg, ${colors.join(", ")}, ${
-        colors[0]
-      })`,
-      WebkitBackgroundClip: "text",
-      WebkitTextFillColor: "transparent",
-
-      animationDuration: `${10 / speed}s`,
-    };
-
-    return (
-      <span className={`relative inline-block ${className}`}>
-        <span className="sr-only">{children}</span>
-
+  return (
+    <span
+      data-slot="aurora-text"
+      className={cn("relative inline-block", className)}
+      style={style}
+      {...props}
+    >
+      <span className="sr-only">{children}</span>
+      {glow && (
         <span
-          className="relative animate-aurora bg-[length:200%_auto] bg-clip-text text-transparent"
-          style={gradientStyle}
           aria-hidden="true"
+          className={cn("absolute inset-0 select-none opacity-60 blur-xl", layer)}
+          style={gradient}
         >
           {children}
         </span>
+      )}
+      <span aria-hidden="true" className={cn("relative", layer)} style={gradient}>
+        {children}
       </span>
-    );
-  }
-);
-
-AuroraText.displayName = "AuroraText";
-
-export default function AuroraView() {
-  return (
-    <>
-      <style>{`
-        @keyframes aurora {
-          0%   { background-position: 0% 50%; }
-          50%  { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        /* The animation duration is now set via inline styles, so we don't need the --duration variable here. */
-        .animate-aurora {
-          animation-name: aurora;
-          animation-timing-function: ease-in-out;
-          animation-iteration-count: infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-aurora { animation: none; }
-        }
-      `}</style>
-
-      {/* demo ---------------------------------------------------------------- */}
-      <main className="flex items-center justify-center font-sans text-black dark:text-white">
-        <h1 className="text-6xl font-bold">
-          Create{" "}
-          <AuroraText speed={1} colors={["#38BDF8", "#3B82F6", "#EC4899"]}>
-            beautiful
-          </AuroraText>{" "}
-          things
-        </h1>
-      </main>
-    </>
+    </span>
   );
 }
+
+export { AuroraText };
+export default AuroraText;

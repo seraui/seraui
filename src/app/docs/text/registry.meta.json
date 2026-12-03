@@ -1,0 +1,157 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-text-rise": "text-rise var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-text-scale-in": "text-scale-in var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-text-blur-in": "text-blur-in var(--ta-duration,0.8s) ease-out both",
+      "animate-text-bounce-in": "text-bounce-in var(--ta-duration,0.8s) ease-out both",
+      "animate-text-pop-in": "text-pop-in var(--ta-duration,0.5s) ease-out both",
+      "animate-text-wave": "text-wave var(--ta-duration,1.6s) ease-in-out infinite",
+      "animate-text-shine": "text-shine var(--shine-duration,3s) linear infinite",
+      "animate-text-gradient": "text-gradient var(--gradient-duration,6s) ease infinite",
+      "animate-text-caret": "text-caret 1s steps(1) infinite",
+      "animate-text-glitch": "text-glitch var(--glitch-duration,2s) linear infinite alternate-reverse",
+      "animate-text-particle": "text-particle var(--p-duration,6s) ease-in-out var(--p-delay,0s) infinite",
+      "animate-text-mask-pan": "text-mask-pan var(--pan-duration,12s) ease-in-out infinite alternate"
+    }
+  },
+  "css": {
+    "@keyframes text-rise": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(0.6em)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes text-scale-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(0.5)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes text-blur-in": {
+      "from": {
+        "opacity": "0",
+        "filter": "blur(12px)"
+      },
+      "to": {
+        "opacity": "1",
+        "filter": "blur(0)"
+      }
+    },
+    "@keyframes text-bounce-in": {
+      "0%": {
+        "opacity": "0",
+        "transform": "translateY(-1em)"
+      },
+      "50%": {
+        "opacity": "1",
+        "transform": "translateY(0.18em)"
+      },
+      "75%": {
+        "transform": "translateY(-0.08em)"
+      },
+      "100%": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes text-pop-in": {
+      "0%": {
+        "opacity": "0",
+        "transform": "scale(0)"
+      },
+      "70%": {
+        "opacity": "1",
+        "transform": "scale(1.25)"
+      },
+      "100%": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes text-wave": {
+      "0%, 100%": {
+        "transform": "translateY(0)"
+      },
+      "50%": {
+        "transform": "translateY(-0.3em)"
+      }
+    },
+    "@keyframes text-shine": {
+      "from": {
+        "background-position": "150% 0"
+      },
+      "to": {
+        "background-position": "-50% 0"
+      }
+    },
+    "@keyframes text-gradient": {
+      "0%, 100%": {
+        "background-position": "0% 50%"
+      },
+      "50%": {
+        "background-position": "100% 50%"
+      }
+    },
+    "@keyframes text-caret": {
+      "0%, 100%": {
+        "opacity": "1"
+      },
+      "50%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes text-glitch": {
+      "0%": {
+        "clip-path": "inset(20% 0 50% 0)"
+      },
+      "15%": {
+        "clip-path": "inset(25% 0 35% 0)"
+      },
+      "30%": {
+        "clip-path": "inset(10% 0 60% 0)"
+      },
+      "45%": {
+        "clip-path": "inset(30% 0 40% 0)"
+      },
+      "60%": {
+        "clip-path": "inset(5% 0 70% 0)"
+      },
+      "75%": {
+        "clip-path": "inset(40% 0 20% 0)"
+      },
+      "100%": {
+        "clip-path": "inset(15% 0 55% 0)"
+      }
+    },
+    "@keyframes text-particle": {
+      "0%, 100%": {
+        "opacity": "0",
+        "transform": "translate(0, 0) scale(0.6)"
+      },
+      "50%": {
+        "opacity": "1",
+        "transform": "translate(var(--p-x,10px), var(--p-y,-20px)) scale(1)"
+      }
+    },
+    "@keyframes text-mask-pan": {
+      "from": {
+        "background-position": "0% 50%",
+        "background-size": "160%"
+      },
+      "to": {
+        "background-position": "100% 50%",
+        "background-size": "110%"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-aurora-text": "aurora-text var(--aurora-duration,10s) ease-in-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes aurora-text": {
+      "0%, 100%": {
+        "background-position": "0% 50%"
+      },
+      "50%": {
+        "background-position": "100% 50%"
+      }
+    }
+  }
+}

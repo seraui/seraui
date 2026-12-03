@@ -9,78 +9,203 @@
   "devDependencies": [],
   "registryDependencies": [],
   "cssVars": {
-    "dark": {},
-    "light": {}
+    "theme": {
+      "animate-text-rise": "text-rise var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-text-scale-in": "text-scale-in var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-text-blur-in": "text-blur-in var(--ta-duration,0.8s) ease-out both",
+      "animate-text-bounce-in": "text-bounce-in var(--ta-duration,0.8s) ease-out both",
+      "animate-text-pop-in": "text-pop-in var(--ta-duration,0.5s) ease-out both",
+      "animate-text-wave": "text-wave var(--ta-duration,1.6s) ease-in-out infinite",
+      "animate-text-shine": "text-shine var(--shine-duration,3s) linear infinite",
+      "animate-text-gradient": "text-gradient var(--gradient-duration,6s) ease infinite",
+      "animate-text-caret": "text-caret 1s steps(1) infinite",
+      "animate-text-glitch": "text-glitch var(--glitch-duration,2s) linear infinite alternate-reverse",
+      "animate-text-particle": "text-particle var(--p-duration,6s) ease-in-out var(--p-delay,0s) infinite",
+      "animate-text-mask-pan": "text-mask-pan var(--pan-duration,12s) ease-in-out infinite alternate"
+    }
+  },
+  "css": {
+    "@keyframes text-rise": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(0.6em)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes text-scale-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "scale(0.5)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes text-blur-in": {
+      "from": {
+        "opacity": "0",
+        "filter": "blur(12px)"
+      },
+      "to": {
+        "opacity": "1",
+        "filter": "blur(0)"
+      }
+    },
+    "@keyframes text-bounce-in": {
+      "0%": {
+        "opacity": "0",
+        "transform": "translateY(-1em)"
+      },
+      "50%": {
+        "opacity": "1",
+        "transform": "translateY(0.18em)"
+      },
+      "75%": {
+        "transform": "translateY(-0.08em)"
+      },
+      "100%": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes text-pop-in": {
+      "0%": {
+        "opacity": "0",
+        "transform": "scale(0)"
+      },
+      "70%": {
+        "opacity": "1",
+        "transform": "scale(1.25)"
+      },
+      "100%": {
+        "opacity": "1",
+        "transform": "scale(1)"
+      }
+    },
+    "@keyframes text-wave": {
+      "0%, 100%": {
+        "transform": "translateY(0)"
+      },
+      "50%": {
+        "transform": "translateY(-0.3em)"
+      }
+    },
+    "@keyframes text-shine": {
+      "from": {
+        "background-position": "150% 0"
+      },
+      "to": {
+        "background-position": "-50% 0"
+      }
+    },
+    "@keyframes text-gradient": {
+      "0%, 100%": {
+        "background-position": "0% 50%"
+      },
+      "50%": {
+        "background-position": "100% 50%"
+      }
+    },
+    "@keyframes text-caret": {
+      "0%, 100%": {
+        "opacity": "1"
+      },
+      "50%": {
+        "opacity": "0"
+      }
+    },
+    "@keyframes text-glitch": {
+      "0%": {
+        "clip-path": "inset(20% 0 50% 0)"
+      },
+      "15%": {
+        "clip-path": "inset(25% 0 35% 0)"
+      },
+      "30%": {
+        "clip-path": "inset(10% 0 60% 0)"
+      },
+      "45%": {
+        "clip-path": "inset(30% 0 40% 0)"
+      },
+      "60%": {
+        "clip-path": "inset(5% 0 70% 0)"
+      },
+      "75%": {
+        "clip-path": "inset(40% 0 20% 0)"
+      },
+      "100%": {
+        "clip-path": "inset(15% 0 55% 0)"
+      }
+    },
+    "@keyframes text-particle": {
+      "0%, 100%": {
+        "opacity": "0",
+        "transform": "translate(0, 0) scale(0.6)"
+      },
+      "50%": {
+        "opacity": "1",
+        "transform": "translate(var(--p-x,10px), var(--p-y,-20px)) scale(1)"
+      }
+    },
+    "@keyframes text-mask-pan": {
+      "from": {
+        "background-position": "0% 50%",
+        "background-size": "160%"
+      },
+      "to": {
+        "background-position": "100% 50%",
+        "background-size": "110%"
+      }
+    }
   },
   "files": [
     {
       "path": "text.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst BlurInText = ({ text = \"Blur In Effect\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-4xl md:text-6xl font-bold text-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    initial={{ \r\n                        opacity: 0,\r\n                        filter: \"blur(10px)\"\r\n                    }}\r\n                    animate={{ \r\n                        opacity: 1,\r\n                        filter: \"blur(0px)\"\r\n                    }}\r\n                    transition={{ \r\n                        delay: i * 0.05,\r\n                        duration: 0.8,\r\n                        ease: \"easeOut\"\r\n                    }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst BlurInView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <BlurInText text=\"Sharp Focus Ahead\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default BlurInView;\r\n",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst effectClasses = {\n  \"slide-in\": \"animate-text-rise\",\n  \"scale-in\": \"animate-text-scale-in\",\n  \"blur-in\": \"animate-text-blur-in\",\n  bounce: \"animate-text-bounce-in\",\n  \"pop-in\": \"animate-text-pop-in\",\n  wave: \"animate-text-wave\",\n} as const;\n\nexport type TextAnimationEffect = keyof typeof effectClasses;\n\nexport interface TextAnimationProps\n  extends Omit<React.HTMLAttributes<HTMLElement>, \"children\"> {\n  text: string;\n  effect?: TextAnimationEffect;\n  /** Animate each character or each word. */\n  by?: \"character\" | \"word\";\n  /** Delay between units, in milliseconds. Defaults to 40 for characters, 120 for words. */\n  stagger?: number;\n  /** Duration of one unit, in seconds. Each effect has its own default. */\n  duration?: number;\n  /** Delay before the first unit, in milliseconds. */\n  delay?: number;\n  /** Play once, or replay every time the text scrolls into view. */\n  once?: boolean;\n  as?: \"h1\" | \"h2\" | \"h3\" | \"p\" | \"span\" | \"div\";\n}\n\nfunction TextAnimation({\n  text,\n  effect = \"slide-in\",\n  by = \"character\",\n  stagger,\n  duration,\n  delay = 0,\n  once = true,\n  as: Tag = \"p\",\n  className,\n  style,\n  ...props\n}: TextAnimationProps) {\n  const ref = React.useRef<HTMLElement>(null);\n  const [visible, setVisible] = React.useState(false);\n  const loops = effect === \"wave\";\n\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    let timer: ReturnType<typeof setTimeout> | undefined;\n    const observer = new IntersectionObserver(\n      ([entry]) => {\n        clearTimeout(timer);\n        if (entry.isIntersecting) {\n          // Wait a moment first. While the page loads, layout can briefly put the text on\n          // screen before it settles below the fold, which would play the animation unseen.\n          timer = setTimeout(() => {\n            const rect = el.getBoundingClientRect();\n            if (rect.top < window.innerHeight && rect.bottom > 0) {\n              setVisible(true);\n              if (once) observer.disconnect();\n            }\n          }, 150);\n        } else if (!once) {\n          setVisible(false);\n        }\n      },\n      { threshold: 0.2 }\n    );\n    observer.observe(el);\n    return () => {\n      clearTimeout(timer);\n      observer.disconnect();\n    };\n  }, [once]);\n\n  const step = stagger ?? (by === \"character\" ? 40 : 120);\n  const unitClass = cn(\n    \"inline-block\",\n    visible || loops ? effectClasses[effect] : \"opacity-0\",\n    \"motion-reduce:animate-none motion-reduce:opacity-100\"\n  );\n  const unitStyle = (i: number): React.CSSProperties => ({\n    animationDelay: `${delay + i * step}ms`,\n    ...(duration ? ({ \"--ta-duration\": `${duration}s` } as React.CSSProperties) : null),\n  });\n\n  const words = text.split(\" \");\n  let index = 0;\n\n  return (\n    <Tag\n      // The tag type is a union, so the ref type is widened here.\n      ref={ref as React.Ref<never>}\n      data-slot=\"text-animation\"\n      className={className}\n      style={style}\n      {...props}\n    >\n      <span className=\"sr-only\">{text}</span>\n      <span aria-hidden=\"true\">\n        {words.map((word, w) => (\n          <React.Fragment key={w}>\n            {by === \"word\" ? (\n              <span className={unitClass} style={unitStyle(index++)}>\n                {word}\n              </span>\n            ) : (\n              <span className=\"inline-block whitespace-nowrap\">\n                {Array.from(word).map((char, c) => (\n                  <span key={c} className={unitClass} style={unitStyle(index++)}>\n                    {char}\n                  </span>\n                ))}\n              </span>\n            )}\n            {w < words.length - 1 && \" \"}\n          </React.Fragment>\n        ))}\n      </span>\n    </Tag>\n  );\n}\n\nexport { TextAnimation };\nexport default TextAnimation;\n",
       "type": "registry:ui"
     },
     {
-      "path": "blurin.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst BlurInText = ({ text = \"Blur In Effect\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-4xl md:text-6xl font-bold text-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    initial={{ \r\n                        opacity: 0,\r\n                        filter: \"blur(10px)\"\r\n                    }}\r\n                    animate={{ \r\n                        opacity: 1,\r\n                        filter: \"blur(0px)\"\r\n                    }}\r\n                    transition={{ \r\n                        delay: i * 0.05,\r\n                        duration: 0.8,\r\n                        ease: \"easeOut\"\r\n                    }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst BlurInView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <BlurInText text=\"Sharp Focus Ahead\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default BlurInView;\r\n",
+      "path": "glitch-text.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface GlitchTextProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\"> {\n  children: string;\n  /** Higher is faster. */\n  speed?: number;\n  /** Red and cyan color split on the glitch layers. */\n  shadows?: boolean;\n  /** Only glitch while hovered or focused. */\n  onHover?: boolean;\n}\n\nfunction GlitchText({\n  children,\n  speed = 1,\n  shadows = true,\n  onHover = false,\n  className,\n  style,\n  ...props\n}: GlitchTextProps) {\n  return (\n    <span\n      data-slot=\"glitch-text\"\n      data-text={children}\n      tabIndex={onHover ? 0 : undefined}\n      className={cn(\n        \"relative inline-block whitespace-nowrap font-black\",\n        \"before:pointer-events-none before:whitespace-nowrap before:absolute before:left-[-3px] before:top-0 before:content-[attr(data-text)] before:[--glitch-duration:var(--glitch-b)] before:animate-text-glitch\",\n        \"after:pointer-events-none after:whitespace-nowrap after:absolute after:left-[3px] after:top-0 after:content-[attr(data-text)] after:[--glitch-duration:var(--glitch-a)] after:animate-text-glitch\",\n        \"motion-reduce:before:hidden motion-reduce:after:hidden\",\n        shadows && \"before:[text-shadow:3px_0_#22d3ee] after:[text-shadow:-3px_0_#f43f5e]\",\n        onHover &&\n          \"before:opacity-0 after:opacity-0 hover:before:opacity-100 hover:after:opacity-100 focus-visible:before:opacity-100 focus-visible:after:opacity-100 focus-visible:outline-none\",\n        className\n      )}\n      style={{\n        \"--glitch-a\": `${3 / speed}s`,\n        \"--glitch-b\": `${2 / speed}s`,\n        ...style,\n      } as React.CSSProperties}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { GlitchText };\nexport default GlitchText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "bouncy.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst BouncyText = ({ text = \"Bouncy Animation\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-4xl md:text-6xl font-bold text-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    initial={{ y: 0 }}\r\n                    animate={{ \r\n                        y: [0, -20, 0],\r\n                        transition: {\r\n                            delay: i * 0.1,\r\n                            duration: 0.6,\r\n                            repeat: Infinity,\r\n                            repeatDelay: 2,\r\n                            ease: \"easeInOut\"\r\n                        }\r\n                    }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst BouncyView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <BouncyText text=\"Creative Bouncy Text\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default BouncyView;\r\n",
+      "path": "gradient-text.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface GradientTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** Two or more CSS colors. The first is repeated at the end for a seamless loop. */\n  colors?: string[];\n  /** Seconds for one full cycle. */\n  speed?: number;\n  animate?: boolean;\n}\n\nfunction GradientText({\n  colors = [\"#6366f1\", \"#ec4899\", \"#f59e0b\"],\n  speed = 6,\n  animate = true,\n  className,\n  style,\n  children,\n  ...props\n}: GradientTextProps) {\n  return (\n    <span\n      data-slot=\"gradient-text\"\n      className={cn(\n        \"inline-block bg-[length:300%_100%] bg-clip-text text-transparent\",\n        animate && \"animate-text-gradient motion-reduce:animate-none\",\n        className\n      )}\n      style={{\n        backgroundImage: `linear-gradient(90deg, ${[...colors, colors[0]].join(\", \")})`,\n        \"--gradient-duration\": `${speed}s`,\n        ...style,\n      } as React.CSSProperties}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { GradientText };\nexport default GradientText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "glitch.tsx",
-      "content": "'use client';\r\nimport { FC, CSSProperties } from \"react\";\r\n\r\ninterface GlitchTextProps {\r\n  children: string;\r\n  speed?: number;\r\n  enableShadows?: boolean;\r\n  enableOnHover?: boolean;\r\n  className?: string;\r\n}\r\n\r\ninterface CustomCSSProperties extends CSSProperties {\r\n  \"--after-duration\": string;\r\n  \"--before-duration\": string;\r\n  \"--after-shadow\": string;\r\n  \"--before-shadow\": string;\r\n}\r\n\r\n// CSS styles as a string\r\nconst glitchStyles = `\r\n.glitch {\r\n  color: #fff;\r\n  font-size: clamp(2rem, 10vw, 8rem);\r\n  white-space: nowrap;\r\n  font-weight: 900;\r\n  position: relative;\r\n  margin: 0 auto;\r\n  user-select: none;\r\n  cursor: pointer;\r\n}\r\n\r\n.glitch::after,\r\n.glitch::before {\r\n  content: attr(data-text);\r\n  position: absolute;\r\n  top: 0;\r\n  color: #fff;\r\n  background-color: #060010;\r\n  overflow: hidden;\r\n  clip-path: inset(0 0 0 0);\r\n}\r\n\r\n.glitch:not(.enable-on-hover)::after {\r\n  left: 10px;\r\n  text-shadow: var(--after-shadow, -10px 0 red);\r\n  animation: animate-glitch var(--after-duration, 3s) infinite linear alternate-reverse;\r\n}\r\n.glitch:not(.enable-on-hover)::before {\r\n  left: -10px;\r\n  text-shadow: var(--before-shadow, 10px 0 cyan);\r\n  animation: animate-glitch var(--before-duration, 2s) infinite linear alternate-reverse;\r\n}\r\n\r\n.glitch.enable-on-hover::after,\r\n.glitch.enable-on-hover::before {\r\n  content: '';\r\n  opacity: 0;\r\n  animation: none;\r\n}\r\n\r\n.glitch.enable-on-hover:hover::after {\r\n  content: attr(data-text);\r\n  opacity: 1;\r\n  left: 10px;\r\n  text-shadow: var(--after-shadow, -10px 0 red);\r\n  animation: animate-glitch var(--after-duration, 3s) infinite linear alternate-reverse;\r\n}\r\n.glitch.enable-on-hover:hover::before {\r\n  content: attr(data-text);\r\n  opacity: 1;\r\n  left: -10px;\r\n  text-shadow: var(--before-shadow, 10px 0 cyan);\r\n  animation: animate-glitch var(--before-duration, 2s) infinite linear alternate-reverse;\r\n}\r\n\r\n@keyframes animate-glitch {\r\n  0%   { clip-path: inset(20% 0 50% 0); }\r\n  5%   { clip-path: inset(10% 0 60% 0); }\r\n  10%  { clip-path: inset(15% 0 55% 0); }\r\n  15%  { clip-path: inset(25% 0 35% 0); }\r\n  20%  { clip-path: inset(30% 0 40% 0); }\r\n  25%  { clip-path: inset(40% 0 20% 0); }\r\n  30%  { clip-path: inset(10% 0 60% 0); }\r\n  35%  { clip-path: inset(15% 0 55% 0); }\r\n  40%  { clip-path: inset(25% 0 35% 0); }\r\n  45%  { clip-path: inset(30% 0 40% 0); }\r\n  50%  { clip-path: inset(20% 0 50% 0); }\r\n  55%  { clip-path: inset(10% 0 60% 0); }\r\n  60%  { clip-path: inset(15% 0 55% 0); }\r\n  65%  { clip-path: inset(25% 0 35% 0); }\r\n  70%  { clip-path: inset(30% 0 40% 0); }\r\n  75%  { clip-path: inset(40% 0 20% 0); }\r\n  80%  { clip-path: inset(20% 0 50% 0); }\r\n  85%  { clip-path: inset(10% 0 60% 0); }\r\n  90%  { clip-path: inset(15% 0 55% 0); }\r\n  95%  { clip-path: inset(25% 0 35% 0); }\r\n  100% { clip-path: inset(30% 0 40% 0); }\r\n}\r\n`;\r\n\r\nconst GlitchText: FC<GlitchTextProps> = ({\r\n  children,\r\n  speed = 0.5,\r\n  enableShadows = true,\r\n  enableOnHover = false,\r\n  className = \"\",\r\n}) => {\r\n  const inlineStyles: CustomCSSProperties = {\r\n    \"--after-duration\": `${speed * 3}s`,\r\n    \"--before-duration\": `${speed * 2}s`,\r\n    \"--after-shadow\": enableShadows ? \"-5px 0 red\" : \"none\",\r\n    \"--before-shadow\": enableShadows ? \"5px 0 cyan\" : \"none\",\r\n  };\r\n\r\n  const hoverClass = enableOnHover ? \"enable-on-hover\" : \"\";\r\n\r\n  return (\r\n    <>\r\n      {/* Inject CSS styles */}\r\n      <style dangerouslySetInnerHTML={{ __html: glitchStyles }} />\r\n      <div\r\n        className={`glitch ${hoverClass} ${className}`}\r\n        style={inlineStyles}\r\n        data-text={children}\r\n      >\r\n        {children}\r\n      </div>\r\n    </>\r\n  );\r\n};\r\n\r\nconst GlitchView = () => {\r\n  return (\r\n    <div className=\"font-sans p-4 space-y-8 overflow-hidden\">\r\n      <GlitchText speed={3.4}>\r\n        GLITCH EFFECT\r\n      </GlitchText>\r\n      \r\n      <GlitchText \r\n        speed={0.3}\r\n        enableOnHover={true}\r\n        className=\"text-2xl\"\r\n      >\r\n        HOVER ME\r\n      </GlitchText>\r\n      \r\n      <GlitchText \r\n        speed={0.8}\r\n        enableShadows={false}\r\n        className=\"text-xl\"\r\n      >\r\n        NO SHADOWS\r\n      </GlitchText>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default GlitchView;\r\n",
+      "path": "masked-text.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MaskedTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** Image URL shown through the letters. */\n  image: string;\n  /** Seconds for the slow pan across the image. */\n  speed?: number;\n}\n\nfunction MaskedText({ image, speed = 12, className, style, children, ...props }: MaskedTextProps) {\n  return (\n    <span\n      data-slot=\"masked-text\"\n      className={cn(\n        \"inline-block bg-primary bg-clip-text font-black uppercase text-transparent animate-text-mask-pan motion-reduce:animate-none\",\n        className\n      )}\n      style={{\n        backgroundImage: `url(${image})`,\n        backgroundPosition: \"center\",\n        \"--pan-duration\": `${speed}s`,\n        ...style,\n      } as React.CSSProperties}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { MaskedText };\nexport default MaskedText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "gradient.tsx",
-      "content": "'use client';\r\nimport React, { ReactNode } from 'react';\r\n\r\ninterface GradientTextProps {\r\n    children: ReactNode;\r\n    className?: string;\r\n    colors?: string[];\r\n    animationSpeed?: number;\r\n    showBorder?: boolean;\r\n}\r\n\r\n// Add the keyframes styles\r\nconst gradientKeyframes = `\r\n@keyframes gradient {\r\n  0% { background-position: 0% 50%; }\r\n  50% { background-position: 100% 50%; }\r\n  100% { background-position: 0% 50%; }\r\n}\r\n.animate-gradient {\r\n  animation: gradient 8s linear infinite;\r\n}\r\n`;\r\n\r\nfunction GradientText({\r\n    children,\r\n    className = \"\",\r\n    colors = [\"#ffaa40\", \"#9c40ff\", \"#ffaa40\"],\r\n    animationSpeed = 8,\r\n    showBorder = false,\r\n}: GradientTextProps) {\r\n    const gradientStyle = {\r\n        backgroundImage: `linear-gradient(to right, ${colors.join(\", \")})`,\r\n        backgroundSize: \"300% 100%\",\r\n        animation: `gradient ${animationSpeed}s linear infinite`,\r\n    };\r\n\r\n    return (\r\n        <>\r\n            {/* Inject keyframes styles */}\r\n            <style dangerouslySetInnerHTML={{ __html: gradientKeyframes }} />\r\n            <div\r\n                className={`relative mx-auto flex max-w-fit flex-row items-center justify-center rounded-[1.25rem] font-medium backdrop-blur transition-shadow duration-500 overflow-hidden cursor-pointer ${className}`}\r\n            >\r\n            {showBorder && (\r\n                <div\r\n                    className=\"absolute inset-0 bg-cover z-0 pointer-events-none\"\r\n                    style={gradientStyle}\r\n                >\r\n                    <div\r\n                        className=\"absolute inset-0 bg-black rounded-[1.25rem] z-[-1]\"\r\n                        style={{\r\n                            width: \"calc(100% - 2px)\",\r\n                            height: \"calc(100% - 2px)\",\r\n                            left: \"50%\",\r\n                            top: \"50%\",\r\n                            transform: \"translate(-50%, -50%)\",\r\n                        }}\r\n                    ></div>\r\n                </div>\r\n            )}\r\n            <div\r\n                className=\"inline-block relative z-2 text-transparent bg-cover\"\r\n                style={{\r\n                    ...gradientStyle,\r\n                    backgroundClip: \"text\",\r\n                    WebkitBackgroundClip: \"text\",\r\n                }}\r\n            >\r\n                {children}\r\n            </div>\r\n        </div>\r\n        </>\r\n    );\r\n}\r\n\r\nconst GradientView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4 space-y-8\">\r\n            <GradientText className=\"text-4xl md:text-6xl font-bold\">\r\n                Gradient Animation\r\n            </GradientText>\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default GradientView;\r\n",
+      "path": "morphing-text.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface MorphingTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  words: string[];\n  /** Milliseconds each word stays on screen. */\n  interval?: number;\n}\n\nfunction MorphingText({ words, interval = 2400, className, ...props }: MorphingTextProps) {\n  const [index, setIndex] = React.useState(0);\n\n  React.useEffect(() => {\n    if (words.length < 2) return;\n    if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const id = setInterval(() => setIndex((i) => (i + 1) % words.length), interval);\n    return () => clearInterval(id);\n  }, [words.length, interval]);\n\n  return (\n    <span data-slot=\"morphing-text\" className={cn(\"inline-grid\", className)} {...props}>\n      <span className=\"sr-only\" aria-live=\"polite\">\n        {words[index]}\n      </span>\n      {/* Every word shares one grid cell, so the width never jumps. */}\n      {words.map((word, i) => (\n        <span\n          key={word}\n          aria-hidden=\"true\"\n          className={cn(\n            \"col-start-1 row-start-1 text-center transition-[opacity,filter,transform] duration-700 ease-out motion-reduce:transition-none\",\n            i === index ? \"scale-100 opacity-100 blur-0\" : \"scale-95 opacity-0 blur-md\"\n          )}\n        >\n          {word}\n        </span>\n      ))}\n    </span>\n  );\n}\n\nexport { MorphingText };\nexport default MorphingText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "morphing.tsx",
-      "content": "'use client'\r\nimport React, { useState, useEffect } from 'react';\r\nimport { motion, AnimatePresence } from 'framer-motion';\r\n\r\ninterface MorphingTextProps {\r\n  words?: string[];\r\n  duration?: number;\r\n  className?: string;\r\n}\r\n\r\nconst MorphingText: React.FC<MorphingTextProps> = ({\r\n  words = [\"Innovation\", \"Excellence\", \"Creativity\", \"Future\", \"Success\"],\r\n  duration = 3000,\r\n  className = \"\"\r\n}) => {\r\n  const [currentIndex, setCurrentIndex] = useState(0);\r\n\r\n  useEffect(() => {\r\n    const interval = setInterval(() => {\r\n      setCurrentIndex((prev) => (prev + 1) % words.length);\r\n    }, duration);\r\n\r\n    return () => clearInterval(interval);\r\n  }, [words.length, duration]);\r\n\r\n  return (\r\n    <div className={`relative inline-block ${className}`}>\r\n      <AnimatePresence mode=\"wait\">\r\n        <motion.div\r\n          key={currentIndex}\r\n          initial={{ \r\n            opacity: 0,\r\n            filter: \"blur(10px)\",\r\n            scale: 0.8,\r\n            rotateX: -90\r\n          }}\r\n          animate={{ \r\n            opacity: 1,\r\n            filter: \"blur(0px)\",\r\n            scale: 1,\r\n            rotateX: 0\r\n          }}\r\n          exit={{ \r\n            opacity: 0,\r\n            filter: \"blur(10px)\",\r\n            scale: 1.2,\r\n            rotateX: 90\r\n          }}\r\n          transition={{\r\n            duration: 0.8,\r\n            ease: [0.25, 0.46, 0.45, 0.94],\r\n            filter: { duration: 0.6 },\r\n            scale: { duration: 0.6 },\r\n            rotateX: { duration: 0.8 }\r\n          }}\r\n          className=\"text-4xl md:text-6xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent\"\r\n          style={{ transformStyle: 'preserve-3d' }}\r\n        >\r\n          {words[currentIndex]}\r\n        </motion.div>\r\n      </AnimatePresence>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default function MorphingView() {\r\n  return (\r\n      <MorphingText />\r\n  );\r\n}",
+      "path": "particle-text.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\ninterface Particle {\n  left: number;\n  top: number;\n  x: number;\n  y: number;\n  size: number;\n  duration: number;\n  delay: number;\n}\n\nexport interface ParticleTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  count?: number;\n  /** Any CSS color. Defaults to the theme primary color. */\n  color?: string;\n}\n\nfunction ParticleText({\n  count = 28,\n  color = \"var(--color-primary)\",\n  className,\n  children,\n  ...props\n}: ParticleTextProps) {\n  const [particles, setParticles] = React.useState<Particle[]>([]);\n\n  // Random values are created after mount so server and client markup match.\n  React.useEffect(() => {\n    setParticles(\n      Array.from({ length: count }, () => ({\n        left: Math.random() * 100,\n        top: Math.random() * 100,\n        x: (Math.random() - 0.5) * 60,\n        y: -10 - Math.random() * 40,\n        size: 2 + Math.random() * 3,\n        duration: 4 + Math.random() * 4,\n        delay: -Math.random() * 6,\n      }))\n    );\n  }, [count]);\n\n  return (\n    <span data-slot=\"particle-text\" className={cn(\"relative inline-block px-6 py-4\", className)} {...props}>\n      <span aria-hidden=\"true\" className=\"pointer-events-none absolute inset-0 motion-reduce:hidden\">\n        {particles.map((p, i) => (\n          <span\n            key={i}\n            className=\"absolute animate-text-particle rounded-full\"\n            style={\n              {\n                left: `${p.left}%`,\n                top: `${p.top}%`,\n                width: p.size,\n                height: p.size,\n                backgroundColor: color,\n                \"--p-x\": `${p.x}px`,\n                \"--p-y\": `${p.y}px`,\n                \"--p-duration\": `${p.duration}s`,\n                \"--p-delay\": `${p.delay}s`,\n              } as React.CSSProperties\n            }\n          />\n        ))}\n      </span>\n      <span className=\"relative font-bold\">{children}</span>\n    </span>\n  );\n}\n\nexport { ParticleText };\nexport default ParticleText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "particle.tsx",
-      "content": "'use client'\r\nimport React, { useEffect, useRef } from 'react';\r\nimport { motion } from 'framer-motion';\r\n\r\ninterface ParticleTextProps {\r\n  text?: string;\r\n  className?: string;\r\n  particleCount?: number;\r\n  particleColor?: string;\r\n}\r\n\r\nconst ParticleText: React.FC<ParticleTextProps> = ({\r\n  text = \"PARTICLES\",\r\n  className = \"\",\r\n  particleCount = 50,\r\n  particleColor = \"#3b82f6\"\r\n}) => {\r\n  const containerRef = useRef<HTMLDivElement>(null);\r\n  // Removed unused particlesRef\r\n\r\n  useEffect(() => {\r\n    const container = containerRef.current;\r\n    if (!container) return;\r\n\r\n    const particles: HTMLDivElement[] = [];\r\n    \r\n    // Create particles\r\n    for (let i = 0; i < particleCount; i++) {\r\n      const particle = document.createElement('div');\r\n      particle.className = 'absolute w-1 h-1 rounded-full pointer-events-none';\r\n      particle.style.backgroundColor = particleColor;\r\n      particle.style.opacity = Math.random().toString();\r\n      \r\n      // Random position around the text\r\n      const x = Math.random() * container.offsetWidth;\r\n      const y = Math.random() * container.offsetHeight;\r\n      particle.style.left = `${x}px`;\r\n      particle.style.top = `${y}px`;\r\n      \r\n      container.appendChild(particle);\r\n      particles.push(particle);\r\n    }\r\n\r\n    // Animate particles\r\n    const animateParticles = () => {\r\n      particles.forEach((particle, index) => {\r\n        const time = Date.now() * 0.001 + index;\r\n        const x = Math.sin(time * 0.5) * 20 + Math.cos(time * 0.3) * 30;\r\n        const y = Math.cos(time * 0.4) * 15 + Math.sin(time * 0.6) * 25;\r\n        \r\n        particle.style.transform = `translate(${x}px, ${y}px)`;\r\n        particle.style.opacity = (Math.sin(time * 2) * 0.5 + 0.5).toString();\r\n      });\r\n      \r\n      requestAnimationFrame(animateParticles);\r\n    };\r\n\r\n    animateParticles();\r\n\r\n    return () => {\r\n      particles.forEach(particle => {\r\n        if (particle.parentNode) {\r\n          particle.parentNode.removeChild(particle);\r\n        }\r\n      });\r\n    };\r\n  }, [particleCount, particleColor]);\r\n\r\n  return (\r\n    <div \r\n      ref={containerRef}\r\n      className={`relative inline-block ${className}`}\r\n    >\r\n      <motion.div\r\n        initial={{ opacity: 0, scale: 0.8 }}\r\n        animate={{ opacity: 1, scale: 1 }}\r\n        transition={{ duration: 1, ease: \"easeOut\" }}\r\n        className=\"text-4xl md:text-6xl font-bold text-slate-800 dark:text-slate-200 relative z-10\"\r\n        style={{\r\n          textShadow: `0 0 20px ${particleColor}40`,\r\n          filter: `drop-shadow(0 0 10px ${particleColor}60)`\r\n        }}\r\n      >\r\n        {text}\r\n      </motion.div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default function ParticleView() {\r\n  return (\r\n      <ParticleText />\r\n  );\r\n}",
+      "path": "shiny-text.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ShinyTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** Seconds for one sweep. */\n  speed?: number;\n  disabled?: boolean;\n}\n\nfunction ShinyText({ speed = 3, disabled = false, className, style, children, ...props }: ShinyTextProps) {\n  return (\n    <span\n      data-slot=\"shiny-text\"\n      className={cn(\n        \"inline-block bg-[linear-gradient(110deg,color-mix(in_srgb,var(--color-foreground)_35%,transparent)_40%,var(--color-foreground)_50%,color-mix(in_srgb,var(--color-foreground)_35%,transparent)_60%)] bg-[length:250%_100%] bg-clip-text text-transparent\",\n        !disabled && \"animate-text-shine motion-reduce:animate-none\",\n        className\n      )}\n      style={{ \"--shine-duration\": `${speed}s`, ...style } as React.CSSProperties}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { ShinyText };\nexport default ShinyText;\n",
       "type": "registry:ui"
     },
     {
-      "path": "scalein.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst ScaleInText = ({ text = \"Think Different\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-4xl md:text-6xl font-bold text-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    initial={{ scale: 0, opacity: 0 }}\r\n                    animate={{ scale: 1, opacity: 1 }}\r\n                    transition={{ delay: i * 0.08, type: 'spring', stiffness: 150, damping: 10 }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst ScaleInView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4 \">\r\n            <ScaleInText text=\"Simplicity is the ultimate sophistication.\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default ScaleInView;\r\n",
+      "path": "text-view.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { TextAnimation, type TextAnimationEffect } from \"./text\";\n\nconst effects: TextAnimationEffect[] = [\"slide-in\", \"scale-in\", \"blur-in\", \"bounce\", \"pop-in\", \"wave\"];\n\nexport default function TextView() {\n  const [effect, setEffect] = React.useState<TextAnimationEffect>(\"slide-in\");\n  const [run, setRun] = React.useState(0);\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-8 p-6\">\n      <div className=\"flex flex-wrap justify-center gap-2\" role=\"group\" aria-label=\"Effect\">\n        {effects.map((name) => (\n          <button\n            key={name}\n            type=\"button\"\n            aria-pressed={effect === name}\n            onClick={() => {\n              setEffect(name);\n              setRun((r) => r + 1);\n            }}\n            className={cn(\n              \"cursor-pointer rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50\",\n              effect === name\n                ? \"border-primary bg-primary text-primary-foreground\"\n                : \"border-border bg-card text-muted-foreground hover:text-foreground\"\n            )}\n          >\n            {name}\n          </button>\n        ))}\n        <button\n          type=\"button\"\n          onClick={() => setRun((r) => r + 1)}\n          disabled={effect === \"wave\"}\n          title={effect === \"wave\" ? \"Wave loops, so there is nothing to replay\" : undefined}\n          className=\"cursor-pointer rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50\"\n        >\n          Replay\n        </button>\n      </div>\n      <TextAnimation\n        key={`${effect}-${run}`}\n        as=\"p\"\n        effect={effect}\n        text=\"Simplicity is the ultimate sophistication.\"\n        className=\"max-w-xl text-center text-3xl font-bold leading-[1.35] tracking-tight md:text-5xl md:leading-[1.3]\"\n      />\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     },
     {
-      "path": "shiny.tsx",
-      "content": "'use client';\r\nimport React from 'react';\r\n\r\ninterface ShinyTextProps {\r\n    text: string;\r\n    disabled?: boolean;\r\n    speed?: number;\r\n    className?: string;\r\n}\r\n\r\nconst ShinyText: React.FC<ShinyTextProps> = ({ text, disabled = false, speed = 5, className = '' }) => {\r\n    const animationDuration = `${speed}s`;\r\n\r\n    return (\r\n        <div\r\n            className={`text-[#b5b5b5a4] bg-clip-text inline-block ${disabled ? '' : 'animate-shine'} ${className}`}\r\n            style={{\r\n                backgroundImage: 'linear-gradient(120deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 60%)',\r\n                backgroundSize: '200% 100%',\r\n                WebkitBackgroundClip: 'text',\r\n                animationDuration: animationDuration,\r\n            }}\r\n        >\r\n            {text}\r\n        </div>\r\n    );\r\n};\r\n\r\nconst ShinyView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <ShinyText\r\n                text=\"Shiny Glowing Text\"\r\n                className=\"text-4xl md:text-6xl font-bold text-center\"\r\n                speed={3}\r\n            />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default ShinyView;\r\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "slideIn.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst SlideInText = ({ text = \"Simplicity is the ultimate sophistication.\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-2xl md:text-4xl font-bold text-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    initial={{ x: -50, opacity: 0 }}\r\n                    animate={{ x: 0, opacity: 1 }}\r\n                    transition={{ delay: i * 0.03, ease: \"easeOut\" }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst SlideInView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <SlideInText text=\"Simplicity is the ultimate sophistication.\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default SlideInView;\r\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "staggeredpopin.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst StaggeredPopInText = ({ text = \"Pop!\" }: { text?: string }) => {\r\n    return (\r\n        <h2 className=\"text-6xl md:text-8xl font-bold flex justify-center\">\r\n            {text.split('').map((char, i) => (\r\n                <motion.span\r\n                    key={i}\r\n                    custom={i}\r\n                    initial={{ scale: 0, y: 20 }}\r\n                    animate={{ scale: 1, y: 0 }}\r\n                    transition={{ delay: i * 0.1, type: 'spring', stiffness: 200, damping: 12 }}\r\n                    className=\"inline-block\"\r\n                >\r\n                    {char === ' ' ? '\\u00A0' : char}\r\n                </motion.span>\r\n            ))}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst StaggeredPopInView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <StaggeredPopInText text=\"Pop!\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default StaggeredPopInView;\r\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "texturedmask.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\n\r\nconst TexturedMaskText = () => {\r\n    return (\r\n        <motion.h2\r\n            className=\"text-5xl md:text-8xl font-black uppercase text-transparent bg-clip-text\"\r\n            style={{\r\n                backgroundImage: 'url(https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?q=80&w=2070&auto=format&fit=crop)',\r\n                backgroundSize: 'cover',\r\n                backgroundPosition: 'center',\r\n            }}\r\n            initial={{ scale: 1.5 }}\r\n            animate={{ scale: 1 }}\r\n            transition={{ duration: 10, ease: 'linear', repeat: Infinity, repeatType: 'reverse' }}\r\n        >\r\n            Explore\r\n        </motion.h2>\r\n    );\r\n};\r\n\r\nconst TexturedMaskView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4 bg-black/5 dark:bg-white/5 rounded-lg\">\r\n            <TexturedMaskText />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default TexturedMaskView;\r\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "typewriter.tsx",
-      "content": "'use client'\r\nimport React, { useState, useEffect } from 'react';\r\nimport { motion } from 'framer-motion';\r\n\r\ninterface TypewriterTextProps {\r\n  text?: string;\r\n  speed?: number;\r\n  deleteSpeed?: number;\r\n  pauseDuration?: number;\r\n  loop?: boolean;\r\n  className?: string;\r\n  showCursor?: boolean;\r\n}\r\n\r\nconst TypewriterText: React.FC<TypewriterTextProps> = ({\r\n  text = \"Building the future, one line at a time...\",\r\n  speed = 100,\r\n  deleteSpeed = 50,\r\n  pauseDuration = 2000,\r\n  loop = true,\r\n  className = \"\",\r\n  showCursor = true\r\n}) => {\r\n  const [displayText, setDisplayText] = useState('');\r\n  const [isDeleting, setIsDeleting] = useState(false);\r\n  const [isPaused, setIsPaused] = useState(false);\r\n\r\n  useEffect(() => {\r\n    let timeout: NodeJS.Timeout;\r\n\r\n    if (isPaused) {\r\n      timeout = setTimeout(() => {\r\n        setIsPaused(false);\r\n        if (loop) {\r\n          setIsDeleting(true);\r\n        }\r\n      }, pauseDuration);\r\n    } else if (isDeleting) {\r\n      if (displayText.length > 0) {\r\n        timeout = setTimeout(() => {\r\n          setDisplayText(text.substring(0, displayText.length - 1));\r\n        }, deleteSpeed);\r\n      } else {\r\n        setIsDeleting(false);\r\n      }\r\n    } else {\r\n      if (displayText.length < text.length) {\r\n        timeout = setTimeout(() => {\r\n          setDisplayText(text.substring(0, displayText.length + 1));\r\n        }, speed);\r\n      } else if (loop) {\r\n        setIsPaused(true);\r\n      }\r\n    }\r\n\r\n    return () => clearTimeout(timeout);\r\n  }, [displayText, isDeleting, isPaused, text, speed, deleteSpeed, pauseDuration, loop]);\r\n\r\n  return (\r\n    <div className={`font-mono ${className}`}>\r\n      <span className=\"text-2xl md:text-4xl font-bold text-slate-800 dark:text-slate-200\">\r\n        {displayText}\r\n        {showCursor && (\r\n          <motion.span\r\n            animate={{ opacity: [1, 0] }}\r\n            transition={{ duration: 0.8, repeat: Infinity, repeatType: \"reverse\" }}\r\n            className=\"text-blue-500\"\r\n          >\r\n            |\r\n          </motion.span>\r\n        )}\r\n      </span>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default function TypewriterView() {\r\n  return (\r\n      <TypewriterText />\r\n  );\r\n}",
-      "type": "registry:ui"
-    },
-    {
-      "path": "wavy.tsx",
-      "content": "'use client';\r\nimport { motion } from \"framer-motion\";\r\nimport { useEffect, useState } from \"react\";\r\n\r\nconst WavyText = ({ text = \"Wavy Motion\" }: { text?: string }) => {\r\n    const [animationTime, setAnimationTime] = useState(0);\r\n\r\n    useEffect(() => {\r\n        const interval = setInterval(() => {\r\n            setAnimationTime(prev => prev + 0.1);\r\n        }, 50);\r\n        return () => clearInterval(interval);\r\n    }, []);\r\n\r\n    return (\r\n        <h2 className=\"text-4xl md:text-6xl font-bold text-center\">\r\n            {text.split('').map((char, i) => {\r\n                const yOffset = Math.sin(animationTime + i * 0.3) * 10;\r\n                return (\r\n                    <motion.span\r\n                        key={i}\r\n                        animate={{\r\n                            y: yOffset,\r\n                            transition: {\r\n                                type: \"spring\",\r\n                                stiffness: 300,\r\n                                damping: 30,\r\n                                mass: 0.8\r\n                            }\r\n                        }}\r\n                        className=\"inline-block\"\r\n                    >\r\n                        {char === ' ' ? '\\u00A0' : char}\r\n                    </motion.span>\r\n                );\r\n            })}\r\n        </h2>\r\n    );\r\n};\r\n\r\nconst WavyView = () => {\r\n    return (\r\n        <div className=\"flex flex-col items-center justify-center font-sans p-4\">\r\n            <WavyText text=\"Smooth Wave Flow\" />\r\n        </div>\r\n    );\r\n};\r\n\r\nexport default WavyView;\r\n",
+      "path": "typewriter-text.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TypewriterTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  words: string[];\n  /** Milliseconds per typed character. */\n  typeSpeed?: number;\n  /** Milliseconds per deleted character. */\n  deleteSpeed?: number;\n  /** Milliseconds to wait after a word is complete. */\n  pause?: number;\n  /** Keep cycling. When false, the last word stays. */\n  loop?: boolean;\n  cursor?: boolean;\n}\n\nfunction TypewriterText({\n  words,\n  typeSpeed = 70,\n  deleteSpeed = 40,\n  pause = 1600,\n  loop = true,\n  cursor = true,\n  className,\n  ...props\n}: TypewriterTextProps) {\n  const [index, setIndex] = React.useState(0);\n  const [length, setLength] = React.useState(0);\n  const [deleting, setDeleting] = React.useState(false);\n  const [reduced, setReduced] = React.useState(false);\n\n  React.useEffect(() => {\n    setReduced(window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches);\n  }, []);\n\n  React.useEffect(() => {\n    if (reduced || words.length === 0) return;\n    const word = words[index];\n    let timer: ReturnType<typeof setTimeout> | undefined;\n\n    if (!deleting) {\n      if (length < word.length) {\n        timer = setTimeout(() => setLength(length + 1), typeSpeed);\n      } else if (loop || index < words.length - 1) {\n        timer = setTimeout(() => setDeleting(true), pause);\n      }\n    } else if (length > 0) {\n      timer = setTimeout(() => setLength(length - 1), deleteSpeed);\n    } else {\n      setDeleting(false);\n      setIndex((index + 1) % words.length);\n    }\n    return () => clearTimeout(timer);\n  }, [index, length, deleting, reduced, words, typeSpeed, deleteSpeed, pause, loop]);\n\n  const shown = reduced ? words[0] ?? \"\" : (words[index] ?? \"\").slice(0, length);\n\n  return (\n    <span data-slot=\"typewriter-text\" className={cn(\"inline-block\", className)} {...props}>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      <span aria-hidden=\"true\">\n        {shown}\n        {cursor && !reduced && (\n          <span className=\"ml-0.5 inline-block h-[1em] w-[0.1em] translate-y-[0.15em] animate-text-caret bg-current\" />\n        )}\n      </span>\n    </span>\n  );\n}\n\nexport { TypewriterText };\nexport default TypewriterText;\n",
       "type": "registry:ui"
     }
   ]

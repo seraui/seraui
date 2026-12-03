@@ -1,248 +1,174 @@
-'use client';
-import {
-  ElementType,
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
-import { cn } from '@/lib/utils';
+"use client";
 
-type HighlightDirection = 'ltr' | 'rtl' | 'ttb' | 'btt';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-type UseInViewOptions = {
-  once?: boolean;
-  initial?: boolean;
-  amount?: number;
-  margin?: string;
-};
+export type HighlightDirection = "ltr" | "rtl" | "ttb" | "btt";
+export type HighlightVariant = "block" | "marker" | "underline";
 
-type Transition = {
-  duration?: number;
-  delay?: number;
-  type?: 'spring' | 'ease' | 'linear';
-  bounce?: number;
-};
-
-type TextHighlighterProps = {
+export interface TextHighlighterProps
+  extends Omit<React.HTMLAttributes<HTMLElement>, "color"> {
   children: React.ReactNode;
-  as?: ElementType;
-  triggerType?: 'hover' | 'ref' | 'inView' | 'auto';
-  transition?: Transition;
-  useInViewOptions?: UseInViewOptions;
-  className?: string;
-  highlightColor?: string;
-  useTailwindClasses?: boolean;
+  /** What starts the highlight. `ref` is controlled with the ref handle. */
+  trigger?: "inView" | "hover" | "auto" | "ref";
   direction?: HighlightDirection;
-  rounded?: string;
-} & React.HTMLAttributes<HTMLElement>;
+  /** `block` fills the text, `marker` covers its lower part, `underline` is a line under it. */
+  variant?: HighlightVariant;
+  /** Any CSS colour or gradient. Defaults to a soft tint of the theme's primary colour. */
+  color?: string;
+  /** Milliseconds the highlight takes to sweep across. */
+  duration?: number;
+  /** Milliseconds to wait before it starts. */
+  delay?: number;
+  /** Highlight once and keep it. When false, it resets when the text leaves the screen. */
+  once?: boolean;
+  /** Fraction of the text that must be visible for `inView`. */
+  amount?: number;
+  /** Classes for the highlighted inner span, such as `rounded-md px-1`. */
+  highlightClassName?: string;
+  as?: React.ElementType;
+}
 
-export type TextHighlighterRef = {
+export interface TextHighlighterRef {
   animate: (direction?: HighlightDirection) => void;
   reset: () => void;
-};
+}
 
-const useInView = (ref: React.RefObject<HTMLElement | null>, options: UseInViewOptions = {}) => {
-  const [isInView, setIsInView] = useState(options.initial || false);
+const DEFAULT_COLOR = "color-mix(in oklab, var(--primary) 35%, transparent)";
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          if (options.once) {
-            observer.unobserve(element);
-          }
-        } else if (!options.once) {
-          setIsInView(false);
-        }
-      },
-      {
-        threshold: options.amount || 0.1,
-        rootMargin: options.margin || '0px',
-      }
-    );
-
-    observer.observe(element);
-
-    return () => observer.disconnect();
-  }, [ref, options.amount, options.margin, options.once]);
-
-  return isInView;
-};
-
-export const TextHighlighter = forwardRef<TextHighlighterRef, TextHighlighterProps>(
-  (
+const TextHighlighter = React.forwardRef<TextHighlighterRef, TextHighlighterProps>(
+  function TextHighlighter(
     {
       children,
-      as = 'span',
-      triggerType = 'inView',
-      transition = { type: 'spring', duration: 0.8, delay: 0.2, bounce: 0 },
-      useInViewOptions = {
-        once: true,
-        initial: false,
-        amount: 0.1,
-      },
+      trigger = "inView",
+      direction = "ltr",
+      variant = "block",
+      color = DEFAULT_COLOR,
+      duration = 800,
+      delay = 0,
+      once = true,
+      amount = 0.3,
+      highlightClassName,
+      as: Tag = "span",
       className,
-      highlightColor = 'linear-gradient(rgb(253 141 62), rgb(250, 196, 158))',
-      useTailwindClasses = false,
-      direction = 'ltr',
-      rounded = 'rounded-md',
+      onMouseEnter,
+      onMouseLeave,
       ...props
     },
     ref
-  ) => {
-    const componentRef = useRef<HTMLDivElement>(null);
-    const [isAnimating, setIsAnimating] = useState(false);
-    const [isHovered, setIsHovered] = useState(false);
-    const [currentDirection, setCurrentDirection] = useState<HighlightDirection>(direction);
+  ) {
+    const outer = React.useRef<HTMLElement>(null);
+    const [active, setActive] = React.useState(false);
+    const [dir, setDir] = React.useState(direction);
+    const [reduced, setReduced] = React.useState(false);
+    const [instant, setInstant] = React.useState(false);
+    const directionRef = React.useRef(direction);
+    directionRef.current = direction;
+    const replayTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    React.useEffect(() => () => clearTimeout(replayTimer.current), []);
 
-    // Update direction when prop changes
-    useEffect(() => {
-      setCurrentDirection(direction);
-    }, [direction]);
+    React.useEffect(() => setDir(direction), [direction]);
+    React.useEffect(() => {
+      setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }, []);
 
-    // Always call the hook, but only use the result when needed
-    const inViewResult = useInView(componentRef, useInViewOptions);
-    const isInView = triggerType === 'inView' ? inViewResult : false;
-
-    useImperativeHandle(ref, () => ({
-      animate: (animationDirection?: HighlightDirection) => {
-        if (animationDirection) {
-          setCurrentDirection(animationDirection);
-        }
-        setIsAnimating(true);
+    React.useImperativeHandle(ref, () => ({
+      // Always restarts from empty, so calling it again replays the sweep.
+      // Without an argument it uses the `direction` prop, not the last one used.
+      animate: (d) => {
+        clearTimeout(replayTimer.current);
+        setInstant(true);
+        setActive(false);
+        setDir(d ?? directionRef.current);
+        replayTimer.current = setTimeout(() => {
+          setInstant(false);
+          setActive(true);
+        }, 40);
       },
-      reset: () => setIsAnimating(false),
+      reset: () => {
+        clearTimeout(replayTimer.current);
+        setInstant(false);
+        setActive(false);
+        setDir(directionRef.current);
+      },
     }));
 
-    const shouldAnimate =
-      triggerType === 'hover'
-        ? isHovered
-        : triggerType === 'inView'
-          ? isInView
-          : triggerType === 'ref'
-            ? isAnimating
-            : triggerType === 'auto'
-              ? true
-              : false;
+    React.useEffect(() => {
+      if (trigger === "auto") setActive(true);
+    }, [trigger]);
 
-    const ElementTag = as || 'span';
-
-    const animatedSize = useMemo(() => {
-      switch (currentDirection) {
-        case 'ltr':
-          return shouldAnimate ? '100% 100%' : '0% 100%';
-        case 'rtl':
-          return shouldAnimate ? '100% 100%' : '0% 100%';
-        case 'ttb':
-          return shouldAnimate ? '100% 100%' : '100% 0%';
-        case 'btt':
-          return shouldAnimate ? '100% 100%' : '100% 0%';
-        default:
-          return shouldAnimate ? '100% 100%' : '0% 100%';
-      }
-    }, [shouldAnimate, currentDirection]);
-
-    const initialSize = useMemo(() => {
-      switch (currentDirection) {
-        case 'ltr':
-          return '0% 100%';
-        case 'rtl':
-          return '0% 100%';
-        case 'ttb':
-          return '100% 0%';
-        case 'btt':
-          return '100% 0%';
-        default:
-          return '0% 100%';
-      }
-    }, [currentDirection]);
-
-    const backgroundPosition = useMemo(() => {
-      switch (currentDirection) {
-        case 'ltr':
-          return '0% 0%';
-        case 'rtl':
-          return '100% 0%';
-        case 'ttb':
-          return '0% 0%';
-        case 'btt':
-          return '0% 100%';
-        default:
-          return '0% 0%';
-      }
-    }, [currentDirection]);
-
-    const getTimingFunction = (type: string = 'spring') => {
-      switch (type) {
-        case 'spring':
-          return 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        case 'ease':
-          return 'ease-out';
-        case 'linear':
-          return 'linear';
-        default:
-          return 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-      }
-    };
-
-    const defaultGradient =
-      'bg-gradient-to-r from-orange-400 to-orange-200 dark:from-orange-500 dark:to-orange-300';
-
-    const getHighlightStyles = (): React.CSSProperties => {
-      const baseStyles: React.CSSProperties = {
-        backgroundSize: shouldAnimate ? animatedSize : initialSize,
-        backgroundPosition: backgroundPosition,
-        transition: `background-size ${transition.duration || 1}s ${getTimingFunction(transition.type)} ${transition.delay || 0}s`,
+    React.useEffect(() => {
+      const el = outer.current;
+      if (!el || trigger !== "inView") return;
+      let wait: ReturnType<typeof setTimeout> | undefined;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          clearTimeout(wait);
+          if (!entry.isIntersecting) {
+            if (!once) setActive(false);
+            return;
+          }
+          // Wait a moment: while the page loads, layout can briefly put the text on screen.
+          wait = setTimeout(() => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              setActive(true);
+              if (once) observer.disconnect();
+            }
+          }, 150);
+        },
+        { threshold: amount }
+      );
+      observer.observe(el);
+      return () => {
+        clearTimeout(wait);
+        observer.disconnect();
       };
+    }, [trigger, once, amount]);
 
-      if (useTailwindClasses) {
-        return baseStyles;
-      } else {
-        const backgroundImage = highlightColor.includes('gradient')
-          ? highlightColor
-          : `linear-gradient(${highlightColor}, ${highlightColor})`;
-
-        return {
-          ...baseStyles,
-          backgroundImage,
-          backgroundRepeat: 'no-repeat',
-          boxDecorationBreak: 'clone' as const,
-          WebkitBoxDecorationBreak: 'clone' as const,
-        };
-      }
-    };
-
-    const highlightStyle = getHighlightStyles();
-
-    const getTailwindClasses = () => {
-      if (!useTailwindClasses) return `${rounded} px-1`;
-
-      const gradientClass = highlightColor.includes('bg-') ? highlightColor : defaultGradient;
-
-      return `${gradientClass} ${rounded} px-1`;
-    };
+    const vertical = dir === "ttb" || dir === "btt";
+    const thickness = variant === "underline" ? "0.18em" : variant === "marker" ? "55%" : "100%";
+    const full = vertical ? [100, thickness] : [100, thickness];
+    const size = vertical
+      ? active ? "100% 100%" : "100% 0%"
+      : active ? `100% ${full[1]}` : `0% ${full[1]}`;
+    const x = dir === "rtl" ? "100%" : "0%";
+    const y = vertical ? (dir === "btt" ? "100%" : "0%") : variant === "block" ? "0%" : "100%";
 
     return (
-      <ElementTag
-        ref={componentRef}
-        onMouseEnter={() => triggerType === 'hover' && setIsHovered(true)}
-        onMouseLeave={() => triggerType === 'hover' && setIsHovered(false)}
+      <Tag
+        ref={outer as React.Ref<never>}
+        data-slot="text-highlighter"
+        data-active={active || undefined}
+        onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
+          if (trigger === "hover") setActive(true);
+          onMouseEnter?.(e);
+        }}
+        onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
+          if (trigger === "hover") setActive(false);
+          onMouseLeave?.(e);
+        }}
+        className={className}
         {...props}
       >
-        <span className={cn('inline', getTailwindClasses(), className)} style={highlightStyle}>
+        <span
+          className={cn("[box-decoration-break:clone] [-webkit-box-decoration-break:clone]", highlightClassName)}
+          style={{
+            backgroundImage: color.includes("gradient") ? color : `linear-gradient(${color}, ${color})`,
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: `${x} ${y}`,
+            backgroundSize: reduced ? (vertical ? "100% 100%" : `100% ${full[1]}`) : size,
+            transition: reduced || instant
+              ? "none"
+              : `background-size ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${active ? delay : 0}ms`,
+          }}
+        >
           {children}
         </span>
-      </ElementTag>
+      </Tag>
     );
   }
 );
 
-TextHighlighter.displayName = 'TextHighlighter';
+export { TextHighlighter };
 export default TextHighlighter;

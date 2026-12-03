@@ -1,10 +1,10 @@
 export const metadata = {
     title: 'React Progress Bar Component | Sera UI',
-    description: 'A modern, animated progress bar component built with Framer Motion and Tailwind CSS. Supports multiple variants, sizes, and real-time updates.',
+    description: 'A modern, animated progress bar component with no dependencies. Variants, sizes, stripes, an indeterminate state and accessible progressbar semantics.',
     keywords: [
         'React progress bar',
         'animated progress bar',
-        'Framer Motion progress',
+        'striped progress bar',
         'Tailwind CSS progress bar',
         'UI progress component',
         'customizable progress bar',
@@ -12,7 +12,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Progress Bar Component | Sera UI',
-        description: 'A modern, animated progress bar component built with Framer Motion and Tailwind CSS.',
+        description: 'A modern, animated progress bar component with no dependencies.',
         type: 'article',
         url: '/docs/progress',
         images: [
@@ -27,7 +27,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Progress Bar Component | Sera UI',
-        description: 'A modern, animated progress bar component built with Framer Motion and Tailwind CSS.',
+        description: 'A modern, animated progress bar component with no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,11 +47,11 @@ import {
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 import { AI } from "@/components/site/ai-button";
 import ProgressView from "./progress-view";
-import Progress from "./progress";
+import { Progress } from "./progress";
 
 # Progress Bar <AI dir="left"/>
 
-A modern, animated progress bar component built with **Framer Motion** and **Tailwind CSS**. It provides a visual representation of a task's completion status with smooth transitions and customizable styles.
+A dependency-free progress bar. It follows your theme, animates with plain CSS, supports labels, stripes and an indeterminate state, and exposes `role="progressbar"` with the right ARIA values.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -83,71 +83,79 @@ A modern, animated progress bar component built with **Framer Motion** and **Tai
 
 ## Usage
 
-Import the `Progress` component and provide a `value` between 0 and `max` (default 100).
-
 ```tsx
-import Progress from "./progress";
+import { Progress } from "@/components/ui/progress";
 
 export function Example() {
-  return <Progress value={60} variant="gradient" showValue />;
+  return <Progress label="Storage" value={60} showValue />;
 }
 ```
 
 ## Variants
 
-The progress bar supports several visual variants to match your UI's context.
-
-### Default
-The standard primary progress bar.
 ```tsx live
-<Progress value={40} />
-```
-
-### Gradient
-A vibrant gradient variant using indigo, purple, and pink.
-```tsx live
-<Progress value={60} variant="gradient" />
-```
-
-### Success
-Used for completed tasks or positive progress.
-```tsx live
-<Progress value={100} variant="success" />
-```
-
-### Warning
-Used for tasks that require attention or are nearing a limit.
-```tsx live
-<Progress value={75} variant="warning" />
-```
-
-### Error
-Used for failed tasks or critical states.
-```tsx live
-<Progress value={30} variant="error" />
+<div className="flex w-full flex-col gap-4">
+  <Progress label="Default" value={40} />
+  <Progress label="Gradient" value={60} variant="gradient" />
+  <Progress label="Success" value={100} variant="success" />
+  <Progress label="Warning" value={75} variant="warning" />
+  <Progress label="Error" value={30} variant="error" />
+</div>
 ```
 
 ## Sizes
 
-Available in three sizes: `sm`, `md` (default), and `lg`.
-
 ```tsx live
-<div className="flex flex-col gap-4 w-full">
+<div className="flex w-full flex-col gap-4">
   <Progress value={50} size="sm" />
   <Progress value={50} size="md" />
   <Progress value={50} size="lg" />
 </div>
 ```
 
+## Striped
+
+```tsx live
+<div className="flex w-full flex-col gap-4">
+  <Progress value={65} size="lg" striped />
+  <Progress value={65} size="lg" striped animateStripes={false} variant="warning" />
+</div>
+```
+
+## Indeterminate
+
+Pass `value={null}` when you don't know how long the task takes.
+
+```tsx live
+<Progress label="Loading" value={null} />
+```
+
+## Custom Max
+
+```tsx live
+<Progress label="3 of 5 steps" value={3} max={5} variant="success" showValue />
+```
+
+## Accessibility
+
+- The track has `role="progressbar"` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`.
+- When `value` is `null`, `aria-valuenow` is omitted and `aria-valuetext` is "Loading".
+- A string `label` becomes the accessible name. Otherwise pass `aria-label`.
+- Stripe and indeterminate animations stop under `prefers-reduced-motion`.
+
 ## Props
 
 <MdxTable>
-| Prop        | Type                                                     | Default     | Description                                     |
-| ----------- | -------------------------------------------------------- | ----------- | ----------------------------------------------- |
-| `value`     | `number`                                                 | `0`         | The current progress value                      |
-| `max`       | `number`                                                 | `100`       | The maximum value                               |
-| `variant`   | `'default' \| 'gradient' \| 'success' \| 'warning' \| 'error'` | `'default'` | The visual style of the progress bar            |
-| `size`      | `'sm' \| 'md' \| 'lg'`                                   | `'md'`      | The height of the progress bar                  |
-| `showValue` | `boolean`                                                | `false`     | Whether to show the percentage and value labels |
-| `animated`  | `boolean`                                                | `true`      | Whether to animate width changes                |
+| Prop             | Type                                                           | Default     | Description                                          |
+| ---------------- | -------------------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `value`          | `number \| null`                                               | `0`         | Current value. `null` shows an indeterminate bar     |
+| `max`            | `number`                                                       | `100`       | Maximum value                                        |
+| `variant`        | `'default' \| 'gradient' \| 'success' \| 'warning' \| 'error'` | `'default'` | Fill color                                           |
+| `size`           | `'sm' \| 'md' \| 'lg'`                                         | `'md'`      | Bar height                                           |
+| `label`          | `ReactNode`                                                    | —           | Text above the bar                                   |
+| `showValue`      | `boolean`                                                      | `false`     | Show the percentage above the bar                    |
+| `striped`        | `boolean`                                                      | `false`     | Diagonal stripes on the fill                         |
+| `animateStripes` | `boolean`                                                      | `true`      | Move the stripes                                     |
+| `animated`       | `boolean`                                                      | `true`      | Transition width changes                             |
+| `className`      | `string`                                                       | —           | Applied to the wrapper                               |
 </MdxTable>

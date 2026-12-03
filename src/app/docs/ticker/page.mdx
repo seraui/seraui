@@ -1,21 +1,18 @@
 export const metadata = {
-    title: 'React Ticker Component | Sera UI',
-    description: 'Animated ticker component with scrolling text, customizable speed, and direction controls. Perfect for news feeds, announcements, and continuous content display.',
+    title: 'React Number Ticker Component | Sera UI',
+    description: 'An animated number counter for React. Counts up or down, formats currency, percentages and compact numbers, and starts when it scrolls into view. No dependencies.',
     keywords: [
-        'React ticker component',
-        'scrolling ticker',
-        'news ticker',
-        'animated ticker',
-        'text ticker',
-        'ticker tape',
-        'Tailwind CSS ticker',
-        'UI ticker library',
-        'scrolling text',
+        'React number ticker',
+        'animated counter',
+        'count up animation',
+        'number animation',
+        'stats counter',
+        'Tailwind CSS counter',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Ticker Component | Sera UI',
-        description: 'Animated React ticker component with scrolling text, customizable speed, and direction controls for news feeds and announcements.',
+        title: 'React Number Ticker Component | Sera UI',
+        description: 'An animated number counter for React with formatting, count down and scroll-into-view start.',
         type: 'article',
         url: '/docs/ticker',
         images: [
@@ -29,14 +26,15 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Ticker Component | Sera UI',
-        description: 'Animated React ticker component with scrolling text, customizable speed, and direction controls for news feeds and announcements.',
+        title: 'Number Ticker Component | Sera UI',
+        description: 'An animated number counter for React with formatting, count down and scroll-into-view start.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/ticker',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,134 +45,121 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import Tickerview from "./ticker-view"
-import NumberTicker from "./ticker"
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import Tickerview from "./ticker-view";
+import StatsExample from "./examples/stats";
+import CountdownExample from "./examples/countdown";
 
 # Number Ticker <AI dir="left"/>
-A smooth animated number counter component that animates from 0 to any target value with customizable formatting and styling.
 
-<Tabs defaultValue="preview" className="">
+A number that counts up (or down) to its value. It formats currency, percentages and compact numbers with the browser's own number formatting, starts when it scrolls into view, and keeps counting smoothly if the value changes. No dependencies.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Tickerview />} reTrigger={true}/>
+    <ComponentRenderer component={<Tickerview />} componentName="ticker" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/ticker/ticker-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add ticker.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/ticker/ticker.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Usage
 
 ```tsx
-import NumberTicker from "./ticker"
+import { NumberTicker } from "@/components/ui/ticker";
 
-export default function Example() {
+export function Revenue() {
   return (
     <NumberTicker
-      value={100}
-      duration={2500}
-      className="text-4xl font-bold"
+      value={1234.56}
       prefix="$"
       decimalPlaces={2}
+      className="text-4xl font-bold"
     />
-  )
+  );
 }
 ```
 
+The count starts when the number scrolls into view. Use `trigger="mount"` to start at once. Digits use equal widths (`tabular-nums`), so the number doesn't wobble while it counts.
+
+## Stats
+
+Mix prefixes, suffixes, decimals and `notation="compact"` for large numbers.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StatsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/ticker/examples/stats.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Count Down
+
+Set `from` higher than `value` to count down.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CountdownExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/ticker/examples/countdown.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Changing The Value
+
+When `value` changes, the number counts from where it is now to the new value. The first demo above has a button that sets a random value.
+
+## Accessibility
+
+- Screen readers read the final value right away. The moving digits are hidden with `aria-hidden`, so they aren't read out one by one.
+- Under `prefers-reduced-motion`, the final value is shown at once.
+
 ## Props
 
-<div className="my-8 overflow-x-auto">
-  <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
-    <thead className="bg-gray-50 dark:bg-gray-800 text-left font-semibold text-gray-700 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">
-      <tr>
-        <th className="px-4 py-2 border-r border-gray-200 dark:border-gray-700">Prop</th>
-        <th className="px-4 py-2 border-r border-gray-200 dark:border-gray-700">Type</th>
-        <th className="px-4 py-2 border-r border-gray-200 dark:border-gray-700">Default</th>
-        <th className="px-4 py-2">Description</th>
-      </tr>
-    </thead>
-    <tbody className="text-gray-800 dark:text-gray-100">
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>value</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>number</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700">–</td>
-        <td className="px-4 py-2">The target number to animate to</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>duration</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>number</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>2000</code></td>
-        <td className="px-4 py-2">Animation duration in milliseconds</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>delay</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>number</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>0</code></td>
-        <td className="px-4 py-2">Delay before animation starts in milliseconds</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>decimalPlaces</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>number</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>0</code></td>
-        <td className="px-4 py-2">Number of decimal places to display</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>prefix</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>string</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>""</code></td>
-        <td className="px-4 py-2">Text to display before the number (e.g. `$`, `€`)</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>suffix</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>string</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>""</code></td>
-        <td className="px-4 py-2">Text to display after the number (e.g. `%`, `+`, `K`)</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40 border-b border-gray-200 dark:border-gray-700">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>className</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>string</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>""</code></td>
-        <td className="px-4 py-2">Additional CSS classes for styling</td>
-      </tr>
-      <tr className="even:bg-gray-50 dark:even:bg-gray-800/40">
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>onComplete</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700"><code>function</code></td>
-        <td className="px-4 py-2 border-r border-gray-200 dark:border-gray-700">–</td>
-        <td className="px-4 py-2">Callback function called when animation completes</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-## Examples
-
-### Basic Counter
-```tsx
-<NumberTicker value={42} />
-```
-
-### Currency Display
-```tsx
-<NumberTicker
-  value={1234.56}
-  prefix="$"
-  decimalPlaces={2}
-  className="text-2xl font-bold text-green-600"
-/>
-```
-
-### Percentage with Callback
-```tsx
-<NumberTicker
-  value={95.5}
-  suffix="%"
-  decimalPlaces={1}
-  duration={3000}
-  onComplete={() => console.log('Animation complete!')}
-/>
-```
+<MdxTable>
+| Prop            | Type                       | Default      | Description                                              |
+| --------------- | -------------------------- | ------------ | -------------------------------------------------------- |
+| `value`         | `number`                   | —            | The number to count to                                   |
+| `from`          | `number`                   | `0`          | Where the first count starts                             |
+| `duration`      | `number`                   | `2000`       | Milliseconds for one count                               |
+| `delay`         | `number`                   | `0`          | Milliseconds to wait before counting                     |
+| `decimalPlaces` | `number`                   | `0`          | Digits after the decimal point                           |
+| `locale`        | `string`                   | `'en-US'`    | Locale for separators, such as `de-DE`                   |
+| `notation`      | `'standard' \| 'compact'`  | `'standard'` | `compact` shows 1.2K or 3.4M                             |
+| `prefix`        | `string`                   | `''`         | Text before the number, such as `$`                      |
+| `suffix`        | `string`                   | `''`         | Text after the number, such as `%`                       |
+| `trigger`       | `'view' \| 'mount'`        | `'view'`     | Start when scrolled into view, or at once                |
+| `onComplete`    | `() => void`               | —            | Called when a count finishes                             |
+| `className`     | `string`                   | —            | Classes for size, weight and color                       |
+</MdxTable>
