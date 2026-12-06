@@ -1,8 +1,7 @@
 // Component imports
-import AccordionLast from "@/app/docs/accordion-last/accordion-last";
+import AccordionLast from "@/app/docs/accordion-last/accordion-last-view";
 import AccordionPage from "@/app/docs/accordion/accordion-view";
-import AccordionSection from "@/app/docs/accordion/accordion2";
-import CustomAccordion from "@/app/docs/accordion/customAccordion";
+import CustomAccordion from "@/app/docs/accordion/examples/multiple";
 import AmazonGiftCard from "@/app/docs/amazongift/amazongift";
 import BadgeView from "@/app/docs/badge/badge-view";
 import BentoGridCom from "@/app/docs/bento-grid/bento-grid";
@@ -164,7 +163,7 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   NftMarketplace: NftMarketplace,
   ImageCarousel: ImageCarousel,
   CarouselCards: CarouselCards,
-  AccordionSection: AccordionSection,
+  AccordionSection: AccordionPage,
   BentoGridCom: BentoGridCom,
   modal: BasicModalView,
   "animation-modals": AnimationModalView,

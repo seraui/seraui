@@ -1,123 +1,186 @@
 "use client";
-import React, { useState } from "react";
 
-// --- Types ---
-interface AccordionItem {
-  question: string;
-  answer: string;
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+export interface FancyAccordionItem {
+  /** Unique id. Defaults to the index. */
+  id?: string;
+  title: React.ReactNode;
+  content: React.ReactNode;
+  /** Replaces the number in the badge, for example an icon. */
+  badge?: React.ReactNode;
+  disabled?: boolean;
 }
 
-interface AccordionIconProps {
-  isOpen: boolean;
+export interface FancyAccordionProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+  items: FancyAccordionItem[];
+  type?: "single" | "multiple";
+  collapsible?: boolean;
+  /** Open item ids, for controlled use. */
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  /** Color of the badge, accent bar and glow. */
+  accent?: "primary" | "blue" | "violet" | "emerald" | "rose" | "amber";
+  /** Show 01, 02, 03 in the badge when an item has no `badge`. */
+  numbered?: boolean;
 }
 
-interface AccordionItemProps {
-  item: AccordionItem;
-  isOpen: boolean;
-  onClick: () => void;
-}
-
-const accordionData: AccordionItem[] = [
+export const fancyItemVariants = cva(
+  "group/item relative overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-xs transition-[box-shadow,border-color,translate] duration-300 hover:-translate-y-px hover:shadow-md data-[open=true]:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0",
   {
-    question: "What is React?",
-    answer:
-      "React is a free and open-source front-end JavaScript library for building user interfaces based on UI components. It is maintained by Meta and a community of individual developers and companies.",
-  },
-  {
-    question: "What is Tailwind CSS?",
-    answer:
-      "Tailwind CSS is a utility-first CSS framework packed with classes like flex, pt-4, text-center and rotate-90 that can be composed to build any design, directly in your markup.",
-  },
-  {
-    question: "How do they work together?",
-    answer:
-      "React components can be styled using Tailwind classes directly in the JSX, which allows for rapid development and easy maintenance of a consistent design system.",
-  },
-  {
-    question: "Is this accordion accessible?",
-    answer:
-      "Yes, basic accessibility is included. The question is a button for proper semantics and keyboard navigation. For more advanced use cases, you could add more ARIA attributes.",
-  },
-];
-
-const AccordionIcon: React.FC<AccordionIconProps> = ({ isOpen }) => (
-  <svg
-    className={`w-6 h-6 text-zinc-500 dark:text-zinc-400 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M19 9l-7 7-7-7"
-    />
-  </svg>
+    variants: {
+      accent: {
+        primary: "data-[open=true]:border-primary/40 [--fx:var(--color-primary)]",
+        blue: "data-[open=true]:border-blue-500/40 [--fx:var(--color-blue-500)]",
+        violet: "data-[open=true]:border-violet-500/40 [--fx:var(--color-violet-500)]",
+        emerald: "data-[open=true]:border-emerald-500/40 [--fx:var(--color-emerald-500)]",
+        rose: "data-[open=true]:border-rose-500/40 [--fx:var(--color-rose-500)]",
+        amber: "data-[open=true]:border-amber-500/40 [--fx:var(--color-amber-500)]",
+      },
+    },
+    defaultVariants: { accent: "primary" },
+  }
 );
 
-const AccordionItem: React.FC<AccordionItemProps> = ({
-  item,
-  isOpen,
-  onClick,
-}) => {
+function Chevron() {
   return (
-    <div className="border-b border-zinc-200 dark:border-zinc-700 last:border-b-0">
-      {/* Header part of the accordion item (Question and Icon) */}
-      <button
-        className="w-full flex justify-between items-center text-left py-4 px-5 focus:outline-none focus-visible:ring focus-visible:ring-blue-500 dark:focus-visible:ring-blue-400 focus-visible:ring-opacity-75 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors duration-200"
-        onClick={onClick}
-        aria-expanded={isOpen}
-      >
-        <span className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
-          {item.question}
-        </span>
-        <AccordionIcon isOpen={isOpen} />
-      </button>
-
-      <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-screen" : "max-h-0"
-        }`}
-      >
-        <div className="p-5 pt-0 text-zinc-600 dark:text-zinc-300">
-          <p>{item.answer}</p>
-        </div>
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
   );
-};
+}
 
-const AccordionLast: React.FC = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+export function FancyAccordion({
+  items,
+  type = "single",
+  collapsible = true,
+  value,
+  defaultValue = [],
+  onValueChange,
+  accent = "primary",
+  numbered = true,
+  className,
+  onKeyDown,
+  ...props
+}: FancyAccordionProps) {
+  const baseId = React.useId();
+  const [inner, setInner] = React.useState<string[]>(defaultValue);
+  const open = value ?? inner;
+  const rootRef = React.useRef<HTMLDivElement>(null);
 
-  const handleItemClick = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+  const toggle = (id: string) => {
+    let next: string[];
+    if (open.includes(id)) {
+      if (type === "single" && !collapsible) return;
+      next = open.filter((v) => v !== id);
+    } else {
+      next = type === "multiple" ? [...open, id] : [id];
+    }
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const triggers = Array.from(
+      rootRef.current?.querySelectorAll<HTMLButtonElement>("[data-accordion-trigger]:not(:disabled)") ?? []
+    );
+    const current = triggers.indexOf(document.activeElement as HTMLButtonElement);
+    if (current === -1) return;
+    e.preventDefault();
+    const n = triggers.length;
+    const next = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : e.key === "ArrowDown" ? (current + 1) % n : (current - 1 + n) % n;
+    triggers[next]?.focus();
   };
 
   return (
-    <div className="flex items-center justify-center p-4 bg-zinc-50 dark:bg-zinc-950 ">
-      <div className="w-full max-w-2xl mx-auto bg-white dark:bg-zinc-900 rounded-2xl shadow-lg dark:shadow-zinc-900/20 border border-zinc-200 dark:border-zinc-800 overflow-hidden">
-        <div className="p-6">
-          <h1 className="text-2xl font-bold text-center text-zinc-900 dark:text-zinc-100 mb-1">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-center text-zinc-500 dark:text-zinc-400 mb-6">
-            Here are some of our most asked questions.
-          </p>
-        </div>
-        {accordionData.map((item, index) => (
-          <AccordionItem
-            key={index}
-            item={item}
-            isOpen={openIndex === index}
-            onClick={() => handleItemClick(index)}
-          />
-        ))}
-      </div>
+    <div
+      ref={rootRef}
+      data-slot="fancy-accordion"
+      className={cn("flex w-full flex-col gap-3", className)}
+      onKeyDown={handleKeyDown}
+      {...props}
+    >
+      {items.map((item, i) => {
+        const id = item.id ?? String(i);
+        const isOpen = open.includes(id);
+        const triggerId = `${baseId}-trigger-${id}`;
+        const panelId = `${baseId}-panel-${id}`;
+        const badge = item.badge ?? (numbered ? String(i + 1).padStart(2, "0") : null);
+        return (
+          <div key={id} data-slot="fancy-accordion-item" data-open={isOpen} className={fancyItemVariants({ accent })}>
+            {/* accent bar on the left */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-y-0 left-0 w-1 origin-top bg-(--fx) transition-transform duration-300 ease-out motion-reduce:transition-none",
+                isOpen ? "scale-y-100" : "scale-y-0"
+              )}
+            />
+            {/* soft glow from the accent color */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,color-mix(in_oklab,var(--fx)_14%,transparent),transparent_60%)] transition-opacity duration-300 motion-reduce:transition-none",
+                isOpen ? "opacity-100" : "opacity-0"
+              )}
+            />
+            <div role="heading" aria-level={3} className="relative m-0">
+              <button
+                type="button"
+                id={triggerId}
+                data-accordion-trigger
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                disabled={item.disabled}
+                onClick={() => toggle(id)}
+                className="group flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left text-base font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+              >
+                {badge !== null && (
+                  <span
+                    aria-hidden="true"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted text-xs font-semibold tabular-nums text-muted-foreground transition-[background-color,color,scale] duration-300 group-aria-expanded:scale-105 group-aria-expanded:bg-(--fx) group-aria-expanded:text-white [&_svg]:size-4"
+                  >
+                    {badge}
+                  </span>
+                )}
+                <span className="flex-1">{item.title}</span>
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full border bg-background text-muted-foreground transition-[rotate,background-color,color,border-color] duration-300 group-aria-expanded:rotate-180 group-aria-expanded:border-transparent group-aria-expanded:bg-(--fx) group-aria-expanded:text-white">
+                  <Chevron />
+                </span>
+              </button>
+            </div>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              className={cn(
+                "relative grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+                isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+              )}
+            >
+              <div className="overflow-hidden" inert={!isOpen}>
+                <div
+                  className={cn(
+                    "px-5 pb-5 leading-relaxed text-muted-foreground transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none",
+                    badge !== null && "sm:pl-[4.25rem]",
+                    isOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+                  )}
+                >
+                  {item.content}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
-};
+}
 
-export default AccordionLast;
+export default FancyAccordion;
