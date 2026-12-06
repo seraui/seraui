@@ -1,21 +1,19 @@
 export const metadata = {
-    title: 'React Waitlist Component | Sera UI',
-    description: 'Modern waitlist signup components with email collection, validation, and responsive design. Perfect for product launches and early access campaigns.',
+    title: 'React Newsletter Signup Component | Sera UI',
+    description: 'A newsletter and waitlist signup with email validation, loading, success and error states, topics, and card, inline and hero layouts. Built with React and Tailwind CSS.',
     keywords: [
-        'React waitlist component',
-        'waitlist signup',
-        'email collection',
-        'product launch',
-        'early access',
-        'signup form',
-        'Tailwind CSS waitlist',
-        'UI waitlist library',
-        'email signup',
+        'React newsletter signup',
+        'waitlist form',
+        'email subscription form',
+        'email validation',
+        'Tailwind CSS newsletter',
+        'early access form',
+        'accessible form',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Waitlist Component | Sera UI',
-        description: 'Modern React waitlist signup components with email collection, validation, and responsive design for product launches.',
+        title: 'React Newsletter Signup Component | Sera UI',
+        description: 'A React newsletter signup with validation, success and error states and three layouts.',
         type: 'article',
         url: '/docs/waitlist',
         images: [
@@ -29,7 +27,7 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Waitlist Component | Sera UI',
+        title: 'Newsletter Signup Component | Sera UI',
         description: 'Modern React waitlist signup components with email collection, validation, and responsive design for product launches.',
         images: ["/og-image.png"]
     },
@@ -47,66 +45,156 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import NewsletterView from "./waitlist-view";
+import HeroExample from "./examples/hero";
+import InlineExample from "./examples/inline";
+import TopicsExample from "./examples/topics";
 
-import Waitlist from "./waitlist";
-import Waitlist2 from "./waitlist2";
-import NewsletterSection from "./waitlist3"
+# Newsletter Signup <AI dir="left"/>
 
-# Newsletter <AI dir="left"/>
-A collection of three newsletter/waitlist components, each with a live preview and code tab. Use these for product launches, early access, or ongoing updates.
+An email signup for a newsletter or a waiting list, in three layouts: a card, a single pill-shaped row for footers, and a large centred section for landing pages. It checks the email, shows a spinner while it sends, shows a success message with a check, and reports an error if sending fails. It can also ask for a name and consent, let people pick topics, and show a "joined already" line. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
-## Modern Newsletter 
-A modern newsletter component with email collection, loading states, and success animations. Perfect for capturing early user interest before product launches with professional shadcn-style design aesthetics.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<NewsletterSection />} />
+    <ComponentRenderer component={<NewsletterView />} componentName="waitlist" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/waitlist/waitlist3.tsx" />
+    <CodeBlock filePath="src/app/docs/waitlist/waitlist-view.tsx" />
   </TabsContent>
 </Tabs>
 
+Try it: press Subscribe with an empty field to see the message. Any email shows the success state. An email that starts with `fail@` shows the error.
 
-# Waitlist Components
+## Installation
 
-Beautiful waitlist components with email collection, loading states, and success animations. Perfect for capturing early user interest before product launches with professional shadcn-style design aesthetics.
-
-
-## Default Waitlist
-
-A clean, professional waitlist component with email input, loading state, and success animation. Features a card-based design with proper form validation and smooth transitions.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="cli">
   <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
   </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Waitlist />} />
+  <TabsContent value="cli">
+    <Cli command={`add waitlist.json`} />
   </TabsContent>
-  <TabsContent value="code">
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/waitlist/waitlist.tsx" />
   </TabsContent>
 </Tabs>
 
-## Simple Waitlist
+The install adds `waitlist.tsx` and `waitlist-icons.tsx`. The icons file holds the mail, arrow, check and spinner icons.
 
-A streamlined waitlist component with brand logo, clear messaging, and inline form layout. Ideal for landing pages and product announcements.
+## Usage
 
-<Tabs defaultValue="preview" className="">
+```tsx
+import { NewsletterSignup } from "@/components/ui/waitlist";
+
+export function Example() {
+  return (
+    <NewsletterSignup
+      onSubmit={async ({ email }) => {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error("Could not subscribe");
+      }}
+    />
+  );
+}
+```
+
+`onSubmit` runs only when the email is valid. While it runs, the form shows a spinner and disables itself. When it finishes, the form shows the success message. If it throws or rejects, the form shows `errorMessage` and keeps what the person typed, so they can try again. The form also has a hidden field that only bots fill in. When it is filled, the form pretends to succeed and does not call `onSubmit`.
+
+## Hero Section
+
+`variant="hero"` is a large centred section for landing pages, with the email and button in one pill-shaped row. `socialProof` adds a "joined already" line with avatar initials.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Waitlist2 />} />
+    <ComponentRenderer component={<HeroExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/waitlist/waitlist2.tsx" />
+    <CodeBlock filePath="src/app/docs/waitlist/examples/hero.tsx" />
   </TabsContent>
 </Tabs>
+
+## Inline
+
+`variant="inline"` is a compact row that fits a footer or a sidebar. Set `description={null}` to hide the text under the title.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<InlineExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/waitlist/examples/inline.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Name, Topics And Consent
+
+`collectName` adds a name field, `topics` adds chips to choose from, and `consent` adds a checkbox that must be ticked before sending. `onSubmit` receives `name` and `topics` as well as the email.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<TopicsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/waitlist/examples/topics.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The email field has a label (`aria-label`), and a wrong value gets `aria-invalid`, with its message linked by `aria-describedby`.
+- The success message uses `role="status"` and the failure message uses `role="alert"`, so screen readers read them out.
+- Topic chips are buttons with `aria-pressed`, grouped in a `fieldset` with a legend.
+- The hidden bot field is hidden from screen readers and skipped by the Tab key.
+- The email input uses `autocomplete="email"`, so browsers can fill it in.
+- Under `prefers-reduced-motion`, the success check appears without animation and the spinner pulses instead of spinning.
+
+## Props
+
+### NewsletterSignup
+
+<MdxTable>
+| Prop             | Type                                       | Default                           | Description                                                      |
+| ---------------- | ------------------------------------------ | --------------------------------- | ---------------------------------------------------------------- |
+| `onSubmit`       | `(values: NewsletterValues) => void \| Promise` | —                          | Called with `email`, and `name` and `topics` when asked for      |
+| `variant`        | `"card" \| "inline" \| "hero"`            | `"card"`                          | Layout of the form                                               |
+| `title`          | `ReactNode`                                | `"Subscribe to the newsletter"`   | Heading                                                          |
+| `description`    | `ReactNode`                                | `"Get the latest updates..."`     | Text under the heading. `null` hides it                          |
+| `placeholder`    | `string`                                   | `"you@example.com"`               | Placeholder of the email field                                   |
+| `buttonLabel`    | `string`                                   | `"Subscribe"`                     | Text of the button                                               |
+| `collectName`    | `boolean`                                  | `false`                           | Ask for a name                                                   |
+| `topics`         | `{ id: string; label: string }[]`          | —                                 | Topics to choose from                                            |
+| `consent`        | `ReactNode`                                | —                                 | Checkbox label. When set, the box must be ticked                 |
+| `socialProof`    | `{ count: string; label: string }`         | —                                 | A "joined already" line with avatar initials                     |
+| `note`           | `ReactNode`                                | —                                 | Small print under the form                                       |
+| `successTitle`   | `ReactNode`                                | `"You're on the list!"`           | Heading of the success message                                   |
+| `successMessage` | `ReactNode`                                | `"Check your inbox..."`           | Text of the success message                                      |
+| `errorMessage`   | `string`                                   | `"Something went wrong..."`       | Shown when `onSubmit` throws                                     |
+| `loading`        | `boolean`                                  | automatic                         | Spinner and disabled form                                        |
+| `className`      | `string`                                   | —                                 | Classes for the outer element                                    |
+</MdxTable>
+
+## Upgrading
+
+The three old demos are now one component. The default waitlist card is `variant="card"`, the newsletter section is `variant="hero"`, and `variant="inline"` is new. The "Simple Waitlist" demo was a landing-page header with a logo, so the logo is no longer built in: put your own above the hero variant. The old demos used `framer-motion` and `lucide-react`, which are no longer needed. The avatars now show initials instead of photos loaded from another site, and colours follow your theme, so the old yellow and gray colours are gone.

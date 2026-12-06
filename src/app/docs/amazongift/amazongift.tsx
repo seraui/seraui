@@ -1,121 +1,269 @@
 "use client";
-import React, { useState } from "react";
 
-const ChevronPatternIcon = () => (
-  <svg
-    width="100%"
-    height="100%"
-    xmlns="http://www.w3.org/2000/svg"
-    className="absolute inset-0 z-0"
-    aria-hidden="true"
-  >
-    <defs>
-      <pattern
-        id="chevron"
-        patternUnits="userSpaceOnUse"
-        width="20"
-        height="20"
-        patternTransform="scale(1) rotate(45)"
-      >
-        <rect
-          x="0"
-          y="0"
-          width="10"
-          height="20"
-          fill="rgba(255, 255, 255, 0.03)"
-          className="dark:fill-white/[0.03] fill-black/[0.03]"
-        />
-        <rect
-          x="10"
-          y="0"
-          width="10"
-          height="20"
-          fill="rgba(255, 255, 255, 0.05)"
-          className="dark:fill-white/[0.05] fill-black/[0.05]"
-        />
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#chevron)" />
-  </svg>
-);
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { CheckIcon, CopyIcon, EyeIcon, GiftIcon, SpinnerIcon } from "./amazongift-icons";
 
-export default function AmazonGiftCard() {
-  const [couponCode, setCouponCode] = useState("");
+export const giftAccents = {
+  violet: "#8a2eff",
+  amber: "#f59e0b",
+  emerald: "#10b981",
+  rose: "#f43f5e",
+  sky: "#0ea5e9",
+} as const;
+
+export type GiftAccent = keyof typeof giftAccents;
+
+export interface GiftCardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  /** `redeem`: the person types a code. `reveal`: you give the code and they uncover and copy it. */
+  mode?: "redeem" | "reveal";
+  /** Name of the shop or service on the card. */
+  brand?: string;
+  /** Value of the card. */
+  amount?: number;
+  /** ISO currency code, for example `USD` or `EUR`. */
+  currency?: string;
+  /** Heading. Default is the brand, the amount and "Gift Card". */
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** The code to uncover, in `reveal` mode. */
+  code?: string;
+  /** Number of characters in a code. Shown in groups of 4. */
+  codeLength?: number;
+  /** Called with the code in `redeem` mode. Throw an `Error` to show its message. */
+  onRedeem?: (code: string) => void | Promise<void>;
+  /** Called when the code is uncovered, in `reveal` mode. */
+  onReveal?: () => void;
+  /** Text of the main button in `redeem` mode. */
+  buttonLabel?: string;
+  /** Small print under the button. */
+  note?: React.ReactNode;
+  /** Colour of the button, glow and highlights. */
+  accent?: GiftAccent;
+}
+
+/** Keep letters and digits, in capitals, in groups of 4 separated by dashes. */
+export function formatGiftCode(input: string, length = 12) {
+  const clean = input.replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(0, length);
+  return clean.replace(/(.{4})(?=.)/g, "$1-");
+}
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+export function GiftCard({
+  mode = "redeem",
+  brand = "Amazon.com",
+  amount = 100,
+  currency = "USD",
+  title,
+  description,
+  code = "AS25-NJZ1-KLO9",
+  codeLength = 12,
+  onRedeem,
+  onReveal,
+  buttonLabel = "Redeem gift card",
+  note = "Use your code within 30 days so you don't miss out.",
+  accent = "violet",
+  className,
+  style,
+  ...props
+}: GiftCardProps) {
+  const id = React.useId();
+  const [value, setValue] = React.useState("");
+  const [status, setStatus] = React.useState<"idle" | "loading" | "done" | "error">("idle");
+  const [message, setMessage] = React.useState("");
+  const [revealed, setRevealed] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+
+  const money = React.useMemo(() => {
+    try {
+      return new Intl.NumberFormat(undefined, { style: "currency", currency, maximumFractionDigits: amount % 1 ? 2 : 0 }).format(amount);
+    } catch {
+      return `${currency} ${amount}`;
+    }
+  }, [amount, currency]);
+
+  const heading = title ?? `${brand.replace(/\.com$/i, "")} ${money} Gift Card`;
+  const lead =
+    description ??
+    (mode === "reveal"
+      ? "Uncover your gift code, then copy it to use at checkout."
+      : "Enter the code from your gift card to add it to your balance.");
+  const codeText = mode === "reveal" ? formatGiftCode(code, codeLength) : value;
+  const complete = value.replace(/-/g, "").length === codeLength;
+
+  const handleRedeem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === "loading") return;
+    if (!complete) {
+      setStatus("error");
+      setMessage(`Enter all ${codeLength} characters of your code.`);
+      return;
+    }
+    setStatus("loading");
+    setMessage("");
+    try {
+      await onRedeem?.(value);
+      setStatus("done");
+    } catch (err) {
+      setStatus("error");
+      setMessage(err instanceof Error && err.message ? err.message : "This code could not be redeemed.");
+    }
+  };
+
+  const handleCopy = async () => {
+    if (await copyText(codeText)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  const reveal = () => {
+    setRevealed(true);
+    onReveal?.();
+  };
+
+  const button =
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--gc) px-4 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_var(--gc)] outline-none transition-[filter,box-shadow] hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-(--gc)/40 disabled:pointer-events-none disabled:opacity-70";
 
   return (
-    <div className="font-sans antialiased text-gray-900 dark:text-white w-full flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-[#1E1B29] rounded-2xl p-6 sm:p-8 shadow-2xl relative max-w-sm w-full border border-gray-200 dark:border-white/10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-8">
-          <div
-            className="w-full h-full bg-gray-100 dark:bg-[#100E16] rounded-b-full border-x border-b border-gray-200 dark:border-white/10"
-            style={{ clipPath: "polygon(0 0, 100% 0, 85% 100%, 15% 100%)" }}
-          ></div>
+    <div
+      data-slot="gift-card"
+      className={cn("relative w-full max-w-sm overflow-hidden rounded-2xl border bg-card p-6 pt-10 text-card-foreground shadow-xl sm:p-8 sm:pt-12", className)}
+      style={{ "--gc": giftAccents[accent], ...style } as React.CSSProperties}
+      {...props}
+    >
+      {/* soft glow in the top corner */}
+      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-(--gc) opacity-15 blur-3xl" />
+      {/* slot at the top, like a card on a lanyard */}
+      <div aria-hidden="true" className="absolute left-1/2 top-3 h-2 w-14 -translate-x-1/2 rounded-full border bg-muted" />
+
+      <div className="relative">
+        <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-(--gc)/15 text-(--gc)">
+          <GiftIcon className="size-6" />
+        </div>
+        <div className="text-center">
+          <div role="heading" aria-level={2} className="text-xl font-bold tracking-tight sm:text-2xl">{heading}</div>
+          <p className="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">{lead}</p>
         </div>
 
-        <div className="text-center mb-8 pt-6">
-          <h1 className="text-gray-900 dark:text-white text-2xl font-bold">
-            Amazon $100 Gift Card
-          </h1>
-          <p className="text-gray-600 dark:text-[#9A97A5] text-sm mt-2 px-4">
-            Click the button below to redeem your amazon gift code.
-          </p>
-        </div>
-
-        <div className="bg-gray-50/80 dark:bg-white/[.03] backdrop-blur-md rounded-lg p-4 border border-gray-200 dark:border-white/10 shadow-inner">
-          <div className="flex justify-between items-center text-gray-900 dark:text-white mb-4">
-            <span className="font-medium">Amazon.com</span>
-            <span className="font-bold text-lg">$100</span>
-          </div>
-
-          <div className="bg-gray-100/50 dark:bg-black/20 rounded-md relative flex items-center justify-between overflow-hidden transition-all duration-300 ring-1 ring-transparent focus-within:ring-purple-500/50 dark:focus-within:ring-[#8A2EFF]/50">
-            <input
-              type="text"
-              value={couponCode}
-              onChange={(e) => setCouponCode(e.target.value)}
-              placeholder="AS25-NJZ1-KLO9"
-              className="bg-transparent border-none focus:ring-0 text-gray-700 dark:text-white/70 font-mono text-xl tracking-[0.3em] w-full z-10 outline-none p-3 placeholder-gray-500 dark:placeholder-white/70 text-left"
-              aria-label="Gift card code input"
-            />
-
-            <div className="absolute inset-y-0 right-0 w-3/5 pointer-events-none">
-              <ChevronPatternIcon />
-
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to left, rgba(60, 56, 77, 1) 0%, rgba(60, 56, 77, 0.9) 50%, transparent 100%)",
-                  clipPath: "polygon(20% 0, 100% 0, 100% 100%, 0% 100%)",
-                }}
-              ></div>
-
-              <div
-                className="absolute inset-y-0 right-[calc(60%-1px)] w-10 h-full bg-transparent"
-                style={{
-                  boxShadow: "-7px 0 15px -2px rgba(0,0,0,0.5)",
-                  transform: "skewX(-15deg)",
-                  transformOrigin: "right",
-                }}
-              ></div>
+        {status === "done" ? (
+          <div role="status" className="mt-8 space-y-3 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <CheckIcon className="size-6" />
             </div>
+            <p className="font-semibold">{money} added to your balance</p>
+            <button
+              type="button"
+              onClick={() => {
+                setStatus("idle");
+                setValue("");
+              }}
+              className="text-sm font-medium text-muted-foreground underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              Redeem another card
+            </button>
           </div>
-        </div>
+        ) : (
+          <form onSubmit={handleRedeem} noValidate className="mt-6 space-y-4">
+            <div className="rounded-xl border bg-muted/40 p-4 shadow-inner">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-sm font-medium">{brand}</span>
+                <span className="text-lg font-bold tabular-nums">{money}</span>
+              </div>
 
-        <button
-          className="bg-purple-600 hover:bg-purple-700 dark:bg-[#8A2EFF] dark:hover:bg-[#7b29e0] text-white font-bold py-3 rounded-lg w-full mt-8 transition-all duration-300"
-          style={{
-            boxShadow:
-              "0 0 25px rgba(138, 46, 255, 0.5), 0 5px 15px -5px rgba(138, 46, 255, 0.4)",
-          }}
-        >
-          Claim Your Coupon
-        </button>
+              {mode === "redeem" ? (
+                <div>
+                  <label htmlFor={`${id}-code`} className="sr-only">Gift card code</label>
+                  <input
+                    id={`${id}-code`}
+                    value={value}
+                    onChange={(e) => {
+                      setValue(formatGiftCode(e.target.value, codeLength));
+                      if (status === "error") setStatus("idle");
+                    }}
+                    disabled={status === "loading"}
+                    placeholder={formatGiftCode("AS25NJZ1KLO9", codeLength)}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    spellCheck={false}
+                    aria-invalid={status === "error" ? true : undefined}
+                    aria-describedby={status === "error" ? `${id}-error` : undefined}
+                    className="h-12 w-full rounded-lg border bg-background px-3 text-center font-mono text-lg tracking-[0.2em] outline-none transition-[box-shadow,border-color] placeholder:text-muted-foreground/60 focus-visible:border-(--gc) focus-visible:ring-[3px] focus-visible:ring-(--gc)/30 aria-invalid:border-destructive aria-invalid:ring-destructive/20 sm:text-xl"
+                  />
+                </div>
+              ) : (
+                <div className="relative overflow-hidden rounded-lg border bg-background">
+                  <div
+                    aria-live="polite"
+                    className={cn(
+                      "flex h-12 items-center justify-center font-mono text-lg tracking-[0.2em] transition-[filter] duration-500 sm:text-xl",
+                      revealed ? "blur-0 select-all" : "select-none blur-sm"
+                    )}
+                  >
+                    {revealed ? codeText : codeText.replace(/[A-Z0-9]/g, "•")}
+                  </div>
+                  {/* the cover that peels away */}
+                  <button
+                    type="button"
+                    onClick={reveal}
+                    tabIndex={revealed ? -1 : 0}
+                    aria-hidden={revealed}
+                    className={cn(
+                      "absolute inset-0 flex items-center justify-center gap-2 bg-(--gc) text-sm font-semibold text-white outline-none transition-[translate,opacity] duration-500 ease-out focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white/70 motion-reduce:transition-none",
+                      "[background-image:repeating-linear-gradient(135deg,rgb(255_255_255/0.14)_0_10px,transparent_10px_20px)]",
+                      revealed ? "pointer-events-none translate-x-full opacity-0" : "translate-x-0 opacity-100"
+                    )}
+                  >
+                    <EyeIcon className="size-4" /> Click to reveal your code
+                  </button>
+                </div>
+              )}
 
-        <p className="text-gray-500 dark:text-[#6C6A7B] text-xs text-center mt-4">
-          Grab this coupon code and remember to use it within 30 days, so you
-          don&apos;t miss out!
-        </p>
+              {status === "error" && (
+                <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-destructive">{message}</p>
+              )}
+            </div>
+
+            {mode === "redeem" ? (
+              <button type="submit" disabled={status === "loading"} className={button}>
+                {status === "loading" && <SpinnerIcon className="size-4 animate-spin motion-reduce:animate-pulse" />}
+                {status === "loading" ? "Redeeming..." : buttonLabel}
+              </button>
+            ) : (
+              <button type="button" disabled={!revealed} onClick={handleCopy} className={button}>
+                {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
+                {copied ? "Copied" : "Copy code"}
+              </button>
+            )}
+          </form>
+        )}
+
+        {note && status !== "done" && <p className="mt-4 text-center text-xs text-muted-foreground">{note}</p>}
       </div>
     </div>
   );
 }
+
+export default GiftCard;

@@ -1,19 +1,17 @@
-import Gradient from './gradient';
+"use client";
 
-function GradientView() {
+import Gradient from "./gradient";
+
+export default function GradientView() {
   return (
-    <div className="font-sans flex items-center justify-center">
-      <Gradient>
-        <div className="bg-slate-900 rounded-lg p-8 w-full max-w-md">
-          <div className="text-center">
-          <span className="pointer-events-none z-10 h-full whitespace-pre-wrap bg-gradient-to-br from-[#ff2975] from-35% to-[#00FFF1] bg-clip-text text-center text-6xl font-bold leading-none tracking-tighter text-transparent dark:drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
-          Neon Gradient Card
+    <div className="flex w-full justify-center p-6">
+      <Gradient className="w-full max-w-md">
+        <div className="rounded-[10px] bg-slate-950 p-8 text-center text-white">
+          <span className="bg-gradient-to-br from-[#ff2975] from-35% to-[#00fff1] bg-clip-text text-5xl font-bold leading-none tracking-tighter text-transparent">
+            Neon Gradient Card
           </span>
-          </div>
         </div>
       </Gradient>
     </div>
   );
 }
-
-export default GradientView

@@ -2,7 +2,7 @@
 import AccordionLast from "@/app/docs/accordion-last/accordion-last-view";
 import AccordionPage from "@/app/docs/accordion/accordion-view";
 import CustomAccordion from "@/app/docs/accordion/examples/multiple";
-import AmazonGiftCard from "@/app/docs/amazongift/amazongift";
+import AmazonGiftCard from "@/app/docs/amazongift/amazongift-view";
 import BadgeView from "@/app/docs/badge/badge-view";
 import BentoGridCom from "@/app/docs/bento-grid/bento-grid";
 import ActionButton from "@/app/docs/button/action";
@@ -45,8 +45,10 @@ import FuzzySearch from "@/app/docs/fuzzy/fuzzy-view";
 import GradientView from "@/app/docs/gradient/gradient-view";
 import HeroSection from "@/app/docs/hero/hero";
 import Hero2 from "@/app/docs/hero/hero2";
-import Login from "@/app/docs/login/login";
-import MagicCardView from "@/app/docs/magic/magiccard-view";
+import Login from "@/app/docs/login/login-view";
+import SpotlightCardView from "@/app/docs/spotlightcard/spotlightcard-view";
+import MultiSelectorView from "@/app/docs/multiselector/multiselector-view";
+import MagicCardView from "@/app/docs/magic/magic-view";
 import MarqueeView from "@/app/docs/marquee/marquee-view";
 import AnimationModalView from "@/app/docs/modal/animation-modal";
 import BasicModalView from "@/app/docs/modal/basic-modal";
@@ -58,7 +60,7 @@ import Header from "@/app/docs/navbar/header";
 import Header2 from "@/app/docs/navbar/header2";
 import Navbar from "@/app/docs/navbar/navbar";
 import Network from "@/app/docs/network/network-view";
-import NftMarketplace from "@/app/docs/nftmarketplace/nftmarketplace";
+import NftMarketplace from "@/app/docs/nftmarketplace/nftmarketplace-view";
 import OrbitsView from "@/app/docs/orbits/orbits-view";
 import OrbitMesh from "@/app/docs/orbits/examples/mesh";
 import OrbitSpider from "@/app/docs/orbits/examples/spider";
@@ -79,7 +81,7 @@ import Testimonial from "@/app/docs/testimonial/testimonial";
 import Testimonial2 from "@/app/docs/testimonial/testimonial2";
 import TextReveal from "@/app/docs/textreveal/textreveal-view";
 import ToastView from "@/app/docs/toast/toast-view";
-import TwoStep from "@/app/docs/twostep/twostep";
+import TwoStep from "@/app/docs/twostep/twostep-view";
 
 // Component registry mapping component names to their view components
 export const ComponentRegistry: Record<string, React.ComponentType> = {
@@ -143,6 +145,9 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "file-tree-2": FileTree2,
   "forgot-password": ForgotPassword,
   gradient: GradientView,
+  magic: MagicCardView,
+  multiselector: MultiSelectorView,
+  spotlightcard: SpotlightCardView,
   "magic-card": MagicCardView,
   marquee: MarqueeView,
   navbar: Navbar,
@@ -161,6 +166,7 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "hero-2": Hero2,
   portfolio: PortfolioView,
   NftMarketplace: NftMarketplace,
+  nftmarketplace: NftMarketplace,
   ImageCarousel: ImageCarousel,
   CarouselCards: CarouselCards,
   AccordionSection: AccordionPage,

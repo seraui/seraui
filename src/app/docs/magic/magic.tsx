@@ -1,49 +1,118 @@
-'use client'
-import React from 'react';
+"use client";
 
-// A simple utility to conditionally join class names, similar to the 'clsx' library.
-const clsx = (...args: (string | boolean | undefined | null)[]): string => 
-  args.filter(Boolean).join(' ');
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-// The MagicContainer component creates a container with a glowing border effect that follows the mouse.
-interface MagicContainerProps {
-  children: React.ReactNode;
-  className?: string;
+export const magicColors = ["#9e7aff", "#38bdf8", "#ff5c5c", "#fe8bbb"];
+
+export interface MagicCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Size of the glowing border light, in px. */
+  gradientSize?: number;
+  /** Colours of the border light, from the centre outwards. Any CSS colour works. */
+  colors?: string[];
+  /** Also light up the inside of the card around the pointer. */
+  spotlight?: boolean;
+  /** Strength of that inner light, 0 to 1. */
+  spotlightOpacity?: number;
+  /** Turn the effect off. */
+  disabled?: boolean;
 }
 
-const MagicContainer: React.FC<MagicContainerProps> = ({ children, className }) => {
-  const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = React.useState(false);
-  const containerRef = React.useRef<HTMLDivElement>(null);
+export function MagicCard({
+  children,
+  className,
+  gradientSize = 350,
+  colors = magicColors,
+  spotlight = true,
+  spotlightOpacity = 0.1,
+  disabled = false,
+  style,
+  onPointerMove,
+  onPointerEnter,
+  onPointerLeave,
+  onFocus,
+  onBlur,
+  ...props
+}: MagicCardProps) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [active, setActive] = React.useState(false);
+  const on = active && !disabled;
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+  const setPos = (x: number, y: number) => {
+    ref.current?.style.setProperty("--mx", `${x}px`);
+    ref.current?.style.setProperty("--my", `${y}px`);
   };
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    onPointerMove?.(e);
+    const r = ref.current?.getBoundingClientRect();
+    if (r) setPos(e.clientX - r.left, e.clientY - r.top);
+  };
+
+  const handleFocus = (e: React.FocusEvent<HTMLDivElement>) => {
+    onFocus?.(e);
+    // keyboard users get the light in the middle of the card
+    if (e.target.matches(":focus-visible")) {
+      const r = ref.current?.getBoundingClientRect();
+      if (r) setPos(r.width / 2, r.height / 2);
+      setActive(true);
+    }
+  };
+
+  const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    onBlur?.(e);
+    if (!ref.current?.contains(e.relatedTarget as Node | null)) setActive(false);
+  };
+
+  const stops = colors.join(", ");
 
   return (
     <div
-      ref={containerRef}
-      className={clsx(
-        'relative rounded-3xl p-[1px] transition-all duration-300',
-        className
-      )}
-      style={{
-        background: isHovered
-          ? `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, #9E7AFF, #38bdf8, #FF5C5C, #FE8BBB, transparent 80%)`
-          : 'rgba(255, 255, 255, 0.05)', // Faint border for non-hovered state
+      ref={ref}
+      data-slot="magic-card"
+      data-active={on}
+      className={cn("relative rounded-3xl bg-border p-px", className)}
+      style={{ "--mx": "-999px", "--my": "-999px", ...style } as React.CSSProperties}
+      onPointerMove={handleMove}
+      onPointerEnter={(e) => {
+        onPointerEnter?.(e);
+        setActive(true);
       }}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        setActive(false);
+      }}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+      {...props}
     >
-      {children}
+      {/* the glowing border: shows through the 1px gap around the content */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 motion-reduce:transition-none"
+        style={{
+          opacity: on ? 1 : 0,
+          background: `radial-gradient(${gradientSize}px circle at var(--mx) var(--my), ${stops}, transparent 80%)`,
+        }}
+      />
+      <div className="relative isolate overflow-hidden rounded-[inherit] bg-card text-card-foreground">
+        {spotlight && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none"
+            style={{
+              opacity: on ? 1 : 0,
+              background: `radial-gradient(${gradientSize}px circle at var(--mx) var(--my), color-mix(in oklab, ${colors[0]} ${Math.round(spotlightOpacity * 100)}%, transparent), transparent 70%)`,
+            }}
+          />
+        )}
+        <div className="relative">{children}</div>
+      </div>
     </div>
   );
-};
+}
 
-export default MagicContainer;
+/** The old name of `MagicCard`. */
+export const MagicContainer = MagicCard;
+
+export default MagicCard;

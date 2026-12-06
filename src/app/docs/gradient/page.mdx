@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Gradient Component | Sera UI',
-    description: 'Beautiful gradient components with customizable colors, directions, and effects. Perfect for backgrounds, text effects, and modern UI designs.',
+    title: 'React Neon Gradient Card | Sera UI',
+    description: 'A card with an animated neon gradient border and glow. Presets or your own colours, border width, radius, glow strength, reduced motion support and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React gradient component',
-        'gradient background',
-        'gradient text',
-        'CSS gradients',
-        'gradient effects',
-        'color gradients',
-        'Tailwind CSS gradient',
-        'UI gradient library',
-        'gradient animation',
+        'React gradient card',
+        'neon gradient border',
+        'animated gradient border',
+        'glow card',
+        'Tailwind CSS card',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Gradient Component | Sera UI',
-        description: 'Beautiful React gradient components with customizable colors, directions, and effects for modern UI designs.',
+        title: 'React Neon Gradient Card | Sera UI',
+        description: 'A React card with an animated neon gradient border and glow.',
         type: 'article',
         url: '/docs/gradient',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Gradient Component | Sera UI',
-        description: 'Beautiful React gradient components with customizable colors, directions, and effects for modern UI designs.',
+        title: 'Neon Gradient Card | Sera UI',
+        description: 'A React card with an animated neon gradient border and glow.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,23 +43,40 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import GradientView from "./gradient-view"
-
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import GradientView from "./gradient-view";
+import PresetsExample from "./examples/presets";
+import CustomExample from "./examples/custom";
 
 # Neon Gradient Card <AI dir="left"/>
 
-The `Gradient` component wraps any content with a beautiful, animated neon gradient border. It's perfect for highlighting cards, callouts, or any UI element that needs to stand out.
+A wrapper that gives any content a slowly moving gradient border with a soft neon glow behind it. The glow gets brighter when the card is hovered or when focus is inside it. It has four colour presets, takes your own colours, and lets you set the border width, the corner radius and how strong the glow is. It uses your theme for the card surface, has no dependencies, and stops moving when the visitor asks for reduced motion.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<GradientView />} />
+    <ComponentRenderer component={<GradientView />} componentName="gradient" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradient/gradient-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add gradient.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/gradient/gradient.tsx" />
   </TabsContent>
 </Tabs>
@@ -71,22 +84,87 @@ The `Gradient` component wraps any content with a beautiful, animated neon gradi
 ## Usage
 
 ```tsx
-import Gradient from "./gradient";
+import Gradient from "@/components/ui/gradient";
 
-<Gradient>
-  <div className="bg-slate-900 rounded-lg p-8 w-full max-w-md">
-    <div className="text-center">
-      <span className="pointer-events-none z-10 h-full whitespace-pre-wrap bg-gradient-to-br from-[#ff2975] from-35% to-[#00FFF1] bg-clip-text text-center text-6xl font-bold leading-none tracking-tighter text-transparent dark:drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]">
-        Neon Gradient Card
-      </span>
-    </div>
-  </div>
-</Gradient>
+export function Example() {
+  return (
+    <Gradient className="w-full max-w-md">
+      <div className="p-8 text-center">Anything can go inside.</div>
+    </Gradient>
+  );
+}
 ```
 
-## Use Cases
+Give the card its width with `className`. The inside has a solid theme background by default. If your content draws its own background, as in the demo above, set `surface={false}`, and give your content a radius that is a little smaller than the card's (the card's `radius` minus `borderWidth`).
 
-- **Feature Cards:** Make important features pop on your landing page.
-- **Callouts:** Draw attention to special offers or announcements.
-- **Profile Highlights:** Showcase user profiles or achievements.
-- **Custom Buttons:** Wrap buttons for a glowing effect.
+## Colour Presets
+
+`colors` accepts `"neon"` (default), `"sunset"`, `"ocean"` or `"forest"`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PresetsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradient/examples/presets.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Custom Colours And Glow
+
+Pass your own list of CSS colours, such as `colors={["#22d3ee", "#a78bfa"]}`. `glow` is `"none"`, `"soft"` (default) or `"strong"`. Use `animated={false}` for a still border, and `duration` to make the loop slower or faster.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CustomExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradient/examples/custom.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The border and glow are decoration only and are hidden from screen readers.
+- Under `prefers-reduced-motion`, the gradient does not move and the glow does not fade.
+- The glow also brightens when focus is inside the card, not only on hover.
+- Contrast depends on your content and your theme, not on the gradient. The gradient sits only on the border.
+
+## Props
+
+### Gradient
+
+It also accepts every normal `div` prop.
+
+<MdxTable>
+| Prop          | Type                                     | Default   | Description                                                       |
+| ------------- | ---------------------------------------- | --------- | ----------------------------------------------------------------- |
+| `colors`      | `"neon" \| "sunset" \| "ocean" \| "forest" \| string[]` | `"neon"`  | A preset, or your own CSS colours                                 |
+| `borderWidth` | `number`                                 | `2`       | Thickness of the border, in px                                    |
+| `radius`      | `number`                                 | `12`      | Corner radius, in px                                              |
+| `glow`        | `"none" \| "soft" \| "strong"`           | `"soft"`  | Strength of the glow behind the card                              |
+| `hoverGlow`   | `boolean`                                | `true`    | Brighten the glow on hover and focus                              |
+| `animated`    | `boolean`                                | `true`    | Move the gradient                                                 |
+| `duration`    | `number`                                 | `4`       | Seconds for one loop                                              |
+| `surface`     | `boolean`                                | `true`    | Give the inside a theme background                                |
+| `className`   | `string`                                 | —         | Classes for the outer element, such as width                      |
+</MdxTable>
+
+`gradientPresets` is also exported, if you want the colour lists.
+
+## Upgrading
+
+`Gradient` is still the default export, and it still wraps any content. Changes you will see:
+
+- The animation is no longer added to the page with a script. It now ships with the component and stops for reduced motion.
+- New props: `colors`, `borderWidth`, `radius`, `glow`, `hoverGlow`, `animated`, `duration` and `surface`. Before, you had to edit the gradient classes in the file.
+- The inside now has a theme background by default. If you already give your content a background, set `surface={false}`.
+- The border no longer relies on `-inset-2` classes you could not change, and the glow now also appears for keyboard focus.

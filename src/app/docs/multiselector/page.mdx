@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Multi Selector Component | Sera UI',
-    description: 'Advanced multi-select component with search functionality, tags, and customizable options. Perfect for selecting multiple items from large datasets.',
+    title: 'React Multi-Select Dropdown | Sera UI',
+    description: 'An accessible multi-select dropdown with search, chips, groups, descriptions, limits, clear button and form support. Keyboard friendly, works with your theme and has no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React multi selector',
-        'multi select component',
-        'multiple selection',
-        'select with tags',
-        'searchable multi select',
-        'multi choice selector',
-        'Tailwind CSS multi select',
-        'UI multi selector library',
-        'multiple options',
+        'React multi select',
+        'multi select dropdown',
+        'tag input',
+        'combobox',
+        'Tailwind CSS select',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Multi Selector Component | Sera UI',
-        description: 'Advanced React multi-select component with search functionality, tags, and customizable options for selecting multiple items.',
+        title: 'React Multi-Select Dropdown | Sera UI',
+        description: 'An accessible React multi-select with search, chips and form support.',
         type: 'article',
         url: '/docs/multiselector',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Multi Selector Component | Sera UI',
-        description: 'Advanced React multi-select component with search functionality, tags, and customizable options for selecting multiple items.',
+        title: 'Multi-Select Dropdown | Sera UI',
+        description: 'An accessible React multi-select with search, chips and form support.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,79 +43,177 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import MultiSelectPage from "./multiselector1.tsx"
-import TagMultiSelectPage from "./multiselector2.tsx"
-import SkillMultiSelectPage from "./multiselector3.tsx"
-import CategoryMultiSelectPage from "./multiselector4.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import MultiSelectorView from "./multiselector-view";
+import GroupsExample from "./examples/groups";
+import LimitExample from "./examples/limit";
+import FormExample from "./examples/form";
 
+# Multi-Select Dropdown <AI dir="left"/>
 
+A field where people pick several options from a list. The picks show as chips that can be removed, and typing filters the list. It can group options, show a description and an icon on each one, limit how many can be chosen, show "+N more" when there are many chips, clear everything with one button, and send its values with a normal form. It follows the combobox pattern for screen readers, works fully with the keyboard, uses your theme, and has no dependencies. This one component replaces the four separate multi-selects the page used to have.
 
-# Multi-Select Components <AI dir="left"/>
-
-A collection of versatile multi-select components with different use cases and styling approaches.
-
-## Framework Multi-Select
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<MultiSelectPage />} />
+    <ComponentRenderer component={<MultiSelectorView />} componentName="multiselector" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/multiselector/multiselector1.tsx" />
+    <CodeBlock filePath="src/app/docs/multiselector/multiselector-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## Tag Multi-Select
+## Installation
 
-A colorful tag-based multi-select with technology tags and color coding.
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add multiselector.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/multiselector/multiselector.tsx" />
+  </TabsContent>
+</Tabs>
 
-<Tabs defaultValue="preview" className="">
+The list uses the `animate-in` classes from `tw-animate-css`, which a shadcn/ui project already has. Without them, the list still works and just opens without a fade.
+
+## Usage
+
+```tsx
+import MultiSelect from "@/components/ui/multiselector";
+
+const options = [
+  { value: "react", label: "React" },
+  { value: "vue", label: "Vue" },
+  { value: "svelte", label: "Svelte" },
+];
+
+export function Example() {
+  const [value, setValue] = React.useState<string[]>(["react"]);
+  return (
+    <MultiSelect
+      options={options}
+      value={value}
+      onValueChange={setValue}
+      aria-label="Frameworks"
+    />
+  );
+}
+```
+
+`value` is a list of option `value` strings. For an uncontrolled field, use `defaultValue` and skip `value`. Give the field a label with a `<label htmlFor>` and `id`, or with `aria-label`.
+
+## Groups, Descriptions And Icons
+
+Add `group` to options to show group headings, `description` for a second line, and `icon` for a small icon. An option with `disabled` cannot be picked.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TagMultiSelectPage />} />
+    <ComponentRenderer component={<GroupsExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/multiselector/multiselector2.tsx" />
+    <CodeBlock filePath="src/app/docs/multiselector/examples/groups.tsx" />
   </TabsContent>
 </Tabs>
 
-## Skills Multi-Select
+## Limits
 
-A skills-based multi-select with proficiency levels and categories.
+`maxSelected` stops more than that many picks. The other options turn grey, and the list shows "2 of 3 selected". `maxCount` shows only that many chips, then "+N more", so the field does not grow forever.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<SkillMultiSelectPage />} />
+    <ComponentRenderer component={<LimitExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/multiselector/multiselector3.tsx" />
+    <CodeBlock filePath="src/app/docs/multiselector/examples/limit.tsx" />
   </TabsContent>
 </Tabs>
 
-## Category Multi-Select
+## In A Form
 
-A category-based multi-select with icons, descriptions, and item counts.
+Set `name`, and each picked value is sent as a hidden input with that name. Use `invalid` to show the error style, and show your message next to the field.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<CategoryMultiSelectPage />} />
+    <ComponentRenderer component={<FormExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/multiselector/multiselector4.tsx" />
+    <CodeBlock filePath="src/app/docs/multiselector/examples/form.tsx" />
   </TabsContent>
 </Tabs>
+
+## Keyboard
+
+<MdxTable>
+| Key                  | What it does                                  |
+| -------------------- | --------------------------------------------- |
+| Type                 | Filters the list and opens it                 |
+| `ArrowDown` / `ArrowUp` | Opens the list, then moves between options |
+| `Home` / `End`       | First or last option                          |
+| `Enter`              | Picks or removes the highlighted option       |
+| `Backspace`          | With an empty search, removes the last chip   |
+| `Escape`             | Closes the list                               |
+| `Tab`                | Closes the list and moves on                  |
+</MdxTable>
+
+## Accessibility
+
+- The input is a `combobox`, with `aria-expanded`, `aria-controls` and `aria-activedescendant`, and the list is a `listbox` with `aria-multiselectable`. Each option has `aria-selected`.
+- Focus stays in the input while you move through the list, so typing always works.
+- Chip remove buttons and the clear button have labels such as "Remove React". The chips can be removed with Backspace, so they are not Tab stops.
+- `invalid` sets `aria-invalid`. Disabled and limited options set `aria-disabled`.
+- The limit text is a live region, so changes are announced.
+
+## Props
+
+### MultiSelect
+
+<MdxTable>
+| Prop                | Type                         | Default                | Description                                            |
+| ------------------- | ---------------------------- | ---------------------- | ------------------------------------------------------ |
+| `options`           | `MultiSelectOption[]`        | —                      | The list: `value`, `label`, and optional `description`, `icon`, `group`, `disabled` |
+| `value`             | `string[]`                   | —                      | Picked values, for a controlled field                  |
+| `defaultValue`      | `string[]`                   | `[]`                   | Starting values, for an uncontrolled field             |
+| `onValueChange`     | `(value: string[]) => void`  | —                      | Called when the picks change                           |
+| `placeholder`       | `string`                     | `"Select options..."`  | Text when nothing is picked                            |
+| `searchPlaceholder` | `string`                     | `"Search..."`          | Text of the search once something is picked            |
+| `emptyText`         | `string`                     | `"No options found."`  | Text when the filter finds nothing                     |
+| `maxCount`          | `number`                     | —                      | Show at most this many chips, then "+N more"           |
+| `maxSelected`       | `number`                     | —                      | Most picks allowed                                     |
+| `clearable`         | `boolean`                    | `true`                 | Show the clear-all button                              |
+| `disabled`          | `boolean`                    | `false`                | Turn the field off                                     |
+| `invalid`           | `boolean`                    | `false`                | Show the error style and set `aria-invalid`            |
+| `name`              | `string`                     | —                      | Name for hidden form inputs                            |
+| `id`                | `string`                     | —                      | `id` of the input, for a `<label htmlFor>`             |
+| `aria-label`        | `string`                     | —                      | Label for screen readers when you have no visible one  |
+| `className`         | `string`                     | —                      | Classes for the outer element, such as width           |
+</MdxTable>
+
+## Upgrading
+
+The page had four separate files (`multiselector1` to `multiselector4`) with fixed lists inside, and each demo drew its own heading and used the old slate colours. They are now one `MultiSelect` that takes your `options`. The coloured tags, skills and categories of the old demos are done with `icon`, `description` and `group`.
+
+- You now pass `options`, and control the field with `value` and `onValueChange`.
+- Picked options now stay in the list with a check box, so you can remove them there too. Before, they disappeared from the list.
+- Keyboard and screen reader support is complete, and the list no longer breaks on an empty result.
+- It follows your theme, and it no longer adds a global style tag.
+- The old export was a page with its own title. The default export is now the field itself.

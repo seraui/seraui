@@ -1,145 +1,375 @@
-'use client';
-import React, { useState, useRef, useEffect } from 'react';
+"use client";
 
-export default function TwoStep() {
-  const [code, setCode] = useState<string[]>(new Array(5).fill(''));
-  const [focusedIndex, setFocusedIndex] = useState<number>(0);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+import { ShieldCheckIcon, ShieldIcon, SpinnerIcon } from "./twostep-icons";
 
-  // This function handles changes in the input fields.
-  const handleChange = (element: HTMLInputElement, index: number) => {
-    // Only allow numbers to be entered
-    if (isNaN(Number(element.value)) || element.value === ' ') {
-        element.value = '';
-        return;
-    };
+/* ------------------------------------------------------------------ */
+/* OtpInput: a row of boxes for a verification code                    */
+/* ------------------------------------------------------------------ */
 
-    // Update the code array with the new value
-    const newCode = [...code];
-    newCode[index] = element.value;
-    setCode(newCode);
+export interface OtpInputProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  /** Number of boxes. */
+  length?: number;
+  /** The code, for controlled use. */
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  /** Called once, when every box is filled. */
+  onComplete?: (value: string) => void;
+  /** `numeric` accepts digits only. `alphanumeric` accepts letters and digits, shown in capitals. */
+  type?: "numeric" | "alphanumeric";
+  /** Hide the characters, like a PIN. */
+  mask?: boolean;
+  /** Add a dash after every this many boxes, for example `3` for 123-456. */
+  groupSize?: number;
+  size?: "sm" | "default" | "lg";
+  disabled?: boolean;
+  /** Red boxes, and `aria-invalid` for screen readers. */
+  invalid?: boolean;
+  /** Focus the first empty box when it appears. */
+  autoFocus?: boolean;
+  /** Name of a hidden field that holds the whole code, for plain form posts. */
+  name?: string;
+}
 
-    // If there's a value and it's not the last input, focus the next one
-    if (element.value && index < 4) {
-      const nextInput = inputRefs.current[index + 1];
-      if (nextInput) {
-        nextInput.focus();
-      }
-    }
-  };
-
-  // This function handles key presses, specifically for Backspace.
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
-    // If backspace is pressed and the input is empty, focus the previous input
-    if (e.key === 'Backspace' && !code[index] && index > 0) {
-      const prevInput = inputRefs.current[index - 1];
-      if (prevInput) {
-        prevInput.focus();
-      }
-    }
-  };
-
-  // This function handles pasting content into the input fields.
-  const handlePaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const pasteData = e.clipboardData.getData('text').slice(0, 5);
-    if (!/^\d+$/.test(pasteData)) return; // Only paste if it's all digits
-
-    const newCode = new Array(5).fill('');
-    for (let i = 0; i < pasteData.length; i++) {
-        newCode[i] = pasteData[i];
-    }
-    setCode(newCode);
-    
-    // Focus on the last input that was filled by the paste
-    const lastFullInput = Math.min(pasteData.length - 1, 4);
-    if(lastFullInput >= 0) {
-        const targetInput = inputRefs.current[lastFullInput];
-        if (targetInput) {
-            targetInput.focus();
-        }
-    }
+const boxVariants = cva(
+  "rounded-lg border border-input bg-background text-center font-semibold tabular-nums shadow-xs outline-none transition-[color,box-shadow,border-color] caret-transparent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[filled=true]:border-foreground/30",
+  {
+    variants: {
+      size: {
+        sm: "h-10 w-8 text-base",
+        default: "h-12 w-10 text-xl sm:h-14 sm:w-12 sm:text-2xl",
+        lg: "h-14 w-11 text-2xl sm:h-16 sm:w-14 sm:text-3xl",
+      },
+    },
+    defaultVariants: { size: "default" },
   }
+);
 
-  // Set focus to the first input on initial render
-  useEffect(() => {
-    const firstInput = inputRefs.current[0];
-    if(firstInput) {
-      firstInput.focus();
-    }
+export function OtpInput({
+  length = 6,
+  value,
+  defaultValue = "",
+  onChange,
+  onComplete,
+  type = "numeric",
+  mask = false,
+  groupSize,
+  size = "default",
+  disabled,
+  invalid,
+  autoFocus,
+  name,
+  className,
+  "aria-label": ariaLabel = "Verification code",
+  ...props
+}: OtpInputProps) {
+  const [inner, setInner] = React.useState(defaultValue);
+  const code = (value ?? inner).slice(0, length);
+  const refs = React.useRef<(HTMLInputElement | null)[]>([]);
+
+  const clean = (s: string) =>
+    (type === "numeric" ? s.replace(/\D/g, "") : s.replace(/[^a-zA-Z0-9]/g, "").toUpperCase());
+
+  const focusBox = (i: number) => {
+    const n = Math.max(0, Math.min(i, length - 1));
+    window.setTimeout(() => {
+      const el = refs.current[n];
+      el?.focus();
+      el?.select();
+    }, 0);
+  };
+
+  const commit = (next: string) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+    if (next.length === length && next !== code) onComplete?.(next);
+  };
+
+  React.useEffect(() => {
+    if (autoFocus) refs.current[Math.min(code.length, length - 1)]?.focus();
+    // only on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const handleChange = (i: number, raw: string) => {
+    const chars = clean(raw);
+    if (!chars) {
+      // a box was emptied: remove that character
+      if (i < code.length) commit(code.slice(0, i) + code.slice(i + 1));
+      return;
+    }
+    // one character replaces the box, several (autofill, paste) fill from here
+    const next =
+      chars.length === 1 && i < code.length
+        ? code.slice(0, i) + chars + code.slice(i + 1)
+        : (code.slice(0, i) + chars).slice(0, length);
+    commit(next);
+    focusBox(i + chars.length);
+  };
+
+  const handleKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Backspace" && !code[i] && i > 0) {
+      e.preventDefault();
+      commit(code.slice(0, i - 1) + code.slice(i));
+      focusBox(i - 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      focusBox(i - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      focusBox(Math.min(i + 1, code.length));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      focusBox(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      focusBox(code.length);
+    }
+  };
+
+  const handlePaste = (i: number, e: React.ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const chars = clean(e.clipboardData.getData("text"));
+    if (!chars) return;
+    const next = (i === 0 ? chars : code.slice(0, i) + chars).slice(0, length);
+    commit(next);
+    focusBox(next.length);
+  };
+
   return (
-    <div className="flex items-center justify-center font-sans p-4">
-        {/* Main Card */}
-      <div className="bg-white dark:bg-[#161B22] border border-gray-200 dark:border-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/20 max-w-sm w-full text-center text-gray-900 dark:text-white relative overflow-hidden">
-        
-        {/* Mac-style dots */}
-        <div className="absolute top-4 left-4 flex space-x-2">
-            <div className="w-3 h-3 bg-[#FF5F56] rounded-full"></div>
-            <div className="w-3 h-3 bg-[#FFBD2E] rounded-full"></div>
-            <div className="w-3 h-3 bg-[#27C93F] rounded-full"></div>
-        </div>
-
-        <div className="relative z-10">
-          <div className="flex justify-center mb-4 mt-8 sm:mt-4">
-            <div className="w-40 h-40 flex items-center justify-center">
-                 {/* New Logo Image with Glow */}
-                 <img 
-                    src="https://i.postimg.cc/SKSNJ5SQ/White-Letter-S-Logo-Instagram-Post.png" 
-                    alt="Logo" 
-                    className="w-32 h-32 object-cover rounded-lg drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]"
-                    onError={(e) => { 
-                      const target = e.target as HTMLImageElement;
-                      target.onerror = null; 
-                      target.src='https://placehold.co/128x128/161B22/FFFFFF?text=S'; 
-                    }}
-                 />
-            </div>
-          </div>
-
-          <h1 className="text-2xl font-bold mb-2 text-gray-900 dark:text-gray-200">Sign In With Two-Step Verification</h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm">
-            We&apos;ve sent a 5 digit code to **********060
-          </p>
-
-          <p className="text-gray-600 dark:text-gray-400 mb-4 text-sm text-left font-medium">Enter the code you received</p>
-
-          <div className="flex justify-center gap-2 sm:gap-3 mb-8" onPaste={handlePaste}>
-            {code.map((data, index) => (
-              <input
-                key={index}
-                ref={(el) => {
-                  inputRefs.current[index] = el;
-                }}
-                type="tel"
-                maxLength={1}
-                value={data}
-                placeholder="•"
-                onChange={(e) => handleChange(e.target, index)}
-                onKeyDown={(e) => handleKeyDown(e, index)}
-                onFocus={(e) => {
-                    e.target.select()
-                    setFocusedIndex(index)
-                }}
-                onBlur={() => setFocusedIndex(-1)}
-                className={`w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-semibold bg-gray-50 dark:bg-[#0D1117] text-gray-900 dark:text-white rounded-lg outline-none transition-all placeholder-gray-400 dark:placeholder-gray-600
-                  ${focusedIndex === index 
-                    ? 'border-2 border-blue-500' 
-                    : 'border border-dashed border-gray-300 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600'
-                  }`}
-              />
-            ))}
-          </div>
-
-          <p className="text-gray-500 dark:text-gray-500 text-sm">
-            Didn&apos;t receive a code?{' '}
-            <button className="text-blue-600 dark:text-blue-500 hover:text-blue-500 dark:hover:text-blue-400 font-semibold focus:outline-none focus:underline">
-              Resent code
-            </button>
-          </p>
-        </div>
-      </div>
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      data-slot="otp-input"
+      className={cn("flex items-center justify-center gap-2", className)}
+      {...props}
+    >
+      {Array.from({ length }, (_, i) => (
+        <React.Fragment key={i}>
+          <input
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            type={mask ? "password" : "text"}
+            inputMode={type === "numeric" ? "numeric" : "text"}
+            autoComplete={i === 0 ? "one-time-code" : "off"}
+            aria-label={`Character ${i + 1} of ${length}`}
+            aria-invalid={invalid ? true : undefined}
+            data-filled={!!code[i]}
+            disabled={disabled}
+            value={code[i] ?? ""}
+            onChange={(e) => handleChange(i, e.target.value)}
+            onKeyDown={(e) => handleKeyDown(i, e)}
+            onPaste={(e) => handlePaste(i, e)}
+            onFocus={(e) => {
+              // boxes after the first empty one are not reachable by click
+              if (i > code.length) focusBox(code.length);
+              else e.target.select();
+            }}
+            className={boxVariants({ size })}
+          />
+          {groupSize && (i + 1) % groupSize === 0 && i < length - 1 && (
+            <span aria-hidden="true" className="w-2 text-center text-muted-foreground">–</span>
+          )}
+        </React.Fragment>
+      ))}
+      {name && <input type="hidden" name={name} value={code} />}
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* TwoStepVerification: the whole card                                 */
+/* ------------------------------------------------------------------ */
+
+export interface TwoStepVerificationProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "onError"> {
+  /** Called with the code. Throw, or reject, with an Error to show its message as the reason. */
+  onVerify?: (code: string) => void | Promise<void>;
+  /** Called when the person asks for a new code. */
+  onResend?: () => void | Promise<void>;
+  /** Where the code was sent, already hidden as you like, for example `+1 ••• ••• 060`. */
+  destination?: string;
+  length?: number;
+  type?: "numeric" | "alphanumeric";
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Icon in the header. `null` hides it. */
+  icon?: React.ReactNode;
+  /** Seconds before "Resend code" works again. `0` turns the wait off. */
+  resendSeconds?: number;
+  /** Verify as soon as the last box is filled. When off, a Verify button is shown. */
+  autoSubmit?: boolean;
+  /** Put the cursor in the first box when the card appears. Turn it off when the card is not the main thing on the page. */
+  autoFocus?: boolean;
+  /** Text under the heading once the code is accepted. */
+  successMessage?: React.ReactNode;
+  variant?: "card" | "plain";
+}
+
+const rootVariants = cva("w-full max-w-sm text-center text-foreground", {
+  variants: {
+    variant: {
+      card: "rounded-2xl border bg-card p-6 shadow-lg sm:p-8",
+      plain: "",
+    },
+  },
+  defaultVariants: { variant: "card" },
+});
+
+const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
+export function TwoStepVerification({
+  onVerify,
+  onResend,
+  destination,
+  length = 6,
+  type = "numeric",
+  title = "Two-step verification",
+  description,
+  icon,
+  resendSeconds = 30,
+  autoSubmit = true,
+  autoFocus = true,
+  successMessage = "Your identity is confirmed.",
+  variant = "card",
+  className,
+  ...props
+}: TwoStepVerificationProps) {
+  const [code, setCode] = React.useState("");
+  const [status, setStatus] = React.useState<"idle" | "verifying" | "verified" | "error">("idle");
+  const [reason, setReason] = React.useState("");
+  const [notice, setNotice] = React.useState("");
+  const [cooldown, setCooldown] = React.useState(resendSeconds);
+  const [attempt, setAttempt] = React.useState(0);
+  const messageId = React.useId();
+  const verifying = status === "verifying";
+
+  React.useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = window.setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [cooldown]);
+
+  const verify = async (value: string) => {
+    if (verifying || value.length !== length) return;
+    setStatus("verifying");
+    setReason("");
+    setNotice("");
+    try {
+      await onVerify?.(value);
+      setStatus("verified");
+    } catch (err) {
+      setReason(err instanceof Error && err.message ? err.message : "That code is not correct. Try again.");
+      setStatus("error");
+      setCode("");
+      setAttempt((a) => a + 1); // new boxes, focus on the first one
+    }
+  };
+
+  const resend = async () => {
+    if (cooldown > 0 || verifying) return;
+    setCooldown(resendSeconds);
+    setCode("");
+    setReason("");
+    setStatus("idle");
+    setAttempt((a) => a + 1);
+    await onResend?.();
+    setNotice("We sent you a new code.");
+  };
+
+  if (status === "verified") {
+    return (
+      <div data-slot="two-step-verification" className={cn(rootVariants({ variant }), className)} {...props}>
+        <div role="status" className="space-y-3">
+          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <ShieldCheckIcon className="size-7" />
+          </div>
+          <div role="heading" aria-level={2} className="text-xl font-semibold tracking-tight">Verified</div>
+          <p className="text-sm text-muted-foreground">{successMessage}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const headerIcon = icon === undefined ? <ShieldIcon className="size-6" /> : icon;
+
+  return (
+    <div data-slot="two-step-verification" className={cn(rootVariants({ variant }), className)} {...props}>
+      {headerIcon && (
+        <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl border bg-muted text-foreground">
+          {headerIcon}
+        </div>
+      )}
+      <div role="heading" aria-level={2} className="text-xl font-semibold tracking-tight">{title}</div>
+      <p className="mt-1.5 text-sm text-muted-foreground">
+        {description ??
+          (destination ? (
+            <>We sent a {length}-character code to <span className="font-medium text-foreground">{destination}</span>.</>
+          ) : (
+            <>Enter the {length}-character code we sent you.</>
+          ))}
+      </p>
+
+      <form
+        className="mt-6 space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          verify(code);
+        }}
+      >
+        <OtpInput
+          key={attempt}
+          length={length}
+          type={type}
+          value={code}
+          onChange={setCode}
+          onComplete={autoSubmit ? verify : undefined}
+          disabled={verifying}
+          invalid={status === "error"}
+          autoFocus={autoFocus || attempt > 0}
+          size={length > 6 ? "sm" : "default"}
+          aria-describedby={messageId}
+        />
+
+        <div id={messageId} className="min-h-5 text-sm" aria-live="polite">
+          {status === "error" && <p role="alert" className="text-destructive">{reason}</p>}
+          {status !== "error" && notice && <p className="text-muted-foreground">{notice}</p>}
+          {verifying && (
+            <p className="inline-flex items-center gap-2 text-muted-foreground">
+              <SpinnerIcon className="size-4 animate-spin motion-reduce:animate-pulse" /> Checking your code...
+            </p>
+          )}
+        </div>
+
+        {!autoSubmit && (
+          <button
+            type="submit"
+            disabled={verifying || code.length !== length}
+            className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60"
+          >
+            Verify
+          </button>
+        )}
+      </form>
+
+      <p className="mt-5 text-sm text-muted-foreground">
+        Didn&apos;t get a code?{" "}
+        <button
+          type="button"
+          onClick={resend}
+          disabled={cooldown > 0 || verifying}
+          className="rounded font-medium text-foreground underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+        >
+          {cooldown > 0 ? `Resend in ${formatTime(cooldown)}` : "Resend code"}
+        </button>
+      </p>
+    </div>
+  );
+}
+
+export default TwoStepVerification;

@@ -1,21 +1,19 @@
 export const metadata = {
     title: 'React Card Component | Sera UI',
-    description: 'Modern and customizable card components with various styles, hover effects, and layouts. Perfect for displaying content in organized sections.',
+    description: 'A card made of small parts (header, title, description, action, content, footer, media) with four looks, two sizes and a clickable mode. Built with React and Tailwind CSS.',
     keywords: [
         'React card component',
-        'modern card design',
-        'card with hover effects',
-        'content card',
-        'UI card library',
+        'shadcn card',
         'Tailwind CSS card',
-        'customizable card',
-        'card layouts',
-        'interactive card',
+        'card header footer',
+        'clickable card',
+        'content container',
+        'accessible card',
         'Sera UI components'
     ],
     openGraph: {
         title: 'React Card Component | Sera UI',
-        description: 'Modern React card components with various styles, hover effects, and layouts for organizing content beautifully.',
+        description: 'A React card built from small parts with four looks, two sizes and a clickable mode.',
         type: 'article',
         url: '/docs/card',
         images: [
@@ -30,7 +28,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Card Component | Sera UI',
-        description: 'Modern React card components with various styles, hover effects, and layouts for organizing content beautifully.',
+        description: 'A React card built from small parts with four looks, two sizes and a clickable mode.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,20 +45,18 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
 import CardView from "./card-view";
+import VariantsExample from "./examples/variants";
+import MediaExample from "./examples/media";
+import StatsExample from "./examples/stats";
 
+# Card <AI dir="left"/>
 
+A card built from small parts: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` and `CardMedia`. Put together only the parts you need. It has four looks, two sizes, and a clickable mode for cards that are links. It follows your theme in light and dark mode and has no dependencies.
 
-# Card Component <AI dir="left"/>
-
-A beautifully designed, responsive card component perfect for login forms, user authentication, and content containers. Features modern styling with dark mode support, form validation, and social authentication options.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
@@ -75,7 +71,7 @@ A beautifully designed, responsive card component perfect for login forms, user 
 
 ## Installation
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -83,168 +79,127 @@ A beautifully designed, responsive card component perfect for login forms, user 
   <TabsContent value="cli">
     <Cli command={`add card.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/card/card.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
-## Basic Usage
-
-After installation, import and use the card component in your React application:
+## Usage
 
 ```tsx
-import Card from './card';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
 
-function App() {
+export function Example() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
-      <Card />
-    </div>
+    <Card className="w-80">
+      <CardHeader>
+        <CardTitle>Card title</CardTitle>
+        <CardDescription>Card description</CardDescription>
+      </CardHeader>
+      <CardContent>Card content</CardContent>
+      <CardFooter>Card footer</CardFooter>
+    </Card>
   );
 }
 ```
 
-## Component Structure
+`CardAction` sits in the top right corner of the header, next to the title and description, for a link or a button. The card has no width of its own, so set one with `className`. The parts use the same names and slots as the shadcn card, so code written for it works here.
 
-The card component includes several key elements:
+## Variants
 
-### 1. Card Container
-- Responsive width with maximum constraints
-- Modern styling with borders and shadows
-- Dark mode color adaptation
-- Rounded corners for a polished look
+`variant` is `default`, `outline`, `muted` or `elevated`.
 
-### 2. Header Section
-- **Title**: Clear, prominent heading
-- **Sign Up Link**: Secondary action for new users
-- **Description**: Helpful context text for users
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/card/examples/variants.tsx" />
+  </TabsContent>
+</Tabs>
 
-### 3. Form Elements
-- **Email Input**: Properly labeled with placeholder text
-- **Password Input**: Secure input with forgot password link
-- **Form Validation**: Built-in styling for focus and error states
+## Clickable Card With Media
 
-### 4. Action Buttons
-- **Primary Login**: Main call-to-action button
-- **Social Authentication**: Google sign-in with branded icon
-- **Responsive Design**: Full-width buttons on mobile
+Use `asChild` with `interactive` to make the whole card a link: the card renders your `a` instead of a `div`, and lifts a little on hover, with a focus ring for the keyboard. `CardMedia` puts an image or any other media at the top, edge to edge.
 
-## Customization
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MediaExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/card/examples/media.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Styling
+## Small Cards
 
-The card component uses Tailwind CSS classes for styling. You can customize the appearance by modifying the classes:
+`size="sm"` tightens the spacing, which suits dashboards and grids of figures.
 
-```tsx
-// Custom card styling
-<div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8">
-  {/* Card content */}
-</div>
-```
-
-### Colors
-
-Customize the color scheme to match your brand:
-
-```tsx
-// Custom color scheme
-<div className="bg-blue-50 dark:bg-blue-900 border-blue-200 dark:border-blue-700">
-  {/* Content with blue theme */}
-</div>
-```
-
-### Form Fields
-
-Add or modify form fields as needed:
-
-```tsx
-// Additional form fields
-<div>
-  <label htmlFor="username" className="block text-sm font-medium mb-1">
-    Username
-  </label>
-  <input
-    id="username"
-    type="text"
-    placeholder="Enter your username"
-    className="w-full px-3 py-2 rounded-md border focus:ring-2 focus:ring-blue-500"
-  />
-</div>
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StatsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/card/examples/stats.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Accessibility
 
-The card component follows accessibility best practices:
+- A card is a plain container with no role. Put real headings, links and buttons inside it.
+- `CardTitle` is a `div` by default. Use `as="h3"` (or `h1` to `h4`) when the title should be a heading in your page outline.
+- With `asChild` and `interactive`, the link is the card, so give it text that makes sense out of context. Do not put other links or buttons inside it.
+- Interactive cards show a focus ring for keyboard users. Under `prefers-reduced-motion`, they do not lift on hover.
 
-- **Semantic HTML**: Proper form structure with labels and inputs
-- **ARIA Labels**: Screen reader friendly element descriptions
-- **Keyboard Navigation**: Full keyboard support for all interactive elements
-- **Focus Management**: Clear focus indicators and logical tab order
-- **Color Contrast**: WCAG compliant color combinations in both themes
+## Props
 
-## Dark Mode Support
+### Card
 
-The component automatically adapts to your application's theme:
+<MdxTable>
+| Prop          | Type                                              | Default     | Description                                                   |
+| ------------- | ------------------------------------------------- | ----------- | ------------------------------------------------------------- |
+| `variant`     | `"default" \| "outline" \| "muted" \| "elevated"` | `"default"` | Look of the card                                              |
+| `size`        | `"default" \| "sm"`                               | `"default"` | Spacing of the card and its parts                             |
+| `interactive` | `boolean`                                         | `false`     | Hover lift and focus ring, for cards that are links or buttons |
+| `asChild`     | `boolean`                                         | `false`     | Render the single child, such as a link, with the card styles |
+| `className`   | `string`                                          | —           | Extra classes, such as a width                                |
+</MdxTable>
 
-```tsx
-// Dark mode classes are automatically applied
-<div className="bg-white dark:bg-[#202020] text-black dark:text-white">
-  {/* Content adapts to theme */}
-</div>
-```
+### Other parts
 
-## Integration Examples
+<MdxTable>
+| Part              | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
+| `CardHeader`      | Title area. Becomes two columns when it holds a `CardAction`                 |
+| `CardTitle`       | Heading text. `as` sets the element: `div` (default), `h1`, `h2`, `h3`, `h4` |
+| `CardDescription` | Muted text under the title                                                  |
+| `CardAction`      | Link or button in the top right corner of the header                        |
+| `CardContent`     | Main area of the card                                                       |
+| `CardFooter`      | Row at the bottom, for buttons or small print                               |
+| `CardMedia`       | Image or other media at the top, edge to edge                               |
+</MdxTable>
 
-### With Form Libraries
+`cardVariants` is also exported, so you can give another element the card's look.
 
-Integrate with popular form libraries like React Hook Form:
+## Upgrading
 
-```tsx
-import { useForm } from 'react-hook-form';
-import Card from './card';
-
-function LoginForm() {
-  const { register, handleSubmit } = useForm();
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      {/* Modified card with form integration */}
-    </form>
-  );
-}
-```
-
-### With Authentication
-
-Connect to authentication providers:
-
-```tsx
-import { signIn } from 'next-auth/react';
-import Card from './card';
-
-function AuthCard() {
-  const handleGoogleSignIn = () => {
-    signIn('google');
-  };
-
-  return (
-    <Card onGoogleSignIn={handleGoogleSignIn} />
-  );
-}
-```
-
-## Best Practices
-
-1. **Responsive Design**: Always test the card on different screen sizes
-2. **Form Validation**: Implement proper client and server-side validation
-3. **Loading States**: Add loading indicators for form submissions
-4. **Error Handling**: Display clear error messages for failed attempts
-5. **Security**: Use HTTPS and proper authentication flows
-6. **Performance**: Optimize images and minimize bundle size
+The old Basic Card page was a login form inside a card. It is now the same login form built from the card parts, which is the first example above. The old default export was that login form, and the default export is now `Card`. The card keeps working with the shadcn names, and `@/components/ui/card` now points to this file. The old fixed grays are gone, so the card follows your light and dark theme.

@@ -42,147 +42,164 @@ import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    TabsContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from "@/components/site/tabs.tsx";
-import { MdxTable } from "@/components/site/mdx-table";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import ThreeDCardView from "./threed-card-view";
+import ImageExample from "./examples/image";
+import PlaygroundExample from "./examples/playground";
+import MinimalExample from "./examples/minimal";
 
-import ThreedcardVew from "./threed-card-view"
+# 3D Card <AI dir="left"/>
 
-# 3D Card Component <AI dir="left"/>
+A card that tilts towards your pointer, with a light that follows it and a shadow that moves the other way. Parts of the content can float above the card, so the title, badge and button have real depth. The card eases back when the pointer leaves, and it follows your theme in light and dark mode. It works with a mouse, a pen or a finger, turns off its motion for people who prefer less, and has no dependencies.
 
-A highly customizable 3D card component with interactive hover effects, glow animations, and parallax transformations.
-
-
-## Examples
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ThreedcardVew />} />
+    <ComponentRenderer component={<ThreeDCardView />} componentName="threed-card" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/threed-card/threed-card-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add threed-card.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/threed-card/threed-card.tsx" />
   </TabsContent>
 </Tabs>
 
-
-## Features
-
-- **3D Rotation Effects**: Smooth mouse-following rotation on X and Y axes
-- **Dynamic Glow**: Radial gradient glow that follows mouse position
-- **Shadow Animation**: Realistic shadow that responds to card rotation
-- **Parallax Content**: Optional 3D depth effect for card content
-- **Background Images**: Support for dynamic background images with hover transitions
-- **Accessibility**: Full keyboard navigation and screen reader support
-- **Performance Optimized**: Uses React.memo and useCallback for optimal rendering
-
-
-## How to Use
-
-### Basic Usage
+## Usage
 
 ```tsx
-import ThreeDCard from './threed-card';
+import { ThreeDCard, ThreeDCardLayer } from "@/components/ui/threed-card";
 
-function MyComponent() {
+export function Example() {
   return (
-    <ThreeDCard>
+    <ThreeDCard className="w-72">
       <div className="p-6">
-        <h3 className="text-xl font-bold">Card Title</h3>
-        <p className="text-gray-300">Card content goes here</p>
+        <ThreeDCardLayer depth={1}>
+          <h3 className="text-xl font-bold">Card title</h3>
+        </ThreeDCardLayer>
+        <ThreeDCardLayer depth={0.5}>
+          <p className="text-muted-foreground">Card content goes here.</p>
+        </ThreeDCardLayer>
       </div>
     </ThreeDCard>
   );
 }
 ```
 
-### With Image Content
+Wrap any part of the content in `ThreeDCardLayer` to make it float. `depth` is a multiple of `parallaxOffset`, so `depth={2}` floats twice as high as `depth={1}`. Content outside a layer stays flat on the card. The card is not clipped, so give an image its own rounded corners, as in the image example below.
 
-```tsx
-import ThreeDCard from './threed-card';
+## Image Card
 
-function ImageCard() {
-  return (
-    <ThreeDCard className="w-80 h-96">
-      <img
-        src="/your-image.jpg"
-        alt="Description"
-        className="w-full h-full object-cover rounded-2xl"
-      />
-    </ThreeDCard>
-  );
-}
-```
+Any content works, such as a photo. `hoverScale`, `maxRotation` and `glowOpacity` make the effect stronger. `backgroundImage` fades an image in behind the content on hover.
 
-### Advanced Configuration
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ImageExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/threed-card/examples/image.tsx" />
+  </TabsContent>
+</Tabs>
 
-```tsx
-import ThreeDCard from './threed-card';
+## Playground
 
-function AdvancedCard() {
-  return (
-    <ThreeDCard
-      maxRotation={15}
-      glowOpacity={0.3}
-      shadowBlur={40}
-      parallaxOffset={60}
-      transitionDuration="0.8s"
-      backgroundImage="/background.jpg"
-      enableGlow={true}
-      enableShadow={true}
-      enableParallax={true}
-      className="w-96 h-80"
-    >
-      <div className="p-8 text-center">
-        <h2 className="text-2xl font-bold mb-4">Premium Card</h2>
-        <p className="text-gray-300">Enhanced 3D effects</p>
-      </div>
-    </ThreeDCard>
-  );
-}
-```
+Change the settings and hover the card. `reverse` makes the card tilt away from the pointer.
 
-### Minimal Configuration
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PlaygroundExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/threed-card/examples/playground.tsx" />
+  </TabsContent>
+</Tabs>
 
-```tsx
-import ThreeDCard from './threed-card';
+## Minimal And Disabled
 
-function MinimalCard() {
-  return (
-    <ThreeDCard
-      enableGlow={false}
-      enableShadow={false}
-      enableParallax={false}
-      maxRotation={5}
-    >
-      <div className="p-4">
-        <p>Simple 3D card with minimal effects</p>
-      </div>
-    </ThreeDCard>
-  );
-}
-```
+Turn off `enableGlow`, `enableShadow` and `enableParallax` for a gentle tilt. Set `disabled` to turn all motion off, for example in a list where some cards are not interactive.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MinimalExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/threed-card/examples/minimal.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The card is a plain container with no role of its own. Put real text, links and buttons inside, and they stay readable and focusable.
+- Under `prefers-reduced-motion`, the card does not tilt, scale or glow.
+- The tilt follows the pointer only. Keyboard users see the card flat, so do not rely on the effect to show information.
+- Floating layers are moved in 3D only. Their text keeps its normal size and reading order.
 
 ## Props
 
+### ThreeDCard
+
 <MdxTable>
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| children | ReactNode | - | Content to be rendered inside the card |
-| className | string | '' | Additional CSS classes for the card container |
-| maxRotation | number | 10 | Maximum rotation angle in degrees (0-45 recommended) |
-| glowOpacity | number | 0.2 | Opacity of the glow effect (0-1) |
-| shadowBlur | number | 30 | Blur radius for the card shadow in pixels |
-| parallaxOffset | number | 40 | 3D depth offset for content in pixels |
-| transitionDuration | string | '0.6s' | CSS transition duration for animations |
-| backgroundImage | string \| null | null | URL for background image that appears on hover |
-| enableGlow | boolean | true | Enable/disable the radial glow effect |
-| enableShadow | boolean | true | Enable/disable the dynamic shadow effect |
-| enableParallax | boolean | true | Enable/disable the 3D parallax effect for content |
+| Prop                 | Type              | Default     | Description                                              |
+| -------------------- | ----------------- | ----------- | -------------------------------------------------------- |
+| `maxRotation`        | `number`          | `10`        | Tilt in degrees when the pointer is at the card's edge   |
+| `hoverScale`         | `number`          | `1.02`      | Scale while the pointer is on the card                   |
+| `perspective`        | `number`          | `1000`      | Perspective distance in px. Smaller is more dramatic     |
+| `reverse`            | `boolean`         | `false`     | Tilt away from the pointer                               |
+| `glowOpacity`        | `number`          | `0.2`       | Strength of the light that follows the pointer, 0 to 1   |
+| `glowColor`          | `string`          | `"#ffffff"` | Color of that light                                      |
+| `shadowBlur`         | `number`          | `30`        | Blur of the shadow in px                                 |
+| `parallaxOffset`     | `number`          | `40`        | How far a layer with `depth` 1 floats, in px             |
+| `transitionDuration` | `string`          | `"0.6s"`    | How long the card takes to settle back                   |
+| `backgroundImage`    | `string \| null`  | `null`      | Image that fades in behind the content on hover          |
+| `enableGlow`         | `boolean`         | `true`      | The light that follows the pointer                       |
+| `enableShadow`       | `boolean`         | `true`      | The shadow that moves with the tilt                      |
+| `enableParallax`     | `boolean`         | `true`      | Let layers float above the card                          |
+| `disabled`           | `boolean`         | `false`     | Turn all motion off                                      |
+| `className`          | `string`          | —           | Classes for the outer element, such as its width         |
 </MdxTable>
+
+### ThreeDCardLayer
+
+<MdxTable>
+| Prop        | Type      | Default | Description                                                  |
+| ----------- | --------- | ------- | ------------------------------------------------------------ |
+| `depth`     | `number`  | `1`     | Height as a multiple of the card's `parallaxOffset`          |
+| `className` | `string`  | —       | Classes for the layer                                        |
+</MdxTable>
+
+## Upgrading
+
+`enableParallax` used to move all the content. Now only parts wrapped in `ThreeDCardLayer` float, because the old approach could not show real depth. The card also uses theme colors instead of a fixed dark gray, so give it your own background with `className` if you need it dark in light mode. The tilt is now twice as strong for the same `maxRotation`, since it is measured at the card's edge.

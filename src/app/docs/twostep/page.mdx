@@ -1,21 +1,20 @@
 export const metadata = {
     title: 'React Two Step Authentication Component | Sera UI',
-    description: 'Secure two-step authentication component with OTP input, verification codes, and modern styling. Perfect for enhanced security and user authentication flows.',
+    description: 'A two-step verification card and a standalone code input: auto-advance, paste and autofill support, a resend timer, error and success states. Built with React and Tailwind CSS.',
     keywords: [
-        'React two step auth',
-        'two factor authentication',
-        'OTP component',
-        'verification code',
+        'React two-step verification',
+        'OTP input',
+        'verification code input',
+        'one-time code',
         '2FA component',
-        'secure authentication',
-        'Tailwind CSS 2FA',
-        'UI auth library',
-        'two step verification',
+        'Tailwind CSS OTP',
+        'PIN input',
+        'accessible form',
         'Sera UI components'
     ],
     openGraph: {
         title: 'React Two Step Authentication Component | Sera UI',
-        description: 'Secure React two-step authentication component with OTP input, verification codes, and modern styling for enhanced security.',
+        description: 'A React two-step verification card and code input with paste, autofill and a resend timer.',
         type: 'article',
         url: '/docs/twostep',
         images: [
@@ -30,7 +29,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Two Step Authentication Component | Sera UI',
-        description: 'Secure React two-step authentication component with OTP input, verification codes, and modern styling for enhanced security.',
+        description: 'A React two-step verification card and code input with paste, autofill and a resend timer.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,34 +46,35 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import TwoStep from "./twostep.tsx"
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TwoStepView from "./twostep-view";
+import InputsExample from "./examples/inputs";
+import StatesExample from "./examples/states";
+import ManualExample from "./examples/manual";
 
 # Two-Step Verification <AI dir="left"/>
 
-A secure and user-friendly two-step verification component with a 5-digit code input interface. Features automatic focus management, paste support, and elegant Mac-style design with dark mode compatibility.
+A verification card with a row of boxes for the code, and the same row as a separate `OtpInput` you can use anywhere. Typing moves to the next box, Backspace goes back, and pasting or an autofilled text message code fills every box at once. The card verifies the code, shows a spinner and a clear error, counts down before "Resend code" works, and shows a success state. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TwoStep />} componentName="twostep" />
+    <ComponentRenderer component={<TwoStepView />} componentName="twostep" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/twostep/twostep.tsx" />
+    <CodeBlock filePath="src/app/docs/twostep/twostep-view.tsx" />
   </TabsContent>
 </Tabs>
 
+Try it: type `123456` to see it accepted, or any other code to see the error. You can also paste a code. "Resend code" works after the countdown.
+
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
-
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -82,128 +82,137 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add twostep.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/twostep/twostep.tsx" />
   </TabsContent>
 </Tabs>
 
+The install adds `twostep.tsx` and `twostep-icons.tsx`. The icons file holds the shield and spinner icons.
 
-## Basic Usage
-
-After installation, import and use the component in your React application:
+## Usage
 
 ```tsx
-import TwoStep from './twostep';
+import { TwoStepVerification } from "@/components/ui/twostep";
 
-function App() {
+export function Example() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <TwoStep />
-    </div>
+    <TwoStepVerification
+      destination="+1 ••• ••• 0604"
+      onVerify={async (code) => {
+        const res = await fetch("/api/verify", { method: "POST", body: JSON.stringify({ code }) });
+        if (!res.ok) throw new Error("That code is not correct.");
+      }}
+      onResend={() => fetch("/api/resend", { method: "POST" })}
+    />
   );
 }
 ```
 
-## Component Structure
+`onVerify` runs as soon as the last box is filled. If it throws or rejects, the card shows the error message, clears the boxes and puts the cursor back in the first one. If it finishes, the card shows the success state. Pass `destination` already hidden the way you want, such as a masked phone number or email, because the card shows it as it is.
 
-The two-step verification component consists of several key elements:
+## Code Input On Its Own
 
-### 1. Mac-Style Card Design
-- Clean white/dark card with rounded corners and shadow
-- Mac-style window controls (red, yellow, green dots)
-- Responsive padding and layout
+`OtpInput` is the row of boxes without the card. Use `groupSize` for a dash in the middle, `mask` for a PIN, `type="alphanumeric"` for backup codes, and `size` for the box size. It accepts typed characters, paste, and autofill from a text message.
 
-### 2. Logo Display
-- Customizable logo with glow effect
-- Fallback placeholder if image fails to load
-- Responsive sizing for different screen sizes
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<InputsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/twostep/examples/inputs.tsx" />
+  </TabsContent>
+</Tabs>
 
-### 3. Input Fields
-- 5 individual input fields for verification code
-- Auto-focus progression as user types
-- Numeric-only input validation
-- Visual focus states and hover effects
+## Invalid And Disabled
 
-### 4. Smart Interactions
-- **Auto-advance**: Moves to next field when digit is entered
-- **Backspace navigation**: Returns to previous field when backspacing on empty field
-- **Paste handling**: Intelligently distributes pasted codes across fields
-- **Focus management**: Automatically focuses first field on mount
+`invalid` makes the boxes red and marks them `aria-invalid`. Show your own message next to them. `disabled` turns the boxes off, for example while you check the code.
 
-## Customization
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StatesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/twostep/examples/states.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Styling
+## Verify Button, No Card
 
-The component uses Tailwind CSS classes and can be customized by modifying the className properties:
+`autoSubmit={false}` shows a Verify button instead of checking the code as soon as it is complete. `variant="plain"` removes the card, `icon={null}` hides the icon, and `resendSeconds={0}` lets people ask for a new code without waiting.
 
-```tsx
-// Custom card styling
-<div className="bg-white dark:bg-[#161B22] border border-gray-200 dark:border-gray-800 p-6 sm:p-8 rounded-2xl shadow-2xl">
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ManualExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/twostep/examples/manual.tsx" />
+  </TabsContent>
+</Tabs>
 
-// Custom input styling
-<input className="w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl font-semibold bg-gray-50 dark:bg-[#0D1117]" />
-```
+## Accessibility
 
-### Logo Customization
+- The boxes are a `group` with a label, and each box is labelled "Character 2 of 6" and so on.
+- The first box has `autocomplete="one-time-code"`, so phones can offer the code from a text message. The numeric keypad opens on phones for numeric codes.
+- Arrow keys, Home and End move between the boxes, and Backspace on an empty box deletes the one before it. You cannot click into a box past the first empty one.
+- The error uses `role="alert"`. The "checking" and "new code" messages are announced politely.
+- With `mask`, the characters are hidden, so use it only where that is wanted.
+- The countdown is in the Resend button, which is disabled until it ends.
+- Under `prefers-reduced-motion`, the spinner pulses instead of spinning.
 
-Replace the default logo by modifying the image source:
+## Props
 
-```tsx
-<img
-  src="your-logo-url-here"
-  alt="Your Logo"
-  className="w-32 h-32 object-cover rounded-lg drop-shadow-[0_0_15px_rgba(59,130,246,0.5)]"
-/>
-```
+### TwoStepVerification
 
-### Phone Number Display
+<MdxTable>
+| Prop            | Type                                | Default                    | Description                                                         |
+| --------------- | ----------------------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `onVerify`      | `(code: string) => void \| Promise` | —                          | Called with the code. Throw an `Error` to show its message          |
+| `onResend`      | `() => void \| Promise`             | —                          | Called when the person asks for a new code                          |
+| `destination`   | `string`                            | —                          | Where the code was sent, shown in the description                   |
+| `length`        | `number`                            | `6`                        | Number of boxes                                                     |
+| `type`          | `"numeric" \| "alphanumeric"`       | `"numeric"`                | Digits only, or letters and digits                                  |
+| `title`         | `ReactNode`                         | `"Two-step verification"`  | Heading                                                             |
+| `description`   | `ReactNode`                         | built from `destination`   | Text under the heading                                              |
+| `icon`          | `ReactNode`                         | shield                     | Icon in the header. `null` hides it                                 |
+| `resendSeconds` | `number`                            | `30`                       | Wait before "Resend code" works. `0` turns it off                   |
+| `autoSubmit`    | `boolean`                           | `true`                     | Verify when the last box is filled. When off, a Verify button shows |
+| `autoFocus`     | `boolean`                           | `true`                     | Put the cursor in the first box when the card appears               |
+| `successMessage`| `ReactNode`                         | `"Your identity is confirmed."` | Text of the success state                                      |
+| `variant`       | `"card" \| "plain"`                 | `"card"`                   | With or without the card around it                                  |
+</MdxTable>
 
-Customize the masked phone number display:
+### OtpInput
 
-```tsx
-<p className="text-gray-600 dark:text-gray-400 mb-6 text-sm">
-  We've sent a 5 digit code to **********{yourPhoneNumber.slice(-3)}
-</p>
-```
+<MdxTable>
+| Prop           | Type                              | Default     | Description                                              |
+| -------------- | --------------------------------- | ----------- | -------------------------------------------------------- |
+| `length`       | `number`                          | `6`         | Number of boxes                                          |
+| `value`        | `string`                          | —           | The code, for controlled use                             |
+| `defaultValue` | `string`                          | `""`        | The code at first                                        |
+| `onChange`     | `(value: string) => void`         | —           | Called on every change                                   |
+| `onComplete`   | `(value: string) => void`         | —           | Called once when every box is filled                     |
+| `type`         | `"numeric" \| "alphanumeric"`     | `"numeric"` | Digits only, or letters and digits in capitals           |
+| `mask`         | `boolean`                         | `false`     | Hide the characters                                      |
+| `groupSize`    | `number`                          | —           | A dash after every this many boxes                       |
+| `size`         | `"sm" \| "default" \| "lg"`      | `"default"` | Size of the boxes                                        |
+| `invalid`      | `boolean`                         | `false`     | Red boxes and `aria-invalid`                             |
+| `disabled`     | `boolean`                         | `false`     | Turn the boxes off                                       |
+| `autoFocus`    | `boolean`                         | `false`     | Focus the first empty box when it appears                |
+| `name`         | `string`                          | —           | Adds a hidden field with the whole code, for form posts  |
+</MdxTable>
 
-## Advanced Features
+## Upgrading
 
-### Code Validation
-
-Add validation logic to handle the complete verification code:
-
-```tsx
-const handleCodeComplete = (completeCode: string) => {
-  if (completeCode.length === 5) {
-    // Validate the code
-    verifyCode(completeCode);
-  }
-};
-
-// Monitor code state changes
-useEffect(() => {
-  const completeCode = code.join('');
-  if (completeCode.length === 5) {
-    handleCodeComplete(completeCode);
-  }
-}, [code]);
-```
-
-### Resend Functionality
-
-Implement the resend code functionality:
-
-```tsx
-const handleResendCode = async () => {
-  try {
-    await resendVerificationCode();
-    // Reset the input fields
-    setCode(new Array(5).fill(''));
-    // Focus first input
-    inputRefs.current[0]?.focus();
-  } catch (error) {
-    console.error('Failed to resend code:', error);
-  }
-};
-```
+The old component was a fixed 5-digit card with Mac-style window dots and a logo loaded from another site. It is now `TwoStepVerification`, which is also the default export, with 6 digits by default (`length={5}` gives the old size). The window dots and the logo are gone, and the shield icon replaces them; pass your own `icon` if you want a logo. The old "Resent code" button did nothing. It now calls `onResend` after a countdown. The cursor still starts in the first box, and `autoFocus={false}` turns that off. Paste and Backspace behave as before, and typing over a filled box now replaces its character. Colours follow your theme instead of the fixed dark blue.

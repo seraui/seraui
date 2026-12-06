@@ -1,21 +1,20 @@
 export const metadata = {
-    title: 'React Sign In Component | Sera UI',
-    description: 'Modern sign-in form components with validation, social authentication options, and responsive design. Perfect for user authentication and login interfaces.',
+    title: 'React Sign Up Component | Sera UI',
+    description: 'A sign-up form with name, email and password fields, floating labels, a password strength bar and an optional step-by-step flow. Built with React and Tailwind CSS.',
     keywords: [
-        'React sign in component',
-        'signin form',
-        'login component',
-        'authentication form',
-        'user signin',
-        'social signin',
-        'Tailwind CSS signin',
-        'UI signin library',
-        'login interface',
+        'React sign up form',
+        'registration form',
+        'signup form',
+        'password strength meter',
+        'multi-step form',
+        'Tailwind CSS sign up',
+        'floating label inputs',
+        'accessible form',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Sign In Component | Sera UI',
-        description: 'Modern React sign-in form components with validation, social authentication options, and responsive design.',
+        title: 'React Sign Up Component | Sera UI',
+        description: 'A React sign-up form with name, email and password fields, validation and a password strength bar.',
         type: 'article',
         url: '/docs/signin',
         images: [
@@ -29,8 +28,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Sign In Component | Sera UI',
-        description: 'Modern React sign-in form components with validation, social authentication options, and responsive design.',
+        title: 'Sign Up Component | Sera UI',
+        description: 'A React sign-up form with name, email and password fields, validation and a password strength bar.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,78 +46,166 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import Signin1 from "./signin1.tsx"
-import Signin2 from "./signin2.tsx"
-import Signin3 from "./signin3.tsx"
-import Signin4 from "./signin4.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import SignUpView from "./signin-view";
+import StepsExample from "./examples/steps";
+import BrutalistExample from "./examples/brutalist";
+import MinimalExample from "./examples/minimal";
+import StatesExample from "./examples/states";
 
+# Sign Up Form <AI dir="left"/>
 
+A sign-up form with three fields, name, email and password, and floating labels. The password has a show button and a strength bar. It can show all three fields together or one at a time with a progress bar, and it has three looks: card, brutalist and minimal. It checks its fields, shows a spinner while creating the account, and follows your theme in light and dark mode. It works with the keyboard and has no dependencies.
 
-# Sign In <AI dir="left"/>
-
-A collection of 4 unique black and white themed sign-in components, each with distinctive features and design approaches. From minimalist step-by-step forms to elegant geometric designs, these components offer various styles for modern authentication interfaces.
-
-## Signin 1 - Multi-Step Form
-A minimalist black and white sign-in with step-by-step progression, typing animation, and brutalist design elements. Features progress tracking, form validation, and clean geometric styling.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Signin1 />} />
+    <ComponentRenderer component={<SignUpView />} componentName="signin" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/signin/signin1.tsx" />
+    <CodeBlock filePath="src/app/docs/signin/signin-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## Signin 2 - Interactive Design
-A modern black and white sign-in with floating label inputs, mouse tracking effects, and geometric decorations. Features animated grid background and hover interactions.
+Try it: press Create account with empty fields to see the messages. Type a password to watch the strength bar. Use the email `taken@example.com` to see the error after the spinner.
 
-<Tabs defaultValue="preview" className="">
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add signin.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/signin/signin.tsx" />
+  </TabsContent>
+</Tabs>
+
+The install adds `signin.tsx` and `signin-icons.tsx`. The icons file holds the show and hide password icons, the arrows and the spinner.
+
+## Usage
+
+```tsx
+import { SignUpForm } from "@/components/ui/signin";
+
+export function Example() {
+  return (
+    <SignUpForm
+      onSubmit={async ({ name, email, password }) => {
+        await createAccount(name, email, password);
+      }}
+    />
+  );
+}
+```
+
+The form checks that the name has at least 2 characters, that the email is valid, and that the password is long enough (`minPasswordLength`, 8 by default). It only calls `onSubmit` when all three are fine. While an async `onSubmit` runs, the form shows a spinner and disables itself. To show a failed sign-up, such as an email already in use, set `error` to a message. You can also set `loading` yourself.
+
+## Step By Step
+
+`flow="steps"` asks for one field at a time. A progress bar shows where the person is, Continue checks the current field before moving on, and Back goes to the previous one. The last step shows the submit button.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Signin2 />} />
+    <ComponentRenderer component={<StepsExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/signin/signin2.tsx" />
+    <CodeBlock filePath="src/app/docs/signin/examples/steps.tsx" />
   </TabsContent>
 </Tabs>
 
-## Signin 3 - Glitch Effect
-An elegant black and white sign-in with glitch text effects, animated borders, and cyberpunk-inspired design. Features scanline effects and rotating elements.
+## Brutalist
 
-<Tabs defaultValue="preview" className="">
+`variant="brutalist"` has hard borders and an offset shadow.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Signin3 />} />
+    <ComponentRenderer component={<BrutalistExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/signin/signin3.tsx" />
+    <CodeBlock filePath="src/app/docs/signin/examples/brutalist.tsx" />
   </TabsContent>
 </Tabs>
 
-## Signin 4 - Brutalist Style
-A bold black and white sign-in with brutalist design, geometric floating elements, and strong typography. Features corner cuts and shadow effects.
+## Minimal
 
-<Tabs defaultValue="preview" className="">
+`variant="minimal"` has no card, only underlined fields, so it fits into your own layout. An empty `signinHref` hides the sign-in line, and `showStrength={false}` hides the strength bar.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Signin4 />} />
+    <ComponentRenderer component={<MinimalExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/signin/signin4.tsx" />
+    <CodeBlock filePath="src/app/docs/signin/examples/minimal.tsx" />
   </TabsContent>
 </Tabs>
+
+## Error And Loading
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StatesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/signin/examples/states.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Every input has a label. A wrong field gets `aria-invalid`, and its message is linked with `aria-describedby`.
+- In the step-by-step flow, fields that are not on screen can not be reached by keyboard. Focus moves to the field of each new step.
+- The password strength text is announced politely as it changes. The coloured bar is decoration only, so the rating is never given by colour alone.
+- The failed sign-up message uses `role="alert"`.
+- The show-password button has a label and `aria-pressed`.
+- Inputs use `autocomplete` values (`name`, `email`, `new-password`), so browsers and password managers can suggest and save them.
+- Under `prefers-reduced-motion`, steps, labels and the strength bar do not animate, and the spinner pulses instead of spinning.
+
+## Props
+
+### SignUpForm
+
+<MdxTable>
+| Prop                | Type                                       | Default                   | Description                                                      |
+| ------------------- | ------------------------------------------ | ------------------------- | ---------------------------------------------------------------- |
+| `onSubmit`          | `(values: SignUpValues) => void \| Promise` | —                       | Called with `name`, `email` and `password` when all pass the checks |
+| `flow`              | `"single" \| "steps"`                     | `"single"`                | All fields together, or one at a time                            |
+| `variant`           | `"default" \| "brutalist" \| "minimal"`  | `"default"`               | Look of the form                                                 |
+| `title`             | `ReactNode`                                | `"Create your account"`   | Heading                                                          |
+| `description`       | `ReactNode`                                | `"It only takes a minute."` | Text under the heading. `null` hides it                        |
+| `submitLabel`       | `string`                                   | `"Create account"`        | Text of the main button on the last step                         |
+| `minPasswordLength` | `number`                                   | `8`                       | Shortest password allowed                                        |
+| `showStrength`      | `boolean`                                  | `true`                    | Strength bar under the password                                  |
+| `terms`             | `ReactNode`                                | —                         | Small print under the button                                     |
+| `signinHref`        | `string`                                   | `"#"`                     | Link of "Sign in". Empty hides the line                          |
+| `loading`           | `boolean`                                  | automatic                 | Spinner and disabled form                                        |
+| `error`             | `ReactNode`                                | —                         | Message for a failed sign-up                                     |
+| `className`         | `string`                                   | —                         | Classes for the outer element                                    |
+</MdxTable>
+
+## Upgrading
+
+The four old demos (`Signin1` to `Signin4`) are replaced by this one component. The old multi-step demo was already a sign-up flow, so it is now `flow="steps"`, and the brutalist demo became `variant="brutalist"`. The glitch demo and the mouse-tracking grid demo are gone: the glitch demo needed embedded custom CSS that would not install with the component, and the grid effect was background decoration, not part of the form. Inputs use theme colors, so they follow your light and dark theme.

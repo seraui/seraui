@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Spotlight Card Component | Sera UI',
-    description: 'Interactive spotlight card component with mouse-following light effects and elegant hover animations. Perfect for showcasing featured content and products.',
+    title: 'React Spotlight Card | Sera UI',
+    description: 'A card with a light that follows the pointer, lighting up the inside, the border and an optional hidden grid. Colour presets or any colour, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React spotlight card',
-        'spotlight effect',
-        'interactive card',
-        'mouse tracking card',
-        'hover spotlight',
-        'card with light effect',
-        'Tailwind CSS spotlight',
-        'UI spotlight library',
-        'animated card',
+        'mouse follow spotlight',
+        'glow border card',
+        'hover spotlight effect',
+        'Tailwind CSS card',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Spotlight Card Component | Sera UI',
-        description: 'Interactive React spotlight card component with mouse-following light effects and elegant hover animations.',
+        title: 'React Spotlight Card | Sera UI',
+        description: 'A React card with a spotlight that follows the pointer.',
         type: 'article',
         url: '/docs/spotlightcard',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Spotlight Card Component | Sera UI',
-        description: 'Interactive React spotlight card component with mouse-following light effects and elegant hover animations.',
+        title: 'Spotlight Card | Sera UI',
+        description: 'A React card with a spotlight that follows the pointer.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,34 +43,33 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import SpotlightCard from "./spotlightcard.tsx";
-import SpotlightCardView from "./spotlightcard-view.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import SpotlightCardView from "./spotlightcard-view";
+import ColorsExample from "./examples/colors";
+import ModesExample from "./examples/modes";
+import SignInExample from "./examples/signin";
 
+# Spotlight Card <AI dir="left"/>
 
+A card with a soft light that follows the pointer. The light tints the inside of the card, makes the thin border glow, and can also uncover a dot grid that is hidden everywhere else. Pick one of five colours or pass any CSS colour. It works with mouse, pen and touch, shows up when someone tabs into a button inside the card, uses your theme for the card surface, has no dependencies, and fades without motion when the visitor asks for reduced motion.
 
-# Spotlight Card Component <AI dir="left"/>
-Highlight key information with a stylish Spotlight Card component. This versatile element is perfect for showcasing important details, announcements, or calls to action.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<SpotlightCard />} />
+    <ComponentRenderer component={<SpotlightCardView />} componentName="spotlightcard" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/spotlightcard/spotlightcard.tsx" />
+    <CodeBlock filePath="src/app/docs/spotlightcard/spotlightcard-view.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
-
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -82,39 +77,117 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add spotlightcard.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/spotlightcard/spotlightcard.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-
-## A Glowing Spotlight Card
-
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<SpotlightCardView />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/spotlightcard/spotlight-card.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Usage
 
 ```tsx
-import SpotlightCard from './spotlightcard';
+import SpotlightCard from "@/components/ui/spotlightcard";
 
-<GlowCard>
-  <div className="text-white">
-    <h3 className="text-xl font-bold mb-2">Card 1</h3>
-    <p className="text-gray-300">This is the first spotlight card with some content.</p>
-  </div>
-</GlowCard>
+export function Example() {
+  return (
+    <SpotlightCard color="purple" className="w-full max-w-sm">
+      <div className="p-6">
+        <p className="font-semibold">Hello</p>
+        <p className="text-sm text-muted-foreground">Anything can go inside.</p>
+      </div>
+    </SpotlightCard>
+  );
+}
 ```
+
+Give the card its width with `className`. Its height follows its content. The card has a theme background, a border and a small shadow, and it clips the light to its corners.
+
+## Colours
+
+`color` accepts `"blue"` (default), `"purple"`, `"green"`, `"red"`, `"orange"`, or any CSS colour such as `"#22d3ee"`. `size` is the size of the light in px.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/spotlightcard/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Border, Inside And Hidden Grid
+
+Each part of the effect can be used on its own. `spotlight={false}` leaves only the glowing border, `border={false}` leaves only the inner light, and `reveal` adds a dot grid that shows only under the light.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ModesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/spotlightcard/examples/modes.tsx" />
+  </TabsContent>
+</Tabs>
+
+## A Sign-in Card
+
+Any content works inside the card, including buttons and forms. The light stays under your content and never takes clicks.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SignInExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/spotlightcard/examples/signin.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The light is decoration only. It is hidden from screen readers and never catches clicks.
+- Keyboard focus inside the card shows the light too, in the middle of the card, but only for keyboard focus and not after a mouse click.
+- Under `prefers-reduced-motion`, the light still follows the pointer, but its fade is removed.
+- Text colours come from your theme. Check contrast if you pick a very bright light colour for a light theme.
+- The card is a plain `div`. Add a link or button inside it if the card should do something.
+
+## Props
+
+### SpotlightCard
+
+It also accepts every normal `div` prop.
+
+<MdxTable>
+| Prop          | Type                                                            | Default  | Description                                           |
+| ------------- | --------------------------------------------------------------- | -------- | ----------------------------------------------------- |
+| `color`       | `"blue" \| "purple" \| "green" \| "red" \| "orange" \| string` | `"blue"` | A preset, or any CSS colour                           |
+| `size`        | `number`                                                        | `260`    | Size of the light, in px                              |
+| `spotlight`   | `boolean`                                                       | `true`   | Light up the inside of the card                       |
+| `border`      | `boolean`                                                       | `true`   | Light up the border                                   |
+| `reveal`      | `boolean`                                                       | `false`  | Show a dot grid under the light                       |
+| `borderWidth` | `number`                                                        | `1.5`    | Thickness of the lit border, in px                    |
+| `radius`      | `number`                                                        | `16`     | Corner radius, in px                                  |
+| `disabled`    | `boolean`                                                       | `false`  | Turn the effect off                                   |
+| `className`   | `string`                                                        | —        | Classes for the card, such as width                   |
+</MdxTable>
+
+`spotlightHues` is also exported, with the hue of each colour preset.
+
+## Upgrading
+
+This page used to show two different things: a sign-in card with a spinning border, and a `GlowCard`. They are now one component, `SpotlightCard`, which is the default export of `spotlightcard.tsx`. The sign-in card is an example.
+
+- The light no longer listens to the pointer on the whole page. Each card follows only its own pointer, so many cards on one page are cheap, and touch works.
+- The card no longer needs fixed sizes (`w-64 h-80`, `aspect-[3/4]`) or the `size`, `width`, `height` and `customSize` props. Set the width with `className`.
+- `glowColor` is now `color` and also takes any CSS colour. The glow is no longer hue-shifted across the screen.
+- The card uses your theme colours instead of white text on a dark glass, and it no longer needs a global style tag.
+- New props: `size`, `spotlight`, `border`, `reveal`, `borderWidth`, `radius` and `disabled`.

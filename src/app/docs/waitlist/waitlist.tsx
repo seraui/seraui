@@ -1,145 +1,353 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+import { ArrowRightIcon, CheckIcon, MailIcon, SpinnerIcon } from "./waitlist-icons";
 
-interface WaitlistProps {
-  className?: string;
+export interface NewsletterValues {
+  email: string;
+  /** Only when `collectName` is on. */
+  name?: string;
+  /** Ids of the chosen topics. Only when `topics` is set. */
+  topics?: string[];
 }
 
-export default function Waitlist({ className = '' }: WaitlistProps) {
-  const [email, setEmail] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
+export interface NewsletterTopic {
+  id: string;
+  label: string;
+}
 
-  const handleSubmit = async (e: React.FormEvent) => {
+export interface NewsletterSignupProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSubmit" | "title"> {
+  /** Called with the values once they pass the checks. Throw, or reject, to show `errorMessage`. */
+  onSubmit?: (values: NewsletterValues) => void | Promise<void>;
+  /** `card`: a bordered card. `inline`: one pill-shaped row, for footers. `hero`: a large centred section. */
+  variant?: "card" | "inline" | "hero";
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  placeholder?: string;
+  buttonLabel?: string;
+  /** Ask for a name before the email. */
+  collectName?: boolean;
+  /** Topics the person can choose. Chosen ids are sent as `topics`. */
+  topics?: NewsletterTopic[];
+  /** Ask for consent with a checkbox before sending. Pass the label text. */
+  consent?: React.ReactNode;
+  /** Social proof line, for example `{ count: "10k+", label: "readers" }`. */
+  socialProof?: { count: string; label: string };
+  /** Small print under the form. */
+  note?: React.ReactNode;
+  successTitle?: React.ReactNode;
+  successMessage?: React.ReactNode;
+  /** Message shown when `onSubmit` throws. */
+  errorMessage?: string;
+  /** Show a spinner and disable the form. Without this, an async `onSubmit` sets it for you. */
+  loading?: boolean;
+}
+
+const rootVariants = cva("w-full text-foreground", {
+  variants: {
+    variant: {
+      card: "max-w-sm rounded-xl border bg-card p-6 shadow-sm",
+      inline: "max-w-lg",
+      hero: "relative max-w-3xl overflow-hidden rounded-3xl border bg-card px-6 py-12 text-center shadow-sm sm:px-12 sm:py-16",
+    },
+  },
+  defaultVariants: { variant: "card" },
+});
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const inputClass =
+  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
+
+const initials = ["A", "M", "J", "S"];
+const gradients = [
+  "from-pink-500 to-rose-500",
+  "from-sky-500 to-indigo-500",
+  "from-amber-500 to-orange-500",
+  "from-emerald-500 to-teal-500",
+];
+
+function SuccessBadge() {
+  const [shown, setShown] = React.useState(false);
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setShown(true), 20);
+    return () => window.clearTimeout(t);
+  }, []);
+  return (
+    <div
+      className={cn(
+        "mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 transition-[scale,opacity] duration-500 ease-out motion-reduce:transition-none dark:text-emerald-400",
+        shown ? "scale-100 opacity-100" : "scale-50 opacity-0"
+      )}
+    >
+      <CheckIcon className="size-6" />
+    </div>
+  );
+}
+
+export function NewsletterSignup({
+  onSubmit,
+  variant = "card",
+  title = "Subscribe to the newsletter",
+  description = "Get the latest updates straight to your inbox. No spam, unsubscribe at any time.",
+  placeholder = "you@example.com",
+  buttonLabel = "Subscribe",
+  collectName = false,
+  topics,
+  consent,
+  socialProof,
+  note,
+  successTitle = "You're on the list!",
+  successMessage = "Check your inbox to confirm your email address.",
+  errorMessage = "Something went wrong. Please try again.",
+  loading,
+  className,
+  ...props
+}: NewsletterSignupProps) {
+  const id = React.useId();
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [chosen, setChosen] = React.useState<string[]>([]);
+  const [agreed, setAgreed] = React.useState(false);
+  const [touched, setTouched] = React.useState(false);
+  const [busy, setBusy] = React.useState(false);
+  const [done, setDone] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
+  const emailRef = React.useRef<HTMLInputElement>(null);
+  const isLoading = loading ?? busy;
+  const compact = variant === "inline" || variant === "hero";
+
+  const emailError = !email.trim() ? "Enter your email." : !emailPattern.test(email.trim()) ? "Enter a valid email address." : "";
+  const consentError = consent && !agreed ? "Please accept to continue." : "";
+  const showError = touched ? emailError || consentError : "";
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!email) {
-      setError('Please enter your email address');
+    if (isLoading) return;
+    // Hidden field that only bots fill in: pretend it worked.
+    const trap = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value;
+    if (trap) {
+      setDone(true);
       return;
     }
-
-    setIsLoading(true);
-    setError('');
-
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsSubmitted(true);
-    }, 1500);
+    setTouched(true);
+    setFailed(false);
+    if (emailError || consentError) {
+      emailRef.current?.focus();
+      return;
+    }
+    try {
+      setBusy(true);
+      await onSubmit?.({
+        email: email.trim(),
+        ...(collectName ? { name: name.trim() } : {}),
+        ...(topics ? { topics: chosen } : {}),
+      });
+      setDone(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
-  if (isSubmitted) {
+  const reset = () => {
+    setDone(false);
+    setEmail("");
+    setName("");
+    setChosen([]);
+    setAgreed(false);
+    setTouched(false);
+  };
+
+  const toggleTopic = (t: string) => setChosen((c) => (c.includes(t) ? c.filter((x) => x !== t) : [...c, t]));
+
+  // Success view
+  if (done) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className={`max-w-sm mx-auto p-6 bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm ${className}`}
-      >
-        <div className="text-center space-y-4">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.1, type: "spring", stiffness: 300, damping: 25 }}
-            className="w-12 h-12 bg-green-50 dark:bg-green-950 rounded-full flex items-center justify-center mx-auto"
-          >
-            <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-          </motion.div>
-          <div className="space-y-2">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
-              You&apos;re all set!
-            </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              We&apos;ll notify you when we launch. Thanks for your interest!
-            </p>
-          </div>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => {
-              setIsSubmitted(false);
-              setEmail('');
-            }}
-            className="inline-flex items-center text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
-          >
-            Join another email
-          </motion.button>
+      <div data-slot="newsletter-signup" className={cn(rootVariants({ variant }), "text-center", className)} {...props}>
+        <div role="status" className="space-y-3">
+          <SuccessBadge />
+          <div role="heading" aria-level={2} className="text-lg font-semibold tracking-tight">{successTitle}</div>
+          <p className="text-sm text-muted-foreground">{successMessage}</p>
+          <button type="button" onClick={reset} className="text-sm font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            Use another email
+          </button>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className={`max-w-sm mx-auto p-6 bg-white dark:bg-black border border-gray-200 dark:border-gray-800 rounded-lg shadow-sm ${className}`}
+  const submitButton = (
+    <button
+      type="submit"
+      disabled={isLoading}
+      className={cn(
+        "inline-flex h-10 shrink-0 items-center justify-center gap-2 bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70",
+        compact ? "rounded-full" : "w-full rounded-md"
+      )}
     >
-      <div className="text-center space-y-4 mb-6">
-        <div className="space-y-2">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
-            Join the waitlist
-          </h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-            Be the first to know when we launch. No spam, just updates.
-          </p>
-        </div>
-      </div>
+      {isLoading ? <SpinnerIcon className="size-4 animate-spin motion-reduce:animate-pulse" /> : null}
+      {isLoading ? "Subscribing..." : buttonLabel}
+      {!isLoading && <ArrowRightIcon className="size-4" />}
+    </button>
+  );
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-2">
-          <div className="relative">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setError('');
-              }}
-              placeholder="Enter your email"
-              className="flex h-10 w-full rounded-md border border-gray-200 dark:border-gray-800 bg-white dark:bg-black px-3 py-2 text-sm ring-offset-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 dark:focus-visible:ring-gray-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:ring-offset-black transition-all"
-              disabled={isLoading}
-            />
+  const emailField = (
+    <div className={cn("relative", compact && "min-w-0 flex-1")}>
+      {compact && <MailIcon className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />}
+      <input
+        ref={emailRef}
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        autoComplete="email"
+        inputMode="email"
+        aria-label="Email address"
+        placeholder={placeholder}
+        value={email}
+        disabled={isLoading}
+        aria-invalid={showError && emailError ? true : undefined}
+        aria-describedby={showError ? `${id}-error` : undefined}
+        onChange={(e) => {
+          setEmail(e.target.value);
+          setFailed(false);
+        }}
+        onBlur={() => email && setTouched(true)}
+        className={cn(inputClass, compact && "h-11 rounded-full border-0 bg-transparent pl-10 shadow-none focus-visible:ring-0")}
+      />
+    </div>
+  );
+
+  return (
+    <div data-slot="newsletter-signup" className={cn(rootVariants({ variant }), className)} {...props}>
+      {variant === "hero" && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-0">
+          <div className="absolute -left-16 -top-16 size-64 rounded-full bg-primary/15 blur-3xl" />
+          <div className="absolute -bottom-20 -right-10 size-72 rounded-full bg-fuchsia-500/15 blur-3xl" />
+        </div>
+      )}
+      <div className="relative">
+        {variant === "card" && (
+          <div className="mb-4 flex size-10 items-center justify-center rounded-lg border bg-muted text-foreground">
+            <MailIcon className="size-5" />
           </div>
-          {error && (
-            <motion.p
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-sm font-medium text-red-600 dark:text-red-400"
-            >
-              {error}
-            </motion.p>
+        )}
+        <div className={cn(variant === "inline" ? "mb-3" : "mb-5", "space-y-1.5")}>
+          <div
+            role="heading"
+            aria-level={2}
+            className={cn("font-semibold tracking-tight", variant === "hero" ? "text-3xl sm:text-4xl" : variant === "inline" ? "text-base" : "text-xl")}
+          >
+            {title}
+          </div>
+          {description && (
+            <p className={cn("text-muted-foreground", variant === "hero" ? "mx-auto max-w-xl text-base sm:text-lg" : "text-sm")}>{description}</p>
           )}
         </div>
 
-        <motion.button
-          type="submit"
-          disabled={isLoading}
-          whileHover={{ scale: isLoading ? 1 : 1.02 }}
-          whileTap={{ scale: isLoading ? 1 : 0.98 }}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:ring-offset-black dark:focus-visible:ring-gray-300 bg-gray-900 text-gray-50 hover:bg-gray-900/90 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-50/90 h-10 px-4 py-2 w-full gap-2"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Joining...
-            </>
-          ) : (
-            <>
-              Join waitlist
-              <ArrowRight className="w-4 h-4" />
-            </>
-          )}
-        </motion.button>
-      </form>
+        <form noValidate onSubmit={handleSubmit} className={cn("space-y-3", variant === "hero" && "mx-auto max-w-lg text-left")}>
+          {/* Honeypot: hidden from people and screen readers */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+          </div>
 
-      <p className="text-xs text-gray-500 dark:text-gray-400 text-center mt-4 leading-relaxed">
-        By joining, you agree to receive updates about our launch.
-      </p>
-    </motion.div>
+          {collectName && (
+            <input
+              name="name"
+              type="text"
+              autoComplete="name"
+              aria-label="Your name"
+              placeholder="Your name"
+              value={name}
+              disabled={isLoading}
+              onChange={(e) => setName(e.target.value)}
+              className={inputClass}
+            />
+          )}
+
+          {compact ? (
+            <div className="flex flex-col gap-2 rounded-3xl border bg-background/80 p-1.5 shadow-xs backdrop-blur focus-within:ring-[3px] focus-within:ring-ring/40 sm:flex-row sm:items-center sm:rounded-full">
+              {emailField}
+              {submitButton}
+            </div>
+          ) : (
+            emailField
+          )}
+
+          {topics && topics.length > 0 && (
+            <fieldset className="space-y-2">
+              <legend className="text-xs font-medium text-muted-foreground">Pick your topics</legend>
+              <div className="flex flex-wrap gap-2">
+                {topics.map((t) => {
+                  const on = chosen.includes(t.id);
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      aria-pressed={on}
+                      disabled={isLoading}
+                      onClick={() => toggleTopic(t.id)}
+                      className={cn(
+                        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60",
+                        on ? "border-primary bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                      )}
+                    >
+                      {on && <CheckIcon className="size-3" />}
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          )}
+
+          {consent && (
+            <label className="flex cursor-pointer items-start gap-2 text-xs text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={agreed}
+                disabled={isLoading}
+                onChange={(e) => setAgreed(e.target.checked)}
+                className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
+              />
+              <span>{consent}</span>
+            </label>
+          )}
+
+          {showError && <p id={`${id}-error`} className="text-xs text-destructive">{showError}</p>}
+          {failed && (
+            <p role="alert" className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{errorMessage}</p>
+          )}
+
+          {!compact && submitButton}
+        </form>
+
+        {note && <p className={cn("mt-3 text-xs text-muted-foreground", variant !== "inline" && "text-center")}>{note}</p>}
+
+        {socialProof && (
+          <div className={cn("mt-6 flex items-center gap-3", variant === "hero" ? "justify-center" : "justify-start")}>
+            <div className="flex -space-x-2" aria-hidden="true">
+              {initials.map((c, i) => (
+                <span
+                  key={c}
+                  className={cn("flex size-8 items-center justify-center rounded-full bg-gradient-to-br text-xs font-semibold text-white ring-2 ring-card", gradients[i])}
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+            <p className="text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">{socialProof.count}</span> {socialProof.label}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
+
+export default NewsletterSignup;

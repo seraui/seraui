@@ -146,7 +146,7 @@ export const navigation: NavigationItem[] = [
     children: [
       { label: "3D Card", href: "/docs/threed-card", badge: "New" },
       { label: "Login Form", href: "/docs/login" },
-      { label: "Sign In Form", href: "/docs/signin" },
+      { label: "Sign Up Form", href: "/docs/signin" },
       { label: "Newsletter Signup", href: "/docs/waitlist" },
       { label: "Basic Card", href: "/docs/card" },
       { label: "Two-Step Verification", href: "/docs/twostep" },
