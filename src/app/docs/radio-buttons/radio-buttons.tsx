@@ -209,7 +209,7 @@ function RadioGroupItem({
         {input}
         <span
           className={cn(
-            "bg-card text-card-foreground border-border hover:border-primary/50 flex flex-col items-center gap-2 rounded-xl border p-4 text-center transition-[border-color,background-color,transform] duration-200",
+            "bg-card text-card-foreground border-border hover:border-primary/50 flex flex-col items-center gap-2 rounded-xl border p-4 text-center transition-[border-color,background-color,transform,translate,scale,rotate] duration-200",
             "peer-checked:border-primary peer-checked:bg-primary/5 hover:-translate-y-0.5",
             focusRing,
           )}

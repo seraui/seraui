@@ -130,7 +130,7 @@ function GradientTabs({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-0 rounded-full bg-linear-to-r shadow-lg transition-[opacity,transform] duration-300 motion-reduce:transition-none",
+                    "absolute inset-0 rounded-full bg-linear-to-r shadow-lg transition-[opacity,transform,translate,scale,rotate] duration-300 motion-reduce:transition-none",
                     tab.gradient,
                     isActive ? "scale-100 opacity-100" : "scale-75 opacity-0"
                   )}

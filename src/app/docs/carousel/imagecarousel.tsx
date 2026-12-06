@@ -62,7 +62,7 @@ function Panel({
             loading="lazy"
             onError={() => setFailed(true)}
             className={cn(
-              "absolute left-1/2 top-1/2 h-full w-auto min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 select-none object-cover transition-[filter,transform] duration-500 motion-reduce:transition-none",
+              "absolute left-1/2 top-1/2 h-full w-auto min-w-full max-w-none -translate-x-1/2 -translate-y-1/2 select-none object-cover transition-[filter,transform,translate,scale,rotate] duration-500 motion-reduce:transition-none",
               active ? "scale-105 grayscale-0" : "grayscale group-hover:grayscale-[0.4]"
             )}
           />
@@ -77,7 +77,7 @@ function Panel({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-x-0 bottom-0 p-5 text-white transition-[transform,opacity] duration-500 md:p-8",
+            "absolute inset-x-0 bottom-0 p-5 text-white transition-[transform,translate,scale,rotate,opacity] duration-500 md:p-8",
             active ? "translate-y-0 opacity-100 delay-150" : "translate-y-6 opacity-0"
           )}
         >

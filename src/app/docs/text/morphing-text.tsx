@@ -30,7 +30,7 @@ function MorphingText({ words, interval = 2400, className, ...props }: MorphingT
           key={word}
           aria-hidden="true"
           className={cn(
-            "col-start-1 row-start-1 text-center transition-[opacity,filter,transform] duration-700 ease-out motion-reduce:transition-none",
+            "col-start-1 row-start-1 text-center transition-[opacity,filter,transform,translate,scale,rotate] duration-700 ease-out motion-reduce:transition-none",
             i === index ? "scale-100 opacity-100 blur-0" : "scale-95 opacity-0 blur-md"
           )}
         >

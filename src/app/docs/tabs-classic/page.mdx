@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Classic Tabs Component | Sera UI',
-    description: 'Traditional classic tabs component with timeless design, smooth transitions, and accessible navigation. Perfect for content organization with classic styling.',
+    description: 'Tabs as big icon cards with their own gradient colors, and a content card below. Wraps on small screens, keyboard accessible, no dependencies.',
     keywords: [
         'React classic tabs',
         'traditional tabs',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Classic Tabs Component | Sera UI',
-        description: 'Traditional React classic tabs component with timeless design, smooth transitions, and accessible navigation.',
+        description: 'Card-style tabs with gradient colors, icons and a content card. No dependencies.',
         type: 'article',
         url: '/docs/tabs-classic',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Classic Tabs Component | Sera UI',
-        description: 'Traditional React classic tabs component with timeless design, smooth transitions, and accessible navigation.',
+        description: 'Card-style tabs with gradient colors, icons and a content card. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/tabs-classic',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,34 +48,32 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
-import TabsViewClassic from "./tabs-view-classic.tsx";
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TabsViewClassic from "./tabs-view-classic";
+import CustomExample from "./examples/custom";
+import ControlledExample from "./examples/controlled";
 
 # Tabs View: Classic <AI dir="left"/>
 
-The **Classic Tabs** component provides a timeless and functional design, offering a structured and familiar layout that users intuitively understand. Its clean lines and clear separation of content make it a reliable choice for any application where clarity and usability are
+Tabs shown as big cards, each with an icon and its own gradient color. The selected card fills with its color and points at the content card below, which picks up the same color on its top bar and button. Cards lift, shine and tilt their icon on hover, and the content rises in with its top bar sweeping across. The cards wrap onto more rows on small screens. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TabsViewClassic />} />
+    <ComponentRenderer component={<TabsViewClassic />} componentName="tabs-classic" />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/tabs-classic/tabs-view-classic.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Installation
-Once installed, import the component and use it within your pages. The component encapsulates a set of pre-defined tabs and content for demonstration.
 
-
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -82,26 +81,97 @@ Once installed, import the component and use it within your pages. The component
   <TabsContent value="cli">
     <Cli command={`add tabs-classic.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
-    <CodeBlock filePath="src/app/docs/tabs-classic/tabs-view-classic.tsx" />
+    <CodeBlock filePath="src/app/docs/tabs-classic/tabs-classic.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
 ## Usage
 
-Once installed, import the component and use it within your pages. The component encapsulates a set of pre-defined tabs and content for demonstration.
-
 ```tsx
-import { TabsViewClassic } from "@/components/ui/tabs-view-classic"; // Adjust the import path as needed
+import { ClassicTabs } from "@/components/ui/tabs-classic";
 
-export default function SettingsPage() {
-  return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-3xl font-bold mb-6">Account Settings</h1>
-      <TabsViewClassic />
-    </div>
-  );
+const items = [
+  { id: 1, name: "Photos", icon: "📸", color: "from-pink-500 to-rose-500", content: "Your photo gallery." },
+  { id: 2, name: "Music", icon: "🎵", color: "from-purple-500 to-indigo-500", content: "Your audio tracks." },
+];
+
+export function Example() {
+  return <ClassicTabs items={items} />;
 }
+```
+
+`icon` can be an emoji or an `svg`. `content` can be text or any React element. Without `color`, a tab takes the next color from a built-in set.
+
+## Custom Icons, Colors And Buttons
+
+Add a `description` for a small line on the card. Each tab has its own button under the content. Set `cta` to change its text, or `false` to hide it. Add `href` to make it a link. `minCardWidth` sets how narrow a card can get before the row wraps.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CustomExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-classic/examples/custom.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Controlled
+
+Use `value` and `onValueChange` to control the selected tab. Here the buttons move to the next tab.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlledExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-classic/examples/controlled.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- It uses the `tablist`, `tab` and `tabpanel` roles, linked with `aria-controls` and `aria-labelledby`.
+- Arrow keys, Home and End move between tabs. Only the selected tab is in the Tab order.
+- Icons are decoration. The tab name is its label.
+- Under `prefers-reduced-motion`, the cards and content change without animation.
+- Keep enough contrast between white text and your gradient colors.
+
+## Props
+
+### ClassicTabs
+
+<MdxTable>
+| Prop            | Type                              | Default    | Description                                      |
+| --------------- | --------------------------------- | ---------- | ------------------------------------------------ |
+| `items`         | `ClassicTabItem[]`                | —          | The tabs                                         |
+| `value`         | `string \| number`                | —          | Selected tab id, for controlled use              |
+| `defaultValue`  | `string \| number`                | first tab  | First selected tab id                            |
+| `onValueChange` | `(id: string \| number) => void`  | —          | Called when the selection changes                |
+| `minCardWidth`  | `number`                          | `7`        | Smallest card width in rem before the row wraps  |
+</MdxTable>
+
+### ClassicTabItem
+
+<MdxTable>
+| Prop         | Type                | Description                                                   |
+| ------------ | ------------------- | ------------------------------------------------------------- |
+| `id`         | `string \| number`  | Unique id                                                     |
+| `name`       | `string`            | Label of the tab                                              |
+| `icon`       | `ReactNode`         | Emoji or icon on the card                                     |
+| `description` | `string`           | Small line under the name on the card                         |
+| `color`      | `string`            | Tailwind gradient classes, such as `from-pink-500 to-rose-500` |
+| `content`    | `ReactNode`         | Content of the panel                                          |
+| `cta`        | `string \| false`   | Button text. Default is "Explore" plus the tab name. `false` hides it    |
+| `href`       | `string`            | Makes the button a link                                       |
+| `onCtaClick` | `() => void`        | Called when the button is clicked                             |
+| `disabled`   | `boolean`           | Disable the tab                                               |
+</MdxTable>

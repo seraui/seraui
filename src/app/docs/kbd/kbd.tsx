@@ -35,7 +35,7 @@ const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
       data-pressed={pressed || undefined}
       className={cn(
         "inline-flex select-none items-center justify-center rounded-md font-mono font-medium leading-none",
-        "transition-[transform,background-color,border-color,color] duration-100",
+        "transition-[transform,translate,scale,rotate,background-color,border-color,color] duration-100",
         sizes[size],
         variants[variant],
         pressed && "translate-y-px border-b bg-primary/15 border-primary/50 text-primary",

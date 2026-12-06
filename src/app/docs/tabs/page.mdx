@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Tabs Component | Sera UI',
-        description: 'Modern React tabs component with smooth animations, keyboard navigation, and customizable styling for organizing content.',
+        description: 'Themed tabs with a sliding indicator, underline and pill styles, icons, badges and full keyboard support. No dependencies.',
         type: 'article',
         url: '/docs/tabs',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Tabs Component | Sera UI',
-        description: 'Modern React tabs component with smooth animations, keyboard navigation, and customizable styling for organizing content.',
+        description: 'Themed tabs with a sliding indicator, underline and pill styles, icons, badges and full keyboard support. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/tabs',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,20 +48,18 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
-import TabsView from "./tabs-view.tsx";
-
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TabsView from "./tabs-view";
+import PillExample from "./examples/pill";
+import IconsExample from "./examples/icons";
+import ControlledExample from "./examples/controlled";
 
 # Tabs Component <AI dir="left"/>
 
-A minimalistic and animated tab component built with **React**, **Tailwind CSS**, and powered by **Framer Motion** for smooth transitions.
+A simple tab bar with a card for its content. A line or pill slides to the selected tab, and the content fades in. It follows your theme in light and dark mode, works with the keyboard, scrolls sideways when there are many tabs, and has no dependencies.
 
-
-## Introduction
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
@@ -73,10 +72,9 @@ A minimalistic and animated tab component built with **React**, **Tailwind CSS**
   </TabsContent>
 </Tabs>
 
-
 ## Installation
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -84,66 +82,110 @@ A minimalistic and animated tab component built with **React**, **Tailwind CSS**
   <TabsContent value="cli">
     <Cli command={`add tabs.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/components/core/tabs.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
-
 ## Usage
-
-Here's how to use the `Tabs` component in your project:
-
-## Installation
-
-You can manually copy the component into your project, **or** use the top-side CLI to install it automatically.
-
-```bash
-npx shadcn@latest add "https://seraui.com/registry/tabs.json"
-```
-
-> Once installed, you can use it anywhere in your app like this:
-
-## Example Use Case
-
-Use the `Tabs` component to organize different sections of content into a clean, navigable interface.
-
-### Code Example
 
 ```tsx
 import Tabs from "@/components/ui/tabs";
 
-export default function TabsView() {
-  const tabData = [
-    {
-      id: 1,
-      name: 'Photos',
-      content:
-        'This is the PHOTOS tab content. Here you would display your photo gallery or image collection.',
-    },
-    {
-      id: 2,
-      name: 'Music',
-      content:
-        'This is the MUSIC tab content. Here you would display your music player or audio tracks.',
-    },
-    {
-      id: 3,
-      name: 'Videos',
-      content:
-        'This is the VIDEOS tab content. Here you would display your video player or video collection.',
-    },
-  ];
+const items = [
+  { id: 1, name: "Photos", content: "Your photo gallery." },
+  { id: 2, name: "Music", content: "Your audio tracks." },
+  { id: 3, name: "Videos", content: <MyVideoList /> },
+];
 
-  return <Tabs items={tabData} />;
+export function Example() {
+  return <Tabs items={items} />;
 }
 ```
 
----
+`content` can be text or any React element. Each tab needs a unique `id`. The first tab is selected at first, or set `defaultValue`.
 
-✅ Just import the component and pass your desired tab data — the rest is handled with smooth transitions and a beautiful UI.
+## Pill Style
 
-Need more examples or want to add custom icons or components inside tabs? Let me know!
+`variant="pill"` slides a raised pill behind the selected tab. `fullWidth` makes the tabs share the width.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PillExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs/examples/pill.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Icons, Badges And Disabled
+
+Each tab can have an `icon`, a `badge` count, and be `disabled`. Disabled tabs are skipped by the arrow keys.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<IconsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs/examples/icons.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Controlled
+
+Use `value` and `onValueChange` to control the selected tab from your own state.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlledExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs/examples/controlled.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- It uses the `tablist`, `tab` and `tabpanel` roles. Each tab is linked to its panel with `aria-controls` and `aria-labelledby`.
+- Arrow Left, Arrow Right, Home and End move between tabs. Only the selected tab is in the Tab order.
+- The panel can be focused, so keyboard users can reach scrollable content.
+- Under `prefers-reduced-motion`, the indicator and content change at once.
+
+## Props
+
+<MdxTable>
+| Prop            | Type                                 | Default       | Description                                    |
+| --------------- | ------------------------------------ | ------------- | ---------------------------------------------- |
+| `items`         | `TabItem[]`                          | `[]`          | The tabs                                       |
+| `value`         | `string \| number`                   | —             | Selected tab id, for controlled use            |
+| `defaultValue`  | `string \| number`                   | first tab     | First selected tab id                          |
+| `onValueChange` | `(id: string \| number) => void`     | —             | Called when the selection changes              |
+| `variant`       | `'underline' \| 'pill'`              | `'underline'` | Style of the indicator                         |
+| `fullWidth`     | `boolean`                            | `false`       | Tabs share the full width                      |
+| `className`     | `string`                             | —             | Extra classes for the card                     |
+</MdxTable>
+
+### TabItem
+
+<MdxTable>
+| Prop       | Type              | Description                          |
+| ---------- | ----------------- | ------------------------------------ |
+| `id`       | `string \| number` | Unique id                            |
+| `name`     | `string`          | Label of the tab                     |
+| `content`  | `ReactNode`       | Content of the panel                 |
+| `icon`     | `ReactNode`       | Shown before the name                |
+| `badge`    | `number`          | Count shown after the name           |
+| `disabled` | `boolean`         | Disable the tab                      |
+</MdxTable>
