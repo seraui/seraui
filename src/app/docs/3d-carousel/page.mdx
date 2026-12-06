@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React 3D Carousel Component | Sera UI',
-    description: 'Interactive 3D carousel component with depth effects, smooth transitions, and customizable styling. Perfect for showcasing products and content in 3D space.',
+    description: 'A ring of images that spins in 3D. Drag it, use the arrow keys or buttons, or let it turn on its own. No dependencies.',
     keywords: [
         'React 3D carousel',
         '3D slider component',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React 3D Carousel Component | Sera UI',
-        description: 'Interactive React 3D carousel component with depth effects and smooth transitions for showcasing content in 3D space.',
+        description: 'A draggable 3D ring of images with auto rotation, keyboard support and no dependencies.',
         type: 'article',
         url: '/docs/3d-carousel',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: '3D Carousel Component | Sera UI',
-        description: 'Interactive React 3D carousel component with depth effects and smooth transitions for showcasing content in 3D space.',
+        description: 'A draggable 3D ring of images with auto rotation, keyboard support and no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,59 +38,126 @@ export const metadata = {
     },
 };
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
 import { Cli } from "@/components/site/cli";
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    TabsContent,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
-import ThreeDCarousel from "./3d-carousel";
-
-
+import { AI } from "@/components/site/ai-button";
+import ThreeDCarouselView from "./3d-carousel-view";
+import ControlsExample from "./examples/controls";
+import CompactExample from "./examples/compact";
 
 # 3D Carousel <AI dir="left"/>
 
-A stunning 3D carousel component that displays items in a rotating circular layout with smooth animations and perspective effects. Perfect for showcasing products, images, or any content in an engaging three-dimensional presentation.
+A ring of images that turns in 3D space. Drag it to spin it, and it keeps turning with momentum. It tilts a little as the mouse moves up and down, and spins slowly by itself when left alone. It works with the keyboard and touch, shrinks to fit narrow containers, and has no dependencies.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ThreeDCarousel />} />
+    <ComponentRenderer component={<ThreeDCarouselView />} componentName="3d-carousel" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/3d-carousel/3d-carousel-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add 3d-carousel.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/3d-carousel/3d-carousel.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Usage
 
 ```tsx
- import ThreeDCarousel from "@/components/ui/3d-carousel";
+import { ThreeDCarousel } from "@/components/ui/3d-carousel";
 
-export default function BasicCarouselPage() {
+export function Gallery() {
   return (
-    <main className="p-4">
-      <ThreeDCarousel />
-    </main>
+    <ThreeDCarousel
+      items={[
+        { src: "/one.jpg", alt: "A forest", title: "Forest" },
+        { src: "/two.jpg", alt: "A mountain", title: "Mountain" },
+        "/three.jpg",
+      ]}
+    />
   );
 }
 ```
 
+An item is an image address, or an object with `src`, `alt` and an optional `title`. Without `items`, it shows sample images. Six to ten images work best.
+
+## Controls And Titles
+
+`showControls` adds previous and next buttons. Each press turns the ring one image. Here the auto spin is off.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/3d-carousel/examples/controls.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Compact
+
+Change `radius`, `cardWidth` and `cardHeight` for a smaller ring. A larger `speed` spins faster.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CompactExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/3d-carousel/examples/compact.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- It is a region with the `carousel` role description, and it can be focused. Arrow Left and Arrow Right turn the ring one image.
+- Give each image `alt` text, or a `title`.
+- Under `prefers-reduced-motion`, it does not spin by itself or tilt, and the buttons move the ring in one step. Dragging still works.
+- The animation pauses while the carousel is off screen.
+
 ## Props
 
 <MdxTable>
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `items` | `ReactNode[]` | `[]` | Array of items to display in the carousel |
-| `autoRotate` | `boolean` | `true` | Whether the carousel should auto-rotate |
-| `rotationSpeed` | `number` | `3000` | Speed of auto-rotation in milliseconds |
-| `perspective` | `number` | `1000` | CSS perspective value for 3D effect |
+| Prop           | Type                                   | Default         | Description                                          |
+| -------------- | -------------------------------------- | --------------- | ---------------------------------------------------- |
+| `items`        | `(string \| { src, alt?, title? })[]`   | sample images   | The images                                           |
+| `radius`       | `number`                               | `240`           | Distance from the center to each card, in pixels     |
+| `cardWidth`    | `number`                               | `180`           | Card width in pixels                                 |
+| `cardHeight`   | `number`                               | `240`           | Card height in pixels                                |
+| `autoRotate`   | `boolean`                              | `true`          | Spin by itself after 2 seconds with no interaction   |
+| `speed`        | `number`                               | `5`             | Degrees per second of the idle spin                  |
+| `showControls` | `boolean`                              | `false`         | Show previous and next buttons                       |
+| `label`        | `string`                               | `'3D carousel'` | Accessible name                                      |
 </MdxTable>

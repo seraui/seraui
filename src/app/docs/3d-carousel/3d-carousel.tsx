@@ -1,251 +1,277 @@
-'use client';
-import React, { useMemo, useRef, useEffect, useCallback } from 'react';
+"use client";
 
-/* 1️⃣  Assets ————————————————————————— */
-const FALLBACK =
-  'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" ' +
-  'width="160" height="220"><rect width="100%" height="100%" ' +
-  'fill="%23e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle"' +
-  ' text-anchor="middle" fill="%234a5568" font-size="18">Image</text></svg>';
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-const DEFAULT_IMAGES = [
-  'https://i.pinimg.com/736x/9f/09/45/9f0945103fc6158cb16e1828a2665b5c.jpg',
-  'https://i.pinimg.com/1200x/6e/4c/39/6e4c394783c731f261f295e7ffd1deed.jpg',
-  'https://i.pinimg.com/1200x/1e/0c/1c/1e0c1c9c868bf07b4c27a275fb3087af.jpg',
-  'https://i.pinimg.com/736x/30/91/09/3091098a15810ddbbd58d5e007bc7207.jpg',
-  'https://i.pinimg.com/736x/07/cf/4a/07cf4a3a6f4144b4c7ac8e2ec5978dc1.jpg',
-  'https://i.pinimg.com/736x/5d/bf/f2/5dbff2b4c0fdcb9815e989f0db386f95.jpg',
-];
-
-/* 2️⃣  Config ————————————————————————— */
-const CARD_W = 180;
-const CARD_H = 240;
-const RADIUS = 240;
-const TILT_SENSITIVITY = 10;
-const DRAG_SENSITIVITY = 0.5;
-const INERTIA_FRICTION = 0.95;
-const AUTOSPIN_SPEED = 0.08;
-const IDLE_TIMEOUT = 2000;
-
-/* 3️⃣  Card Component (Memoized for Performance) ——— */
-interface CardProps {
+export interface ThreeDCarouselItem {
   src: string;
-  transform: string;
-  cardW: number;
-  cardH: number;
+  alt?: string;
+  /** Shown at the bottom of the card. */
+  title?: string;
 }
 
-const Card = React.memo(({ src, transform, cardW, cardH }: CardProps) => (
-  <div
-    className="absolute"
-    style={{
-      width: cardW,
-      height: cardH,
-      transform,
-      transformStyle: 'preserve-3d',
-      willChange: 'transform',
-    }}
-  >
-    <div
-      className="w-full h-full rounded-2xl overflow-hidden bg-white dark:bg-gray-800
-                 border border-gray-200 dark:border-gray-700 shadow-lg dark:shadow-gray-900/50
-                 transition-transform duration-300 hover:scale-105 hover:shadow-2xl dark:hover:shadow-gray-900/70
-                 hover:z-10"
-      style={{ backfaceVisibility: 'hidden' }}
-    >
-      <img
-        src={src}
-        alt="Carousel item"
-        width={cardW}
-        height={cardH}
-        className="w-full h-full object-cover"
-        loading="lazy"
-        draggable="false"
-        onError={e => {
-          e.currentTarget.src = FALLBACK;
-        }}
-      />
-    </div>
-  </div>
-));
-
-Card.displayName = 'Card';
-
-/* 4️⃣  Main component —————————————————— */
-interface ThreeDCarouselProps {
-  images?: string[];
+export interface ThreeDCarouselProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+  /** Images. Strings are used as `src`. */
+  items?: (ThreeDCarouselItem | string)[];
+  /** Distance from the center to each card, in pixels. */
   radius?: number;
-  cardW?: number;
-  cardH?: number;
+  cardWidth?: number;
+  cardHeight?: number;
+  /** Spin by itself when nobody is touching it. */
+  autoRotate?: boolean;
+  /** Degrees per second of the idle spin. */
+  speed?: number;
+  /** Show previous and next buttons. */
+  showControls?: boolean;
+  /** Accessible name for the carousel. */
+  label?: string;
 }
 
-const ThreeDCarousel = React.memo(
-  ({
-    images = DEFAULT_IMAGES,
-    radius = RADIUS,
-    cardW = CARD_W,
-    cardH = CARD_H,
-  }: ThreeDCarouselProps) => {
-    const parentRef = useRef<HTMLDivElement>(null);
-    const wheelRef = useRef<HTMLDivElement>(null);
+const DEFAULT_ITEMS: ThreeDCarouselItem[] = [
+  "https://i.pinimg.com/736x/9f/09/45/9f0945103fc6158cb16e1828a2665b5c.jpg",
+  "https://i.pinimg.com/1200x/6e/4c/39/6e4c394783c731f261f295e7ffd1deed.jpg",
+  "https://i.pinimg.com/1200x/1e/0c/1c/1e0c1c9c868bf07b4c27a275fb3087af.jpg",
+  "https://i.pinimg.com/736x/30/91/09/3091098a15810ddbbd58d5e007bc7207.jpg",
+  "https://i.pinimg.com/736x/07/cf/4a/07cf4a3a6f4144b4c7ac8e2ec5978dc1.jpg",
+  "https://i.pinimg.com/736x/5d/bf/f2/5dbff2b4c0fdcb9815e989f0db386f95.jpg",
+].map((src, i) => ({ src, alt: `Image ${i + 1}` }));
 
-    const rotationRef = useRef(0);
-    const tiltRef = useRef(0);
-    const targetTiltRef = useRef(0);
-    const velocityRef = useRef(0);
-    const isDraggingRef = useRef(false);
-    const dragStartRef = useRef(0);
-    const initialRotationRef = useRef(0);
-    const lastInteractionRef = useRef(Date.now());
-    const animationFrameRef = useRef<number | null>(null);
+const TILT = 10; // degrees of tilt at the top and bottom edge
+const DRAG = 0.4; // degrees of rotation per pixel dragged
+const FRICTION = 0.95;
+const IDLE_MS = 2000;
 
-    useEffect(() => {
-      const handleMouseMove = (e: MouseEvent) => {
-        if (!parentRef.current || isDraggingRef.current) return;
+function Card({ item, width, height, angle, radius }: { item: ThreeDCarouselItem; width: number; height: number; angle: number; radius: number }) {
+  const [failed, setFailed] = React.useState(false);
+  return (
+    <figure
+      className="absolute m-0"
+      style={{
+        width,
+        height,
+        transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      <div
+        className="relative size-full overflow-hidden rounded-2xl border border-border bg-muted shadow-lg transition-transform duration-300 hover:scale-105"
+        style={{ backfaceVisibility: "hidden" }}
+      >
+        {!failed && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={item.src}
+            alt={item.alt ?? item.title ?? ""}
+            width={width}
+            height={height}
+            draggable={false}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="size-full select-none object-cover"
+          />
+        )}
+        {item.title && (
+          <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent p-3 text-sm font-medium text-white">
+            {item.title}
+          </figcaption>
+        )}
+      </div>
+    </figure>
+  );
+}
 
-        lastInteractionRef.current = Date.now();
-        const parentRect = parentRef.current.getBoundingClientRect();
-        const mouseY = e.clientY - parentRect.top;
-        const normalizedY = (mouseY / parentRect.height - 0.5) * 2;
+function ThreeDCarousel({
+  items = DEFAULT_ITEMS,
+  radius = 240,
+  cardWidth = 180,
+  cardHeight = 240,
+  autoRotate = true,
+  speed = 5,
+  showControls = false,
+  label = "3D carousel",
+  className,
+  ...props
+}: ThreeDCarouselProps) {
+  const list = React.useMemo(() => items.map((i) => (typeof i === "string" ? { src: i } : i)), [items]);
+  const step = 360 / list.length;
 
-        targetTiltRef.current = -normalizedY * TILT_SENSITIVITY;
-      };
+  const rootRef = React.useRef<HTMLElement>(null);
+  const wheelRef = React.useRef<HTMLDivElement>(null);
+  const scaleRef = React.useRef<HTMLDivElement>(null);
 
-      window.addEventListener('mousemove', handleMouseMove);
+  const rotation = React.useRef(0);
+  const target = React.useRef<number | null>(null);
+  const velocity = React.useRef(0);
+  const tilt = React.useRef(0);
+  const tiltTarget = React.useRef(0);
+  const drag = React.useRef<{ x: number; rotation: number; moved: boolean } | null>(null);
+  const lastTouch = React.useRef(0);
+  const visible = React.useRef(true);
 
-      return () => {
-        window.removeEventListener('mousemove', handleMouseMove);
-      };
-    }, []);
+  const stage = Math.max(cardWidth * 1.5, radius * 2.2);
+  const stageH = Math.max(cardHeight * 1.8, radius * 1.5);
 
-    useEffect(() => {
-      const animate = () => {
-        if (!isDraggingRef.current) {
-          // Apply inertia
-          if (Math.abs(velocityRef.current) > 0.01) {
-            rotationRef.current += velocityRef.current;
-            velocityRef.current *= INERTIA_FRICTION;
-          } else if (Date.now() - lastInteractionRef.current > IDLE_TIMEOUT) {
-            rotationRef.current += AUTOSPIN_SPEED;
+  // Shrink the whole wheel when the container is narrower than it.
+  React.useEffect(() => {
+    const el = rootRef.current;
+    const scaler = scaleRef.current;
+    if (!el || !scaler) return;
+    const fit = () => {
+      const s = Math.min(1, el.clientWidth / stage);
+      scaler.style.transform = `scale(${s})`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [stage]);
+
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(now - last, 50) / 1000;
+      last = now;
+      if (visible.current) {
+        if (target.current !== null) {
+          // Moving to a chosen card.
+          const diff = target.current - rotation.current;
+          if (reduced || Math.abs(diff) < 0.05) {
+            rotation.current = target.current;
+            target.current = null;
+          } else {
+            rotation.current += diff * Math.min(1, dt * 8);
+          }
+        } else if (!drag.current) {
+          if (Math.abs(velocity.current) > 0.01) {
+            rotation.current += velocity.current;
+            velocity.current *= FRICTION;
+          } else if (autoRotate && !reduced && performance.now() - lastTouch.current > IDLE_MS) {
+            rotation.current += speed * dt;
           }
         }
-
-        tiltRef.current += (targetTiltRef.current - tiltRef.current) * 0.1;
-
+        if (!reduced) tilt.current += (tiltTarget.current - tilt.current) * 0.1;
         if (wheelRef.current) {
-          wheelRef.current.style.transform = `rotateX(${tiltRef.current}deg) rotateY(${rotationRef.current}deg)`;
+          wheelRef.current.style.transform = `rotateX(${tilt.current}deg) rotateY(${rotation.current}deg)`;
         }
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [autoRotate, speed]);
 
-        animationFrameRef.current = requestAnimationFrame(animate);
-      };
+  const turn = (dir: 1 | -1) => {
+    lastTouch.current = performance.now();
+    velocity.current = 0;
+    const base = target.current ?? rotation.current;
+    // Snap to the next card, so each press lands one card over.
+    target.current = (Math.round(base / step) + dir) * step;
+  };
 
-      animationFrameRef.current = requestAnimationFrame(animate);
+  const onPointerDown = (e: React.PointerEvent) => {
+    lastTouch.current = performance.now();
+    target.current = null;
+    velocity.current = 0;
+    drag.current = { x: e.clientX, rotation: rotation.current, moved: false };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {}
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    lastTouch.current = performance.now();
+    const d = drag.current;
+    if (d) {
+      const next = d.rotation + (e.clientX - d.x) * DRAG;
+      velocity.current = next - rotation.current;
+      rotation.current = next;
+      d.moved = true;
+    } else if (e.pointerType === "mouse" && rootRef.current) {
+      const rect = rootRef.current.getBoundingClientRect();
+      tiltTarget.current = -((e.clientY - rect.top) / rect.height - 0.5) * 2 * TILT;
+    }
+  };
+  const onPointerUp = () => {
+    drag.current = null;
+    lastTouch.current = performance.now();
+  };
 
-      return () => {
-        if (animationFrameRef.current) {
-          cancelAnimationFrame(animationFrameRef.current);
-        }
-      };
-    }, []);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") turn(1);
+    else if (e.key === "ArrowRight") turn(-1);
+    else return;
+    e.preventDefault();
+  };
 
-    const handleDragStart = useCallback((clientX: number) => {
-      lastInteractionRef.current = Date.now();
-      isDraggingRef.current = true;
-      velocityRef.current = 0;
-      dragStartRef.current = clientX;
-      initialRotationRef.current = rotationRef.current;
-    }, []);
+  const btn =
+    "flex size-9 cursor-pointer items-center justify-center rounded-full border border-border bg-background/80 text-foreground shadow-sm outline-none backdrop-blur transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50";
 
-    const handleDragMove = useCallback((clientX: number) => {
-      if (!isDraggingRef.current) return;
-      lastInteractionRef.current = Date.now();
-
-      const deltaX = clientX - dragStartRef.current;
-      const newRotation = initialRotationRef.current + deltaX * DRAG_SENSITIVITY;
-
-      velocityRef.current = newRotation - rotationRef.current;
-      rotationRef.current = newRotation;
-    }, []);
-
-    // Handle drag end
-    const handleDragEnd = useCallback(() => {
-      isDraggingRef.current = false;
-      lastInteractionRef.current = Date.now();
-    }, []);
-
-    // Event listeners for mouse and touch
-    const onMouseDown = (e: React.MouseEvent) => handleDragStart(e.clientX);
-    const onMouseMove = (e: React.MouseEvent) => handleDragMove(e.clientX);
-    const onTouchStart = (e: React.TouchEvent) => handleDragStart(e.touches[0].clientX);
-    const onTouchMove = (e: React.TouchEvent) => handleDragMove(e.touches[0].clientX);
-
-    /* Pre-compute card transforms (only re-computes if images/radius change) */
-    const cards = useMemo(
-      () =>
-        images.map((src, idx) => {
-          const angle = (idx * 360) / images.length;
-          return {
-            key: idx,
-            src,
-            transform: `rotateY(${angle}deg) translateZ(${radius}px)`,
-          };
-        }),
-      [images, radius]
-    );
-
-    return (
-      <div
-        ref={parentRef}
-        className="w-full h-full flex items-center justify-center overflow-hidden font-sans cursor-grab active:cursor-grabbing"
-        style={{ userSelect: 'none' }}
-        onMouseDown={onMouseDown}
-        onMouseMove={onMouseMove}
-        onMouseUp={handleDragEnd}
-        onMouseLeave={handleDragEnd}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={handleDragEnd}
-      >
-        <div
-          className="relative"
-          style={{
-            perspective: 1500,
-            perspectiveOrigin: 'center',
-            width: Math.max(cardW * 1.5, radius * 2.2),
-            height: Math.max(cardH * 1.8, radius * 1.5),
-          }}
-        >
+  return (
+    <section
+      ref={rootRef}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      data-slot="3d-carousel"
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onPointerLeave={() => (tiltTarget.current = 0)}
+      className={cn(
+        "relative flex w-full cursor-grab touch-pan-y select-none items-center justify-center overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:cursor-grabbing",
+        className
+      )}
+      style={{ height: stageH }}
+      {...props}
+    >
+      <div ref={scaleRef} className="shrink-0" style={{ width: stage, height: stageH }}>
+        <div className="relative size-full" style={{ perspective: 1500 }}>
           <div
             ref={wheelRef}
-            className="relative"
+            className="absolute"
             style={{
-              width: cardW,
-              height: cardH,
-              transformStyle: 'preserve-3d',
-              willChange: 'transform',
-              position: 'absolute',
-              left: '50%',
-              top: '50%',
-              marginLeft: -cardW / 2,
-              marginTop: -cardH / 2,
+              width: cardWidth,
+              height: cardHeight,
+              left: "50%",
+              top: "50%",
+              marginLeft: -cardWidth / 2,
+              marginTop: -cardHeight / 2,
+              transformStyle: "preserve-3d",
+              willChange: "transform",
             }}
           >
-            {cards.map(card => (
-              <Card
-                key={card.key}
-                src={card.src}
-                transform={card.transform}
-                cardW={cardW}
-                cardH={cardH}
-              />
+            {list.map((item, i) => (
+              <Card key={item.src + i} item={item} width={cardWidth} height={cardHeight} radius={radius} angle={i * step} />
             ))}
           </div>
         </div>
       </div>
-    );
-  }
-);
 
-ThreeDCarousel.displayName = 'ThreeDCarousel';
+      {showControls && (
+        <>
+          <button type="button" aria-label="Previous image" className={cn(btn, "absolute left-3 top-1/2 -translate-y-1/2")} onPointerDown={(e) => e.stopPropagation()} onClick={() => turn(1)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button type="button" aria-label="Next image" className={cn(btn, "absolute right-3 top-1/2 -translate-y-1/2")} onPointerDown={(e) => e.stopPropagation()} onClick={() => turn(-1)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-5"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </>
+      )}
+    </section>
+  );
+}
 
+export { ThreeDCarousel };
 export default ThreeDCarousel;

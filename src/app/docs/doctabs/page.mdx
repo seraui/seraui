@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Doc Tabs Component | Sera UI',
-    description: 'Advanced documentation tabs component with gradient effects, vertical layouts, and smooth animations. Perfect for organizing documentation and content sections.',
+    title: 'React Dock Tabs Component | Sera UI',
+    description: 'A pill-shaped tab bar where the selected tab expands to show its label. Keyboard accessible, themed, no dependencies.',
     keywords: [
         'React doc tabs',
         'documentation tabs',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Doc Tabs Component | Sera UI',
-        description: 'Advanced React documentation tabs component with gradient effects, vertical layouts, and smooth animations.',
+        title: 'React Dock Tabs Component | Sera UI',
+        description: 'Pill-shaped dock tab bar with expanding labels, keyboard support and no dependencies.',
         type: 'article',
         url: '/docs/doctabs',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Doc Tabs Component | Sera UI',
-        description: 'Advanced React documentation tabs component with gradient effects, vertical layouts, and smooth animations.',
+        description: 'Pill-shaped dock tab bar with expanding labels, keyboard support and no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/doctabs',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,55 +48,214 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
-import Tabs2 from "./doctabs.tsx";
-import { VerticalTabsDemo } from "./doctabs-vertical.tsx";
-import { GradientTabsDemo } from "./doctabs-gradient.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import DockTabsView from "./doctabs-view";
+import WithPanelExample from "./examples/with-panel";
+import AlwaysLabelsExample from "./examples/always-labels";
+import ClearOutsideExample from "./examples/clear-outside";
+import VerticalExample from "./examples/vertical";
+import GradientExample from "./examples/gradient";
 
+# Dock-style Tabs <AI dir="left"/>
 
+A pill-shaped tab bar where the selected tab opens up to show its label and the others stay as icons. It works with the keyboard, follows your theme in light and dark mode, supports separators and badges, and has no dependencies.
 
-## Basic Example <AI dir="left"/>
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Tabs2 />} />
+    <ComponentRenderer component={<DockTabsView />} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/doctabs/doctabs-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add doctabs.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/doctabs/doctabs.tsx" />
   </TabsContent>
 </Tabs>
 
-## Vertical Tabs with Badges
+## Usage
 
-<Tabs defaultValue="preview" className="">
+```tsx
+import { DockTabs } from "@/components/ui/doctabs";
+import { Home, User } from "your-icon-library";
+
+const items = [
+  { value: "home", label: "Home", icon: <Home /> },
+  { value: "profile", label: "Profile", icon: <User /> },
+  { type: "separator" },
+  { value: "inbox", label: "Inbox", icon: <Mail />, badge: 3 },
+];
+
+export function Nav() {
+  return <DockTabs items={items} defaultValue="home" onValueChange={(v) => console.log(v)} />;
+}
+```
+
+Each icon is any element. Size and color come from the tab, so an `svg` fills a 20px box and uses the text color. Pass `aria-label` to name the whole tab bar.
+
+## With A Panel
+
+Use `value` and `onValueChange` to control it. Set `idPrefix` so the panel's `id` and `aria-labelledby` match the tab. The tab ids are `{idPrefix}-tab-{value}` and the panel ids are `{idPrefix}-panel-{value}`.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<VerticalTabsDemo />} />
+    <ComponentRenderer component={<WithPanelExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/doctabs/examples/with-panel.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Always Show Labels
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AlwaysLabelsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/doctabs/examples/always-labels.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Clear On Outside Click
+
+With `clearOnOutsideClick`, clicking elsewhere clears the selection, so every tab collapses to an icon.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ClearOutsideExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/doctabs/examples/clear-outside.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Vertical Tabs With Badges
+
+A sidebar of tabs with counts, and a panel beside it. A highlight glides between the tabs, and the active icon lights up. It is its own component, `VerticalTabs`, in `doctabs-vertical.tsx`. Arrow Up and Arrow Down move between tabs.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VerticalExample />} />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/doctabs/doctabs-vertical.tsx" />
   </TabsContent>
 </Tabs>
 
-## Gradient Tabs with Animations
+The usage code for this demo is in `examples/vertical.tsx`:
 
-<Tabs defaultValue="preview" className="">
+<CodeBlock filePath="src/app/docs/doctabs/examples/vertical.tsx" />
+
+## Gradient Tabs
+
+A row of tabs where the active tab fills with its own gradient, and a card with a gradient edge and glow shows the content. Set `autoPlay` to move through the tabs on its own. It pauses on hover and focus. It is its own component, `GradientTabs`, in `doctabs-gradient.tsx`. Give each tab Tailwind gradient classes in `gradient`.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<GradientTabsDemo />} />
+    <ComponentRenderer component={<GradientExample />} />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/doctabs/doctabs-gradient.tsx" />
   </TabsContent>
 </Tabs>
+
+The usage code for this demo is in `examples/gradient.tsx`:
+
+<CodeBlock filePath="src/app/docs/doctabs/examples/gradient.tsx" />
+
+## Accessibility
+
+- It uses the `tablist` and `tab` roles. Arrow keys, Home and End move between tabs.
+- Each tab has an `aria-label`, so collapsed icon-only tabs are still named.
+- A badge count is read after the tab name. The visible badge is hidden from screen readers.
+- Under `prefers-reduced-motion`, the label opens with no animation.
+
+## Props
+
+### DockTabs
+
+<MdxTable>
+| Prop                  | Type                          | Default    | Description                                              |
+| --------------------- | ----------------------------- | ---------- | -------------------------------------------------------- |
+| `items`               | `DockItem[]`                  | —          | Tabs and separators                                      |
+| `value`               | `string \| null`              | —          | Selected tab, for controlled use                         |
+| `defaultValue`        | `string \| null`              | first tab  | Initial tab, for uncontrolled use                        |
+| `onValueChange`       | `(value: string \| null) => void` | —     | Called when the selection changes                        |
+| `labels`              | `'active' \| 'always'`        | `'active'` | Which tabs show their label                              |
+| `clearOnOutsideClick` | `boolean`                     | `false`    | Clear the selection on a click outside                   |
+| `idPrefix`            | `string`                      | generated  | Prefix for tab and panel ids                             |
+</MdxTable>
+
+### VerticalTabs
+
+<MdxTable>
+| Prop            | Type                       | Description                                                     |
+| --------------- | -------------------------- | --------------------------------------------------------------- |
+| `tabs`          | `VerticalTab[]`            | Each has `value`, `label`, `icon`, `content`, `badge?`, `disabled?` |
+| `value`         | `string`                   | Selected tab, for controlled use                                |
+| `defaultValue`  | `string`                   | Initial tab                                                     |
+| `onValueChange` | `(value: string) => void`  | Called when the selection changes                               |
+</MdxTable>
+
+### GradientTabs
+
+<MdxTable>
+| Prop            | Type                       | Description                                                                   |
+| --------------- | -------------------------- | ----------------------------------------------------------------------------- |
+| `tabs`          | `GradientTab[]`            | Each has `value`, `label`, `icon`, `gradient`, `description`, `title?`, `disabled?` |
+| `value`         | `string`                   | Selected tab, for controlled use                                              |
+| `defaultValue`  | `string`                   | Initial tab                                                                   |
+| `onValueChange` | `(value: string) => void`  | Called when the selection changes                                             |
+| `autoPlay`      | `number`                   | Milliseconds before it moves to the next tab. Pauses on hover and focus       |
+</MdxTable>
+
+### DockTab
+
+<MdxTable>
+| Prop       | Type        | Description                        |
+| ---------- | ----------- | ---------------------------------- |
+| `value`    | `string`    | Unique id of the tab               |
+| `label`    | `string`    | Text shown when the tab is open    |
+| `icon`     | `ReactNode` | Icon, shown always                 |
+| `badge`    | `number`    | Count shown on the icon            |
+| `disabled` | `boolean`   | Disable the tab                    |
+</MdxTable>
+
+A separator is `{ type: "separator" }`.

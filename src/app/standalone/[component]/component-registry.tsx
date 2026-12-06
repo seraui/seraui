@@ -14,23 +14,23 @@ import OthersButton from "@/app/docs/button/others";
 import RightIconButton from "@/app/docs/button/righticon";
 import SocialButton from "@/app/docs/button/social-button";
 import CardView from "@/app/docs/card/card-view";
-import Carousel from "@/app/docs/carousel/carousel";
-import CarouselCards from "@/app/docs/carousel/carousel2";
-import EnhancedCarousel from "@/app/docs/carousel/enhanced-carousel";
-import ImageCarousel from "@/app/docs/carousel/imagecarousel";
+import Carousel from "@/app/docs/carousel/carousel-view";
+import CarouselCards from "@/app/docs/carousel/enhanced-carousel-view";
+import EnhancedCarousel from "@/app/docs/carousel/enhanced-carousel-view";
+import ImageCarousel from "@/app/docs/carousel/imagecarousel-view";
 import CodeProfile from "@/app/docs/codeprofile/codeprofile-view";
 import ComboBoxView from "@/app/docs/combo-box/combo-box-view";
 import CopyButton from "@/app/docs/copybutton/copybutton";
 import CopyButton2 from "@/app/docs/copybutton/copybutton2";
-import DecryptingText from "@/app/docs/decrypting/decrypting";
+import DecryptingText from "@/app/docs/decrypting/decrypting-view";
 import ColorfulDock from "@/app/docs/dock/colorful-dock";
 import Dock from "@/app/docs/dock/dock";
 import FloatingDock from "@/app/docs/dock/floating-dock";
 import MinimalDock from "@/app/docs/dock/minimal-dock";
 import SimpleDock from "@/app/docs/dock/simple-dock";
-import DocTabs from "@/app/docs/doctabs/doctabs";
-import { GradientTabsDemo } from "@/app/docs/doctabs/doctabs-gradient";
-import { VerticalTabsDemo } from "@/app/docs/doctabs/doctabs-vertical";
+import DocTabs from "@/app/docs/doctabs/doctabs-view";
+import DocTabsGradient from "@/app/docs/doctabs/examples/gradient";
+import DocTabsVertical from "@/app/docs/doctabs/examples/vertical";
 import Dropdown from "@/app/docs/dropdown/basic-dropdown";
 import NotificationDropdown from "@/app/docs/dropdown/notification-dropdown";
 import SimpleDropdown from "@/app/docs/dropdown/simple-dropdown";
@@ -42,7 +42,7 @@ import Footer from "@/app/docs/footer/footer";
 import Footer2 from "@/app/docs/footer/footer2";
 import Footer3 from "@/app/docs/footer/footer3";
 import ForgotPassword from "@/app/docs/forgotpassword/forgotpassword";
-import FuzzySearch from "@/app/docs/fuzzy/fuzzy";
+import FuzzySearch from "@/app/docs/fuzzy/fuzzy-view";
 import GradientView from "@/app/docs/gradient/gradient-view";
 import HeroSection from "@/app/docs/hero/hero";
 import Hero2 from "@/app/docs/hero/hero2";
@@ -78,7 +78,7 @@ import TabsFancyView from "@/app/docs/tabs-fancy/tabs-view-fancy";
 import TabsView from "@/app/docs/tabs/tabs-view";
 import Testimonial from "@/app/docs/testimonial/testimonial";
 import Testimonial2 from "@/app/docs/testimonial/testimonial2";
-import TextReveal from "@/app/docs/textreveal/textreveal";
+import TextReveal from "@/app/docs/textreveal/textreveal-view";
 import ToastView from "@/app/docs/toast/toast-view";
 import TwoStep from "@/app/docs/twostep/twostep";
 
@@ -152,8 +152,8 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   network: Network,
   shimmer: Shimmer,
   "doc-tabs": DocTabs,
-  "doc-tabs-gradient": GradientTabsDemo,
-  "doc-tabs-vertical": VerticalTabsDemo,
+  "doc-tabs-gradient": DocTabsGradient,
+  "doc-tabs-vertical": DocTabsVertical,
   orbits: OrbitsView,
   "nexus-orb": OrbitSpokes,
   "nexus-orb-sup": OrbitMesh,
