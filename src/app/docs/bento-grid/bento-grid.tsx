@@ -1,262 +1,112 @@
 "use client";
+
+import * as React from "react";
 import { cn } from "@/lib/utils";
-import React, {
-  ComponentPropsWithoutRef,
-  FC,
-  ReactNode,
-  SVGProps,
-} from "react";
 
-const ArrowRightIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 16 16"
-    fill="currentColor"
-    {...props}
-  >
-    <path
-      fillRule="evenodd"
-      d="M8.22 2.72a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8.5H3.75a.75.75 0 0 1 0-1.5h8.19L8.22 3.78a.75.75 0 0 1 0-1.06Z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
+const columnClasses = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-2 lg:grid-cols-3",
+  4: "md:grid-cols-2 lg:grid-cols-4",
+} as const;
 
-interface BentoGridProps extends ComponentPropsWithoutRef<"div"> {
-  children: ReactNode;
-  className?: string;
+export interface BentoGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Number of columns on large screens. Medium screens always get 2. */
+  columns?: keyof typeof columnClasses;
+  /** Height of one row. Any CSS length, such as "18rem". */
+  rowHeight?: string;
 }
 
-export const BentoGrid: FC<BentoGridProps> = ({
-  children,
-  className,
-  ...props
-}) => {
+export function BentoGrid({ children, className, columns = 3, rowHeight = "22rem", style, ...props }: BentoGridProps) {
   return (
     <div
+      data-slot="bento-grid"
       className={cn(
-        "grid w-full auto-rows-[22rem] grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4",
-        className,
+        "grid w-full auto-rows-(--bento-row) grid-cols-1 gap-4",
+        columnClasses[columns],
+        className
       )}
+      style={{ "--bento-row": rowHeight, ...style } as React.CSSProperties}
       {...props}
     >
       {children}
     </div>
   );
-};
+}
 
-export interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
+export interface BentoCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   name: string;
-  className: string;
-  background: ReactNode;
+  description?: string;
+  /** An icon component, such as one from lucide-react or your own SVG. */
   Icon?: React.ElementType;
-  description: string;
+  /** A layer that fills the card behind the text. */
+  background?: React.ReactNode;
+  /** Link for the whole card. */
   href?: string;
+  /** Text of the link that appears on hover and focus. */
   cta?: string;
 }
 
-export const BentoCard: FC<BentoCardProps> = ({
+const ArrowRight = (p: React.SVGProps<SVGSVGElement>) => (
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...p}>
+    <path fillRule="evenodd" d="M8.22 2.72a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8.5H3.75a.75.75 0 0 1 0-1.5h8.19L8.22 3.78a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
+  </svg>
+);
+
+export function BentoCard({
   name,
-  className,
-  background,
-  Icon,
   description,
+  Icon,
+  background,
   href,
-  cta,
+  cta = "Learn more",
+  className,
+  children,
   ...props
-}) => (
-  <div
-    key={name}
-    className={cn(
-      "group relative flex flex-col justify-between overflow-hidden rounded-xl",
-
-      "bg-white [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
-
-      "transform-gpu dark:bg-black dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset]",
-      className,
-    )}
-    {...props}
-  >
-    <div>{background}</div>
-    <div className="pointer-events-none z-10 flex transform-gpu flex-col gap-1 p-6 transition-all duration-300 group-hover:-translate-y-10">
-      {Icon && (
-        <Icon className="h-12 w-12 origin-left transform-gpu text-neutral-700 transition-all duration-300 ease-in-out group-hover:scale-75 dark:text-neutral-300 mb-2" />
+}: BentoCardProps) {
+  return (
+    <div
+      data-slot="bento-card"
+      className={cn(
+        "group/bento relative flex flex-col justify-between overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm",
+        "transition-shadow duration-300 ease-out hover:shadow-md",
+        className
       )}
+      {...props}
+    >
+      {background && <div aria-hidden="true" className="pointer-events-none absolute inset-0">{background}</div>}
+      {children && <div className="relative min-h-0 flex-1">{children}</div>}
 
-      <h3 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-        {name}
-      </h3>
-
-      <p className="max-w-lg text-neutral-500 dark:text-neutral-400">
-        {description}
-      </p>
-    </div>
-
-    {href && (
       <div
         className={cn(
-          "pointer-events-none absolute bottom-0 flex w-full translate-y-10 transform-gpu flex-row items-center p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100",
+          // With a link, space is reserved at the bottom, so nothing has to move on hover.
+          "relative z-10 flex flex-col gap-1 p-6",
+          href && "pb-14"
         )}
       >
-        <a
-          href={href}
-          className="pointer-events-auto text-sm font-semibold text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-500 flex items-center"
-        >
-          {cta}
-          <ArrowRightIcon className="ml-2 h-4 w-4" />
-        </a>
+        {Icon && (
+          <Icon className="mb-2 size-10 text-foreground/80" />
+        )}
+        <div role="heading" aria-level={3} className="text-xl font-semibold tracking-tight">
+          {name}
+        </div>
+        {description && <p className="max-w-lg text-sm text-muted-foreground">{description}</p>}
       </div>
-    )}
 
-    <div className="pointer-events-none absolute inset-0 transform-gpu transition-all duration-300 group-hover:bg-black/[.03] group-hover:dark:bg-neutral-800/10" />
-  </div>
-);
+      {href && (
+        <div className="absolute bottom-0 z-10 flex w-full translate-y-2 items-center p-5 opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover/bento:translate-y-0 group-hover/bento:opacity-100 group-focus-within/bento:translate-y-0 group-focus-within/bento:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+          <a
+            href={href}
+            className="inline-flex items-center text-sm font-semibold text-primary outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+          >
+            {cta}
+            <ArrowRight className="ml-2 size-4" />
+          </a>
+        </div>
+      )}
 
-// --- Example Usage ---
-
-const FileTextIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-    <polyline points="14 2 14 8 20 8" />
-    <line x1="16" y1="13" x2="8" y2="13" />
-    <line x1="16" y1="17" x2="8" y2="17" />
-    <line x1="10" y1="9" x2="8" y2="9" />
-  </svg>
-);
-const IntegrationIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M12 2L2 7l10 5 10-5-10-5z" />
-    <path d="M2 17l10 5 10-5" />
-    <path d="M2 12l10 5 10-5" />
-  </svg>
-);
-const ShareIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-    <polyline points="16 6 12 2 8 6" />
-    <line x1="12" y1="2" x2="12" y2="15" />
-  </svg>
-);
-const GlobeIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-    <path d="M2 12h20" />
-  </svg>
-);
-
-type Feature = {
-  Icon: FC<SVGProps<SVGSVGElement>>;
-  name: string;
-  description: string;
-  href: string;
-  cta: string;
-  className: string;
-  background: ReactNode;
-};
-
-const features: Feature[] = [
-  {
-    Icon: FileTextIcon,
-    name: "Automated Reporting",
-    description: "Generate and export detailed reports with a single click.",
-    href: "#",
-    cta: "Learn More",
-    className: "lg:col-span-1",
-    background: (
-      <div className="absolute inset-0 bg-amber-50 dark:bg-amber-950/20" />
-    ),
-  },
-  {
-    Icon: IntegrationIcon,
-    name: "Seamless Integration",
-    description: "Connect with your favorite tools and services effortlessly.",
-    href: "#",
-    cta: "View Integrations",
-    className: "lg:col-span-2",
-    background: (
-      <div className="absolute inset-0 bg-purple-50 dark:bg-purple-950/20" />
-    ),
-  },
-  {
-    Icon: ShareIcon,
-    name: "Real-Time Collaboration",
-    description: "Work together with your team in real-time on any project.",
-    href: "#",
-    cta: "Try It Now",
-    className: "lg:col-span-2",
-    background: (
-      <div className="absolute inset-0 bg-blue-50 dark:bg-blue-950/20" />
-    ),
-  },
-  {
-    Icon: GlobeIcon,
-    name: "Global Reach",
-    description:
-      "Deploy your applications anywhere in the world with our robust infrastructure.",
-    href: "#",
-    cta: "Explore Regions",
-    className: "lg:col-span-1",
-    background: (
-      <div className="absolute inset-0 bg-green-50 dark:bg-green-950/20" />
-    ),
-  },
-];
-
-export default function BentoGridCom() {
-  return (
-    <div className="w-full p-4 sm:p-6 lg:p-8">
-      <div className="max-w-7xl mx-auto">
-        <BentoGrid>
-          {features.map((feature, idx) => (
-            <BentoCard key={idx} {...feature} />
-          ))}
-        </BentoGrid>
-      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-foreground/0 transition-colors duration-300 group-hover/bento:bg-foreground/[.03]" />
     </div>
   );
 }
+
+export default BentoGrid;

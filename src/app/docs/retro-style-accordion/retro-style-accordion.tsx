@@ -1,187 +1,202 @@
 "use client";
 
-import React, {
-  useState,
-  useContext,
-  createContext,
-  forwardRef,
-  useId,
-} from "react";
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
+export const retroAccordionAccents = {
+  green: "#00ff84",
+  pink: "#ff7ac6",
+  yellow: "#ffe14d",
+  blue: "#5cc8ff",
+  purple: "#b794ff",
+  orange: "#ff9f43",
+} as const;
 
-type ClassValue = string | number | boolean | undefined | null | { [key: string]: boolean } | ClassValue[];
-
-const cn = (...args: ClassValue[]): string =>
-  args
-    .flatMap((arg) => {
-      if (!arg) return [];
-      if (typeof arg === "string") return [arg];
-      if (typeof arg === "number") return [String(arg)];
-      if (Array.isArray(arg)) return arg.filter(Boolean);
-      if (typeof arg === "object")
-        return Object.entries(arg)
-          .filter(([, v]) => Boolean(v))
-          .map(([k]) => k);
-      return [];
-    })
-    .join(" ");
-
-
-type AccordionContextType = {
-  openValue: string | null;
-  setOpenValue: (value: string) => void;
+type Ctx = {
+  values: string[];
+  toggle: (value: string) => void;
+  rootRef: React.RefObject<HTMLDivElement | null>;
 };
+const AccordionCtx = React.createContext<Ctx | null>(null);
+const ItemCtx = React.createContext<{ value: string; disabled: boolean; triggerId: string; contentId: string } | null>(null);
 
-const AccordionContext = createContext<AccordionContextType | null>(null);
+function useAccordion() {
+  const c = React.useContext(AccordionCtx);
+  if (!c) throw new Error("Accordion parts must be used inside <Accordion>");
+  return c;
+}
+function useItem() {
+  const c = React.useContext(ItemCtx);
+  if (!c) throw new Error("AccordionTrigger and AccordionContent must be used inside <AccordionItem>");
+  return c;
+}
 
-const useAccordion = () => {
-  const ctx = useContext(AccordionContext);
-  if (!ctx) throw new Error("useAccordion must be used within <Accordion>");
-  return ctx;
-};
+interface BaseProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
+  /** A preset name, or any CSS colour, for the open header and the plus sign. */
+  accent?: keyof typeof retroAccordionAccents | (string & {});
+}
+export type AccordionProps = BaseProps &
+  (
+    | { type?: "single"; collapsible?: boolean; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void }
+    | { type: "multiple"; collapsible?: never; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void }
+  );
 
-type ItemContextType = {
-  value: string;
-  triggerId: string;
-  contentId: string;
-};
-const ItemContext = createContext<ItemContextType | null>(null);
-const useItem = () => {
-  const ctx = useContext(ItemContext);
-  if (!ctx) throw new Error("useItem must be used within <AccordionItem>");
-  return ctx;
-};
+export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(function Accordion(props, forwardedRef) {
+  const { accent = "green", className, style, children, type = "single", collapsible = true, value, defaultValue, onValueChange, ...rest } = props as BaseProps & {
+    type?: "single" | "multiple";
+    collapsible?: boolean;
+    value?: string | string[] | null;
+    defaultValue?: string | string[] | null;
+    onValueChange?: (v: never) => void;
+  };
 
+  const toArray = (v: string | string[] | null | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+  const [inner, setInner] = React.useState<string[]>(toArray(defaultValue));
+  const values = value !== undefined ? toArray(value) : inner;
 
-// Container
-const Accordion = forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { defaultValue?: string | null }
->(({ className, children, defaultValue = null, ...props }, ref) => {
-  const [openValue, setOpen] = useState<string | null>(defaultValue);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useImperativeHandle(forwardedRef, () => rootRef.current as HTMLDivElement);
 
-  const setOpenValue = (value: string) => {
-    setOpen((prev) => (prev === value ? null : value));
+  const toggle = (v: string) => {
+    const open = values.includes(v);
+    let next: string[];
+    if (type === "multiple") next = open ? values.filter((x) => x !== v) : [...values, v];
+    else next = open ? (collapsible ? [] : values) : [v];
+    if (value === undefined) setInner(next);
+    (onValueChange as ((x: unknown) => void) | undefined)?.(type === "multiple" ? next : (next[0] ?? null));
+  };
+
+  const color = accent in retroAccordionAccents ? retroAccordionAccents[accent as keyof typeof retroAccordionAccents] : accent;
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    rest.onKeyDown?.(e);
+    const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const list = Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>('[data-slot="accordion-trigger"]:not(:disabled)') ?? []);
+    const i = list.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+    list[next]?.focus();
   };
 
   return (
-    <AccordionContext.Provider value={{ openValue, setOpenValue }}>
+    <AccordionCtx.Provider value={{ values, toggle, rootRef }}>
       <div
-        ref={ref}
-        className={cn("w-full max-w-lg mx-auto space-y-4", className)}
-        {...props}
+        ref={rootRef}
+        data-slot="accordion"
+        {...rest}
+        onKeyDown={onKeyDown}
+        className={cn("flex w-full flex-col gap-4 [--retro:#000] dark:[--retro:#fff]", className)}
+        style={{ "--accent": color, ...style } as React.CSSProperties}
       >
         {children}
       </div>
-    </AccordionContext.Provider>
+    </AccordionCtx.Provider>
   );
 });
-Accordion.displayName = "Accordion";
 
-// Item
-const AccordionItem = forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { value: string }
->(({ className, value, children, ...props }, ref) => {
-  const uid = useId();
-  const triggerId = `${uid}-trigger`;
-  const contentId = `${uid}-content`;
+export const AccordionItem = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { value: string; disabled?: boolean }>(
+  function AccordionItem({ value, disabled = false, className, children, ...props }, ref) {
+    const { values } = useAccordion();
+    const uid = React.useId();
+    const open = values.includes(value);
+    return (
+      <ItemCtx.Provider value={{ value, disabled, triggerId: `${uid}-trigger`, contentId: `${uid}-content` }}>
+        <div
+          ref={ref}
+          data-slot="accordion-item"
+          data-state={open ? "open" : "closed"}
+          className={cn(
+            "border-2 border-(--retro) bg-white text-black shadow-[4px_4px_0_0_var(--retro)] transition-[box-shadow,translate] duration-200 ease-out dark:bg-neutral-900 dark:text-white motion-reduce:transition-none",
+            "data-[state=open]:translate-x-0.5 data-[state=open]:translate-y-0.5 data-[state=open]:shadow-[2px_2px_0_0_var(--retro)]",
+            disabled && "opacity-60",
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </div>
+      </ItemCtx.Provider>
+    );
+  }
+);
 
+export const AccordionTrigger = React.forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { /** Heading level of the title, for the page outline. */ level?: 2 | 3 | 4 | 5 | 6 }
+>(function AccordionTrigger({ className, children, level = 3, ...props }, ref) {
+  const { values, toggle } = useAccordion();
+  const { value, disabled, triggerId, contentId } = useItem();
+  const open = values.includes(value);
   return (
-    <ItemContext.Provider value={{ value, triggerId, contentId }}>
-      <div
+    <div role="heading" aria-level={level} className="m-0">
+      <button
         ref={ref}
+        id={triggerId}
+        data-slot="accordion-trigger"
+        type="button"
+        aria-expanded={open}
+        aria-controls={contentId}
+        disabled={disabled}
+        onClick={() => toggle(value)}
         className={cn(
-          "border-2 border-black bg-white shadow-[4px_4px_0px_0px_#000000] transition-all duration-200 dark:bg-black dark:border-white dark:shadow-[4px_4px_0px_0px_#FFFFFF]",
+          "group/trigger flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left font-mono text-base font-bold outline-none transition-colors",
+          "hover:bg-(--accent)/40 aria-expanded:bg-(--accent) aria-expanded:text-black",
+          "focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/70 disabled:cursor-not-allowed",
           className
         )}
         {...props}
       >
-        {children}
-      </div>
-    </ItemContext.Provider>
+        <span className="min-w-0 flex-1">{children}</span>
+        <span
+          aria-hidden="true"
+          className="relative flex size-7 shrink-0 items-center justify-center border-2 border-(--retro) bg-(--accent) text-black"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" className="size-4">
+            <path d="M5 12h14" />
+            <path d="M12 5v14" className={cn("origin-center transition-transform duration-200 ease-out motion-reduce:transition-none", open && "scale-y-0")} />
+          </svg>
+        </span>
+      </button>
+    </div>
   );
 });
-AccordionItem.displayName = "AccordionItem";
 
-const AccordionTrigger = forwardRef<
-  HTMLButtonElement,
-  React.ButtonHTMLAttributes<HTMLButtonElement>
->(({ className, children, ...props }, ref) => {
-  const { openValue, setOpenValue } = useAccordion();
+export const AccordionContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function AccordionContent(
+  { className, children, ...props },
+  ref
+) {
+  const { values } = useAccordion();
   const { value, triggerId, contentId } = useItem();
-  const isOpen = openValue === value;
-
-  return (
-    <button
-      ref={ref}
-      id={triggerId}
-      aria-controls={contentId}
-      aria-expanded={isOpen}
-      type="button"
-      onClick={() => setOpenValue(value)}
-      className={cn(
-        "flex w-full items-center justify-between p-4 font-bold text-lg bg-[#00ff84] text-black cursor-pointer hover:bg-green-400 transition-colors",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <ChevronIcon isOpen={isOpen} />
-    </button>
-  );
-});
-AccordionTrigger.displayName = "AccordionTrigger";
-
-const AccordionContent = forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, children, ...props }, ref) => {
-  const { openValue } = useAccordion();
-  const { value, triggerId, contentId } = useItem();
-  const isOpen = openValue === value;
-
+  const open = values.includes(value);
   return (
     <div
       ref={ref}
       id={contentId}
       role="region"
       aria-labelledby={triggerId}
+      data-slot="accordion-content"
+      data-state={open ? "open" : "closed"}
+      inert={!open}
       className={cn(
-        "grid overflow-hidden transition-[grid-template-rows] duration-200 ease-in-out motion-reduce:transition-none",
-        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-        className
+        "grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none",
+        open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
       )}
       {...props}
     >
       <div className="overflow-hidden">
-        <div className="p-4 border-t-2 border-black text-gray-700 dark:border-white dark:text-gray-300">
-          {children}
-        </div>
+        <div className={cn("border-t-2 border-(--retro) px-4 py-4 text-sm text-neutral-700 dark:text-neutral-300", className)}>{children}</div>
       </div>
     </div>
   );
 });
-AccordionContent.displayName = "AccordionContent";
 
-// Chevron
-const ChevronIcon = ({ isOpen }: { isOpen: boolean }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="3"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={cn("transform transition-transform duration-200 ease-in-out", {
-      "rotate-180": isOpen,
-    })}
-  >
-    <polyline points="6 9 12 15 18 9"></polyline>
-  </svg>
-);
+export {
+  Accordion as RetroAccordion,
+  AccordionItem as RetroAccordionItem,
+  AccordionTrigger as RetroAccordionTrigger,
+  AccordionContent as RetroAccordionContent,
+};
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export default Accordion;

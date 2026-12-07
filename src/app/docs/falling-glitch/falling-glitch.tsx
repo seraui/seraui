@@ -1,194 +1,187 @@
 "use client";
-import React, { useRef, useEffect, useCallback, useMemo } from "react";
 
-const FallingGlitch = ({
-  glitchColors = ["#ff7cce", "#7cf0ff", "#fcf07c", "#8E44AD", "#3498DB"],
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export const glitchColors = ["#ff7cce", "#7cf0ff", "#fcf07c", "#8e44ad", "#3498db"];
+
+export interface FallingGlitchProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Colours of the characters. Any CSS colours. */
+  colors?: string[];
+  /** The characters that are drawn. */
+  characters?: string;
+  /** Size of a character, in px. */
+  fontSize?: number;
+  /** Background colour. Use `null` for a see-through background. */
+  background?: string | null;
+  /** How fast the characters fall, in px per 1/60 second. */
+  fallSpeed?: number;
+  /** How often characters change, in ms. */
+  glitchSpeed?: number;
+  /** Share of the characters that change each time, 0 to 1. */
+  glitchIntensity?: number;
+  /** Fade the edges into the background. */
+  vignette?: boolean;
+  /** Stop the animation. */
+  paused?: boolean;
+}
+
+type Cell = { char: string; x: number; y: number; color: string };
+
+export function FallingGlitch({
+  colors = glitchColors,
+  characters = '.:*+=#%@",',
   fontSize = 14,
-  backgroundColor = "#080A12",
+  background = "#080a12",
+  fallSpeed = 0.75,
   glitchSpeed = 50,
   glitchIntensity = 0.05,
-  fallSpeed = 0.75,
-  outerVignette = true,
+  vignette = true,
+  paused = false,
+  className,
   children,
-}: {
-  glitchColors?: string[];
-  fontSize?: number;
-  backgroundColor?: string;
-  glitchSpeed?: number;
-  glitchIntensity?: number;
-  fallSpeed?: number;
-  outerVignette?: boolean;
-  children?: React.ReactNode;
-}) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const animationFrameId = useRef<number | null>(null);
+  ...props
+}: FallingGlitchProps) {
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
-  const grid = useRef({ columns: 0, rows: 0, charWidth: 0, charHeight: 0 });
-  const letters = useRef<
-    Array<{
-      char: string;
-      x: number;
-      y: number;
-      color: string;
-    }>
-  >([]);
-  const lastGlitchTime = useRef(0);
+  // Everything the animation reads lives in one ref, so changing a prop never restarts it.
+  const cfg = React.useRef({ colors, characters, fontSize, background, fallSpeed, glitchSpeed, glitchIntensity, paused });
+  cfg.current = { colors, characters, fontSize, background, fallSpeed, glitchSpeed, glitchIntensity, paused };
+  // Only things that change the grid or the look rebuild it. Speeds are read live.
+  const key = `${colors.join()}|${characters}|${fontSize}|${background}`;
 
-  const characterSet = useMemo(() => '.:*+=#%@",', []);
-  const getRandomChar = useCallback(
-    () => characterSet[Math.floor(Math.random() * characterSet.length)],
-    [characterSet]
-  );
-  const getRandomColor = useCallback(
-    () => glitchColors[Math.floor(Math.random() * glitchColors.length)],
-    [glitchColors]
-  );
-
-  useEffect(() => {
+  React.useEffect(() => {
+    const box = boxRef.current;
     const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    const ctx = canvas?.getContext("2d");
+    if (!box || !canvas || !ctx) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cells: Cell[] = [];
+    let w = 0;
+    let h = 0;
+    let rowH = 0;
+    let rows = 0;
+    let raf = 0;
+    let last = 0;
+    let lastGlitch = 0;
+    let visible = true;
 
-    let canvasWidth = 0;
-    let canvasHeight = 0;
+    const rand = <T,>(list: ArrayLike<T>) => list[Math.floor(Math.random() * list.length)];
 
-    const setup = () => {
-      if (animationFrameId.current)
-        cancelAnimationFrame(animationFrameId.current);
-
-      const dpr = window.devicePixelRatio || 1;
-      const rect = container.getBoundingClientRect();
-      canvasWidth = rect.width;
-      canvasHeight = rect.height;
-      canvas.width = canvasWidth * dpr;
-      canvas.height = canvasHeight * dpr;
-      canvas.style.width = `${canvasWidth}px`;
-      canvas.style.height = `${canvasHeight}px`;
-      ctx.scale(dpr, dpr);
-
-      ctx.font = `${fontSize}px monospace`;
-      const charMetrics = ctx.measureText("M");
-      grid.current = {
-        columns: Math.floor(canvasWidth / charMetrics.width),
-        rows: Math.floor(canvasHeight / (fontSize * 1.2)),
-        charWidth: charMetrics.width,
-        charHeight: fontSize * 1.2,
-      };
-
-      const extendedRows = grid.current.rows * 2;
-      const totalLetters = grid.current.columns * extendedRows;
-      letters.current = Array.from({ length: totalLetters }, (_, i) => {
-        const col = i % grid.current.columns;
-        const row = Math.floor(i / grid.current.columns);
-        return {
-          char: getRandomChar(),
-          x: col * grid.current.charWidth,
-          y:
-            row * grid.current.charHeight -
-            grid.current.rows * grid.current.charHeight,
-          color: getRandomColor(),
-        };
-      });
-
-      animationFrameId.current = requestAnimationFrame(animate);
+    const draw = () => {
+      const c = cfg.current;
+      if (c.background) {
+        ctx.fillStyle = c.background;
+        ctx.fillRect(0, 0, w, h);
+      } else {
+        ctx.clearRect(0, 0, w, h);
+      }
+      ctx.font = `${c.fontSize}px monospace`;
+      ctx.textBaseline = "top";
+      let fill = "";
+      for (const cell of cells) {
+        if (cell.y < -rowH || cell.y > h) continue;
+        if (cell.color !== fill) ctx.fillStyle = fill = cell.color;
+        ctx.fillText(cell.char, cell.x, cell.y);
+      }
     };
 
-    const animate = (timestamp: number) => {
-      animationFrameId.current = requestAnimationFrame(animate);
+    const build = () => {
+      const c = cfg.current;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = box.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${c.fontSize}px monospace`;
+      const cw = ctx.measureText("M").width || c.fontSize * 0.6;
+      rowH = c.fontSize * 1.2;
+      const columns = Math.max(1, Math.floor(w / cw));
+      rows = Math.max(1, Math.floor(h / rowH));
+      // Two screens of characters, so a screen is always full while they wrap around.
+      cells = Array.from({ length: columns * rows * 2 }, (_, i) => ({
+        char: rand(c.characters),
+        color: rand(c.colors),
+        x: (i % columns) * cw,
+        y: Math.floor(i / columns) * rowH - rows * rowH,
+      }));
+      draw();
+    };
 
-      if (timestamp - lastGlitchTime.current > glitchSpeed) {
-        lastGlitchTime.current = timestamp;
-        const updateCount = Math.floor(
-          letters.current.length * glitchIntensity
-        );
-        for (let i = 0; i < updateCount; i++) {
-          const index = Math.floor(Math.random() * letters.current.length);
-          if (letters.current[index]) {
-            letters.current[index].char = getRandomChar();
-            letters.current[index].color = getRandomColor();
+    const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      const c = cfg.current;
+      if (c.paused || !visible || reduced.matches) {
+        last = t;
+        return;
+      }
+      const dt = Math.min(3, (t - last) / 16.667 || 1); // keeps the speed the same on any screen
+      last = t;
+      if (t - lastGlitch > c.glitchSpeed) {
+        lastGlitch = t;
+        const n = Math.floor(cells.length * c.glitchIntensity);
+        for (let i = 0; i < n; i++) {
+          const cell = cells[Math.floor(Math.random() * cells.length)];
+          if (cell) {
+            cell.char = rand(c.characters);
+            cell.color = rand(c.colors);
           }
         }
       }
-
-      const totalFieldHeight = grid.current.rows * grid.current.charHeight * 2;
-      letters.current.forEach((letter) => {
-        letter.y += fallSpeed;
-        if (letter.y > canvasHeight) {
-          letter.y -= totalFieldHeight;
-        }
-      });
-
-      ctx.fillStyle = backgroundColor;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      ctx.font = `${fontSize}px monospace`;
-      ctx.textBaseline = "top";
-
-      letters.current.forEach((letter) => {
-        ctx.fillStyle = letter.color;
-        ctx.fillText(letter.char, letter.x, letter.y);
-      });
+      const span = rows * rowH * 2;
+      for (const cell of cells) {
+        cell.y += c.fallSpeed * dt;
+        if (cell.y > h) cell.y -= span;
+      }
+      draw();
     };
 
-    let resizeTimeout: NodeJS.Timeout;
-    const handleResize = () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(setup, 150);
-    };
-    window.addEventListener("resize", handleResize);
-    setup();
+    build();
+    raf = requestAnimationFrame(frame);
+
+    const ro = new ResizeObserver(build);
+    ro.observe(box);
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+    });
+    io.observe(box);
+    const onMotion = () => draw();
+    reduced.addEventListener("change", onMotion);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
-      }
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      reduced.removeEventListener("change", onMotion);
     };
-  }, [
-    glitchColors,
-    fontSize,
-    backgroundColor,
-    glitchSpeed,
-    glitchIntensity,
-    fallSpeed,
-    getRandomChar,
-    getRandomColor,
-  ]);
+  }, [key]);
 
   return (
-    <div ref={containerRef} className="relative w-full h-full bg-black">
-      <canvas ref={canvasRef} className="absolute inset-0 z-0" />
-      {outerVignette && (
-        <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle,_transparent_70%,_black_100%)]"></div>
+    <div
+      ref={boxRef}
+      data-slot="falling-glitch"
+      className={cn("relative isolate size-full overflow-hidden", className)}
+      style={background ? { backgroundColor: background } : undefined}
+      {...props}
+    >
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 -z-10" />
+      {vignette && background && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{ background: `radial-gradient(circle, transparent 70%, ${background} 100%)` }}
+        />
       )}
-      <div className="relative z-10 flex items-center justify-center w-full h-full">
-        {children}
-      </div>
-    </div>
-  );
-};
-
-export default function FallingGlitchAn() {
-  return (
-    <div className="relative w-full h-screen overflow-hidden">
-      <style>
-        {`
-         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
-        `}
-      </style>
-      <FallingGlitch>
-        <div className="text-center">
-          <h1
-            className="text-7xl md:text-9xl font-bold text-white"
-            style={{ fontFamily: "'Dancing Script', cursive" }}
-          >
-            Sera UI
-          </h1>
-        </div>
-      </FallingGlitch>
+      {children && <div className="relative z-10 flex size-full items-center justify-center">{children}</div>}
     </div>
   );
 }
+
+export default FallingGlitch;

@@ -4,7 +4,7 @@ import AccordionPage from "@/app/docs/accordion/accordion-view";
 import CustomAccordion from "@/app/docs/accordion/examples/multiple";
 import AmazonGiftCard from "@/app/docs/amazongift/amazongift-view";
 import BadgeView from "@/app/docs/badge/badge-view";
-import BentoGridCom from "@/app/docs/bento-grid/bento-grid";
+import BentoGridCom from "@/app/docs/bento-grid/bento-grid-view";
 import ActionButton from "@/app/docs/button/action";
 import ButtonView from "@/app/docs/button/button-view";
 import CommerceButton from "@/app/docs/button/commerce";
@@ -48,6 +48,13 @@ import Hero2 from "@/app/docs/hero/hero2";
 import Login from "@/app/docs/login/login-view";
 import SpotlightCardView from "@/app/docs/spotlightcard/spotlightcard-view";
 import MultiSelectorView from "@/app/docs/multiselector/multiselector-view";
+import MasonaryView from "@/app/docs/masonary/masonary-view";
+import FallingGlitchView from "@/app/docs/falling-glitch/falling-glitch-view";
+import MovingGridView from "@/app/docs/moving-grid/moving-grid-view";
+import RetroButtonView from "@/app/docs/retro-button/retro-button-view";
+import RetroCardView from "@/app/docs/retro-card/retro-card-view";
+import RetroAccordionView from "@/app/docs/retro-style-accordion/retro-style-accordion-view";
+import RetroFormView from "@/app/docs/retro-style-form/retro-style-form-view";
 import MagicCardView from "@/app/docs/magic/magic-view";
 import MarqueeView from "@/app/docs/marquee/marquee-view";
 import AnimationModalView from "@/app/docs/modal/animation-modal";
@@ -146,6 +153,13 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "forgot-password": ForgotPassword,
   gradient: GradientView,
   magic: MagicCardView,
+  "retro-style-form": RetroFormView,
+  "retro-style-accordion": RetroAccordionView,
+  "retro-card": RetroCardView,
+  "retro-button": RetroButtonView,
+  "moving-grid": MovingGridView,
+  "falling-glitch": FallingGlitchView,
+  masonary: MasonaryView,
   multiselector: MultiSelectorView,
   spotlightcard: SpotlightCardView,
   "magic-card": MagicCardView,
@@ -171,6 +185,7 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   CarouselCards: CarouselCards,
   AccordionSection: AccordionPage,
   BentoGridCom: BentoGridCom,
+  "bento-grid": BentoGridCom,
   modal: BasicModalView,
   "animation-modals": AnimationModalView,
   "modal-sizes": SizeVariantsView,

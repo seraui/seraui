@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Moving Grid Component | Sera UI',
-    description: 'Animated moving grid background component with customizable patterns and motion effects. Perfect for dynamic backgrounds and visual enhancements.',
+    title: 'React Moving Grid Background | Sera UI',
+    description: 'An animated grid background with lines or dots, any direction and speed, pointer parallax, a soft glow, edge fade, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React moving grid',
         'animated grid background',
-        'moving pattern',
-        'dynamic grid',
-        'animated background',
-        'grid animation',
-        'Tailwind CSS moving grid',
-        'UI animated background',
-        'motion graphics',
+        'dot grid background',
+        'parallax background',
+        'Tailwind CSS background',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Moving Grid Component | Sera UI',
-        description: 'Animated React moving grid background component with customizable patterns and motion effects for dynamic backgrounds.',
+        title: 'React Moving Grid Background | Sera UI',
+        description: 'An animated React grid background with parallax.',
         type: 'article',
         url: '/docs/moving-grid',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Moving Grid Component | Sera UI',
-        description: 'Animated React moving grid background component with customizable patterns and motion effects for dynamic backgrounds.',
+        title: 'Moving Grid Background | Sera UI',
+        description: 'An animated React grid background with parallax.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,31 +43,130 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { HideTOC } from "@/components/site/hide-toc";
-import GridBackgroundView from "./moving-grid"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import MovingGridView from "./moving-grid-view";
+import DotsExample from "./examples/dots";
+import DirectionsExample from "./examples/directions";
 
-<HideTOC />
+# Moving Grid Background <AI dir="left"/>
 
+A grid of thin lines or dots that slowly slides behind your content. It can move in any of eight directions at any speed, shifts a little with the pointer for a feeling of depth, and can have a soft coloured light in the middle and edges that fade out. It uses your theme colours, so it works in light and dark mode. The movement uses the graphics card and not repainting, it pauses when it is scrolled out of view, it stops for reduced motion, and it has no dependencies.
 
-
-# Smooth Moving Grid <AI dir="left"/>
-A dynamic background with mouse-aware parallax effect.
-
-
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
-  {/* Preview tab renders the interactive CopyButtonView component */}
   <TabsContent value="preview">
-    <ComponentRenderer component={<GridBackgroundView />} />
+    <ComponentRenderer component={<MovingGridView />} componentName="moving-grid" />
   </TabsContent>
-
-  {/* Code tab displays the source code of the CopyButtonView component */}
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/moving-grid/moving-grid-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add moving-grid.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/moving-grid/moving-grid.tsx" />
   </TabsContent>
 </Tabs>
+
+## Usage
+
+```tsx
+import MovingGrid from "@/components/ui/moving-grid";
+
+export function Hero() {
+  return (
+    <MovingGrid className="h-[28rem]">
+      <h1 className="text-5xl font-bold">Build faster</h1>
+    </MovingGrid>
+  );
+}
+```
+
+The grid fills its parent, so give it a height with `className`, or place it in a box that has one. Your children are centered on top of it. The background of the box is your theme background, and the grid lines use your text colour at a low strength.
+
+## Dots And Direction
+
+`variant="dots"` draws dots instead of lines. `direction` is one of `up`, `down`, `left`, `right`, or a corner such as `down-right`. `thickness` is the width of a line, or the radius of a dot.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<DotsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/moving-grid/examples/dots.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Speed, Size And Stillness
+
+`duration` is how many seconds the grid takes to move by one cell, so a smaller number is faster. `cellSize` changes the size of the cells. With `duration={0}`, the grid stays still. Set `glow={null}` to remove the coloured light.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<DirectionsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/moving-grid/examples/directions.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The grid and the glow are decoration. They are hidden from screen readers and never take clicks.
+- Under `prefers-reduced-motion`, the grid does not move and does not follow the pointer.
+- The grid is quiet by default (low contrast lines), so text on top stays readable. If you make the lines stronger, check the contrast of your text.
+- It pauses when it is not on screen, which saves battery.
+
+## Props
+
+### MovingGrid
+
+It also accepts every normal `div` prop.
+
+<MdxTable>
+| Prop        | Type                      | Default                                   | Description                                                      |
+| ----------- | ------------------------- | ----------------------------------------- | ---------------------------------------------------------------- |
+| `cellSize`  | `number`                  | `40`                                      | Size of one cell, in px                                          |
+| `variant`   | `"lines" \| "dots"`       | `"lines"`                                 | Lines or dots                                                    |
+| `color`     | `string`                  | your text colour at 14%                   | Colour of the lines or dots, any CSS colour                      |
+| `thickness` | `number`                  | `1`                                       | Line width, or dot radius, in px                                 |
+| `duration`  | `number`                  | `4`                                       | Seconds to move by one cell. `0` keeps it still                  |
+| `direction` | `"up" \| "down" \| "left" \| "right" \| "up-left" \| "up-right" \| "down-left" \| "down-right"` | `"down-right"` | Which way the grid moves |
+| `parallax`  | `number`                  | `12`                                      | How far the grid follows the pointer, in px. `0` turns it off    |
+| `glow`      | `string \| null`          | `"#06b6d4"`                               | Colour of the light in the middle. `null` for none               |
+| `fade`      | `boolean`                 | `true`                                    | Fade the grid towards the edges                                  |
+| `className` | `string`                  | —                                         | Classes for the box, such as its height                          |
+</MdxTable>
+
+## Upgrading
+
+The old file exported a page called `GridBackgroundView`, with a full-screen dark box. It is now `MovingGrid`, the default export of `moving-grid.tsx`, and the page demo is `moving-grid-view.tsx`.
+
+- You now pass your content as children and set the size with `className`. The demo no longer uses `h-screen`.
+- The grid colours come from your theme. Before, the lines were fixed white and the box was fixed dark blue.
+- The pointer effect now works inside the box, not on the whole window, and it does not re-render React on every move.
+- The movement now uses the graphics card, not background repainting, so it is smoother.
+- New props: `cellSize`, `variant`, `color`, `thickness`, `duration`, `direction`, `parallax`, `glow` and `fade`.
+- The animation is no longer added with a loose style tag in the page. It also pauses off screen and stops for reduced motion.
+- The glow no longer uses a 150px blur filter. It is a plain gradient, which is cheaper to draw.

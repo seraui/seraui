@@ -1,72 +1,151 @@
 "use client";
-import React, { useState, useEffect } from "react";
 
-// Grid Background Component
-const GridBackground = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      // Get mouse position relative to the viewport
-      const { clientX, clientY } = event;
-      // Calculate position from the center of the screen
-      const x = clientX - window.innerWidth / 2;
-      const y = clientY - window.innerHeight / 2;
-      setMousePosition({ x, y });
-    };
+const dirs = {
+  right: [1, 0],
+  left: [-1, 0],
+  down: [0, 1],
+  up: [0, -1],
+  "down-right": [1, 1],
+  "down-left": [-1, 1],
+  "up-right": [1, -1],
+  "up-left": [-1, -1],
+} as const;
 
-    window.addEventListener("mousemove", handleMouseMove);
+export interface MovingGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Size of one cell, in px. */
+  cellSize?: number;
+  /** Lines or dots. */
+  variant?: "lines" | "dots";
+  /** Colour of the lines or dots. Any CSS colour. Defaults to your text colour at low strength. */
+  color?: string;
+  /** Thickness of a line, or radius of a dot, in px. */
+  thickness?: number;
+  /** Seconds the grid takes to move by one cell. 0 or less keeps it still. */
+  duration?: number;
+  /** Which way the grid moves. */
+  direction?: keyof typeof dirs;
+  /** How far the grid follows the pointer, in px. 0 turns it off. */
+  parallax?: number;
+  /** Colour of a soft light in the middle. `null` for none. */
+  glow?: string | null;
+  /** Fade the grid out towards the edges. */
+  fade?: boolean;
+}
 
-    // Cleanup function to remove the event listener
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
+export function MovingGrid({
+  cellSize = 40,
+  variant = "lines",
+  color = "color-mix(in oklab, currentColor 14%, transparent)",
+  thickness = 1,
+  duration = 4,
+  direction = "down-right",
+  parallax = 12,
+  glow = "#06b6d4",
+  fade = true,
+  className,
+  children,
+  style,
+  onPointerMove,
+  onPointerLeave,
+  ...props
+}: MovingGridProps) {
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = React.useState(true);
+
+  React.useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+
+  const [dx, dy] = dirs[direction];
+  const move = duration > 0;
+
+  const image =
+    variant === "dots"
+      ? `radial-gradient(circle, ${color} ${thickness}px, transparent ${thickness + 0.5}px)`
+      : `linear-gradient(to right, ${color} ${thickness}px, transparent ${thickness}px), linear-gradient(to bottom, ${color} ${thickness}px, transparent ${thickness}px)`;
+
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!parallax) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    e.currentTarget.style.setProperty("--px", `${(-x * parallax).toFixed(1)}px`);
+    e.currentTarget.style.setProperty("--py", `${(-y * parallax).toFixed(1)}px`);
+  };
+  const onLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty("--px", "0px");
+    e.currentTarget.style.setProperty("--py", "0px");
+  };
 
   return (
     <div
-      className="absolute inset-0 w-full h-full overflow-hidden transition-transform duration-300 ease-out"
-      style={{
-        backgroundImage: `
-          linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)
-        `,
-        backgroundSize: "40px 40px",
-        animation: "moveGrid 20s linear infinite",
-        // Apply a subtle transform based on mouse position for a parallax effect
-        transform: `translate(${mousePosition.x / 30}px, ${mousePosition.y / 30}px)`,
+      ref={boxRef}
+      data-slot="moving-grid"
+      data-paused={!visible || undefined}
+      className={cn("relative isolate size-full overflow-hidden bg-background text-foreground", className)}
+      style={{ "--px": "0px", "--py": "0px", ...style } as React.CSSProperties}
+      {...props}
+      onPointerMove={(e) => {
+        onPointerMove?.(e);
+        onMove(e);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        onLeave(e);
       }}
     >
-      {/* Glow effect */}
-      <div className="absolute top-1/2 left-1/2 w-[60vmin] h-[60vmin] bg-cyan-500/20 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2" />
-      {/* Keyframes for the animation */}
-      <style>
-        {`
-          @keyframes moveGrid {
-            0% { background-position: 0 0; }
-            100% { background-position: 80px 80px; }
-          }
-        `}
-      </style>
-    </div>
-  );
-};
+      <style href="sera-moving-grid" precedence="default">{`
+@keyframes sera-grid-move{to{transform:translate3d(var(--gx),var(--gy),0)}}
+@media (prefers-reduced-motion:reduce){[data-slot="moving-grid"] [data-grid-move]{animation:none!important}[data-slot="moving-grid"] [data-grid-follow]{transform:none!important;transition:none!important}}
+[data-slot="moving-grid"][data-paused] [data-grid-move]{animation-play-state:paused!important}
+`}</style>
 
-// Main App Component
-export default function GridBackgroundView() {
-  return (
-    <div className="relative w-full h-screen bg-slate-950 overflow-hidden">
-      <GridBackground />
-      <div className="relative z-10 flex items-center justify-center h-full">
-        <div className="text-center px-4">
-          <h1 className="text-4xl font-bold text-white md:text-6xl lg:text-8xl">
-            Smooth Moving Grid
-          </h1>
-          <p className="mt-4 text-lg text-slate-300 md:text-xl">
-            A dynamic background with mouse-aware parallax effect.
-          </p>
-        </div>
+      {glow && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[70%] max-w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ background: `radial-gradient(circle, color-mix(in oklab, ${glow} 28%, transparent), transparent 70%)` }}
+        />
+      )}
+
+      <div
+        aria-hidden="true"
+        data-grid-follow=""
+        className="pointer-events-none absolute inset-0 -z-10 transition-transform duration-300 ease-out"
+        style={{
+          transform: "translate3d(var(--px), var(--py), 0)",
+          ...(fade && {
+            maskImage: "radial-gradient(ellipse at center, #000 35%, transparent 85%)",
+            WebkitMaskImage: "radial-gradient(ellipse at center, #000 35%, transparent 85%)",
+          }),
+        }}
+      >
+        {/* One cell bigger on every side, so the loop never shows an edge. */}
+        <div
+          data-grid-move=""
+          className="absolute will-change-transform"
+          style={{
+            inset: -cellSize * 2,
+            backgroundImage: image,
+            backgroundSize: `${cellSize}px ${cellSize}px`,
+            backgroundPosition: variant === "dots" ? `${cellSize / 2}px ${cellSize / 2}px` : "0 0",
+            ["--gx" as string]: `${dx * cellSize}px`,
+            ["--gy" as string]: `${dy * cellSize}px`,
+            animation: move ? `sera-grid-move ${duration}s linear infinite` : undefined,
+          }}
+        />
       </div>
+
+      {children && <div className="relative z-10 flex size-full items-center justify-center">{children}</div>}
     </div>
   );
 }
+
+export default MovingGrid;
