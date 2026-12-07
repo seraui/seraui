@@ -121,7 +121,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       // Otherwise, it's inline code, so style it appropriately
       return (
         <code
-          className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono text-red-600 dark:text-red-400"
+          className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono text-red-600 dark:text-red-400 before:content-none after:content-none"
           {...props}
         >
           {children}

@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Testimonial Component | Sera UI',
-    description: 'Beautiful testimonial components with customer reviews, ratings, and profile images. Perfect for showcasing social proof and building trust.',
+    title: 'React Testimonial Section Component | Sera UI',
+    description: 'A testimonial section built from small parts: card grid, masonry wall, carousel and sliding marquee, with star ratings and avatars that fall back to initials. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React testimonial component',
-        'customer testimonials',
-        'review component',
-        'social proof',
-        'testimonial cards',
-        'customer feedback',
-        'Tailwind CSS testimonial',
-        'UI testimonial library',
-        'testimonial slider',
+        'testimonial section',
+        'customer reviews',
+        'testimonial carousel',
+        'Tailwind CSS testimonials',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Testimonial Component | Sera UI',
-        description: 'Beautiful React testimonial components with customer reviews, ratings, and profile images for showcasing social proof.',
+        title: 'React Testimonial Section Component | Sera UI',
+        description: 'A React testimonial section made from small parts: grid, masonry, carousel and marquee.',
         type: 'article',
         url: '/docs/testimonial',
         images: [
@@ -29,9 +25,9 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Testimonial Component | Sera UI',
-        description: 'Beautiful React testimonial components with customer reviews, ratings, and profile images for showcasing social proof.',
-        images: ["/og-image.png"],
+        title: 'Testimonial Section Component | Sera UI',
+        description: 'A React testimonial section made from small parts: grid, masonry, carousel and marquee.',
+        images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/testimonial',
@@ -47,47 +43,162 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { HideTOC } from "@/components/site/hide-toc";
-import Testimonial from "./testimonial";
-import Testimonial2 from "./testimonial2";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TestimonialView from "./testimonial-view";
+import TestimonialMasonry from "./examples/masonry";
+import TestimonialCarouselDemo from "./examples/carousel";
+import TestimonialMarqueeDemo from "./examples/marquee";
 
-<HideTOC />
+# Testimonial Section <AI dir="left"/>
 
+A testimonial section built from small parts: a header, cards with a quote, star rating and author, and three ways to show many reviews: a grid, a masonry wall, a one-at-a-time carousel and a sliding marquee. The layout follows the width of the section, not the screen, so it also fits a narrow column. Photos fall back to coloured initials when they are missing or fail to load. It follows your theme, works with the keyboard, has no dependencies, and the movement stops for reduced motion.
 
-# Testimonial <AI dir="left"/>
-
-A testimonial component that displays a list of testimonials with avatars and names.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Testimonial />} componentName="testimonial" />
+    <ComponentRenderer component={<TestimonialView />} componentName="testimonial" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/testimonial/testimonial-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add testimonial.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/testimonial/testimonial.tsx" />
   </TabsContent>
 </Tabs>
 
+## Usage
 
+```tsx
+import {
+  Testimonial,
+  TestimonialAuthor,
+  TestimonialCard,
+  TestimonialGrid,
+  TestimonialHeader,
+  TestimonialQuote,
+  TestimonialRating,
+} from "@/components/ui/testimonial";
 
+export function Reviews() {
+  return (
+    <Testimonial>
+      <TestimonialHeader title="Loved by developers" description="What our users say." />
+      <TestimonialGrid columns={3}>
+        <TestimonialCard>
+          <TestimonialRating value={5} />
+          <TestimonialQuote>It matched my theme straight away.</TestimonialQuote>
+          <TestimonialAuthor name="Ada Lovelace" role="Engineer" src="/ada.jpg" />
+        </TestimonialCard>
+      </TestimonialGrid>
+    </Testimonial>
+  );
+}
+```
 
-## Testimonial Modern
-A testimonial component that displays a list of testimonials with avatars and names. This is a modern version of the testimonial component.
+The grid has one column when narrow, two from 576px and three from 896px of section width. `TestimonialHeader` uses an `h2` by default. `TestimonialAuthor` renders a `figcaption`, so it must be inside a `TestimonialCard`.
 
-<Tabs defaultValue="preview" className="">
+## Masonry Wall
+
+`variant="masonry"` uses CSS columns, so each card keeps its own height and short and long reviews sit together without empty space. The order of the cards reads down each column.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Testimonial2 />} componentName="testimonial2" />
+    <ComponentRenderer component={<TestimonialMasonry />} componentName="testimonial-masonry" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/testimonial/testimonial2.tsx" />
+    <CodeBlock filePath="src/app/docs/testimonial/examples/masonry.tsx" />
   </TabsContent>
 </Tabs>
+
+## Carousel
+
+`TestimonialCarousel` shows one slide at a time. Scroll or swipe, press the buttons or dots, or use the left and right arrow keys when the slides are focused. Set `autoPlay` in milliseconds to move on its own. It stops while the mouse or focus is inside, and does not run under reduced motion. Use `large` on `TestimonialQuote` for a big quote.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<TestimonialCarouselDemo />} componentName="testimonial-carousel" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/testimonial/examples/carousel.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Marquee
+
+`TestimonialMarquee` slides a row of cards forever. Give each card a fixed width, such as `w-72`. Use `direction` to reverse a row, `speed` in pixels per second, and put two rows on top of each other for a wall. It stops when the mouse or focus is on it. The repeated copy is hidden from screen readers.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<TestimonialMarqueeDemo />} componentName="testimonial-marquee" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/testimonial/examples/marquee.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- A card is a `figure` with a `blockquote` and a `figcaption`, so the quote and its author are linked.
+- The star rating is one image with a label such as "4.5 out of 5 stars", not five separate stars.
+- Photos are decoration. The name is always written as text next to them.
+- The carousel is a `region` with a name, each slide is labelled "1 of 3", the track can be focused and moved with the arrow keys, and every button has a label. The slide changes are announced politely, except while it plays by itself.
+- Automatic movement stops on hover and focus. Under `prefers-reduced-motion` it does not start, and the marquee does not move but can be scrolled by hand.
+- Buttons have a visible focus ring.
+
+## Props
+
+### Parts
+
+<MdxTable>
+| Part                  | Props                                                           | What it does                                                   |
+| --------------------- | --------------------------------------------------------------- | -------------------------------------------------------------- |
+| `Testimonial`         | `section` props                                                 | The section. It measures its own width                         |
+| `TestimonialHeader`   | `title`, `description`, `as`: `h1`, `h2`, `h3` or `div`     | Heading and text. Children go below                            |
+| `TestimonialGrid`     | `variant`: `grid` or `masonry`, `columns`: `2` or `3`       | Lays out the cards by the width of the section                 |
+| `TestimonialCard`     | `tone`: `default` or `inverted`                                 | One review. Inverted swaps the colours                         |
+| `TestimonialRating`   | `value` (0 to 5, decimals allowed), `max`                       | Stars with a text label                                        |
+| `TestimonialQuote`    | `large`                                                         | The quote text                                                 |
+| `TestimonialAuthor`   | `name`, `role`, `src`, `size`: `sm`, `md` or `lg`           | Avatar, name and role                                          |
+| `TestimonialAvatar`   | `name`, `src`, `size`                                           | A round photo, or initials when there is no photo              |
+| `TestimonialCarousel` | `label`, `autoPlay`                                             | One slide at a time with buttons, dots and keys                |
+| `TestimonialMarquee`  | `speed`, `direction`: `left` or `right`, `pauseOnHover`, `label` | A row that slides by itself                                    |
+</MdxTable>
+
+`gridVariants` is also exported.
+
+## Upgrading
+
+The file is now `testimonial.tsx` and holds one reusable `Testimonial` made of parts. Before, the page had two separate files with fixed people and text to copy.
+
+- Removed: the fixed reviews inside the files, the `h1` in the component, and the plain `img` tags without a fallback. You write the reviews as cards.
+- New: ratings, a masonry wall, a carousel, a marquee, an inverted card, and initials when a photo fails.
+- Layout follows the width of the section, and colours come from your theme, so dark mode works without extra classes.
+- The registry name `testimonial` is unchanged, so `add testimonial.json` still works, but the installed file is different. The old `testimonial2` file is merged into this one.

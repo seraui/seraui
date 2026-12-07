@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Footer Component | Sera UI',
-    description: 'Modern and responsive footer components with multiple layouts, social links, and customizable sections. Perfect for website footers and page endings.',
+    title: 'React Footer Section Component | Sera UI',
+    description: 'A footer built from small parts: brand, link columns, social icons, a newsletter form, a copyright row and legal links. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React footer component',
+        'footer section',
         'website footer',
-        'responsive footer',
-        'footer with links',
-        'social media footer',
-        'modern footer design',
+        'footer newsletter',
         'Tailwind CSS footer',
-        'UI footer library',
-        'customizable footer',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Footer Component | Sera UI',
-        description: 'Modern React footer components with multiple layouts, social links, and customizable sections for professional websites.',
+        title: 'React Footer Section Component | Sera UI',
+        description: 'A React footer made from small parts: brand, link columns, social icons and a newsletter form.',
         type: 'article',
         url: '/docs/footer',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Footer Component | Sera UI',
-        description: 'Modern React footer components with multiple layouts, social links, and customizable sections for professional websites.',
+        title: 'Footer Section Component | Sera UI',
+        description: 'A React footer made from small parts: brand, link columns, social icons and a newsletter form.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,73 +43,201 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { HideTOC } from "@/components/site/hide-toc";
-import Footer from "./footer";
-import Footer2 from "./footer2";
-import Footer3 from "./footer3";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import FooterView from "./footer-view";
+import FooterMinimal from "./examples/minimal";
+import FooterNewsletterDemo from "./examples/newsletter";
+import FooterCompact from "./examples/compact";
+import FooterBig from "./examples/big";
 
+# Footer Section <AI dir="left"/>
 
+A footer built from small parts that you place in any order: a brand with a short text, titled link columns, social icons, a newsletter form, and a bottom row with the copyright and legal links. The layout follows the width of the footer, not the screen: the link columns are two per row when narrow, three from 576px and four from 896px, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, and has no dependencies.
 
-<HideTOC />
-
-# Footer <AI dir="left"/>
-
-### 📝 Description
-A comprehensive modern footer component featuring a multi-column layout with company branding, navigation links, resources, and contact information. Includes social media icons, gradient backgrounds, and full dark mode support with smooth hover animations.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Footer />} componentName="footer" />
+    <ComponentRenderer component={<FooterView />} componentName="footer" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/footer/footer-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add footer.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/footer/footer.tsx" />
   </TabsContent>
 </Tabs>
 
+## Usage
 
-## Footer - Minimal
+```tsx
+import {
+  Footer,
+  FooterBottom,
+  FooterBrand,
+  FooterColumn,
+  FooterColumns,
+  FooterCopyright,
+  FooterGrid,
+  FooterLegal,
+  FooterLink,
+  FooterSocial,
+} from "@/components/ui/footer";
 
+export function SiteFooter() {
+  return (
+    <Footer>
+      <FooterGrid>
+        <FooterBrand logo="Acme" description="Tools for busy teams.">
+          <FooterSocial links={[{ network: "github", href: "https://github.com/acme" }]} />
+        </FooterBrand>
+        <FooterColumns>
+          <FooterColumn title="Product">
+            <FooterLink href="/features">Features</FooterLink>
+            <FooterLink href="/pricing" badge="New">Pricing</FooterLink>
+          </FooterColumn>
+        </FooterColumns>
+      </FooterGrid>
+      <FooterBottom>
+        <FooterCopyright owner="Acme" />
+        <FooterLegal>
+          <FooterLink href="/privacy">Privacy</FooterLink>
+        </FooterLegal>
+      </FooterBottom>
+    </Footer>
+  );
+}
+```
 
-**Minimal Footer Component**
+`Footer` renders a `footer` element. `tone` is `default`, `muted` or `inverted`. `FooterLink` takes the normal link props, a `badge` for a small tag, and `asChild` to use your router's `Link` as the only child. `FooterCopyright` uses the current year unless you pass `year`.
 
-### 📝 Description
-A clean and minimal footer component with centered layout featuring company logo, navigation links, social media icons, and copyright notice. Designed with subtle hover effects and full responsive design for modern web applications.
+## Minimal
 
-<Tabs defaultValue="preview" className="">
+A centred footer with one row of links and social icons, for small sites.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Footer2 />} componentName="footer-2" />
+    <ComponentRenderer component={<FooterMinimal />} componentName="footer-minimal" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/footer/footer2.tsx" />
+    <CodeBlock filePath="src/app/docs/footer/examples/minimal.tsx" />
   </TabsContent>
 </Tabs>
 
+## With Newsletter
 
-## Footer - Corporate
+`FooterNewsletter` is an email form. Pass `onSubscribe` with your own function; it can return a promise, the button shows a waiting state, and the result is announced to screen readers. If the function throws, an error message is shown. This demo uses `tone="inverted"`, which swaps the colours: dark in light mode, light in dark mode.
 
-
-**Corporate Footer Component**
-
-### 📝 Description
-A professional corporate footer component with organized multi-column layout featuring company logo, categorized navigation links, social media integration, and contact information. Includes gradient branding elements and comprehensive dark mode support.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Footer3 />} componentName="footer-3" />
+    <ComponentRenderer component={<FooterNewsletterDemo />} componentName="footer-newsletter" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/footer/footer3.tsx" />
+    <CodeBlock filePath="src/app/docs/footer/examples/newsletter.tsx" />
   </TabsContent>
 </Tabs>
+
+## Compact Bar
+
+For apps: one slim row with the copyright, a status text, legal links and social icons. It stacks on a narrow width.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FooterCompact />} componentName="footer-compact" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/footer/examples/compact.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Big Word Mark
+
+A large faded brand name under the links, with the columns on the right. The word mark is decoration, so it is hidden from screen readers, and its size follows the width of the footer. A good ending for a landing page.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FooterBig />} componentName="footer-big" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/footer/examples/big.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The footer is a real `footer` landmark. Each `FooterColumn` is a `nav` named by its title, and the legal links and social icons are named lists.
+- Social icons are links with a text label, such as "GitHub", and the icon itself is hidden from screen readers.
+- The email field has a visible label and `autocomplete`, and the result of the form is a polite status message.
+- All links and buttons have a visible focus ring, and the "New" tag is plain text next to the link.
+- Hover and colour changes do not animate under `prefers-reduced-motion`.
+
+## Props
+
+### Footer
+
+It also accepts the normal `footer` props.
+
+<MdxTable>
+| Prop   | Type                                  | Default     | Description                                   |
+| ------ | ------------------------------------- | ----------- | --------------------------------------------- |
+| `tone` | `"default"`, `"muted"` or `"inverted"` | `"default"` | Background and colours of the footer           |
+</MdxTable>
+
+### Parts
+
+<MdxTable>
+| Part               | Props                                                       | What it does                                                    |
+| ------------------ | ----------------------------------------------------------- | --------------------------------------------------------------- |
+| `FooterGrid`       | `div` props                                                 | The top row: the brand, then the columns                        |
+| `FooterColumns`    | `div` props                                                 | Wraps the link columns by the width of the footer               |
+| `FooterBrand`      | `logo`, `description`. Children go below                    | Logo, short text and anything extra, such as social icons        |
+| `FooterColumn`     | `title`                                                     | A titled `nav` with a list of links                             |
+| `FooterLink`       | `badge`, `asChild`, and link props                          | One link, in a list item                                        |
+| `FooterSocial`     | `links`: `network`, `href`, `label`. And `label`            | Icon links: `github`, `x`, `linkedin`, `youtube`, `instagram`   |
+| `FooterNewsletter` | `title`, `description`, `buttonLabel`, `onSubscribe`        | An email form with a status message                             |
+| `FooterBottom`     | `div` props                                                 | The bottom row under a line                                     |
+| `FooterCopyright`  | `owner`, `year`. Children replace "All rights reserved."    | The copyright line                                              |
+| `FooterLegal`      | `label`. Put `FooterLink` inside                            | A short row of links, such as Privacy and Terms                 |
+</MdxTable>
+
+`footerVariants` is also exported.
+
+## Upgrading
+
+The file is now `footer.tsx` and holds one reusable `Footer` made of parts. Before, the page had three separate footers with fixed text and links to copy.
+
+- Removed: the fixed text and links inside the files, the many inline icons, and the repeated hover classes. You write the links as parts.
+- New: a footer that follows its own width, three tones, a newsletter form, social icons with labels, and landmarks for each column.
+- Colours now come from your theme, so dark mode works without extra classes.
+- The registry name `footer` is unchanged, so `add footer.json` still works, but the installed file is different. The old `footer2` and `footer3` files are merged into this one.

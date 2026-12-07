@@ -37,14 +37,23 @@ import UserProfileDropdown from "@/app/docs/dropdown/user-profile-dropdown";
 import FileTree from "@/app/docs/filetree/filetree-view";
 import FileTree2 from "@/app/docs/filetree/examples/small";
 import FlipwordsView from "@/app/docs/flipwords/flipwords-view";
-import Footer from "@/app/docs/footer/footer";
-import Footer2 from "@/app/docs/footer/footer2";
-import Footer3 from "@/app/docs/footer/footer3";
-import ForgotPassword from "@/app/docs/forgotpassword/forgotpassword";
+import Footer from "@/app/docs/footer/footer-view";
+import FooterMinimal from "@/app/docs/footer/examples/minimal";
+import FooterNewsletterDemo from "@/app/docs/footer/examples/newsletter";
+import FooterCompact from "@/app/docs/footer/examples/compact";
+import FooterBig from "@/app/docs/footer/examples/big";
+import ForgotPassword from "@/app/docs/forgotpassword/forgotpassword-view";
+import ForgotPasswordPlain from "@/app/docs/forgotpassword/examples/plain";
+import ForgotPasswordCodeDemo from "@/app/docs/forgotpassword/examples/code";
+import ResetPasswordDemo from "@/app/docs/forgotpassword/examples/reset";
 import FuzzySearch from "@/app/docs/fuzzy/fuzzy-view";
 import GradientView from "@/app/docs/gradient/gradient-view";
-import HeroSection from "@/app/docs/hero/hero";
-import Hero2 from "@/app/docs/hero/hero2";
+import HeroSection from "@/app/docs/hero/hero-view";
+import Hero2 from "@/app/docs/hero/examples/split";
+import HeroAurora from "@/app/docs/hero/examples/aurora";
+import HeroMinimal from "@/app/docs/hero/examples/minimal";
+import HeroWaitlist from "@/app/docs/hero/examples/waitlist";
+import HeroTrusted from "@/app/docs/hero/examples/trusted";
 import Login from "@/app/docs/login/login-view";
 import SpotlightCardView from "@/app/docs/spotlightcard/spotlightcard-view";
 import MultiSelectorView from "@/app/docs/multiselector/multiselector-view";
@@ -63,9 +72,13 @@ import ConfirmationModalView from "@/app/docs/modal/confirmation-modal";
 import FormModalView from "@/app/docs/modal/form-modal";
 import SizeVariantsView from "@/app/docs/modal/size-variants";
 import SuccessModalView from "@/app/docs/modal/success-modal";
-import Header from "@/app/docs/navbar/header";
-import Header2 from "@/app/docs/navbar/header2";
-import Navbar from "@/app/docs/navbar/navbar";
+import Header from "@/app/docs/navbar/examples/floating";
+import Header2 from "@/app/docs/navbar/examples/glass";
+import Navbar from "@/app/docs/navbar/navbar-view";
+import NavbarApp from "@/app/docs/navbar/examples/app";
+import NavbarDrawer from "@/app/docs/navbar/examples/drawer";
+import NavbarCentered from "@/app/docs/navbar/examples/centered";
+import NavbarIcons from "@/app/docs/navbar/examples/icons";
 import Network from "@/app/docs/network/network-view";
 import NftMarketplace from "@/app/docs/nftmarketplace/nftmarketplace-view";
 import OrbitsView from "@/app/docs/orbits/orbits-view";
@@ -75,17 +88,21 @@ import OrbitSpokes from "@/app/docs/orbits/examples/spokes";
 import PasswordInput from "@/app/docs/password/password-view";
 import StrongPassword from "@/app/docs/password/strongPassword";
 import PortfolioView from "@/app/docs/portfolio/portfolio-view";
-import Pricing from "@/app/docs/pricing/pricing";
-import Pricing2 from "@/app/docs/pricing/pricing2";
-import SimplePricing from "@/app/docs/pricing/pricing3";
+import Pricing from "@/app/docs/pricing/pricing-view";
+import Pricing2 from "@/app/docs/pricing/examples/simple";
+import SimplePricing from "@/app/docs/pricing/examples/compare";
+import PricingInverted from "@/app/docs/pricing/examples/inverted";
+import PricingSeats from "@/app/docs/pricing/examples/seats";
 import Prompt from "@/app/docs/prompt/prompt-view";
 import Search from "@/app/docs/search/search-view";
 import Shimmer from "@/app/docs/shimmer/shimmer";
 import TabsClassicView from "@/app/docs/tabs-classic/tabs-view-classic";
 import TabsFancyView from "@/app/docs/tabs-fancy/tabs-view-fancy";
 import TabsView from "@/app/docs/tabs/tabs-view";
-import Testimonial from "@/app/docs/testimonial/testimonial";
-import Testimonial2 from "@/app/docs/testimonial/testimonial2";
+import Testimonial from "@/app/docs/testimonial/testimonial-view";
+import TestimonialMasonry from "@/app/docs/testimonial/examples/masonry";
+import TestimonialCarouselDemo from "@/app/docs/testimonial/examples/carousel";
+import TestimonialMarqueeDemo from "@/app/docs/testimonial/examples/marquee";
 import TextReveal from "@/app/docs/textreveal/textreveal-view";
 import ToastView from "@/app/docs/toast/toast-view";
 import TwoStep from "@/app/docs/twostep/twostep-view";
@@ -129,6 +146,10 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   pricing: Pricing,
   "pricing-2": Pricing2,
   "pricing-3": SimplePricing,
+  "pricing-simple": Pricing2,
+  "pricing-compare": SimplePricing,
+  "pricing-inverted": PricingInverted,
+  "pricing-seats": PricingSeats,
   tabs: TabsView,
   "tabs-classic": TabsClassicView,
   "classic-tabs": TabsClassicView,
@@ -140,10 +161,17 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "enhanced-carousel": EnhancedCarousel,
   customAccordion: CustomAccordion,
   testimonial: Testimonial,
-  "testimonial-2": Testimonial2,
+  "testimonial-2": TestimonialMasonry,
+  "testimonial-masonry": TestimonialMasonry,
+  "testimonial-carousel": TestimonialCarouselDemo,
+  "testimonial-marquee": TestimonialMarqueeDemo,
   footer: Footer,
-  "footer-2": Footer2,
-  "footer-3": Footer3,
+  "footer-2": FooterMinimal,
+  "footer-minimal": FooterMinimal,
+  "footer-newsletter": FooterNewsletterDemo,
+  "footer-3": FooterNewsletterDemo,
+  "footer-compact": FooterCompact,
+  "footer-big": FooterBig,
   toast: ToastView,
   badge: BadgeView,
   "copy-button": CopyButton,
@@ -151,6 +179,9 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "file-tree": FileTree,
   "file-tree-2": FileTree2,
   "forgot-password": ForgotPassword,
+  "forgot-password-plain": ForgotPasswordPlain,
+  "forgot-password-code": ForgotPasswordCodeDemo,
+  "reset-password": ResetPasswordDemo,
   gradient: GradientView,
   magic: MagicCardView,
   "retro-style-form": RetroFormView,
@@ -167,6 +198,12 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   navbar: Navbar,
   header: Header,
   "header-2": Header2,
+  "navbar-floating": Header,
+  "navbar-glass": Header2,
+  "navbar-app": NavbarApp,
+  "navbar-drawer": NavbarDrawer,
+  "navbar-centered": NavbarCentered,
+  "navbar-icons": NavbarIcons,
   network: Network,
   shimmer: Shimmer,
   "doc-tabs": DocTabs,
@@ -178,6 +215,11 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   spider: OrbitSpider,
   hero: HeroSection,
   "hero-2": Hero2,
+  "hero-split": Hero2,
+  "hero-aurora": HeroAurora,
+  "hero-minimal": HeroMinimal,
+  "hero-waitlist": HeroWaitlist,
+  "hero-trusted": HeroTrusted,
   portfolio: PortfolioView,
   NftMarketplace: NftMarketplace,
   nftmarketplace: NftMarketplace,

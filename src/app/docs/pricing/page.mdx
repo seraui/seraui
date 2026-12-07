@@ -1,21 +1,18 @@
 export const metadata = {
-    title: 'React Pricing Component | Sera UI',
-    description: 'Modern pricing table components with multiple layouts, feature comparisons, and call-to-action buttons. Perfect for SaaS applications and subscription services.',
+    title: 'React Pricing Section Component | Sera UI',
+    description: 'A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React pricing component',
+        'pricing section',
         'pricing table',
-        'subscription pricing',
-        'pricing plans',
-        'SaaS pricing',
+        'monthly yearly toggle',
         'pricing cards',
         'Tailwind CSS pricing',
-        'UI pricing library',
-        'pricing comparison',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Pricing Component | Sera UI',
-        description: 'Modern React pricing table components with multiple layouts, feature comparisons, and call-to-action buttons for SaaS applications.',
+        title: 'React Pricing Section Component | Sera UI',
+        description: 'A React pricing section made from small parts, with a billing toggle and a comparison table.',
         type: 'article',
         url: '/docs/pricing',
         images: [
@@ -29,8 +26,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Pricing Component | Sera UI',
-        description: 'Modern React pricing table components with multiple layouts, feature comparisons, and call-to-action buttons for SaaS applications.',
+        title: 'Pricing Section Component | Sera UI',
+        description: 'A React pricing section made from small parts, with a billing toggle and a comparison table.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,91 +44,217 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { VitePressTable } from "@/components/ui/vitepress-table";
-import { HideTOC } from "@/components/site/hide-toc";
-import PricingSection from "./pricing";
-import Pricing2 from "./pricing2";
-import SimplePricing from "./pricing3";
-import Pricing4 from "./pricing4";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import PricingView from "./pricing-view";
+import PricingSimple from "./examples/simple";
+import PricingCompare from "./examples/compare";
+import PricingInverted from "./examples/inverted";
+import PricingSeats from "./examples/seats";
 
-<HideTOC />
+# Pricing Section <AI dir="left"/>
 
+A pricing section built from small parts that you place in any order: a header, a monthly and yearly switch, plan cards, prices, feature lists, buttons and a table that compares plans. One card can be featured with a coloured border and a tag. The prices change with the billing period and fade in when they do. The cards line up by the width of the section, not the screen: three plans are in one column under 576px and in three columns above it, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, has no dependencies, and the movement stops for reduced motion.
 
-
-# Pricing Section Component <AI dir="left"/>
-
-A sleek and responsive pricing section built for modern websites. This component is ideal for showcasing plans, pricing tiers, or service packages in a clean and user-friendly layout.
-
-
-## Basic Pricing Section
-
-<Tabs defaultValue="preview" className="mt-6">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<PricingSection />} componentName="pricing" />
+    <ComponentRenderer component={<PricingView />} componentName="pricing" />
   </TabsContent>
-
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pricing/pricing-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Press the switch to see the prices change.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add pricing.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/pricing/pricing.tsx" />
   </TabsContent>
 </Tabs>
 
+## Usage
 
-## Pricing with Tabs
-A pricing section with tabs to switch between monthly and yearly plans.
+```tsx
+import {
+  Pricing,
+  PricingButton,
+  PricingCard,
+  PricingCardHeader,
+  PricingFeature,
+  PricingFeatures,
+  PricingGrid,
+  PricingHeader,
+  PricingPrice,
+  PricingToggle,
+} from "@/components/ui/pricing";
 
-<Tabs defaultValue="preview" className="mt-6">
+export function Plans() {
+  return (
+    <Pricing>
+      <PricingHeader title="Pricing" description="Pick the plan that fits.">
+        <PricingToggle yearlyBadge="Save 20%" />
+      </PricingHeader>
+
+      <PricingGrid columns={2}>
+        <PricingCard>
+          <PricingCardHeader name="Free" description="For trying things out." />
+          <PricingPrice monthly={0} />
+          <PricingFeatures>
+            <PricingFeature>1 project</PricingFeature>
+            <PricingFeature included={false}>Analytics</PricingFeature>
+          </PricingFeatures>
+          <PricingButton href="/signup">Get started</PricingButton>
+        </PricingCard>
+
+        <PricingCard featured badge="Most popular">
+          <PricingCardHeader name="Pro" description="For growing teams." />
+          <PricingPrice monthly={29} yearly={23} />
+          <PricingFeatures>
+            <PricingFeature>Unlimited projects</PricingFeature>
+            <PricingFeature>Analytics</PricingFeature>
+          </PricingFeatures>
+          <PricingButton href="/signup?plan=pro">Start trial</PricingButton>
+        </PricingCard>
+      </PricingGrid>
+    </Pricing>
+  );
+}
+```
+
+`PricingPrice` takes the price per month in `monthly`, and the price per month when billed yearly in `yearly`. It shows the right one for the period chosen in `PricingToggle`. A price that does not change, such as a free plan, only needs `monthly`. A text price such as `"Custom"` is shown without a currency. `PricingHeader` and `PricingCardHeader` use `h2` and `h3` by default.
+
+To save the choice or use it elsewhere, control it with `period` and `onPeriodChange` on `Pricing`.
+
+## One-time Prices
+
+Without a toggle, the price is fixed. Use `suffix` to say how it is charged, for example `suffix="one time"` or `suffix="/year"`. `columns={2}` makes two wider cards.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Pricing2 />} componentName="pricing2" />
+    <ComponentRenderer component={<PricingSimple />} componentName="pricing-simple" />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/pricing/pricing2.tsx" />
+    <CodeBlock filePath="src/app/docs/pricing/examples/simple.tsx" />
   </TabsContent>
 </Tabs>
 
+## Compare Plans
 
-## Performant Pricing Section
-Perfect for large numbers of plans or complex pricing structures.
+`PricingTable` compares plans feature by feature. A row value of `true` shows a check, `false` shows a dash, and text is shown as is. Set `featured` to the index of a plan to highlight its column. With `columns={4}` the cards are in one column, then two, then four as the section gets wider, and the table scrolls sideways when it does not fit.
 
-<Tabs defaultValue="preview" className="mt-6">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<SimplePricing />} componentName="SimplePricing" />
+    <ComponentRenderer component={<PricingCompare />} componentName="pricing-compare" />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/pricing/pricing3.tsx" />
+    <CodeBlock filePath="src/app/docs/pricing/examples/compare.tsx" />
   </TabsContent>
 </Tabs>
 
-## Colorfull Pricing Section
-A pricing section with a color gradient and a blur effect.
+## Inverted Card
 
-<Tabs defaultValue="preview" className="mt-6">
+`tone="inverted"` swaps the colours of one card: dark in light mode, light in dark mode. Text, checks, borders and the button all adapt, and it is a good way to make a plan stand out. Here the middle card is a little taller, and the section has a soft colour behind it through `className`.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<Pricing4 />} />
+    <ComponentRenderer component={<PricingInverted />} componentName="pricing-inverted" />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/pricing/pricing4.tsx" />
+    <CodeBlock filePath="src/app/docs/pricing/examples/inverted.tsx" />
   </TabsContent>
 </Tabs>
+
+## Price By Seat
+
+`PricingPrice` takes numbers, so the price can come from your own state. This demo uses a native range slider (it works with the keyboard and screen readers) and calculates the monthly and the yearly price from the number of seats. Set `announce={false}` so a screen reader does not read every step of the slider, and describe the slider with `aria-valuetext`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PricingSeats />} componentName="pricing-seats" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pricing/examples/seats.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The billing switch is a `radiogroup` with a label. The arrow keys move between monthly and yearly, and only the chosen option is in the Tab order.
+- The price is a polite live region, so a screen reader announces the new price after the switch.
+- A feature that is included or not has hidden text saying so, and a not included feature is also struck through, so it is not shown by colour alone.
+- The comparison table is a real `table` with a caption, column and row headers, and it can be scrolled with the keyboard.
+- Buttons and links have a visible focus ring.
+- Under `prefers-reduced-motion`, the price fade, the button press and the hover shadow do not animate.
+
+## Props
+
+### Pricing
+
+It also accepts the normal `section` props.
+
+<MdxTable>
+| Prop             | Type                           | Default     | Description                                  |
+| ---------------- | ------------------------------ | ----------- | -------------------------------------------- |
+| `defaultPeriod`  | `"monthly" \| "yearly"`        | `"monthly"` | Starting period when you do not control it   |
+| `period`         | `"monthly" \| "yearly"`        | —           | Controlled billing period                    |
+| `onPeriodChange` | `(period) => void`             | —           | Called when the period changes               |
+</MdxTable>
+
+### Parts
+
+<MdxTable>
+| Part                | Props                                                            | What it does                                                  |
+| ------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
+| `PricingHeader`     | `title`, `description`, `as`: `h1`, `h2`, `h3` or `div`      | Heading and text. Children, such as the toggle, go below      |
+| `PricingToggle`     | `monthlyLabel`, `yearlyLabel`, `yearlyBadge`                     | The monthly and yearly switch                                 |
+| `PricingGrid`       | `columns`: `1`, `2`, `3` or `4`                              | Lays out the cards by the width of the section                |
+| `PricingCard`       | `featured`, `badge`, `tone`: `default` or `inverted`             | One plan. A featured card has a coloured border and a tag     |
+| `PricingCardHeader` | `name`, `description`, `as`: `h2`, `h3`, `h4` or `div`       | Name and short text of the plan                               |
+| `PricingPrice`      | `monthly`, `yearly`, `currency`, `suffix`, `yearlyNote`, `announce` | The price, which follows the billing period                |
+| `PricingFeatures`   | `ul` props                                                       | The list of features                                          |
+| `PricingFeature`    | `included` (default `true`)                                      | One feature, with a check or a dash                           |
+| `PricingButton`     | `href`, `asChild`, `variant`: `primary` or `outline`             | The plan button. Primary on a featured card, outline on others |
+| `PricingTable`      | `plans`, `rows`, `featured`, `caption`                           | A table that compares plans                                   |
+</MdxTable>
+
+`pricingButtonVariants` is also exported.
+
+## Upgrading
+
+The file is now `pricing.tsx` and holds one reusable `Pricing` made of parts. Before, the page had four separate pricing pages to copy.
+
+- Removed: `framer-motion` and `lucide-react`. The component has no dependencies and uses only inline SVG.
+- The fixed plan data inside each file is gone. You write the plans as cards, so any number of plans, prices and features is possible.
+- New: the monthly and yearly switch, a featured plan, a comparison table, and layout that follows the width of the section.
+- Colours now come from your theme, so dark mode works without extra classes.
+- The registry name `pricing` is unchanged, so `add pricing.json` still works, but the installed file is different.
