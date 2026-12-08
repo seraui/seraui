@@ -373,7 +373,7 @@ function Shape({ variant }: { variant: SpinnerName }) {
       return (
         <span className="relative block h-[1.2em] w-[1em]">
           <span className={cn("absolute left-1/2 top-0 -ml-[0.2em] size-[0.4em] origin-bottom rounded-full bg-current animate-spinner-ball", calm)} />
-          <span className={cn("absolute bottom-0 left-1/2 h-[0.1em] w-[0.6em] -translate-x-1/2 rounded-full bg-current/30 animate-spinner-shadow", calm)} />
+          <span className={cn("absolute bottom-0 left-1/2 h-[0.1em] w-[0.6em] rounded-full bg-current/30 animate-spinner-shadow", calm)} />
         </span>
       );
     case "bar":
