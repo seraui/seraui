@@ -54,6 +54,18 @@ import VideoGalleryView from "@/app/docs/video-gallery/video-gallery-view";
 import VideoGalleryOverlay from "@/app/docs/video-gallery/examples/overlay";
 import VideoGalleryList from "@/app/docs/video-gallery/examples/list";
 import VideoGalleryPlaylist from "@/app/docs/video-gallery/examples/playlist";
+import ColorPaletteView from "@/app/docs/colorpalette/colorpalette-view";
+import PaletteSwatches from "@/app/docs/colorpalette/examples/swatches";
+import PaletteBrand from "@/app/docs/colorpalette/examples/brand";
+import GradientGenView from "@/app/docs/gradientgen/gradientgen-view";
+import GradientSimple from "@/app/docs/gradientgen/examples/simple";
+import GradientHero from "@/app/docs/gradientgen/examples/hero";
+import SvgIconsView from "@/app/docs/svg-icons/svg-icons-view";
+import IconsCompact from "@/app/docs/svg-icons/examples/compact";
+import IconsButtons from "@/app/docs/svg-icons/examples/buttons";
+import PatternView from "@/app/docs/pattern/pattern-view";
+import PatternCompact from "@/app/docs/pattern/examples/compact";
+import PatternBackground from "@/app/docs/pattern/examples/background";
 import LoadersView from "@/app/docs/loaders/loaders-view";
 import LoadersButton from "@/app/docs/loaders/examples/button";
 import LoadersOverlay from "@/app/docs/loaders/examples/overlay";
@@ -195,6 +207,18 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "file-tree": FileTree,
   "file-tree-2": FileTree2,
   "forgot-password": ForgotPassword,
+  colorpalette: ColorPaletteView,
+  "colorpalette-swatches": PaletteSwatches,
+  "colorpalette-brand": PaletteBrand,
+  gradientgen: GradientGenView,
+  "gradientgen-simple": GradientSimple,
+  "gradientgen-hero": GradientHero,
+  "svg-icons": SvgIconsView,
+  "svg-icons-compact": IconsCompact,
+  "svg-icons-buttons": IconsButtons,
+  pattern: PatternView,
+  "pattern-compact": PatternCompact,
+  "pattern-background": PatternBackground,
   loaders: LoadersView,
   "loaders-button": LoadersButton,
   "loaders-overlay": LoadersOverlay,

@@ -1,21 +1,16 @@
 export const metadata = {
-    title: 'React Color Palette Component | Sera UI',
-    description: 'Interactive color palette component with color picker, hex codes, and customizable swatches. Perfect for design systems and color selection interfaces.',
+    title: 'React Color Palette Generator | Sera UI',
+    description: 'Make a colour palette from one base colour: a 50 to 950 scale or a colour harmony. Check text contrast, copy any value as HEX, RGB or HSL, and export CSS variables, Tailwind or JSON. Accessible and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React color palette',
-        'color picker component',
-        'color swatches',
-        'hex color picker',
-        'design system colors',
-        'color selection',
-        'Tailwind CSS colors',
-        'UI color library',
-        'color palette generator',
+        'React color palette generator',
+        'Tailwind color scale',
+        'color harmony',
+        'contrast checker',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Color Palette Component | Sera UI',
-        description: 'Interactive React color palette component with color picker, hex codes, and customizable swatches for design systems.',
+        title: 'React Color Palette Generator | Sera UI',
+        description: 'Generate a colour palette from one colour, check contrast, and export it. No dependencies.',
         type: 'article',
         url: '/docs/colorpalette',
         images: [
@@ -29,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Color Palette Component | Sera UI',
-        description: 'Interactive React color palette component with color picker, hex codes, and customizable swatches for design systems.',
+        title: 'Color Palette Generator | Sera UI',
+        description: 'Generate a colour palette from one colour, check contrast, and export it. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,8 +33,154 @@ export const metadata = {
     },
 };
 
-import { HideTOC } from "@/components/site/hide-toc";
-import ColorPaletteGeneratorPage from "./colorpalette"
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import ColorPaletteView from "./colorpalette-view";
+import PaletteSwatches from "./examples/swatches";
+import PaletteBrand from "./examples/brand";
 
-<HideTOC />
-<ColorPaletteGeneratorPage />
+# Color Palette <AI dir="left"/>
+
+Make a palette from one base colour. Pick a colour, then choose a 50 to 950 scale like Tailwind's, or a colour harmony (complementary, split, analogous, triadic or tetradic). Every swatch shows its contrast with its own text colour, copies as HEX, RGB or HSL when you press it, and the whole palette exports as CSS variables, a Tailwind `@theme` block or JSON. The colour maths is written inside the component, so there is no colour library to install.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorPaletteView />} componentName="colorpalette" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/colorpalette/colorpalette-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Your base colour is always one of the swatches, so the scale matches what you picked.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add colorpalette.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/colorpalette/colorpalette.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { ColorPaletteGenerator } from "@/components/ui/colorpalette";
+
+export function Example() {
+  return <ColorPaletteGenerator defaultColor="#8B5CF6" onColorChange={(hex) => console.log(hex)} />;
+}
+```
+
+The layout follows the width of the component, not the screen, so it also fits a narrow panel.
+
+## Swatches Only
+
+`ColorPalette` shows swatches without the controls. Build the groups with `generatePalette(hex, harmony)`, or write your own as `{ label, swatches }`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PaletteSwatches />} componentName="colorpalette-swatches" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/colorpalette/examples/swatches.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Use the Palette
+
+Turn off the menus and the export with `showControls` and `showExport`, and use `onColorChange` to colour your own page from the shades.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PaletteBrand />} componentName="colorpalette-brand" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/colorpalette/examples/brand.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Helpers
+
+The colour functions are exported, so you can use them without the component.
+
+```tsx
+import { generatePalette, exportPalette, contrastRatio, parseHex } from "@/components/ui/colorpalette";
+
+const groups = generatePalette("#0EA5E9", "shades");
+exportPalette(groups, "tailwind"); // "@theme { --color-brand-50: #F0F9FF; ... }"
+contrastRatio("#FFFFFF", "#0EA5E9"); // 2.77
+parseHex("0ea5e9"); // "#0EA5E9"
+```
+
+## Accessibility
+
+- Every swatch is a button, so it works with a keyboard and touch. Its label says the name and value and that it copies.
+- The contrast badge shows the best of white or dark text on each swatch, as a WCAG ratio: AAA from 7, AA from 4.5, AA Large from 3, otherwise Low. It is also written as text, not only colour.
+- Inputs have labels. A wrong hex value is marked `aria-invalid` and explained in text.
+- The copy result and the count of passing swatches are announced as a status message. Movement is switched off when the user prefers reduced motion.
+
+## Props
+
+### ColorPaletteGenerator
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["defaultColor", "string", "\"#8B5CF6\"", "The first base colour, as hex."],
+    ["defaultHarmony", "\"shades\", \"complementary\", \"split\", \"analogous\", \"triadic\" or \"tetradic\"", "\"shades\"", "The first harmony."],
+    ["defaultFormat", "\"hex\", \"rgb\" or \"hsl\"", "\"hex\"", "The first value format on the swatches."],
+    ["showControls", "boolean", "true", "Show the harmony and format menus."],
+    ["showExport", "boolean", "true", "Show the export box."],
+    ["onColorChange", "(hex: string) => void", "—", "Called when the base colour changes."],
+  ]}
+/>
+
+### ColorPalette
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["groups", "PaletteGroup[]", "—", "The swatches to show, in groups."],
+    ["format", "\"hex\", \"rgb\" or \"hsl\"", "\"hex\"", "The value a swatch shows and copies."],
+    ["showContrast", "boolean", "true", "Show the contrast badge."],
+    ["onCopy", "(value, swatch) => void", "—", "Called after a swatch is copied."],
+  ]}
+/>
+
+## Upgrading
+
+- The `tinycolor2` package is no longer needed. The colour maths is inside the file.
+- The page is now the `ColorPaletteGenerator` component (the default export is the same), with `ColorPalette`, `generatePalette` and `exportPalette` also exported.
+- The "shades" harmony is now a real 50 to 950 scale that includes your base colour, instead of lighter and more grey copies.
+- Contrast is measured for the text on each swatch (before: against white only).
+- The export dialog and pop-up messages are replaced by an export box and a status line. Tailwind export is now a v4 `@theme` block.
+- Swatches are buttons and work with a keyboard.

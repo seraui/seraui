@@ -225,7 +225,7 @@ export const gridPatterns: Pattern[] = [
     style: {
       background: "#000000",
       backgroundImage: `
-     radial-gradient(125% 125% at 50% 90%, #000000 40%, #0d1a36 100%)
+     radial-gradient(125% 125% at 50% 90%, #000000 30%, #1d4ed8 100%)
     `,
       backgroundSize: "100% 100%",
     },
@@ -234,7 +234,7 @@ export const gridPatterns: Pattern[] = [
         <div
           className="absolute inset-0 z-0"
           style={{
-            background: "radial-gradient(125% 125% at 50% 90%, #000000 40%, #0d1a36 100%)",
+            background: "radial-gradient(125% 125% at 50% 90%, #000000 30%, #1d4ed8 100%)",
           }}
         />
         {/* Your Content/Components */}
@@ -248,7 +248,7 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background: "#000000",
-      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 40%, #2b0707 100%)`,
+      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 30%, #b91c1c 100%)`,
       backgroundSize: "100% 100%",
     },
     code: `<div className="min-h-screen w-full relative">
@@ -256,7 +256,7 @@ export const gridPatterns: Pattern[] = [
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 100%, #000000 40%, #2b0707 100%)",
+      background: "radial-gradient(125% 125% at 50% 100%, #000000 30%, #b91c1c 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -269,7 +269,7 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background: "#000000",
-      backgroundImage: `radial-gradient(125% 125% at 50% 90%, #000000 40%, #072607 100%)`,
+      backgroundImage: `radial-gradient(125% 125% at 50% 90%, #000000 30%, #15803d 100%)`,
       backgroundSize: "100% 100%",
     },
     code: `<div className="min-h-screen w-full relative">
@@ -277,7 +277,7 @@ export const gridPatterns: Pattern[] = [
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 90%, #000000 40%, #072607 100%)",
+      background: "radial-gradient(125% 125% at 50% 90%, #000000 30%, #15803d 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -290,7 +290,7 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background: "#000000",
-      backgroundImage: `radial-gradient(125% 125% at 50% 90%, #000000 40%, #2b092b 100%)`,
+      backgroundImage: `radial-gradient(125% 125% at 50% 90%, #000000 30%, #9333ea 100%)`,
       backgroundSize: "100% 100%",
     },
     code: `<div className="min-h-screen w-full relative">
@@ -298,7 +298,7 @@ export const gridPatterns: Pattern[] = [
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 90%, #000000 40%, #2b092b 100%)",
+      background: "radial-gradient(125% 125% at 50% 90%, #000000 30%, #9333ea 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -311,7 +311,7 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background: "#000000",
-      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 40%, #010133 100%)`,
+      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 30%, #2563eb 100%)`,
       backgroundSize: "100% 100%",
     },
     code: `<div className="min-h-screen w-full relative">
@@ -319,7 +319,7 @@ export const gridPatterns: Pattern[] = [
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 100%, #000000 40%, #010133 100%)",
+      background: "radial-gradient(125% 125% at 50% 100%, #000000 30%, #2563eb 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -332,7 +332,7 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background: "#000000",
-      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 40%, #350136 100%)`,
+      backgroundImage: `radial-gradient(125% 125% at 50% 100%, #000000 30%, #c026d3 100%)`,
       backgroundSize: "100% 100%",
     },
     code: `<div className="min-h-screen w-full relative">
@@ -340,7 +340,7 @@ export const gridPatterns: Pattern[] = [
         <div
           className="absolute inset-0 z-0"
           style={{
-            background: "radial-gradient(125% 125% at 50% 100%, #000000 40%, #350136 100%)",
+            background: "radial-gradient(125% 125% at 50% 100%, #000000 30%, #c026d3 100%)",
           }}
         />
         {/* Your Content/Components */}
@@ -355,14 +355,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #0d1a36 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #1d4ed8 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Dark Horizon Glow */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #0d1a36 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #1d4ed8 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -375,14 +375,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #2b0707 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #b91c1c 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Crimson Depth */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #2b0707 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #b91c1c 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -395,14 +395,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #15803d 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Emerald Void */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #072607 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #15803d 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -415,14 +415,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #2b092b 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #9333ea 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Violet Abyss */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #2b092b 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #9333ea 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -435,14 +435,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #010133 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #2563eb 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Azure Depths */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #010133 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #2563eb 100%)",
     }}
   />
   {/* Your Content/Components */}
@@ -455,14 +455,14 @@ export const gridPatterns: Pattern[] = [
     category: "decorative",
     style: {
       background:
-        "radial-gradient(125% 125% at 50% 10%, #000000 40%, #350136 100%)",
+        "radial-gradient(125% 125% at 50% 10%, #000000 30%, #c026d3 100%)",
     },
     code: `<div className="min-h-screen w-full relative">
   {/* Orchid Depths */}
   <div
     className="absolute inset-0 z-0"
     style={{
-      background: "radial-gradient(125% 125% at 50% 10%, #000000 40%, #350136 100%)",
+      background: "radial-gradient(125% 125% at 50% 10%, #000000 30%, #c026d3 100%)",
     }}
   />
   {/* Your Content/Components */}

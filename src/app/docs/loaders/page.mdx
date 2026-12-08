@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Loading Spinners Component | Sera UI',
-    description: 'A set of 15 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.',
+    description: 'A set of 47 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React loading spinner',
         'loader component',
@@ -11,7 +11,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Loading Spinners Component | Sera UI',
-        description: '15 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
+        description: '47 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
         type: 'article',
         url: '/docs/loaders',
         images: [
@@ -26,7 +26,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Loading Spinners Component | Sera UI',
-        description: '15 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
+        description: '47 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -52,7 +52,7 @@ import LoadersSizes from "./examples/sizes";
 
 # Loading Spinners <AI dir="left"/>
 
-A set of 15 loading spinners made with CSS and SVG, in five sizes and any colour, and a `LoadingOverlay` that covers a card while it loads. You use them as one React component, `<Spinner variant="ring" />`, instead of pasting a piece of HTML. A spinner is a status message for screen readers, and its movement is replaced by a slow fade when the user asks for reduced motion. It follows your theme, and has no dependencies.
+A set of 47 loading spinners made with CSS and SVG, in five sizes and any colour, and a `LoadingOverlay` that covers a card while it loads. You use them as one React component, `<Spinner variant="ring" />`, instead of pasting a piece of HTML. A spinner is a status message for screen readers, and its movement is replaced by a slow fade when the user asks for reduced motion. It follows your theme, and has no dependencies.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -84,7 +84,7 @@ Pick a size above the cards. "Copy code" copies the line to paste into your proj
   </TabsContent>
 </Tabs>
 
-Some spinners use a few small animations (`spinner-bars`, `spinner-scale`, `spinner-pulse`, `spinner-flip` and `spinner-indeterminate`). The CLI adds them to your CSS for you. With a manual install, copy them from `registry.meta.json` into your theme.
+Some spinners use a few small animations (`spinner-bars`, `spinner-scale`, `spinner-pulse`, `spinner-flip`, `spinner-indeterminate`, `spinner-dash`, `spinner-hop`, `spinner-fade`, `spinner-move`, `spinner-soft`, `spinner-squash`, `spinner-fold`, `spinner-beat`, `spinner-hourglass`, `spinner-lift`, `spinner-trace`, `spinner-grow`, `spinner-shrink`, `spinner-shuffle`, `spinner-ball` and `spinner-shadow`). The CLI adds them to your CSS for you. With a manual install, copy them from `registry.meta.json` into your theme.
 
 ## Usage
 
@@ -104,7 +104,7 @@ export function Example({ loading }: { loading: boolean }) {
 }
 ```
 
-`variant` is one of `spin`, `ring`, `dual-ring`, `orbit`, `dots`, `scale-dots`, `pulse`, `ripple`, `bars`, `grid`, `flip`, `clock`, `bar`, `chase` and `gradient`. `size` is `xs`, `sm`, `md` (default), `lg` or `xl`. The colour is the text colour, so use any class such as `text-emerald-500`, or `text-current` to match the text around it. Everything is drawn in `em`, so you can also set your own size with a `text-[…]` class.
+`variant` is one of `spin`, `ring`, `dual-ring`, `orbit`, `dots`, `scale-dots`, `pulse`, `ripple`, `bars`, `grid`, `flip`, `clock`, `bar`, `chase`, `gradient`, `ring-180`, `ring-180-bg`, `ring-470`, `ring-470-bg`, `tail-spin`, `dots-bounce`, `dots-fade`, `dots-move`, `dots-rotate`, `dots-scale`, `dots-scale-middle`, `bouncing-dots`, `folding-cube`, `heart-beat`, `hourglass`, `gears`, `newtons-cradle`, `infinity`, `flower-spin`, `dots-12`, `clockwise-fade`, `square-chase`, `tadpole`, `tadpole-spin`, `blocks-wave`, `blocks-shuffle`, `line-wave`, `pulsing-beacon`, `pulsing-grid`, `wifi-signal`, `ripple-effect` and `bouncing-ball`. `size` is `xs`, `sm`, `md` (default), `lg` or `xl`. The colour is the text colour, so use any class such as `text-emerald-500`, or `text-current` to match the text around it. Everything is drawn in `em`, so you can also set your own size with a `text-[…]` class.
 
 ## In Buttons
 
@@ -196,7 +196,7 @@ It also accepts the normal `div` props.
 
 The file is now `loaders.tsx` and holds a real `Spinner` component. Before, the page was a gallery of 46 pieces of HTML to copy, written as text and put on the page as raw HTML.
 
-- Removed: the 46 HTML snippets. They were strings, not components, used `class` instead of React's `className`, had a fixed orange colour, and gave screen readers nothing. The best of them are now 15 variants with consistent sizes.
+- Removed: the 46 HTML snippets. They were strings, not components, used `class` instead of React's `className`, had a fixed orange colour, and gave screen readers nothing. The best of them are now 47 variants with consistent sizes. Every spinner of the old page has a version here.
 - New: one `Spinner` component with `variant`, `size` and `label`, a `LoadingOverlay`, reduced motion support, and colour from the text colour.
 - Colours now come from your theme, so dark mode works without extra classes.
 - The registry name `loaders` is unchanged, so `add loaders.json` still works, but the installed file is different, and it now needs `class-variance-authority`.

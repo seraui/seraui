@@ -1,21 +1,16 @@
 export const metadata = {
-    title: 'React Gradient Generator Component | Sera UI',
-    description: 'Interactive gradient generator component with color pickers, direction controls, and CSS export functionality. Perfect for creating custom gradients and design tools.',
+    title: 'React Gradient Generator | Sera UI',
+    description: 'Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React gradient generator',
-        'gradient maker',
-        'color gradient tool',
         'CSS gradient generator',
-        'gradient picker',
-        'design tool component',
-        'Tailwind CSS gradient',
-        'UI gradient library',
-        'gradient creator',
+        'Tailwind gradient',
+        'conic gradient',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Gradient Generator Component | Sera UI',
-        description: 'Interactive React gradient generator component with color pickers, direction controls, and CSS export functionality.',
+        title: 'React Gradient Generator | Sera UI',
+        description: 'Build linear, radial and conic gradients and copy the code. No dependencies.',
         type: 'article',
         url: '/docs/gradientgen',
         images: [
@@ -29,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Gradient Generator Component | Sera UI',
-        description: 'Interactive React gradient generator component with color pickers, direction controls, and CSS export functionality.',
+        title: 'Gradient Generator | Sera UI',
+        description: 'Build linear, radial and conic gradients and copy the code. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,9 +33,147 @@ export const metadata = {
     },
 };
 
-import { HideTOC } from "@/components/site/hide-toc";
-import Gradientgen from "./gradientgen.tsx"
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import GradientGenView from "./gradientgen-view";
+import GradientSimple from "./examples/simple";
+import GradientHero from "./examples/hero";
 
+# Gradient Generator <AI dir="left"/>
 
-<HideTOC />
-<Gradientgen />
+Build a CSS gradient by eye and copy the code. Choose linear, radial or conic, edit up to eight colour stops (each with its own colour and position), set the angle or the centre, or start from one of 24 presets. The result copies as CSS, a Tailwind class, animated CSS or JSON. It is one React component with no dependencies, and the whole file is all you install.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientGenView />} componentName="gradientgen" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradientgen/gradientgen-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add gradientgen.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/gradientgen/gradientgen.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { GradientGenerator } from "@/components/ui/gradientgen";
+
+export function Example() {
+  return <GradientGenerator onChange={(value, css) => console.log(css)} />;
+}
+```
+
+`onChange` gives you the whole value and the finished CSS, such as `linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)`. The layout follows the width of the component, so it also fits a narrow panel.
+
+## Simple Version
+
+Start from your own gradient with `defaultValue`, and turn off what you do not need with `showPresets` and `showOutput`. `stopsFromColors()` makes the stops from a list of colours.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientSimple />} componentName="gradientgen-simple" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradientgen/examples/simple.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Paint Your Page
+
+`onChange` lets you use the gradient anywhere. `GradientPreview` draws a box with any gradient value and shows your content on top.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientHero />} componentName="gradientgen-hero" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/gradientgen/examples/hero.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Helpers
+
+```tsx
+import { buildGradient, exportGradient, defaultGradient } from "@/components/ui/gradientgen";
+
+const value = defaultGradient();
+buildGradient(value); // "linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)"
+exportGradient(value, "tailwind"); // "bg-[linear-gradient(135deg,#4f46e5_0%,#06b6d4_100%)]"
+```
+
+The animated output turns the angle with a `@property` rule for linear and conic gradients, and slides the background for radial ones. It switches the animation off for people who prefer reduced motion.
+
+## Accessibility
+
+- Every control has a label: the sliders, the colour pickers and the hex boxes. Type and format buttons use `aria-pressed`, and the direction arrows have names such as "To top right".
+- A wrong hex value is marked `aria-invalid` and goes back to the last good colour when you leave the field.
+- The preview is an image with the CSS as its description. The code box can be reached with the keyboard.
+- Preset swatches are buttons with names, and the copy result is announced.
+
+## Props
+
+### GradientGenerator
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["defaultValue", "GradientValue", "indigo to cyan, 135°", "The first gradient: type, angle, x, y and stops."],
+    ["presets", "GradientPreset[]", "24 presets", "The list in the preset grid, as name and colors."],
+    ["showPresets", "boolean", "true", "Show the preset grid."],
+    ["showOutput", "boolean", "true", "Show the code box."],
+    ["onChange", "(value, css) => void", "—", "Called when anything changes."],
+  ]}
+/>
+
+### GradientPreview
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["value", "GradientValue", "—", "The gradient to draw."],
+    ["className", "string", "—", "Size and shape of the box."],
+  ]}
+/>
+
+## Upgrading
+
+- The component is one file now. Before, the registry installed only `gradientgen.tsx`, and it imported six more files that were not included.
+- The packages `lucide-react`, `next-themes` and `clsx` are no longer needed.
+- Colour stops now have their own positions, and you can add up to eight and remove down to two. The "smooth" option is gone, because the browser already blends colours.
+- New: Tailwind and JSON output, an animated CSS output with a speed, a direction pad, a centre for conic gradients, and a reverse button.
+- Removed: the live animation of the preview, the history list, and the JSON file import and download. Copy the JSON instead.

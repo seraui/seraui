@@ -1,723 +1,363 @@
 "use client";
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-import tinycolor from "tinycolor2";
 
-// TypeScript interfaces
-interface ColorShade {
+import * as React from "react";
+import { cva } from "class-variance-authority";
+import { cn } from "@/lib/utils";
+
+/* ------------------------------ Colour maths ------------------------------ */
+// Small and exact enough for palettes. No colour library is needed.
+
+export type Harmony = "shades" | "complementary" | "split" | "analogous" | "triadic" | "tetradic";
+export type ColorFormat = "hex" | "rgb" | "hsl";
+
+type RGB = [number, number, number];
+type HSL = [number, number, number];
+
+/** Reads `#abc`, `#aabbcc`, `abc` or `aabbcc`. Returns null when it is not a colour. */
+export function parseHex(input: string): string | null {
+  const v = input.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{3}$/i.test(v)) return `#${v.split("").map((c) => c + c).join("")}`.toUpperCase();
+  if (/^[0-9a-f]{6}$/i.test(v)) return `#${v}`.toUpperCase();
+  return null;
+}
+
+const hexToRgb = (hex: string): RGB => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+const rgbToHex = ([r, g, b]: RGB) => `#${[r, g, b].map((n) => Math.round(Math.min(255, Math.max(0, n))).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+
+function rgbToHsl([r, g, b]: RGB): HSL {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  const l = (max + min) / 2;
+  if (d === 0) return [0, 0, l * 100];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s * 100, l * 100];
+}
+
+function hslToRgb([h, s, l]: HSL): RGB {
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+}
+
+const hslToHex = (hsl: HSL) => rgbToHex(hslToRgb(hsl));
+
+function luminance([r, g, b]: RGB) {
+  const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+/** WCAG contrast ratio between two hex colours, from 1 to 21. */
+export function contrastRatio(a: string, b: string) {
+  const la = luminance(hexToRgb(a)), lb = luminance(hexToRgb(b));
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+export interface Swatch {
+  name: string;
   hex: string;
   rgb: string;
   hsl: string;
-  name: string;
-  brightness: number;
+  /** The better text colour on this swatch. */
+  text: "#FFFFFF" | "#111111";
+  /** Contrast of that text colour on the swatch. */
   contrast: number;
 }
 
-interface ToastData {
-  id: number;
-  title: string;
-  description?: string;
-  variant: string;
+export interface PaletteGroup {
+  label: string;
+  swatches: Swatch[];
 }
 
-interface ToastContextType {
-  toast: (data: {
-    title: string;
-    description?: string;
-    variant?: string;
-  }) => void;
+function makeSwatch(name: string, hex: string): Swatch {
+  const [r, g, b] = hexToRgb(hex);
+  const [h, s, l] = rgbToHsl([r, g, b]);
+  const white = contrastRatio(hex, "#FFFFFF"), dark = contrastRatio(hex, "#111111");
+  return { name, hex, rgb: `rgb(${r}, ${g}, ${b})`, hsl: `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`, text: white >= dark ? "#FFFFFF" : "#111111", contrast: Math.max(white, dark) };
 }
 
-interface DialogContextType {
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
-}
+export const shadeWeights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const shadeLightness = [97, 93, 85, 75, 64, 54, 45, 36, 27, 19, 11];
+const toneLightness = [92, 76, 58, 40, 22];
 
-// Component prop types
-interface IconProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children: React.ReactNode;
-  className?: string;
-  variant?: "primary" | "outline" | "destructive";
-  size?: "md" | "icon";
-}
-
-interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  className?: string;
-}
-
-interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  children: React.ReactNode;
-  className?: string;
-}
-
-interface BadgeProps {
-  children: React.ReactNode;
-  variant?: "default" | "secondary" | "destructive";
-  className?: string;
-}
-
-interface DialogProps {
-  children: React.ReactNode;
-}
-
-interface DialogContentProps {
-  children: React.ReactNode;
-  title: string;
-}
-
-interface ToastProviderProps {
-  children: React.ReactNode;
-}
-
-// --- Helper Components & Icons ---
-// These are simple functional components to replace shadcn/ui and lucide-react for a self-contained file.
-
-const Icon: React.FC<IconProps> = ({ children, className = "w-4 h-4" }) => (
-  <div className={className}>{children}</div>
-);
-
-const ShuffleIcon = () => (
-  <Icon>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m18 14 4 4-4 4"></path>
-      <path d="m18 2 4 4-4 4"></path>
-      <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path>
-      <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path>
-      <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path>
-    </svg>
-  </Icon>
-);
-const DownloadIcon = () => (
-  <Icon>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" x2="12" y1="15" y2="3" />
-    </svg>
-  </Icon>
-);
-const CopyIcon = () => (
-  <Icon>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-    </svg>
-  </Icon>
-);
-const EyeIcon = () => (
-  <Icon className="w-3 h-3 mr-1">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  </Icon>
-);
-const ZapIcon = () => (
-  <Icon>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-    </svg>
-  </Icon>
-);
-const FileDownIcon = () => (
-  <Icon className="w-4 h-4 mr-2">
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="100%"
-      height="100%"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  </Icon>
-);
-
-const Card: React.FC<CardProps> = ({ children, className = "", ...props }) => (
-  <div className={`bg-white dark:bg-black rounded-lg ${className}`} {...props}>
-    {children}
-  </div>
-);
-
-const Button: React.FC<ButtonProps> = ({
-  children,
-  className = "",
-  variant = "primary",
-  size = "md",
-  ...props
-}) => {
-  const baseClasses =
-    "inline-flex items-center justify-center rounded-md font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-black";
-  const variantClasses: Record<string, string> = {
-    primary:
-      "bg-purple-600 text-white hover:bg-purple-700 focus:ring-purple-500 dark:bg-purple-500 dark:hover:bg-purple-600",
-    outline:
-      "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-purple-500 dark:border-gray-600 dark:bg-black dark:text-gray-300 dark:hover:bg-gray-900",
-    destructive:
-      "bg-red-500 text-white hover:bg-red-600 focus:ring-red-500 dark:bg-red-600 dark:hover:bg-red-700",
-  };
-  const sizeClasses: Record<string, string> = {
-    md: "h-12 px-4",
-    icon: "h-12 w-12",
-  };
-  return (
-    <button
-      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
-      {...props}
-    >
-      {children}
-    </button>
-  );
+const harmonyAngles: Record<Exclude<Harmony, "shades">, [string, number][]> = {
+  complementary: [["Base", 0], ["Complement", 180]],
+  split: [["Base", 0], ["Split A", 150], ["Split B", 210]],
+  analogous: [["Left", -30], ["Base", 0], ["Right", 30]],
+  triadic: [["Base", 0], ["Triad A", 120], ["Triad B", 240]],
+  tetradic: [["Base", 0], ["Tetrad A", 90], ["Tetrad B", 180], ["Tetrad C", 270]],
 };
 
-const Input: React.FC<InputProps> = ({ className = "", ...props }) => (
-  <input
-    className={`flex-1 h-12 px-3 rounded-md border border-gray-300 font-mono focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white dark:bg-black dark:border-gray-600 dark:text-white ${className}`}
-    {...props}
-  />
-);
+export const harmonyLabels: Record<Harmony, string> = { shades: "Shades", complementary: "Complementary", split: "Split complementary", analogous: "Analogous", triadic: "Triadic", tetradic: "Tetradic" };
 
-const Select: React.FC<SelectProps> = ({
-  children,
-  className = "",
-  ...props
-}) => (
-  <select
-    className={`w-full h-12 px-3 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-purple-500 focus:border-purple-500 dark:bg-black dark:border-gray-600 dark:text-white ${className}`}
-    {...props}
-  >
-    {children}
-  </select>
-);
+/** Builds the palette for a base colour. The base colour itself is always one of the swatches. */
+export function generatePalette(baseHex: string, harmony: Harmony): PaletteGroup[] {
+  const base = parseHex(baseHex) ?? "#8B5CF6";
+  const [h, s, l] = rgbToHsl(hexToRgb(base));
 
-const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = "default",
-  className = "",
-}) => {
-  const variantClasses: Record<string, string> = {
-    default:
-      "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
-    secondary:
-      "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200",
-    destructive: "bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200",
-  };
-  return (
-    <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${variantClasses[variant]} ${className}`}
-    >
-      {children}
-    </span>
-  );
-};
+  if (harmony === "shades") {
+    // The step closest to the base lightness becomes the base colour, so the scale matches it.
+    let closest = 0;
+    shadeLightness.forEach((x, i) => { if (Math.abs(x - l) < Math.abs(shadeLightness[closest] - l)) closest = i; });
+    const swatches = shadeLightness.map((x, i) => makeSwatch(String(shadeWeights[i]), i === closest ? base : hslToHex([h, s, x])));
+    return [{ label: "Shades", swatches }];
+  }
 
-// --- Toast Context and Provider ---
-const ToastContext = createContext<ToastContextType | null>(null);
+  return harmonyAngles[harmony].map(([label, angle]) => {
+    const hue = h + angle;
+    const sat = Math.max(s, 25);
+    const swatches = toneLightness.map((x, i) => makeSwatch(`${label} ${i + 1}`, label === "Base" && i === 2 ? base : hslToHex([hue, sat, x])));
+    return { label, swatches };
+  });
+}
 
-const useToast = (): ToastContextType => {
-  const context = useContext(ToastContext);
-  if (!context) throw new Error("useToast must be used within a ToastProvider");
-  return context;
-};
+/* ---------------------------------- Export --------------------------------- */
 
-const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
-  const [toasts, setToasts] = useState<ToastData[]>([]);
+export type ExportFormat = "css" | "tailwind" | "json";
 
-  const toast = useCallback(
-    ({
-      title,
-      description,
-      variant = "default",
-    }: {
-      title: string;
-      description?: string;
-      variant?: string;
-    }) => {
-      const id = Date.now();
-      setToasts((prev) => [...prev, { id, title, description, variant }]);
-      setTimeout(() => {
-        setToasts((currentToasts) => currentToasts.filter((t) => t.id !== id));
-      }, 3000);
+/** Turns a palette into text to paste into a project. */
+export function exportPalette(groups: PaletteGroup[], format: ExportFormat, prefix = "brand"): string {
+  const key = (g: PaletteGroup, s: Swatch) => (groups.length === 1 ? s.name : `${g.label.toLowerCase().replace(/\s+/g, "-")}-${s.name.split(" ").pop()}`);
+  const rows = groups.flatMap((g) => g.swatches.map((s) => [key(g, s), s.hex] as const));
+  if (format === "css") return `:root {\n${rows.map(([k, v]) => `  --${prefix}-${k}: ${v};`).join("\n")}\n}`;
+  if (format === "tailwind") return `@theme {\n${rows.map(([k, v]) => `  --color-${prefix}-${k}: ${v};`).join("\n")}\n}`;
+  return JSON.stringify(Object.fromEntries(rows), null, 2);
+}
+
+/* --------------------------------- Helpers --------------------------------- */
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const t = document.createElement("textarea");
+    t.value = text;
+    t.setAttribute("readonly", "");
+    t.style.cssText = "position:fixed;left:-9999px";
+    document.body.appendChild(t);
+    t.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      document.body.removeChild(t);
+    }
+  }
+}
+
+const field =
+  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
+const btn =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md border bg-background px-3 text-sm font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none [&_svg]:size-4";
+
+const icon = { "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const ShuffleIcon = () => (<svg {...icon}><path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2a4 4 0 0 0 3.3-1.7l5.4-8.6A4 4 0 0 1 16 6h6M2 6h2a4 4 0 0 1 3.6 2.2M22 18h-6a4 4 0 0 1-3.3-1.8" /></svg>);
+const CopyIcon = () => (<svg {...icon}><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>);
+const CheckIcon = () => (<svg {...icon}><path d="m5 12 5 5 9-10" /></svg>);
+
+const swatchGrid = cva("m-0 grid list-none gap-2 p-0", {
+  variants: {
+    size: {
+      sm: "grid-cols-5",
+      md: "grid-cols-3 @xl/palette:grid-cols-5 @4xl/palette:grid-cols-6",
     },
-    [],
-  );
+  },
+  defaultVariants: { size: "md" },
+});
+
+/* ------------------------------ ColorPalette ------------------------------ */
+
+export interface ColorPaletteProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onCopy"> {
+  /** What to show. Use `generatePalette()`, or write your own groups. */
+  groups: PaletteGroup[];
+  /** Which value a swatch shows and copies. */
+  format?: ColorFormat;
+  /** Show the contrast badge on each swatch. */
+  showContrast?: boolean;
+  /** Called after a swatch is copied. */
+  onCopy?: (value: string, swatch: Swatch) => void;
+}
+
+/** Colour swatches. Each swatch is a button that copies its value. */
+export function ColorPalette({ groups, format = "hex", showContrast = true, onCopy, className, ...props }: ColorPaletteProps) {
+  const [copied, setCopied] = React.useState<string | null>(null);
+
+  const copy = async (s: Swatch) => {
+    const value = s[format];
+    if (!(await copyText(value))) return;
+    setCopied(s.hex + s.name);
+    onCopy?.(value, s);
+    setTimeout(() => setCopied((c) => (c === s.hex + s.name ? null : c)), 1500);
+  };
 
   return (
-    <ToastContext.Provider value={{ toast }}>
-      {children}
-      <div
-        id="toast-container"
-        className="fixed bottom-6 right-6 z-50 flex flex-col gap-3"
-      >
-        {toasts.map((t) => (
-          <div
-            key={t.id}
-            className={`toast show p-4 rounded-lg shadow-lg text-white ${t.variant === "destructive" ? "bg-red-500 dark:bg-red-600" : "bg-gray-800 dark:bg-gray-900"}`}
-          >
-            <div className="font-semibold">{t.title}</div>
-            {t.description && (
-              <div className="text-sm text-gray-300 dark:text-gray-400">
-                {t.description}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </ToastContext.Provider>
-  );
-};
-
-// --- Dialog Component ---
-const DialogContext = createContext<DialogContextType | null>(null);
-
-const Dialog: React.FC<DialogProps> = ({ children }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <DialogContext.Provider value={{ isOpen, setIsOpen }}>
-      {children}
-    </DialogContext.Provider>
-  );
-};
-
-const DialogTrigger: React.FC<DialogProps> = ({ children }) => {
-  const context = useContext(DialogContext);
-  if (!context) throw new Error("DialogTrigger must be used within a Dialog");
-  const { setIsOpen } = context;
-  return React.cloneElement(
-    children as React.ReactElement<React.HTMLAttributes<HTMLElement>>,
-    {
-      onClick: () => setIsOpen(true),
-    },
-  );
-};
-
-const DialogContent: React.FC<DialogContentProps> = ({ children, title }) => {
-  const context = useContext(DialogContext);
-  if (!context) throw new Error("DialogContent must be used within a Dialog");
-  const { isOpen, setIsOpen } = context;
-  if (!isOpen) return null;
-
-  return (
-    <div
-      className="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center"
-      onClick={() => setIsOpen(false)}
-    >
-      <div
-        className="bg-white dark:bg-black rounded-lg shadow-xl p-6 w-full max-w-sm m-4 animate-scale-in"
-        onClick={(e: React.MouseEvent) => e.stopPropagation()}
-      >
-        <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-            {title}
-          </h3>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
-          >
-            &times;
-          </button>
+    <div data-slot="color-palette" className={cn("@container/palette w-full space-y-5", className)} {...props}>
+      {groups.map((g) => (
+        <div key={g.label} role="group" aria-label={g.label} className="space-y-2">
+          {groups.length > 1 && <p className="text-sm font-medium text-muted-foreground">{g.label}</p>}
+          <ul role="list" className={swatchGrid({ size: g.swatches.length > 6 ? "md" : "sm" })}>
+            {g.swatches.map((s) => {
+              const done = copied === s.hex + s.name;
+              return (
+                <li key={s.name}>
+                  <button
+                    type="button"
+                    onClick={() => copy(s)}
+                    aria-label={`${s.name}, ${s[format]}. Copy`}
+                    className="group/swatch flex aspect-square min-h-24 w-full cursor-pointer flex-col justify-between rounded-lg border border-black/10 p-2.5 text-left outline-none transition-transform duration-200 hover:scale-[1.04] focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    style={{ backgroundColor: s.hex, color: s.text }}
+                  >
+                    <span className="flex items-center justify-between text-xs font-semibold">
+                      <span>{g.label === "Shades" ? s.name : s.name.split(" ").pop()}</span>
+                      <span className={cn("transition-opacity [&_svg]:size-3.5", done ? "opacity-100" : "opacity-0 group-hover/swatch:opacity-100 group-focus-visible/swatch:opacity-100")}>{done ? <CheckIcon /> : <CopyIcon />}</span>
+                    </span>
+                    <span className="space-y-1">
+                      <span className="block break-all font-mono text-[11px] font-semibold leading-tight">{done ? "Copied" : s[format]}</span>
+                      {showContrast && (
+                        <span className="inline-block rounded-full border px-1.5 text-[10px] font-medium" style={{ borderColor: "currentColor" }}>
+                          {s.contrast >= 7 ? "AAA" : s.contrast >= 4.5 ? "AA" : s.contrast >= 3 ? "AA Large" : "Low"} {s.contrast.toFixed(1)}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        {children}
-      </div>
+      ))}
     </div>
   );
-};
+}
 
-// --- Main Application Component ---
-const ColorPaletteGenerator: React.FC = () => {
-  const [baseColor, setBaseColor] = useState<string>("#8B5CF6");
-  const [palette, setPalette] = useState<ColorShade[]>([]);
-  const [colorFormat, setColorFormat] = useState<"hex" | "rgb" | "hsl">("hex");
-  const [harmonyMode, setHarmonyMode] = useState<string>("shades");
-  const { toast } = useToast();
+/* ---------------------------- ColorPaletteGenerator ------------------------- */
 
-  const generatePalette = useCallback(
-    (color: string, mode: string) => {
-      try {
-        const baseColorObj = tinycolor(color);
-        if (!baseColorObj.isValid()) throw new Error("Invalid color");
+export interface ColorPaletteGeneratorProps extends Omit<React.HTMLAttributes<HTMLElement>, "onChange"> {
+  defaultColor?: string;
+  defaultHarmony?: Harmony;
+  defaultFormat?: ColorFormat;
+  /** Show the harmony and format menus. */
+  showControls?: boolean;
+  /** Show the export box (CSS, Tailwind or JSON). */
+  showExport?: boolean;
+  /** Called when the base colour changes. */
+  onColorChange?: (hex: string) => void;
+}
 
-        let colors: tinycolor.Instance[] = [];
-        switch (mode) {
-          case "shades":
-            colors = Array.from({ length: 10 }, (_, i) =>
-              baseColorObj
-                .clone()
-                .lighten(i * 5)
-                .desaturate(i * 2),
-            ).reverse();
-            break;
-          case "complementary":
-            colors = [
-              ...tinycolor(baseColorObj).analogous(5),
-              ...tinycolor(baseColorObj.complement()).analogous(5),
-            ];
-            break;
-          case "triadic":
-            const triadic = baseColorObj.triad();
-            colors = triadic
-              .flatMap((c: tinycolor.Instance) =>
-                tinycolor(c).analogous(4).slice(0, 4),
-              )
-              .slice(0, 10);
-            break;
-          case "analogous":
-            colors = baseColorObj.analogous(10);
-            break;
-          default:
-            colors = Array.from({ length: 10 }, (_, i) =>
-              baseColorObj.clone().darken(i * 5),
-            );
-        }
+/** A base colour picker, a harmony menu, the palette, and code to export. */
+export function ColorPaletteGenerator({ defaultColor = "#8B5CF6", defaultHarmony = "shades", defaultFormat = "hex", showControls = true, showExport = true, onColorChange, className, ...props }: ColorPaletteGeneratorProps) {
+  const id = React.useId();
+  const [color, setColor] = React.useState(parseHex(defaultColor) ?? "#8B5CF6");
+  const [draft, setDraft] = React.useState(color);
+  const [harmony, setHarmony] = React.useState<Harmony>(defaultHarmony);
+  const [format, setFormat] = React.useState<ColorFormat>(defaultFormat);
+  const [exportAs, setExportAs] = React.useState<ExportFormat>("css");
+  const [exportCopied, setExportCopied] = React.useState(false);
+  const [status, setStatus] = React.useState("");
 
-        const newPalette: ColorShade[] = colors
-          .slice(0, 10)
-          .map((c: tinycolor.Instance, index: number) => {
-            const weights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-            return {
-              hex: c.toHexString().toUpperCase(),
-              rgb: c.toRgbString(),
-              hsl: c.toHslString(),
-              name: `${weights[index]}`,
-              brightness: c.getBrightness(),
-              contrast: tinycolor.readability(c, "#ffffff"),
-            };
-          });
-        setPalette(newPalette);
-      } catch {
-        toast({
-          title: "Invalid Color",
-          description: "Please enter a valid color format.",
-          variant: "destructive",
-        });
-      }
-    },
-    [toast],
-  );
+  const groups = React.useMemo(() => generatePalette(color, harmony), [color, harmony]);
+  const all = groups.flatMap((g) => g.swatches);
+  const passing = all.filter((s) => s.contrast >= 4.5).length;
+  const invalid = draft.trim() !== "" && !parseHex(draft);
+  const code = React.useMemo(() => exportPalette(groups, exportAs), [groups, exportAs]);
 
-  useEffect(() => {
-    generatePalette(baseColor, harmonyMode);
-  }, [baseColor, harmonyMode, generatePalette]);
-
-  const copyToClipboard = useCallback(
-    (shade: ColorShade) => {
-      const textToCopy = shade[colorFormat];
-      navigator.clipboard
-        .writeText(textToCopy)
-        .then(() => {
-          toast({ title: "Copied!", description: `${textToCopy} copied.` });
-        })
-        .catch(() => {
-          toast({ title: "Copy Failed", variant: "destructive" });
-        });
-    },
-    [colorFormat, toast],
-  );
-
-  const randomizeColor = useCallback(() => {
-    const randomColor = tinycolor.random().toHexString();
-    setBaseColor(randomColor);
-  }, []);
-
-  const exportPalette = useCallback(
-    (format: string) => {
-      let exportData = "";
-      switch (format) {
-        case "css":
-          exportData =
-            ":root {\n" +
-            palette.map((s) => `  --color-${s.name}: ${s.hex};`).join("\n") +
-            "\n}";
-          break;
-        case "json":
-          const jsonObject = {
-            baseColor,
-            harmonyMode,
-            palette: palette.reduce(
-              (acc, s) => ({ ...acc, [s.name]: s }),
-              {} as Record<string, ColorShade>,
-            ),
-          };
-          exportData = JSON.stringify(jsonObject, null, 2);
-          break;
-        case "tailwind":
-          exportData = `module.exports = {\n  theme: {\n    extend: {\n      colors: {\n        primary: {\n${palette.map((s) => `          '${s.name}': '${s.hex}',`).join("\n")}\n        }\n      }\n    }\n  }\n}`;
-          break;
-      }
-      navigator.clipboard.writeText(exportData).then(() => {
-        toast({
-          title: "Exported!",
-          description: `${format.toUpperCase()} code copied.`,
-        });
-      });
-    },
-    [palette, baseColor, harmonyMode, toast],
-  );
-
-  const getContrastColor = (hex: string): string =>
-    tinycolor(hex).getBrightness() > 128 ? "#1a1a1a" : "#ffffff";
+  const update = (hex: string) => {
+    setColor(hex);
+    setDraft(hex);
+    onColorChange?.(hex);
+  };
+  const random = () => update(hslToHex([Math.random() * 360, 55 + Math.random() * 35, 40 + Math.random() * 20]));
 
   return (
-    <div className="p-4 sm:p-6">
-      <div className="max-w-7xl mx-auto">
-        <Card className="p-4 sm:p-6 mb-8 shadow-elegant animate-scale-in">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Base Color
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  type="color"
-                  value={baseColor}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setBaseColor(e.target.value)
+    <section data-slot="color-palette-generator" className={cn("@container/palette w-full text-foreground", className)} {...props}>
+      <div className="mx-auto w-full max-w-6xl space-y-6 p-4 @2xl/palette:p-6">
+        <div className={cn("grid gap-4 rounded-xl border bg-card p-4 @2xl/palette:p-5", showControls && "@3xl/palette:grid-cols-3")}>
+          <div className="space-y-1.5">
+            <label htmlFor={`${id}-hex`} className="text-sm font-medium">Base color</label>
+            <div className="flex items-center gap-2">
+              <input type="color" aria-label="Pick a base color" value={color.toLowerCase()} onChange={(e) => update(e.target.value.toUpperCase())} className="size-10 shrink-0 cursor-pointer rounded-md border bg-transparent p-0.5" />
+              <input
+                id={`${id}-hex`}
+                value={draft}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  const ok = parseHex(e.target.value);
+                  if (ok) {
+                    setColor(ok);
+                    onColorChange?.(ok);
                   }
-                  className="w-12 h-12 rounded-lg border-2 border-gray-200 dark:border-gray-600 cursor-pointer p-0"
-                />
-                <Input
-                  type="text"
-                  value={baseColor}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setBaseColor(e.target.value)
-                  }
-                />
-                <Button variant="outline" size="icon" onClick={randomizeColor}>
-                  <ShuffleIcon />
-                </Button>
+                }}
+                onBlur={() => setDraft(color)}
+                spellCheck={false}
+                autoComplete="off"
+                aria-invalid={invalid}
+                aria-describedby={invalid ? `${id}-err` : undefined}
+                className={cn(field, "font-mono uppercase")}
+              />
+              <button type="button" onClick={random} aria-label="Random color" className={cn(btn, "w-10 shrink-0 px-0")}>
+                <ShuffleIcon />
+              </button>
+            </div>
+            {invalid && <p id={`${id}-err`} className="text-xs text-destructive">Use a hex color such as #8B5CF6.</p>}
+          </div>
+
+          {showControls && (
+            <>
+              <div className="space-y-1.5">
+                <label htmlFor={`${id}-harmony`} className="text-sm font-medium">Color harmony</label>
+                <select id={`${id}-harmony`} value={harmony} onChange={(e) => setHarmony(e.target.value as Harmony)} className={field}>
+                  {(Object.keys(harmonyLabels) as Harmony[]).map((h) => (<option key={h} value={h}>{harmonyLabels[h]}</option>))}
+                </select>
               </div>
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Color Harmony
-              </label>
-              <Select
-                value={harmonyMode}
-                onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                  setHarmonyMode(e.target.value)
-                }
-              >
-                <option value="shades">Shades</option>
-                <option value="complementary">Complementary</option>
-                <option value="triadic">Triadic</option>
-                <option value="analogous">Analogous</option>
-              </Select>
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Actions
-              </label>
-              <div className="flex items-center gap-2">
-                <Select
-                  value={colorFormat}
-                  onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-                    setColorFormat(e.target.value as "hex" | "rgb" | "hsl")
-                  }
-                  className="w-24"
-                >
+              <div className="space-y-1.5">
+                <label htmlFor={`${id}-format`} className="text-sm font-medium">Value format</label>
+                <select id={`${id}-format`} value={format} onChange={(e) => setFormat(e.target.value as ColorFormat)} className={field}>
                   <option value="hex">HEX</option>
                   <option value="rgb">RGB</option>
                   <option value="hsl">HSL</option>
-                </Select>
-                <Dialog>
-                  <DialogTrigger>
-                    <Button variant="outline" className="flex-1" size="md">
-                      <DownloadIcon /> <span className="ml-2">Export</span>
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent title="Export Palette">
-                    <div className="space-y-3">
-                      <Button
-                        variant="outline"
-                        className="w-full justify-start"
-                        onClick={() => exportPalette("css")}
-                      >
-                        <FileDownIcon /> CSS Variables
-                      </Button>
-                      <Button
-                        variant="outline"
-                        className="w-full justify-start"
-                        onClick={() => exportPalette("json")}
-                      >
-                        <FileDownIcon /> JSON Format
-                      </Button>
-                      <Button
-                        variant="outline"
-                        className="w-full justify-start"
-                        onClick={() => exportPalette("tailwind")}
-                      >
-                        <FileDownIcon /> Tailwind Config
-                      </Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                </select>
               </div>
-            </div>
-          </div>
-        </Card>
+            </>
+          )}
+        </div>
 
-        <main className="space-y-6 animate-fade-in">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-2 sm:gap-4">
-            {palette.map((shade, index) => (
-              <Card
-                key={index}
-                onClick={() => copyToClipboard(shade)}
-                style={{ backgroundColor: shade.hex }}
-                className="relative group cursor-pointer overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-glow"
+        <ColorPalette groups={groups} format={format} onCopy={(v) => setStatus(`${v} copied`)} />
+
+        <p role="status" className="text-sm text-muted-foreground">
+          {status || `${passing} of ${all.length} swatches reach contrast 4.5 (AA) with their text color. Press a swatch to copy it.`}
+        </p>
+
+        {showExport && (
+          <div className="space-y-3 rounded-xl border bg-card p-4 @2xl/palette:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div role="group" aria-label="Export format" className="flex gap-2">
+                {([["css", "CSS variables"], ["tailwind", "Tailwind"], ["json", "JSON"]] as const).map(([k, label]) => (
+                  <button key={k} type="button" aria-pressed={exportAs === k} onClick={() => setExportAs(k)} className={cn("h-8 cursor-pointer rounded-full border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50", exportAs === k ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{label}</button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className={cn(btn, "h-8")}
+                onClick={async () => {
+                  if (await copyText(code)) {
+                    setExportCopied(true);
+                    setTimeout(() => setExportCopied(false), 1500);
+                  }
+                }}
               >
-                <div className="aspect-square p-3 flex flex-col justify-between min-h-[120px]">
-                  <div
-                    className="text-xs font-bold opacity-80"
-                    style={{ color: getContrastColor(shade.hex) }}
-                  >
-                    {shade.name}
-                  </div>
-                  <div className="flex justify-center">
-                    <div className="p-2 rounded-full bg-black/10 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-                      <CopyIcon />
-                    </div>
-                  </div>
-                  <div className="space-y-1 text-center">
-                    <div
-                      className="text-xs font-mono font-semibold"
-                      style={{ color: getContrastColor(shade.hex) }}
-                    >
-                      {shade[colorFormat]}
-                    </div>
-                    <Badge
-                      variant={
-                        shade.contrast >= 7
-                          ? "default"
-                          : shade.contrast >= 4.5
-                            ? "secondary"
-                            : "destructive"
-                      }
-                    >
-                      <EyeIcon />
-                      {shade.contrast >= 7
-                        ? "AAA"
-                        : shade.contrast >= 4.5
-                          ? "AA"
-                          : "Fail"}
-                    </Badge>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-          <Card className="p-6">
-            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-gray-900 dark:text-white">
-              <ZapIcon /> Palette Information
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div>
-                <p className="font-medium text-gray-500 dark:text-gray-400">
-                  Base Color
-                </p>
-                <p className="font-mono text-gray-900 dark:text-white">
-                  {baseColor}
-                </p>
-              </div>
-              <div>
-                <p className="font-medium text-gray-500 dark:text-gray-400">
-                  Harmony Mode
-                </p>
-                <p className="capitalize text-gray-900 dark:text-white">
-                  {harmonyMode}
-                </p>
-              </div>
-              <div>
-                <p className="font-medium text-gray-500 dark:text-gray-400">
-                  Accessibility
-                </p>
-                <p className="text-gray-900 dark:text-white">
-                  {palette.filter((s) => s.contrast >= 4.5).length}/10 colors
-                  pass AA standards
-                </p>
-              </div>
+                {exportCopied ? <CheckIcon /> : <CopyIcon />}
+                {exportCopied ? "Copied" : "Copy"}
+              </button>
             </div>
-          </Card>
-        </main>
+            <pre tabIndex={0} className="max-h-64 overflow-auto rounded-lg bg-muted/50 p-4 font-mono text-xs leading-relaxed outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"><code>{code}</code></pre>
+          </div>
+        )}
       </div>
-    </div>
-  );
-};
-
-// The final App component that wraps everything with the ToastProvider
-export default function ColorPaletteGeneratorPage() {
-  return (
-    <ToastProvider>
-      <ColorPaletteGenerator />
-    </ToastProvider>
+    </section>
   );
 }
+
+export default ColorPaletteGenerator;

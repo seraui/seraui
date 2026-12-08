@@ -283,24 +283,26 @@ html.dark .shiki span {
   --grid-line-color-hero: rgba(229,231,235,0.025);
 }
 
-/* Custom range input styling for the gradient generator */
+/* Range sliders: a visible track in light and dark mode, and the thumb follows the theme */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
+  height: 20px;
 }
 
+input[type="range"]::-webkit-slider-runnable-track,
 input[type="range"]::-webkit-slider-track {
-  background: #e5e7eb;
-  height: 8px;
-  border-radius: 4px;
+  /* The track is as tall as the thumb, with the visible line drawn in its middle, so the thumb is centred on it. */
+  background: linear-gradient(color-mix(in oklab, currentColor 22%, transparent), color-mix(in oklab, currentColor 22%, transparent)) center / 100% 8px no-repeat;
+  height: 20px;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  background: #3b82f6;
+  background: var(--primary, #3b82f6);
   height: 20px;
   width: 20px;
   border-radius: 50%;
@@ -309,19 +311,20 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
-  background: #2563eb;
+  background: var(--primary, #2563eb);
+  opacity: 0.9;
   transform: scale(1.1);
 }
 
 input[type="range"]::-moz-range-track {
-  background: #e5e7eb;
+  background: color-mix(in oklab, currentColor 22%, transparent);
   height: 8px;
   border-radius: 4px;
   border: none;
 }
 
 input[type="range"]::-moz-range-thumb {
-  background: #3b82f6;
+  background: var(--primary, #3b82f6);
   height: 20px;
   width: 20px;
   border-radius: 50%;
@@ -331,7 +334,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 input[type="range"]::-moz-range-thumb:hover {
-  background: #2563eb;
+  background: var(--primary, #2563eb);
+  opacity: 0.9;
 }
 
 /* Ensure proper focus states */
@@ -495,6 +499,22 @@ input[type="range"]:focus::-moz-range-thumb {
   --animate-spinner-pulse: spinner-pulse 1.2s ease-out infinite;
   --animate-spinner-flip: spinner-flip 1.4s ease-in-out infinite;
   --animate-spinner-indeterminate: spinner-indeterminate 1.4s ease-in-out infinite;
+  --animate-spinner-dash: spinner-dash 1.4s ease-in-out infinite;
+  --animate-spinner-hop: spinner-hop 0.9s ease-in-out infinite;
+  --animate-spinner-fade: spinner-fade 1.2s ease-in-out infinite;
+  --animate-spinner-move: spinner-move 1s ease-in-out infinite;
+  --animate-spinner-soft: spinner-soft 1.2s ease-in-out infinite;
+  --animate-spinner-squash: spinner-squash 0.9s ease-in-out infinite;
+  --animate-spinner-fold: spinner-fold 2.4s linear infinite;
+  --animate-spinner-beat: spinner-beat 1.2s ease-in-out infinite;
+  --animate-spinner-hourglass: spinner-hourglass 2s ease-in-out infinite;
+  --animate-spinner-lift: spinner-lift 1s ease-in-out infinite;
+  --animate-spinner-trace: spinner-trace 1.4s linear infinite;
+  --animate-spinner-grow: spinner-grow 1.2s ease-in-out infinite;
+  --animate-spinner-shrink: spinner-shrink 1.2s ease-in-out infinite;
+  --animate-spinner-shuffle: spinner-shuffle 1.2s ease-in-out infinite;
+  --animate-spinner-ball: spinner-ball 0.9s linear infinite;
+  --animate-spinner-shadow: spinner-shadow 0.9s ease-in-out infinite;
   --animate-noise-shift: noise-shift 0.9s steps(1) infinite;
   --animate-glow-sweep-x: glow-sweep-x 2.8s ease-in-out infinite;
   --animate-glow-sweep-y: glow-sweep-y 2.8s ease-in-out infinite;
@@ -758,6 +778,92 @@ input[type="range"]:focus::-moz-range-thumb {
   @keyframes spinner-indeterminate {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(300%); }
+  }
+
+  @keyframes spinner-dash {
+    0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; }
+    50% { stroke-dasharray: 60 100; stroke-dashoffset: -25; }
+    100% { stroke-dasharray: 1 100; stroke-dashoffset: -99; }
+  }
+
+  @keyframes spinner-hop {
+    0%, 60%, 100% { transform: translateY(0.3em); }
+    30% { transform: translateY(-0.3em); }
+  }
+
+  @keyframes spinner-fade {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+  }
+
+  @keyframes spinner-move {
+    0%, 100% { transform: translateX(-0.2em); }
+    50% { transform: translateX(0.2em); }
+  }
+
+  @keyframes spinner-soft {
+    0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes spinner-squash {
+    0%, 100% { transform: translateY(0) scale(1.2, 0.8); }
+    50% { transform: translateY(-0.55em) scale(0.9, 1.1); }
+  }
+
+  @keyframes spinner-fold {
+    0%, 10% { transform: perspective(140px) rotateX(-180deg); opacity: 0; }
+    25%, 75% { transform: perspective(140px) rotateX(0deg); opacity: 1; }
+    90%, 100% { transform: perspective(140px) rotateY(180deg); opacity: 0; }
+  }
+
+  @keyframes spinner-beat {
+    0%, 70%, 100% { transform: scale(1); }
+    14% { transform: scale(1.25); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.18); }
+  }
+
+  @keyframes spinner-hourglass {
+    0%, 10% { transform: rotate(0deg); }
+    80%, 100% { transform: rotate(180deg); }
+  }
+
+  @keyframes spinner-lift {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-0.3em); }
+  }
+
+  @keyframes spinner-trace {
+    to { stroke-dashoffset: -100; }
+  }
+
+  @keyframes spinner-grow {
+    0%, 60%, 100% { transform: scale(0.6); opacity: 0.5; }
+    25% { transform: scale(1.5); opacity: 1; }
+  }
+
+  @keyframes spinner-shrink {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.3); }
+  }
+
+  @keyframes spinner-shuffle {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(var(--move)); }
+  }
+
+  @keyframes spinner-ball {
+    0% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 1, 0.5); }
+    46% { transform: translateY(0.8em) scale(1, 1); }
+    50% { transform: translateY(0.8em) scale(1.25, 0.75); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); }
+    54% { transform: translateY(0.8em) scale(1, 1); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+
+  @keyframes spinner-shadow {
+    0%, 100% { transform: translateX(-50%) scaleX(0.4); opacity: 0.3; }
+    50% { transform: translateX(-50%) scaleX(1); opacity: 0.9; }
   }
 
   @keyframes orbit-spin {

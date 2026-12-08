@@ -1,21 +1,16 @@
 export const metadata = {
-    title: 'React Pattern Component | Sera UI',
-    description: 'Interactive pattern generator component with customizable designs, colors, and export functionality. Perfect for creating background patterns and design elements.',
+    title: 'React Background Pattern Collection | Sera UI',
+    description: 'A searchable gallery of over 100 CSS background patterns: gradients, grids, dots and effects. Preview each one large, copy its code, and keep favourites. Keyboard friendly, no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React pattern component',
-        'pattern generator',
-        'background patterns',
-        'design patterns',
-        'pattern maker',
-        'geometric patterns',
-        'Tailwind CSS patterns',
-        'UI pattern library',
-        'pattern creator',
+        'CSS background patterns',
+        'React pattern gallery',
+        'Tailwind CSS background',
+        'gradient backgrounds',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Pattern Component | Sera UI',
-        description: 'Interactive React pattern generator component with customizable designs, colors, and export functionality for creating background patterns.',
+        title: 'React Background Pattern Collection | Sera UI',
+        description: 'Over 100 CSS background patterns to preview and copy. No dependencies.',
         type: 'article',
         url: '/docs/pattern',
         images: [
@@ -29,8 +24,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Pattern Component | Sera UI',
-        description: 'Interactive React pattern generator component with customizable designs, colors, and export functionality for creating background patterns.',
+        title: 'Background Pattern Collection | Sera UI',
+        description: 'Over 100 CSS background patterns to preview and copy. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,8 +33,155 @@ export const metadata = {
     },
 };
 
-import { HideTOC } from "@/components/site/hide-toc";
-import PatternCraftInterface from "./pattern-craft-interface.tsx"
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import PatternView from "./pattern-view";
+import PatternCompact from "./examples/compact";
+import PatternBackground from "./examples/background";
 
-<HideTOC />
-<PatternCraftInterface />
+# Pattern Collection <AI dir="left"/>
+
+A gallery of over 100 CSS background patterns: gradients, grids, dots, shapes and effects. Search or filter by category, open any pattern in a large preview, and copy its code to paste behind your own content. It is one React component, `<PatternGallery />`, plus `PatternPreview` to use a pattern in your own page. Favourites are kept in the browser, the whole gallery works with a keyboard, and it has no dependencies.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PatternView />} componentName="pattern" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pattern/pattern-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Press a pattern to see it large. In the preview, the arrow keys go to the next or previous pattern, and "Show code" displays the code.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add pattern.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/pattern/pattern.tsx" />
+  </TabsContent>
+</Tabs>
+
+The pattern data is in `patterns.ts`. Add your own pattern as an object with `id`, `name`, `category`, `style` (any CSS properties) and `code` (the text to copy).
+
+## Usage
+
+```tsx
+import { PatternGallery } from "@/components/ui/pattern";
+import { gridPatterns } from "@/components/ui/patterns";
+
+export function Example() {
+  return <PatternGallery patterns={gridPatterns} columns={3} />;
+}
+```
+
+The columns follow the width of the gallery, not the screen, so it also looks right inside a narrow panel.
+
+## Small Gallery
+
+Pass only some patterns and turn off what you do not need: `searchable`, `categories` and `favorites`. `pageSize` sets how many show before the "Show more" button.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PatternCompact />} componentName="pattern-compact" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pattern/examples/compact.tsx" />
+  </TabsContent>
+</Tabs>
+
+## As a Background
+
+`PatternPreview` fills its box with a pattern, and shows your content on top.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PatternBackground />} componentName="pattern-background" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pattern/examples/background.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Every card has its own buttons for Preview, Favorite and Copy. They are always visible, so they work with touch and keyboard, not only on hover.
+- Category buttons and the heart use `aria-pressed`. The number of patterns is announced as a status when you search or filter.
+- The large preview is a native `dialog`: focus stays inside, Escape closes it, and focus returns to the card you opened. Left and right arrows change pattern.
+- The copy button says "Copied" and has the same text for screen readers. Motion is switched off when the user prefers reduced motion.
+
+## Props
+
+### PatternGallery
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["patterns", "PatternItem[]", "—", "The patterns to show."],
+    ["columns", "2, 3 or 4", "4", "Most columns, by the width of the gallery."],
+    ["searchable", "boolean", "true", "Show the search field."],
+    ["categories", "boolean", "true", "Show the category buttons."],
+    ["favorites", "boolean", "true", "Show the heart and the Favorites tab."],
+    ["pageSize", "number", "24", "How many show first, and how many each \"Show more\" adds."],
+    ["storageKey", "string", "\"sera-pattern-favorites\"", "Where favourites are kept in localStorage."],
+  ]}
+/>
+
+### PatternPreview
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["pattern", "{ style: CSSProperties }", "—", "The pattern to draw."],
+    ["className", "string", "—", "Size and shape of the box."],
+  ]}
+/>
+
+### PatternDialog
+
+<MdxTable
+  headers={["Prop", "Type", "Default", "Description"]}
+  rows={[
+    ["pattern", "PatternItem or null", "—", "The pattern to show. null closes it."],
+    ["onClose", "() => void", "—", "Called when the dialog closes."],
+    ["onPrevious / onNext", "() => void", "—", "Show the arrow buttons."],
+    ["onCopy", "() => void", "—", "Called by the Copy code button."],
+    ["copied", "boolean", "false", "Shows the Copied text."],
+    ["position", "string", "—", "Text such as \"3 of 40\"."],
+  ]}
+/>
+
+## Upgrading
+
+- The component is now `PatternGallery` (before: `PatternCraftInterface`) and takes the `patterns` as a prop.
+- Preview, Favorite and Copy are always visible. Before, they only showed on hover.
+- Favourites are kept between visits. The preview is a dialog with arrow keys and a code view.
+- The icon package `lucide-react` is no longer needed.
