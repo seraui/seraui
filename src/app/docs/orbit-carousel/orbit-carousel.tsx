@@ -74,10 +74,9 @@ function Avatar({ item, className }: { item: OrbitCarouselItem; className?: stri
       {item.icon ? (
         item.icon
       ) : item.image && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={item.image}
-          alt=""
+          alt="avatar"
           draggable={false}
           onError={() => setFailed(true)}
           className="size-full object-cover object-top"

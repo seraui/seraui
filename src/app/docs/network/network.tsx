@@ -128,10 +128,9 @@ function Avatar({ node }: { node: NetworkNode }) {
   }
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={node.image}
-      alt=""
+      alt="avatar"
       draggable={false}
       loading="lazy"
       onError={() => setFailed(true)}

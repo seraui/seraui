@@ -172,8 +172,7 @@ export function TestimonialAvatar({ name, src, size = "md", className, ...props 
       {...props}
     >
       {src && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
+        <img src={src} alt="avatar" loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
       ) : (
         initials(name)
       )}

@@ -169,10 +169,9 @@ function VideoText({
             )}
           >
             {isGif ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={src}
-                alt=""
+                alt="image"
                 onLoad={handleLoad}
                 onError={() => setFailed(true)}
                 className="size-full object-cover"

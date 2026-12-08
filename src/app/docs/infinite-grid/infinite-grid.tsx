@@ -173,7 +173,13 @@ function InfiniteGrid({
     e.preventDefault();
     setMoved(true);
     vel.current = { x: v[0], y: v[1] };
-    reduced.current ? ((pos.current.x += v[0] / k), (pos.current.y += v[1] / k), commit()) : startGlide();
+    if (reduced.current) {
+      pos.current.x += v[0] / k;
+      pos.current.y += v[1] / k;
+      commit();
+    } else {
+      startGlide();
+    }
   };
 
   // Which cells are on screen.
@@ -232,7 +238,6 @@ function InfiniteGrid({
                 {item.title}
               </div>
             ) : (
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={item.src}
                 alt=""

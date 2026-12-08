@@ -211,7 +211,6 @@ function ImageSwiper({
                   {item.title}
                 </div>
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={item.src}
                   alt={item.alt ?? item.title}

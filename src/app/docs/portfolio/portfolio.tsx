@@ -99,7 +99,6 @@ function Avatar({ avatar, name, className }: { avatar?: PortfolioAvatar; name: s
       )}
     >
       {avatar?.src && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={avatar.src}
           alt={avatar.alt ?? name}

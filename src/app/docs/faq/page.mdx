@@ -1,19 +1,17 @@
 export const metadata = {
-    title: 'React FAQ Component | Sera UI',
-    description: 'A customizable FAQ component featuring accordion-style layouts, smooth animations, and Tailwind CSS styling for displaying frequently asked questions in a modern, user-friendly format.',
+    title: 'React FAQ Section Component | Sera UI',
+    description: 'A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React FAQ component',
+        'FAQ section',
         'FAQ accordion',
+        'searchable FAQ',
         'Tailwind CSS FAQ',
-        'Frequently Asked Questions',
-        'UI FAQ component',
-        'customizable FAQ',
-        'modern FAQ design',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React FAQ Component | Sera UI',
-        description: 'A customizable FAQ component featuring accordion-style layouts, smooth animations, and Tailwind CSS styling for displaying frequently asked questions.',
+        title: 'React FAQ Section Component | Sera UI',
+        description: 'A React FAQ section with search, topic filters, three styles and a contact box.',
         type: 'article',
         url: '/docs/faq',
         images: [
@@ -27,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FAQ Component | Sera UI',
-        description: 'A customizable FAQ component featuring accordion-style layouts, smooth animations, and Tailwind CSS styling.',
+        title: 'FAQ Section Component | Sera UI',
+        description: 'A React FAQ section with search, topic filters, three styles and a contact box.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -36,16 +34,25 @@ export const metadata = {
     },
 };
 
-
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import FAQViewDemo from "./faq-view";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import FaqView from "./faq-view";
+import FaqCards from "./examples/cards";
+import FaqNumbered from "./examples/numbered";
+import FaqSplitDemo from "./examples/split";
 
-# FAQ
+# FAQ Section <AI dir="left"/>
 
-A customizable FAQ component with accordion and grid examples, featuring smooth animations, optional search functionality, and responsive design.
+A FAQ section built from small parts: a header, a list of questions that open to show their answers, a search field, topic buttons, a two-column layout and a contact box for readers who did not find their answer. Each question is a button, and the answer slides open under it. The list comes in three styles, and the layout follows the width of the section, not the screen. It follows your theme, works with the keyboard, has no dependencies, and the sliding stops for reduced motion.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -53,9 +60,26 @@ A customizable FAQ component with accordion and grid examples, featuring smooth 
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<FAQViewDemo />} />
+    <ComponentRenderer component={<FaqView />} componentName="faq" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/faq/faq-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Type in the search field or pick a topic to filter the questions.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add faq.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/faq/faq.tsx" />
   </TabsContent>
 </Tabs>
@@ -63,92 +87,137 @@ A customizable FAQ component with accordion and grid examples, featuring smooth 
 ## Usage
 
 ```tsx
-"use client";
+import { Faq, FaqHeader, FaqList } from "@/components/ui/faq";
 
-import { FAQ } from "./faq";
-
-const sampleFaqs = [
-  {
-    index: 1,
-    question: "What makes this FAQ component special?",
-    answer:
-      "This FAQ component features modern design with smooth animations, responsive layout, search functionality, and customizable color schemes. It's built with React and Tailwind CSS for optimal performance and beautiful aesthetics.",
-  }
+const items = [
+  { question: "Is it free?", answer: "Yes, the code is yours." },
+  { question: "Does it work in dark mode?", answer: "Yes, it follows your theme." },
 ];
 
-export default function FAQViewDemo() {
+export function Questions() {
   return (
-    <div className="space-y-12">
-    {/* Accordion View */}
-      <div>
-        <h3 className="text-2xl font-semibold mb-4 text-center">Accordion View</h3>
-        <FAQ faqs={sampleFaqs} colorScheme="blue" searchable />
-      </div>
-        {/* Grid View (custom) */}
-      <div>
-        <h3 className="text-2xl font-semibold mb-4 text-center">Grid View (custom)</h3>
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {sampleFaqs.map((faq, i) => (
-            <div key={i} className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-gradient-to-b from-blue-500 to-purple-600">
-              <h3 className="font-semibold text-lg mb-2">{faq.question}</h3>
-              <p className="text-gray-600">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <Faq>
+      <FaqHeader title="Frequently asked questions" />
+      <FaqList items={items} />
+    </Faq>
   );
 }
-
 ```
 
-## Props – FAQ
+The data is a plain array, so you can keep it in a file or load it from a server. An `answer` can be text or any content, such as links. Add `category` to an item to use the topic buttons. For search, text answers are searched automatically; for an answer that is not plain text, add `keywords` with the words to match.
 
-<PropsTable props={[
-{
-    name: "faqs",
-    type: "FAQItem[]",
-    description: "Array of FAQ objects with question and answer."
-    },
-{
-    name: "title",
-    type: "string",
-    default: '"Frequently Asked Questions"',
-    description: "Title of the FAQ section."
-    },
-{
-    name: "searchable",
-    type: "boolean",
-    default: "false",
-    description: "Enable/disable search functionality."
-    },
-{
-    name: "colorScheme",
-    type: '"blue" | "purple" | "green"',
-    default: '"blue"',
-    description: "Color scheme for styling." },
-{
-    name: "className",
-    type: "string",
-    description: "Additional Tailwind CSS classes." }
-]} />
+`FaqList` has three styles through `variant`: `divided` (the default, lines between questions), `cards` and `numbered`. With `type="single"` one answer is open at a time; with `type="multiple"` any number can be open. `defaultValue` lists the ids that start open; an item without an `id` uses its position, starting at `"1"`.
 
-## FAQItem Object
+## Cards
 
-<PropsTable props={[
-{
-    name: "index",
-    type: "number",
-    description: "Optional index for display."
-    },
-{
-    name: "question",
-    type: "string",
-    description: "The FAQ question."
-    },
-{
-    name: "answer",
-    type: "string",
-    description: "The FAQ answer."
-    }
-]} />
+`variant="cards"` puts every question in its own card, and the open one gets a stronger border and a shadow. With `type="single"`, opening one closes the other. `FaqContact` adds a box with a button for readers who still have questions.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FaqCards />} componentName="faq-cards" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/faq/examples/cards.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Numbered
+
+`variant="numbered"` puts a number before each question and lines up the answer under the text. With `type="multiple"` several answers can be open together.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FaqNumbered />} componentName="faq-numbered" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/faq/examples/numbered.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Split Layout
+
+`FaqSplit` puts the header and the contact box on the left and the list on the right. The left side stays in view while you scroll the list. When the section is narrow, it is one column. This demo also shows an answer with a link, and a `keywords` text so search finds it.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FaqSplitDemo />} componentName="faq-split" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/faq/examples/split.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Each question is a `button` inside a heading, with `aria-expanded` and `aria-controls`. The answer is a `region` named by its question, and a closed answer is `inert`, so its links cannot be reached with the keyboard.
+- Up arrow and down arrow move between questions, and Home and End jump to the first and last. Enter and Space open and close.
+- The search field has a label and a search landmark. After each change a polite message says how many questions were found. The topic buttons tell whether they are pressed.
+- The question uses an `h3` by default; pass `as="div"` to keep your page's own heading order.
+- The open state is shown by the arrow turning and by the answer opening, not by colour only. Everything has a visible focus ring.
+- Under `prefers-reduced-motion` the answers open without sliding and the arrow does not animate.
+
+## Props
+
+### FaqList
+
+It also accepts the normal `div` props.
+
+<MdxTable>
+| Prop           | Type                                      | Default                | Description                                          |
+| -------------- | ----------------------------------------- | ---------------------- | ---------------------------------------------------- |
+| `items`        | `FaqItem[]`                               | —                      | The questions and answers. Required                  |
+| `type`         | `"single"` or `"multiple"`                | `"single"`             | One open answer at a time, or any number             |
+| `defaultValue` | `string[]`                                | `[]`                   | Ids of the answers that start open                   |
+| `variant`      | `"divided"`, `"cards"` or `"numbered"`    | `"divided"`            | The style of the list                                |
+| `searchable`   | `boolean`                                 | `false`                | Show a search field                                  |
+| `categories`   | `boolean`                                 | `false`                | Show topic buttons made from the `category` values   |
+| `as`           | `"h3"`, `"h4"` or `"div"`                 | `"h3"`                 | Element of each question                             |
+| `searchLabel`  | `string`                                  | "Search questions"     | Label of the search field                            |
+| `emptyText`    | `string`                                  | "No questions match your search." | Text when nothing is found                |
+</MdxTable>
+
+### FaqItem
+
+<MdxTable>
+| Field      | Type        | Description                                                |
+| ---------- | ----------- | ---------------------------------------------------------- |
+| `question` | `string`    | The question. Required                                     |
+| `answer`   | `ReactNode` | The answer: text or any content. Required                  |
+| `id`       | `string`    | Unique id. Defaults to the position, starting at `"1"`     |
+| `category` | `string`    | Topic, used by the topic buttons                           |
+| `keywords` | `string`    | Extra words that search should match                       |
+</MdxTable>
+
+### Other parts
+
+<MdxTable>
+| Part         | Props                                                              | What it does                                              |
+| ------------ | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| `Faq`        | `section` props                                                    | The section. It measures its own width                    |
+| `FaqHeader`  | `title`, `description`, `as`: `h1`, `h2`, `h3` or `div`, `align`: `center` or `left` | Heading and text. Children go below     |
+| `FaqSplit`   | `aside`                                                            | Side content on the left, children on the right           |
+| `FaqContact` | `title`, `description`, `href`, `label`                            | A box with a button for readers who need more help        |
+</MdxTable>
+
+`faqListVariants` is also exported.
+
+## Upgrading
+
+The file is now `faq.tsx` and holds a reusable `Faq` made of parts. Before, one `FAQ` component took a list and three colour names.
+
+- Removed: the `colorScheme` prop and its fixed blue, purple and green classes, the `index` field, and the `title` prop on the component. Colours now come from your theme, so dark mode works without extra classes. The title is now a `FaqHeader`.
+- Changed: `<FAQ faqs={...} />` is now `<Faq><FaqHeader /><FaqList items={...} /></Faq>`, and `searchable` moved to `FaqList`.
+- New: three styles, single and multiple open modes, topic buttons, a two-column layout, a contact box, keyboard navigation between questions, and closed answers that cannot be focused.
+- The registry name `faq` is unchanged, so `add faq.json` still works, but the installed file is different.

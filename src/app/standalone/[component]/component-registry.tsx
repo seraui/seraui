@@ -42,6 +42,14 @@ import FooterMinimal from "@/app/docs/footer/examples/minimal";
 import FooterNewsletterDemo from "@/app/docs/footer/examples/newsletter";
 import FooterCompact from "@/app/docs/footer/examples/compact";
 import FooterBig from "@/app/docs/footer/examples/big";
+import TeamView from "@/app/docs/teammember/teammember-view";
+import TeamCentered from "@/app/docs/teammember/examples/centered";
+import TeamOverlay from "@/app/docs/teammember/examples/overlay";
+import TeamHorizontal from "@/app/docs/teammember/examples/horizontal";
+import FaqView from "@/app/docs/faq/faq-view";
+import FaqCards from "@/app/docs/faq/examples/cards";
+import FaqNumbered from "@/app/docs/faq/examples/numbered";
+import FaqSplitDemo from "@/app/docs/faq/examples/split";
 import ForgotPassword from "@/app/docs/forgotpassword/forgotpassword-view";
 import ForgotPasswordPlain from "@/app/docs/forgotpassword/examples/plain";
 import ForgotPasswordCodeDemo from "@/app/docs/forgotpassword/examples/code";
@@ -179,6 +187,14 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "file-tree": FileTree,
   "file-tree-2": FileTree2,
   "forgot-password": ForgotPassword,
+  faq: FaqView,
+  "faq-cards": FaqCards,
+  "faq-numbered": FaqNumbered,
+  "faq-split": FaqSplitDemo,
+  teammember: TeamView,
+  "teammember-centered": TeamCentered,
+  "teammember-overlay": TeamOverlay,
+  "teammember-horizontal": TeamHorizontal,
   "forgot-password-plain": ForgotPasswordPlain,
   "forgot-password-code": ForgotPasswordCodeDemo,
   "reset-password": ResetPasswordDemo,

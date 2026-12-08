@@ -124,10 +124,9 @@ export function MasonryTile({
       {...props}
     >
       {image && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={image}
-          alt=""
+          alt="image"
           loading="lazy"
           onError={() => setFailed(true)}
           style={{ aspectRatio: `1 / ${ratio}` }}

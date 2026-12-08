@@ -32,7 +32,6 @@ function Slide({ item }: { item: CarouselItem }) {
   return (
     <>
       {!failed && (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={item.src}
           alt={item.alt ?? item.title}

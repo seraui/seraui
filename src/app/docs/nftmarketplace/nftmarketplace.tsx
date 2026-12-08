@@ -126,10 +126,9 @@ export function NftCard({
       <div className="p-2">
         <div className="relative isolate aspect-square overflow-hidden rounded-xl">
           {image ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={image}
-              alt=""
+              alt="image"
               loading="lazy"
               className="size-full object-cover transform-gpu transition-transform duration-500 ease-out will-change-transform motion-safe:group-hover/nft:scale-105"
             />

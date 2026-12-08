@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Team Member Component | Sera UI',
-    description: 'Professional team member showcase components with profile cards, social links, and modern layouts. Perfect for about pages and team sections.',
+    title: 'React Team Member Card Component | Sera UI',
+    description: 'A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React team member component',
-        'team showcase',
-        'profile card',
-        'team member card',
-        'about team',
-        'staff profiles',
-        'Tailwind CSS team',
-        'UI team library',
-        'team layout',
+        'React team member card',
+        'team section',
+        'team grid',
+        'about us team',
+        'Tailwind CSS team component',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Team Member Component | Sera UI',
-        description: 'Professional React team member showcase components with profile cards, social links, and modern layouts.',
+        title: 'React Team Member Card Component | Sera UI',
+        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback.',
         type: 'article',
         url: '/docs/teammember',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Team Member Component | Sera UI',
-        description: 'Professional React team member showcase components with profile cards, social links, and modern layouts.',
+        title: 'Team Member Card Component | Sera UI',
+        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,83 +43,167 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { HideTOC } from "@/components/site/hide-toc";
-import TeamMemberSection from "./teammember.tsx"
-import TeamMemberSection2 from "./teammember2.tsx"
-import TeamMember3 from "./teammember3.tsx"
-import TeamMember4 from "./teammember4.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TeamView from "./teammember-view";
+import TeamCentered from "./examples/centered";
+import TeamOverlay from "./examples/overlay";
+import TeamHorizontal from "./examples/horizontal";
 
-<HideTOC />
+# Team Member Card <AI dir="left"/>
 
+A team section built from small parts: a header, a grid, and a member card in four styles. Each card shows a photo, name, role, an optional short text, and links to social profiles. The grid follows the width of the section, not the screen: it has two columns when narrow, three from 768px and four from 1024px of section width, and a narrow column gets the same treatment. When a photo is missing or fails to load, coloured initials are shown. It follows your theme, works with the keyboard, and has no dependencies.
 
-# Team Member <AI dir="left"/>
-
-Professional team member components for showcasing your team with various layouts and styles.
-
-## Premium Team Cards
-
-A premium team member section with animated cards, social media links, and gradient backgrounds. Features hover effects, fade-in animations, and a professional layout with 4 cards per row.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TeamMemberSection />} />
+    <ComponentRenderer component={<TeamView />} componentName="teammember" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/teammember/teammember-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add teammember.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/teammember/teammember.tsx" />
   </TabsContent>
 </Tabs>
 
-## Compact Grid Layout
+## Usage
 
-A clean and minimal team member grid with 6 columns layout. Perfect for displaying larger teams in a compact format with rounded square images and simple typography.
+```tsx
+import { Team, TeamGrid, TeamHeader, TeamMember } from "@/components/ui/teammember";
 
-<Tabs defaultValue="preview" className="">
+export function AboutTeam() {
+  return (
+    <Team>
+      <TeamHeader title="Meet our team" description="The people behind the product." />
+      <TeamGrid columns={3}>
+        <TeamMember
+          name="Ada Lovelace"
+          role="Engineer"
+          bio="Writes the first line of every project."
+          image="/team/ada.jpg"
+          links={[
+            { network: "github", href: "https://github.com/ada" },
+            { network: "linkedin", href: "https://linkedin.com/in/ada" },
+          ]}
+        />
+      </TeamGrid>
+    </Team>
+  );
+}
+```
+
+`TeamMember` is a list item, so it must be inside `TeamGrid`, which is a list. `TeamHeader` and the member name use `h2` and `h3` by default; pass `as="div"` if your page already has the headings it needs. `variant` picks the style: `card` (default), `centered`, `overlay` or `horizontal`. Photos use a plain `img`; the `image` can be any URL.
+
+## Centered
+
+`variant="centered"` shows a round photo with the name and role under it, without a box. It is the lightest style and fits many people. The last two members here have no photo, so they show initials.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TeamMemberSection2 />} />
+    <ComponentRenderer component={<TeamCentered />} componentName="teammember-centered" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/teammember/teammember2.tsx" />
+    <CodeBlock filePath="src/app/docs/teammember/examples/centered.tsx" />
   </TabsContent>
 </Tabs>
 
-## Executive Team Layout
+## Overlay
 
-A sophisticated layout designed for executive teams and leadership. Features circular images with hover effects and a responsive grid that adapts from 5 columns on desktop to fewer on mobile devices.
+`variant="overlay"` fills the card with the photo and puts the text on a dark gradient, so it stays readable on any picture. The links have a light, see-through style that works on the dark gradient.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TeamMember3 />} />
+    <ComponentRenderer component={<TeamOverlay />} componentName="teammember-overlay" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/teammember/teammember3.tsx" />
+    <CodeBlock filePath="src/app/docs/teammember/examples/overlay.tsx" />
   </TabsContent>
 </Tabs>
 
-## Flexible Team Grid
+## Horizontal
 
-A flexible team member layout that works well for teams of any size. Features smaller rounded square images and a responsive flex layout that automatically adjusts to screen size with consistent spacing.
+`variant="horizontal"` is a row with a small round photo, the name, role and a short text. With `columns={2}` it makes a compact list for an about page.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TeamMember4 />} />
+    <ComponentRenderer component={<TeamHorizontal />} componentName="teammember-horizontal" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/teammember/teammember4.tsx" />
+    <CodeBlock filePath="src/app/docs/teammember/examples/horizontal.tsx" />
   </TabsContent>
 </Tabs>
+
+## Accessibility
+
+- The team is a real list: `TeamGrid` is a `ul` and each member is a `li`, so a screen reader says how many people there are.
+- The name and role are always text. The photo is decoration, so it has an empty `alt`, and the initials are hidden from screen readers.
+- Social links are links with a text label such as "Ada Lovelace on GitHub", and the icon is hidden from screen readers. Each person's links are a named list.
+- The links are always visible, not only on hover, so touch and keyboard users can reach them. They have a visible focus ring.
+- Under `prefers-reduced-motion` the photo zoom and the shadow on hover do not animate.
+
+## Props
+
+### TeamMember
+
+It also accepts the normal `li` props.
+
+<MdxTable>
+| Prop      | Type                                                        | Default  | Description                                           |
+| --------- | ----------------------------------------------------------- | -------- | ----------------------------------------------------- |
+| `name`    | `string`                                                    | —        | The name. Required                                    |
+| `role`    | `string`                                                    | —        | Job title                                             |
+| `bio`     | `string`                                                    | —        | A short text about the person                         |
+| `image`   | `string`                                                    | —        | Photo URL. Initials are shown without it or on error  |
+| `links`   | `{ network, href, label? }[]`                               | —        | Social links. `network` is `github`, `x`, `linkedin`, `instagram` or `website` |
+| `variant` | `"card"`, `"centered"`, `"overlay"` or `"horizontal"`      | `"card"` | The style of the card                                 |
+| `as`      | `"h2"`, `"h3"`, `"h4"` or `"div"`                          | `"h3"`   | Element for the name                                  |
+</MdxTable>
+
+### Other parts
+
+<MdxTable>
+| Part         | Props                                              | What it does                                         |
+| ------------ | -------------------------------------------------- | ---------------------------------------------------- |
+| `Team`       | `section` props                                    | The section. It measures its own width               |
+| `TeamHeader` | `title`, `description`, `as`: `h1`, `h2`, `h3` or `div` | Heading and text. Children go below             |
+| `TeamGrid`   | `columns`: `2`, `3` or `4`                         | The list. Lays out the members by the width of the section |
+</MdxTable>
+
+`gridVariants` and `memberVariants` are also exported.
+
+## Upgrading
+
+The file is now `teammember.tsx` and holds one reusable `TeamMember` made of parts. Before, the page had four separate files with fixed people and long repeated markup to copy.
+
+- Removed: the fixed people inside the files, the repeated cards written one by one, the placeholder image service for errors, and the fonts and colours fixed in the classes. You pass the people as data.
+- New: four styles in one component, social links with labels, initials when a photo is missing, a list structure for screen readers, and a grid that follows its own width.
+- Colours now come from your theme, so dark mode works without extra classes.
+- The registry name `teammember` is unchanged, so `add teammember.json` still works, but the installed file is different. The old `teammember2`, `teammember3` and `teammember4` files are merged into this one.
