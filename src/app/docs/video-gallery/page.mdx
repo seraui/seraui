@@ -1,20 +1,17 @@
 export const metadata = {
     title: 'React Video Gallery Component | Sera UI',
-    description: 'A customizable video gallery component featuring a responsive grid, category filters, search functionality, and a modal with video playback, built with React, Tailwind CSS, and Framer Motion.',
+    description: 'A video gallery built from small parts: a grid of video cards in three styles with search and category filters, a player window made with the native dialog element, and a playlist. Videos load only when played. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React video gallery component',
-        'video gallery',
-        'animated video gallery',
+        'React video gallery',
+        'video gallery component',
+        'video player dialog',
+        'YouTube Vimeo gallery',
         'Tailwind CSS video gallery',
-        'UI video gallery library',
-        'customizable video gallery',
-        'modern video gallery design',
-        'Framer Motion animations',
         'Sera UI components'
     ],
     openGraph: {
         title: 'React Video Gallery Component | Sera UI',
-        description: 'A customizable video gallery component with a responsive grid, category filters, search, and modal video playback, built with React, Tailwind CSS, and Framer Motion.',
+        description: 'A React video gallery with search, categories, a player window and a playlist.',
         type: 'article',
         url: '/docs/video-gallery',
         images: [
@@ -29,7 +26,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Video Gallery Component | Sera UI',
-        description: 'A customizable video gallery component with a responsive grid, category filters, search, and modal video playback.',
+        description: 'A React video gallery with search, categories, a player window and a playlist.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -39,51 +36,202 @@ export const metadata = {
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import VideoGallery from "./Video-Gallery.tsx";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import VideoGalleryView from "./video-gallery-view";
+import VideoGalleryOverlay from "./examples/overlay";
+import VideoGalleryList from "./examples/list";
+import VideoGalleryPlaylist from "./examples/playlist";
 
-# Video Gallery
+# Video Gallery <AI dir="left"/>
 
-A modern, interactive video gallery component featuring a responsive grid layout, category filtering, search functionality, and a modal with video playback.
+A video gallery built from small parts: a header, a grid of video cards with search and category buttons, a player window, and a playlist with a big player. Pressing a card opens the video in a window where you can go to the next and previous video. Videos can be YouTube or Vimeo links, or your own files. The video is only loaded after the user presses play, so the page stays fast and no other site is contacted before then. The grid follows the width of the section, not the screen. It follows your theme, works with the keyboard, and has no dependencies.
 
 <Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
-
   <TabsContent value="preview">
-    <ComponentRenderer component={<VideoGallery />} />
+    <ComponentRenderer component={<VideoGalleryView />} componentName="video-gallery" />
   </TabsContent>
-
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/video-gallery/Video-Gallery.tsx" />
+    <CodeBlock filePath="src/app/docs/video-gallery/video-gallery-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Press a card to open the player. The pictures come from other websites; one video has no picture, so it shows a colour placeholder.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add video-gallery.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/video-gallery/video-gallery.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { VideoGallery, VideoGalleryGrid, VideoGalleryHeader } from "@/components/ui/video-gallery";
+
+const items = [
+  {
+    id: "1",
+    title: "Launch day",
+    src: "https://www.youtube.com/watch?v=EngW7tLk6R8",
+    thumbnail: "/videos/launch.jpg",
+    category: "Events",
+    duration: "3:24",
+    description: "How the launch went.",
+    details: { Year: "2024", Client: "Acme" },
+  },
+];
+
+export function Videos() {
+  return (
+    <VideoGallery>
+      <VideoGalleryHeader title="Our videos" />
+      <VideoGalleryGrid items={items} searchable categories />
+    </VideoGallery>
+  );
+}
+```
+
+`src` can be a YouTube link (watch, short link, embed or shorts), a Vimeo link, or a link to a `.mp4`, `.webm` or `.ogg` file, which plays in a normal video player. YouTube videos use the `youtube-nocookie.com` address. `details` is a list of names and values shown beside the video. `aspectRatio` such as `"9/16"` supports tall videos.
+
+## Overlay Cards
+
+`variant="overlay"` fills the card with the picture and puts the title on a dark gradient. With `columns={2}` the cards are larger, which suits a short showreel.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VideoGalleryOverlay />} componentName="video-gallery-overlay" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-gallery/examples/overlay.tsx" />
+  </TabsContent>
+</Tabs>
+
+## List
+
+`variant="list"` shows a row for each video, with a small picture and the start of the description. It fits a narrow column, a sidebar or a news page.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VideoGalleryList />} componentName="video-gallery-list" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-gallery/examples/list.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Playlist
+
+`VideoPlaylist` shows one big player with the list of videos beside it, or under it when the section is narrow. Choosing a video loads it into the player, which waits for the play button.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VideoGalleryPlaylist />} componentName="video-gallery-playlist" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/video-gallery/examples/playlist.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Accessibility
 
-- Semantic HTML with appropriate ARIA roles for interactive elements (e.g., `role="button"` for clickable cards and buttons).
-- Full keyboard navigation support for opening/closing modals, navigating projects, and toggling search (`/` key, arrow keys, `Esc`, `Space`, etc.).
-- Screen reader compatibility with descriptive labels for buttons and modals.
-- High-contrast visuals and focus states for accessibility.
+- Each card is one button with a label such as "Play Brand Vision, 1:05", and it says that it opens a dialog. The pictures are decoration.
+- The player window is the native `dialog` element: the browser keeps keyboard focus inside, closes it with Escape, and hides the page behind it from screen readers. Focus goes back to the card that opened it.
+- Previous and next buttons have labels, the left and right arrow keys also move between videos, and the position, such as "2 of 5", is announced.
+- The search field has a label and a search landmark, a polite message says how many videos were found, and category buttons tell whether they are pressed.
+- The video is not loaded until play is pressed, so nothing starts playing or loads a third party site by surprise.
+- The playlist marks the playing video with `aria-current`. Everything has a visible focus ring.
+- Under `prefers-reduced-motion` the picture zoom and the hover effects do not animate.
 
-## Styling
+## Props
 
-- Utilizes **Tailwind CSS** for responsive, utility-first styling.
-- Supports **dark mode** with `dark:` classes for seamless theme integration.
-- Implements **glassmorphism** effects using `backdrop-blur-sm` for modal and button overlays.
-- Smooth animations powered by **Framer Motion** for card hovers, modal transitions, and search bar interactions.
-- Responsive grid layout with Tailwind’s `grid-cols-*` for varying screen sizes.
-- Gradient backgrounds and hover effects for enhanced visual appeal.
+### VideoGalleryGrid
 
-## Features
+It also accepts the normal `div` props.
 
-- **Category Filtering**: Filter projects by categories like Documentary, Wedding, Travel, and Film.
-- **Search Functionality**: Real-time search with animated input expansion.
-- **Modal Video Playback**: Displays videos in a modal with autoplay support for YouTube and Vimeo.
-- **Keyboard Navigation**: Navigate projects with arrow keys, toggle fullscreen with `F`, share with `S`, and close with `Esc`.
-- **Fullscreen Mode**: Toggle fullscreen video playback for an immersive experience.
-- **Error Handling**: Fallback for unavailable thumbnails with a clean placeholder.
-- **Responsive Design**: Adapts to various screen sizes with a flexible grid and modal layout.
+<MdxTable>
+| Prop          | Type                                        | Default                    | Description                                          |
+| ------------- | ------------------------------------------- | -------------------------- | ---------------------------------------------------- |
+| `items`       | `VideoItem[]`                               | —                          | The videos. Required                                 |
+| `variant`     | `"cards"`, `"overlay"` or `"list"`          | `"cards"`                  | The style of the cards                               |
+| `columns`     | `2`, `3` or `4`                             | `3`                        | Columns by the width of the section. Not used by `list` |
+| `searchable`  | `boolean`                                   | `false`                    | Show a search field                                  |
+| `categories`  | `boolean`                                   | `false`                    | Show buttons made from the `category` values         |
+| `searchLabel` | `string`                                    | "Search videos"            | Label of the search field                            |
+| `emptyText`   | `string`                                    | "No videos match your search." | Text when nothing is found                       |
+| `onOpen`      | `(item) => void`                            | —                          | Called when a video is opened                        |
+</MdxTable>
+
+### VideoItem
+
+<MdxTable>
+| Field         | Type                      | Description                                                   |
+| ------------- | ------------------------- | ------------------------------------------------------------- |
+| `id`          | `string`                  | Unique id. Required                                           |
+| `title`       | `string`                  | The title. Required                                           |
+| `src`         | `string`                  | A YouTube or Vimeo link, or a video file. Required            |
+| `thumbnail`   | `string`                  | Picture. A colour placeholder is shown without it or on error |
+| `description` | `string`                  | A short text                                                  |
+| `category`    | `string`                  | Used by the category buttons                                  |
+| `duration`    | `string`                  | Shown on the card, such as "3:24"                             |
+| `details`     | `Record<string, string>`  | Names and values shown beside the video                       |
+| `aspectRatio` | `string`                  | Such as "16/9" (default) or "9/16"                            |
+</MdxTable>
+
+### Other parts
+
+<MdxTable>
+| Part                  | Props                                          | What it does                                                   |
+| --------------------- | ---------------------------------------------- | -------------------------------------------------------------- |
+| `VideoGallery`        | `section` props                                | The section. It measures its own width                         |
+| `VideoGalleryHeader`  | `title`, `description`, `as`: `h1`, `h2`, `h3` or `div` | Heading and text. Children go below                  |
+| `VideoCard`           | `item`, `variant`, and button props            | One card. Use it to make your own layout                       |
+| `VideoPlayer`         | `item`, `autoPlay`                             | The picture with a play button. Loads the video when pressed   |
+| `VideoDialog`         | `item`, `onClose`, `onPrevious`, `onNext`, `position` | The player window. Pass `null` as `item` to close       |
+| `VideoPlaylist`       | `items`, `defaultId`, `label`                  | A big player with a list of videos                             |
+</MdxTable>
+
+`getSource`, `videoCardVariants` and `videoGalleryGridVariants` are also exported.
+
+## Upgrading
+
+The file is now `video-gallery.tsx` and holds a reusable `VideoGallery` made of parts. Before, one `VideoGallery` had its projects, categories and text fixed inside the file.
+
+- Removed: `framer-motion` and `lucide-react`. The component has no dependencies and uses only inline SVG, CSS and the native `dialog` element.
+- Removed: the fixed projects and the film details such as camera and lenses. Use `details` for any names and values you like.
+- Changed: videos were loaded when the window opened, and are now loaded only when play is pressed. YouTube links use the privacy address, and a link of any common YouTube form works.
+- New: three card styles, a playlist, a window with previous and next, a colour placeholder for missing pictures, and a layout that follows its own width.
+- Colours now come from your theme, so dark mode works without extra classes.
+- The registry name `video-gallery` is unchanged, so `add video-gallery.json` still works, but the installed file is different.

@@ -490,6 +490,11 @@ input[type="range"]:focus::-moz-range-thumb {
   --animate-orbit-float: orbit-float 4s ease-in-out infinite;
   --animate-orbit-pulse: orbit-pulse 3.5s ease-in-out infinite;
   --animate-network-draw: network-draw 0.9s ease-out both;
+  --animate-spinner-bars: spinner-bars 1.1s ease-in-out infinite;
+  --animate-spinner-scale: spinner-scale 1.2s ease-in-out infinite;
+  --animate-spinner-pulse: spinner-pulse 1.2s ease-out infinite;
+  --animate-spinner-flip: spinner-flip 1.4s ease-in-out infinite;
+  --animate-spinner-indeterminate: spinner-indeterminate 1.4s ease-in-out infinite;
   --animate-noise-shift: noise-shift 0.9s steps(1) infinite;
   --animate-glow-sweep-x: glow-sweep-x 2.8s ease-in-out infinite;
   --animate-glow-sweep-y: glow-sweep-y 2.8s ease-in-out infinite;
@@ -727,6 +732,32 @@ input[type="range"]:focus::-moz-range-thumb {
     to {
       stroke-dashoffset: 0;
     }
+  }
+
+  @keyframes spinner-bars {
+    0%, 40%, 100% { transform: scaleY(0.4); }
+    20% { transform: scaleY(1); }
+  }
+
+  @keyframes spinner-scale {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+
+  @keyframes spinner-pulse {
+    0% { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+
+  @keyframes spinner-flip {
+    0% { transform: perspective(120px) rotateX(0deg) rotateY(0deg); }
+    50% { transform: perspective(120px) rotateX(-180deg) rotateY(0deg); }
+    100% { transform: perspective(120px) rotateX(-180deg) rotateY(-180deg); }
+  }
+
+  @keyframes spinner-indeterminate {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
   }
 
   @keyframes orbit-spin {

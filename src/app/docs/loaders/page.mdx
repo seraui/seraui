@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Loader Components | Sera UI',
-    description: 'Modern loading spinner and skeleton components with various animations and styles. Perfect for indicating loading states and improving user experience.',
+    title: 'React Loading Spinners Component | Sera UI',
+    description: 'A set of 15 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React loader component',
-        'loading spinner',
-        'skeleton loader',
-        'loading animation',
-        'spinner component',
-        'loading indicator',
-        'Tailwind CSS loader',
-        'UI loader library',
-        'loading states',
+        'React loading spinner',
+        'loader component',
+        'CSS loaders',
+        'loading overlay',
+        'Tailwind CSS spinner',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Loader Components - Sera UI',
-        description: 'Modern React loading spinner and skeleton components with various animations for indicating loading states.',
+        title: 'React Loading Spinners Component | Sera UI',
+        description: '15 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
         type: 'article',
         url: '/docs/loaders',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Loader Components - Sera UI',
-        description: 'Modern React loading spinner and skeleton components with various animations for indicating loading states.',
+        title: 'Loading Spinners Component | Sera UI',
+        description: '15 React loading spinners in five sizes, with a loading overlay. CSS and SVG, no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -38,9 +34,169 @@ export const metadata = {
     },
 };
 
-import { HideTOC } from "@/components/site/hide-toc";
-import Loaders from "./loaders";
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import LoadersView from "./loaders-view";
+import LoadersButton from "./examples/button";
+import LoadersOverlay from "./examples/overlay";
+import LoadersSizes from "./examples/sizes";
 
+# Loading Spinners <AI dir="left"/>
 
-<HideTOC />
-<Loaders />
+A set of 15 loading spinners made with CSS and SVG, in five sizes and any colour, and a `LoadingOverlay` that covers a card while it loads. You use them as one React component, `<Spinner variant="ring" />`, instead of pasting a piece of HTML. A spinner is a status message for screen readers, and its movement is replaced by a slow fade when the user asks for reduced motion. It follows your theme, and has no dependencies.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LoadersView />} componentName="loaders" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/loaders/loaders-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Pick a size above the cards. "Copy code" copies the line to paste into your project.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add loaders.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/loaders/loaders.tsx" />
+  </TabsContent>
+</Tabs>
+
+Some spinners use a few small animations (`spinner-bars`, `spinner-scale`, `spinner-pulse`, `spinner-flip` and `spinner-indeterminate`). The CLI adds them to your CSS for you. With a manual install, copy them from `registry.meta.json` into your theme.
+
+## Usage
+
+```tsx
+import { Spinner, LoadingOverlay } from "@/components/ui/loaders";
+
+export function Example({ loading }: { loading: boolean }) {
+  return (
+    <>
+      <Spinner variant="ring" size="lg" label="Loading your files" />
+
+      <LoadingOverlay loading={loading} label="Saving…">
+        <MyForm />
+      </LoadingOverlay>
+    </>
+  );
+}
+```
+
+`variant` is one of `spin`, `ring`, `dual-ring`, `orbit`, `dots`, `scale-dots`, `pulse`, `ripple`, `bars`, `grid`, `flip`, `clock`, `bar`, `chase` and `gradient`. `size` is `xs`, `sm`, `md` (default), `lg` or `xl`. The colour is the text colour, so use any class such as `text-emerald-500`, or `text-current` to match the text around it. Everything is drawn in `em`, so you can also set your own size with a `text-[…]` class.
+
+## In Buttons
+
+Put a small spinner in front of the label while the work runs. Use `label=""` here, because the button text already says what is happening, and set `aria-busy` and `disabled` on the button so it cannot be pressed twice. `text-current` makes the spinner use the colour of the button text.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LoadersButton />} componentName="loaders-button" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/loaders/examples/button.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Loading Overlay
+
+`LoadingOverlay` covers its children with a soft layer, a spinner and a text. While `loading` is true, the content below is faded and cannot be used by mouse or keyboard (it is `inert`), and the box is marked `aria-busy`. The text is read by screen readers.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LoadersOverlay />} componentName="loaders-overlay" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/loaders/examples/overlay.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Sizes and Colours
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LoadersSizes />} componentName="loaders-sizes" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/loaders/examples/sizes.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- A spinner is a `status` with a hidden text label, such as "Loading", so a screen reader announces it. The drawing is hidden from screen readers. Give a label that says what is loading, or `""` when nearby text already says it.
+- Under `prefers-reduced-motion` the spinning, bouncing and sliding stop and the spinner fades slowly instead, so there is still a sign that something loads.
+- `LoadingOverlay` makes the content `inert` and sets `aria-busy`, so nobody can use a form that is being saved. Its message is a status.
+- For a long wait, show a text under the spinner. A moving picture alone does not say how long it will take.
+- The gallery's size buttons are a radio group, the copy buttons say which spinner they copy, and everything has a visible focus ring.
+
+## Props
+
+### Spinner
+
+It also accepts the normal `span` props.
+
+<MdxTable>
+| Prop      | Type                                              | Default     | Description                                          |
+| --------- | ------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `variant` | `SpinnerName`                                     | `"spin"`    | The look. See the list above                         |
+| `size`    | `"xs"`, `"sm"`, `"md"`, `"lg"` or `"xl"`          | `"md"`      | 12, 16, 24, 40 or 56 pixels                          |
+| `label`   | `string`                                          | "Loading"   | Text for screen readers. Use `""` to hide it         |
+</MdxTable>
+
+### LoadingOverlay
+
+It also accepts the normal `div` props.
+
+<MdxTable>
+| Prop      | Type            | Default     | Description                                          |
+| --------- | --------------- | ----------- | ---------------------------------------------------- |
+| `loading` | `boolean`       | —           | Show the overlay. Required                           |
+| `variant` | `SpinnerName`   | `"spin"`    | Spinner in the overlay                               |
+| `size`    | `SpinnerSize`   | `"lg"`      | Size of that spinner                                 |
+| `label`   | `string`        | "Loading"   | Text under the spinner, also read by screen readers  |
+</MdxTable>
+
+`spinnerVariants` and `spinnerNames` are also exported.
+
+## Upgrading
+
+The file is now `loaders.tsx` and holds a real `Spinner` component. Before, the page was a gallery of 46 pieces of HTML to copy, written as text and put on the page as raw HTML.
+
+- Removed: the 46 HTML snippets. They were strings, not components, used `class` instead of React's `className`, had a fixed orange colour, and gave screen readers nothing. The best of them are now 15 variants with consistent sizes.
+- New: one `Spinner` component with `variant`, `size` and `label`, a `LoadingOverlay`, reduced motion support, and colour from the text colour.
+- Colours now come from your theme, so dark mode works without extra classes.
+- The registry name `loaders` is unchanged, so `add loaders.json` still works, but the installed file is different, and it now needs `class-variance-authority`.

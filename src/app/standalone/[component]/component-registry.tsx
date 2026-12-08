@@ -50,6 +50,14 @@ import FaqView from "@/app/docs/faq/faq-view";
 import FaqCards from "@/app/docs/faq/examples/cards";
 import FaqNumbered from "@/app/docs/faq/examples/numbered";
 import FaqSplitDemo from "@/app/docs/faq/examples/split";
+import VideoGalleryView from "@/app/docs/video-gallery/video-gallery-view";
+import VideoGalleryOverlay from "@/app/docs/video-gallery/examples/overlay";
+import VideoGalleryList from "@/app/docs/video-gallery/examples/list";
+import VideoGalleryPlaylist from "@/app/docs/video-gallery/examples/playlist";
+import LoadersView from "@/app/docs/loaders/loaders-view";
+import LoadersButton from "@/app/docs/loaders/examples/button";
+import LoadersOverlay from "@/app/docs/loaders/examples/overlay";
+import LoadersSizes from "@/app/docs/loaders/examples/sizes";
 import ForgotPassword from "@/app/docs/forgotpassword/forgotpassword-view";
 import ForgotPasswordPlain from "@/app/docs/forgotpassword/examples/plain";
 import ForgotPasswordCodeDemo from "@/app/docs/forgotpassword/examples/code";
@@ -187,6 +195,14 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "file-tree": FileTree,
   "file-tree-2": FileTree2,
   "forgot-password": ForgotPassword,
+  loaders: LoadersView,
+  "loaders-button": LoadersButton,
+  "loaders-overlay": LoadersOverlay,
+  "loaders-sizes": LoadersSizes,
+  "video-gallery": VideoGalleryView,
+  "video-gallery-overlay": VideoGalleryOverlay,
+  "video-gallery-list": VideoGalleryList,
+  "video-gallery-playlist": VideoGalleryPlaylist,
   faq: FaqView,
   "faq-cards": FaqCards,
   "faq-numbered": FaqNumbered,
