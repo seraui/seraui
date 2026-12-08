@@ -152,29 +152,27 @@ parseHex("0ea5e9"); // "#0EA5E9"
 
 ### ColorPaletteGenerator
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["defaultColor", "string", "\"#8B5CF6\"", "The first base colour, as hex."],
-    ["defaultHarmony", "\"shades\", \"complementary\", \"split\", \"analogous\", \"triadic\" or \"tetradic\"", "\"shades\"", "The first harmony."],
-    ["defaultFormat", "\"hex\", \"rgb\" or \"hsl\"", "\"hex\"", "The first value format on the swatches."],
-    ["showControls", "boolean", "true", "Show the harmony and format menus."],
-    ["showExport", "boolean", "true", "Show the export box."],
-    ["onColorChange", "(hex: string) => void", "—", "Called when the base colour changes."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| defaultColor | string | "#8B5CF6" | The first base colour, as hex. |
+| defaultHarmony | "shades", "complementary", "split", "analogous", "triadic" or "tetradic" | "shades" | The first harmony. |
+| defaultFormat | "hex", "rgb" or "hsl" | "hex" | The first value format on the swatches. |
+| showControls | boolean | true | Show the harmony and format menus. |
+| showExport | boolean | true | Show the export box. |
+| onColorChange | (hex: string) => void | — | Called when the base colour changes. |
+</MdxTable>
 
 ### ColorPalette
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["groups", "PaletteGroup[]", "—", "The swatches to show, in groups."],
-    ["format", "\"hex\", \"rgb\" or \"hsl\"", "\"hex\"", "The value a swatch shows and copies."],
-    ["showContrast", "boolean", "true", "Show the contrast badge."],
-    ["onCopy", "(value, swatch) => void", "—", "Called after a swatch is copied."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| groups | PaletteGroup[] | — | The swatches to show, in groups. |
+| format | "hex", "rgb" or "hsl" | "hex" | The value a swatch shows and copies. |
+| showContrast | boolean | true | Show the contrast badge. |
+| onCopy | (value, swatch) => void | — | Called after a swatch is copied. |
+</MdxTable>
 
 ## Upgrading
 

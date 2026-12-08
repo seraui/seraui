@@ -142,42 +142,39 @@ Pass only some patterns and turn off what you do not need: `searchable`, `catego
 
 ### PatternGallery
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["patterns", "PatternItem[]", "—", "The patterns to show."],
-    ["columns", "2, 3 or 4", "4", "Most columns, by the width of the gallery."],
-    ["searchable", "boolean", "true", "Show the search field."],
-    ["categories", "boolean", "true", "Show the category buttons."],
-    ["favorites", "boolean", "true", "Show the heart and the Favorites tab."],
-    ["pageSize", "number", "24", "How many show first, and how many each \"Show more\" adds."],
-    ["storageKey", "string", "\"sera-pattern-favorites\"", "Where favourites are kept in localStorage."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| patterns | PatternItem[] | — | The patterns to show. |
+| columns | 2, 3 or 4 | 4 | Most columns, by the width of the gallery. |
+| searchable | boolean | true | Show the search field. |
+| categories | boolean | true | Show the category buttons. |
+| favorites | boolean | true | Show the heart and the Favorites tab. |
+| pageSize | number | 24 | How many show first, and how many each "Show more" adds. |
+| storageKey | string | "sera-pattern-favorites" | Where favourites are kept in localStorage. |
+</MdxTable>
 
 ### PatternPreview
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["pattern", "{ style: CSSProperties }", "—", "The pattern to draw."],
-    ["className", "string", "—", "Size and shape of the box."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| pattern | object with a style (CSSProperties) | — | The pattern to draw. |
+| className | string | — | Size and shape of the box. |
+</MdxTable>
 
 ### PatternDialog
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["pattern", "PatternItem or null", "—", "The pattern to show. null closes it."],
-    ["onClose", "() => void", "—", "Called when the dialog closes."],
-    ["onPrevious / onNext", "() => void", "—", "Show the arrow buttons."],
-    ["onCopy", "() => void", "—", "Called by the Copy code button."],
-    ["copied", "boolean", "false", "Shows the Copied text."],
-    ["position", "string", "—", "Text such as \"3 of 40\"."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| pattern | PatternItem or null | — | The pattern to show. null closes it. |
+| onClose | () => void | — | Called when the dialog closes. |
+| onPrevious / onNext | () => void | — | Show the arrow buttons. |
+| onCopy | () => void | — | Called by the Copy code button. |
+| copied | boolean | false | Shows the Copied text. |
+| position | string | — | Text such as "3 of 40". |
+</MdxTable>
 
 ## Upgrading
 

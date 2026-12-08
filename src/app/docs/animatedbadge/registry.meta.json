@@ -4,7 +4,7 @@
   ],
   "cssVars": {
     "theme": {
-      "animate-border-travel": "border-travel 8s linear infinite"
+      "animate-badge-orbit": "badge-orbit 3s linear infinite"
     },
     "light": {
       "title": "oklch(0.21 0.034 263.436)",
@@ -24,9 +24,12 @@
     }
   },
   "css": {
-    "@keyframes border-travel": {
+    "@keyframes badge-orbit": {
+      "from": {
+        "offset-distance": "0%"
+      },
       "to": {
-        "background-position": "400% 0"
+        "offset-distance": "100%"
       }
     }
   }

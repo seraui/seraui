@@ -136,9 +136,9 @@ Four effects: `blur` (default) types each letter in, `flip` turns the word over,
   </TabsContent>
 </Tabs>
 
-## Reserve Space
+## Width
 
-Words have different widths, so the text after them can jump. `reserveSpace` keeps the width of the longest word.
+By default the width follows the word on screen: a short word takes little room and a long word takes more, and the text after it slides smoothly. If you would rather the text after it never move, add `reserveSpace`, which keeps the width of the longest word.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -168,7 +168,7 @@ Words have different widths, so the text after them can jump. `reserveSpace` kee
 | `effect`       | `'blur' \| 'flip' \| 'slide' \| 'fade'` | `'blur'` | How words enter and leave                    |
 | `duration`     | `number`   | `3000`  | Milliseconds each word stays                             |
 | `stagger`      | `number`   | `40`    | Milliseconds between letters (`blur` effect only)           |
-| `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word                       |
+| `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word. Off: the width follows the current word |
 | `pauseOnHover` | `boolean`  | `true`  | Stop cycling while the pointer is over the words         |
 | `className`    | `string`   | —       | Classes for the words, such as color or gradient         |
 </MdxTable>

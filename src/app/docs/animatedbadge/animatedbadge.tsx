@@ -6,8 +6,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 // A pill badge with a light that travels along its border.
-// The color comes from your theme; the animation is the `animate-border-travel`
-// utility from globals.css and stops for users who prefer reduced motion.
+// A soft light moves along the border path (CSS offset-path), so it keeps the
+// same speed all the way around. It shows only through a thin ring around the
+// pill. The `animate-badge-orbit` utility comes from your global CSS, and the
+// light is hidden for users who prefer reduced motion.
 
 const glowColors = {
   default: "var(--primary)",
@@ -20,7 +22,7 @@ const glowColors = {
 } as const;
 
 export const animatedBadgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-background font-medium whitespace-nowrap text-title [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "relative z-10 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-background font-medium whitespace-nowrap text-title [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       size: {
@@ -37,7 +39,7 @@ export type AnimatedBadgeProps = Omit<React.ComponentProps<"span">, "color"> &
   VariantProps<typeof animatedBadgeVariants> & {
     /** Color of the traveling light. Any CSS color also works, e.g. "#f43f5e". */
     color?: keyof typeof glowColors | (string & {});
-    /** Seconds for one full pass of the light. Default 8. */
+    /** Seconds for the light to go once around the border. Default 3. */
     speed?: number;
     leadingIcon?: React.ReactNode;
     trailingIcon?: React.ReactNode;
@@ -49,7 +51,7 @@ export function AnimatedBadge({
   className,
   size,
   color = "default",
-  speed = 8,
+  speed = 3,
   leadingIcon,
   trailingIcon,
   asChild = false,
@@ -74,21 +76,17 @@ export function AnimatedBadge({
       data-slot="animated-badge"
       data-color={color}
       className={cn(
-        "inline-flex w-fit rounded-full p-px",
-        // The ring: a faint border all around, plus the traveling light.
-        "bg-[linear-gradient(90deg,transparent,var(--badge-glow),transparent),linear-gradient(var(--border),var(--border))]",
-        "bg-[length:400%_100%,100%_100%] animate-border-travel motion-reduce:animate-none",
+        "relative inline-flex w-fit shrink-0 overflow-hidden rounded-full bg-border p-[2px]",
         className
       )}
-      style={
-        {
-          "--badge-glow": glow,
-          animationDuration: `${speed}s`,
-          ...style,
-        } as React.CSSProperties
-      }
+      style={{ "--badge-glow": glow, ...style } as React.CSSProperties}
       {...props}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 size-14 animate-badge-orbit bg-[radial-gradient(closest-side,var(--badge-glow),transparent)] [offset-anchor:50%_50%] [offset-path:inset(0_round_9999px)] [offset-rotate:0deg] motion-reduce:hidden"
+        style={{ animationDuration: `${speed}s` }}
+      />
       {asChild && React.isValidElement<{ className?: string; children?: React.ReactNode }>(children) ? (
         React.cloneElement(children, {
           className: cn(inner, "outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50", children.props.className),

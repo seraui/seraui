@@ -153,30 +153,28 @@ To add your own icon, add a line to `iconData` with its name and a list of path 
 
 ### Icon
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["name", "IconName", "—", "Which icon to draw."],
-    ["size", "number", "24", "Width and height in pixels."],
-    ["strokeWidth", "number", "2", "Thickness of the line."],
-    ["title", "string", "—", "A text for screen readers. Without it the icon is hidden from them."],
-    ["className", "string", "—", "Classes, for example a text colour."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| name | IconName | — | Which icon to draw. |
+| size | number | 24 | Width and height in pixels. |
+| strokeWidth | number | 2 | Thickness of the line. |
+| title | string | — | A text for screen readers. Without it the icon is hidden from them. |
+| className | string | — | Classes, for example a text colour. |
+</MdxTable>
 
 ### IconLibrary
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["names", "IconName[]", "all icons", "Show only these icons."],
-    ["defaultSize", "number", "24", "The first icon size."],
-    ["defaultStrokeWidth", "number", "2", "The first stroke width."],
-    ["defaultFormat", "\"svg\", \"jsx\" or \"name\"", "\"svg\"", "What a press on an icon copies."],
-    ["searchable", "boolean", "true", "Show the search box."],
-    ["showControls", "boolean", "true", "Show the size, stroke and copy-format controls."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| names | IconName[] | all icons | Show only these icons. |
+| defaultSize | number | 24 | The first icon size. |
+| defaultStrokeWidth | number | 2 | The first stroke width. |
+| defaultFormat | "svg", "jsx" or "name" | "svg" | What a press on an icon copies. |
+| searchable | boolean | true | Show the search box. |
+| showControls | boolean | true | Show the size, stroke and copy-format controls. |
+</MdxTable>
 
 ## Upgrading
 

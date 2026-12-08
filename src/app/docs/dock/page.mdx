@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Dock Component | Sera UI',
-    description: 'Interactive dock components with floating design, colorful variants, and smooth animations. Perfect for navigation bars and quick access toolbars.',
+    description: 'A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS.',
     keywords: [
         'React dock component',
         'floating dock',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Dock Component | Sera UI',
-        description: 'Interactive React dock components with floating design, colorful variants, and smooth animations for navigation and toolbars.',
+        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library.',
         type: 'article',
         url: '/docs/dock',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Dock Component | Sera UI',
-        description: 'Interactive React dock components with floating design, colorful variants, and smooth animations for navigation and toolbars.',
+        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,39 +47,35 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import Dock from "./dock.tsx"
-import SimpleDock from "./simple-dock.tsx"
-import ColorfulDock from "./colorful-dock.tsx"
-import MinimalDock from "./minimal-dock.tsx"
-import FloatingDock from "./floating-dock.tsx"
 import { MdxTable } from "@/components/site/mdx-table.tsx";
-
-
+import { AI } from "@/components/site/ai-button";
+import DockView from "./dock-view";
+import DockVariants from "./examples/variants";
+import DockColorful from "./examples/colorful";
+import DockLauncher from "./examples/launcher";
 
 # Dock <AI dir="left"/>
 
-A macOS-style dock component with smooth magnification animations and glassmorphism effects. Perfect for navigation bars, quick access toolbars, and application launchers with an elegant, interactive design.
+A row of icons that grows toward the pointer, like the macOS dock. Each item is a link or a button with a name that shows as a tooltip, and the current item can have a small dot. There are five looks, and the growth also follows the keyboard focus. It needs no animation library: the size is set straight from the pointer position, so the page does not render again on every mouse move.
 
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Dock />} componentName="dock" />
+    <ComponentRenderer component={<DockView />} componentName="dock" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dock/dock.tsx" />
+    <CodeBlock filePath="src/app/docs/dock/dock-view.tsx" />
   </TabsContent>
 </Tabs>
 
+Move the pointer along the dock, or press Tab to go from item to item.
 
 ## Installation
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -87,415 +83,131 @@ A macOS-style dock component with smooth magnification animations and glassmorph
   <TabsContent value="cli">
     <Cli command={`add dock.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/dock/dock.tsx" />
   </TabsContent>
 </Tabs>
 
-
-## Features
-
-- **Magnification Effect**: Icons smoothly scale up when the mouse approaches, mimicking macOS dock behavior
-- **Glassmorphism Design**: Beautiful backdrop blur effects with semi-transparent backgrounds
-- **Dark Mode Support**: Seamlessly adapts to light and dark themes with proper contrast
-- **Smooth Animations**: Powered by Framer Motion with spring physics for natural movement
-- **Customizable Icons**: Support for any React component or SVG icons
-- **Multiple Styles**: Various dock styles including simple, colorful, minimal, floating, and authentic macOS designs
-- **Responsive Layout**: Adapts to different screen sizes while maintaining functionality
-- **Accessibility Ready**: Proper ARIA attributes and keyboard navigation support
-
-
 ## Usage
 
-After installing the component, import it into your page or component file. The dock consists of a main `Dock` container and individual `DockIcon` components.
-
 ```tsx
-import { Dock, DockIcon } from './dock';
-import { HomeIcon, EditIcon, GithubIcon } from './icons';
+import { Dock, DockItem, DockSeparator } from "@/components/ui/dock";
+import { HomeIcon, MailIcon } from "your-icons";
 
-export default function MyDock() {
+export function Example() {
   return (
-    <Dock>
-      <DockIcon href="/home">
-        <HomeIcon className="h-full w-full p-2 text-zinc-700 dark:text-zinc-300" />
-      </DockIcon>
-      <DockIcon href="/edit">
-        <EditIcon className="h-full w-full p-2 text-zinc-700 dark:text-zinc-300" />
-      </DockIcon>
-      <DockIcon href="https://github.com">
-        <GithubIcon className="h-full w-full p-2 text-zinc-700 dark:text-zinc-300" />
-      </DockIcon>
+    <Dock aria-label="Main">
+      <DockItem label="Home" href="/" active>
+        <HomeIcon />
+      </DockItem>
+      <DockSeparator />
+      <DockItem label="Mail" onClick={() => console.log("open mail")}>
+        <MailIcon />
+      </DockItem>
     </Dock>
   );
 }
 ```
 
-## Dock Variations
+`DockItem` is a link when you give it an `href`, and a button when you do not. The icon can be any SVG or icon component, and it fills about half of the item. Give `Dock` an `aria-label` that says what it is for.
 
-### Simple Dock
+Leave room above the dock (for example `pt-24`), because the items grow upward and the tooltips show above them.
 
-A clean, minimal dock with basic navigation icons and subtle styling.
+## Looks
 
-<Tabs defaultValue="preview" className="">
+`variant` is `glass` (default), `solid`, `minimal`, `floating` or `colorful`. `size`, `gap`, `magnification` and `distance` change the size, the space between items, how much the item under the pointer grows, and how far the growth reaches.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<SimpleDock />} />
+    <ComponentRenderer component={<DockVariants />} componentName="dock-variants" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dock/simple-dock.tsx" />
+    <CodeBlock filePath="src/app/docs/dock/examples/variants.tsx" />
   </TabsContent>
 </Tabs>
 
-### Colorful Dock
+## Colourful
 
-A vibrant dock with gradient backgrounds and colorful icons for a more playful design.
+In the `colorful` look each item takes gradient classes through `tone`.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ColorfulDock />} />
+    <ComponentRenderer component={<DockColorful />} componentName="dock-colorful" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dock/colorful-dock.tsx" />
+    <CodeBlock filePath="src/app/docs/dock/examples/colorful.tsx" />
   </TabsContent>
 </Tabs>
 
-### Minimal Dock
+## Buttons and Open Apps
 
-An ultra-minimal dock with no background, perfect for clean interfaces.
+Items without `href` are buttons. Use `active` for the dot that shows an open app, and `disabled` for an action that cannot run now.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<MinimalDock />} />
+    <ComponentRenderer component={<DockLauncher />} componentName="dock-launcher" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dock/minimal-dock.tsx" />
+    <CodeBlock filePath="src/app/docs/dock/examples/launcher.tsx" />
   </TabsContent>
 </Tabs>
-
-### Floating Dock
-
-A floating dock with enhanced shadow effects and rounded corners.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<FloatingDock />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dock/floating-dock.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Basic Usage Examples
-
-### Simple Implementation
-
-```tsx
-<Dock>
-  <DockIcon href="/dashboard">
-    <DashboardIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/settings">
-    <SettingsIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/profile">
-    <UserIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
-
-### With Separator
-
-```tsx
-<Dock>
-  <DockIcon href="/home">
-    <HomeIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/projects">
-    <FolderIcon className="h-full w-full p-2" />
-  </DockIcon>
-
-  {/* Separator */}
-  <div className="w-px h-full bg-black/10 dark:bg-white/10 mx-2 self-center" style={{height: '35px'}} />
-
-  <DockIcon href="/settings">
-    <SettingsIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
-
-### With Click Handlers
-
-```tsx
-<Dock>
-  <DockIcon href="#" onClick={() => console.log('Home clicked')}>
-    <HomeIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="#" onClick={() => alert('Action triggered!')}>
-    <ActionIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
-
-## API Reference
-
-### Dock Component
-
-<PropsTable
-  props={[
-    {
-      name: "children",
-      type: "React.ReactNode",
-      description: "DockIcon components and separators to display in the dock",
-      required: true,
-    },
-  ]}
-/>
-
-### DockIcon Component
-
-<PropsTable
-  props={[
-    {
-      name: "href",
-      type: "string",
-      description: "URL or path for the icon link",
-      required: true,
-    },
-    {
-      name: "children",
-      type: "React.ReactNode",
-      description: "Icon component or element to display",
-      required: true,
-    },
-    {
-      name: "onClick",
-      type: "() => void",
-      description: "Optional click handler function",
-      required: false,
-    },
-    {
-      name: "mouseX",
-      type: "MotionValue<number>",
-      description: "Internal prop for mouse tracking (automatically injected)",
-      required: false,
-    },
-  ]}
-/>
-
-## Animation Properties
-
-<MdxTable>
-| Property | Value | Description |
-|----------|-------|-------------|
-| **Icon Size** | 36px | Default size of dock icons |
-| **Magnification** | 60px | Maximum size when magnified |
-| **Distance** | 140px | Mouse proximity distance for magnification |
-| **Spring Config** | mass: 0.1, stiffness: 150, damping: 12 | Animation spring physics |
-</MdxTable>
-
-### Visual Effects
-- **Backdrop Blur**: 16px blur effect with `backdrop-blur-lg` class
-- **Glassmorphism**: Semi-transparent backgrounds (white/80% in light, black/50% in dark)
-- **Border Styling**: Subtle borders with 10% opacity for depth
-- **Rounded Corners**: 16px border radius for modern appearance
-
-## Customization
-
-### Styling the Dock Container
-
-You can customize the dock's appearance by modifying the classes in the `Dock` component:
-
-```tsx
-// Custom gradient dock
-<motion.div className="flex h-[58px] items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 px-2 border border-blue-300/30 backdrop-blur-lg">
-
-// Solid color dock
-<motion.div className="flex h-[58px] items-center gap-2 rounded-2xl bg-gray-900 dark:bg-gray-100 px-2 border border-gray-700 dark:border-gray-300">
-
-// Minimal transparent dock
-<motion.div className="flex h-[58px] items-center gap-2 px-2">
-```
-
-### Icon Styling
-
-Style your icons with consistent classes for best results:
-
-```tsx
-<DockIcon href="/home">
-  <HomeIcon className="h-full w-full p-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors" />
-</DockIcon>
-```
-
-### Theme Integration
-
-The component automatically adapts to your theme system using CSS classes:
-
-```tsx
-import { useState } from "react";
-
-const [isDark, setIsDark] = useState(false);
-
-// Theme toggle icon
-<DockIcon href="#" onClick={() => setIsDark(!isDark)}>
-  {isDark ? (
-    <SunIcon className="h-full w-full p-2" />
-  ) : (
-    <MoonIcon className="h-full w-full p-2" />
-  )}
-</DockIcon>
-```
-
-### Color Variations
-
-Create different color schemes for your dock:
-
-```tsx
-// Blue theme dock
-<motion.div className="flex h-[58px] items-center gap-2 rounded-2xl bg-blue-500/20 dark:bg-blue-900/50 px-2 border border-blue-300/30 dark:border-blue-700/30 backdrop-blur-lg">
-
-// Green theme dock
-<motion.div className="flex h-[58px] items-center gap-2 rounded-2xl bg-green-500/20 dark:bg-green-900/50 px-2 border border-green-300/30 dark:border-green-700/30 backdrop-blur-lg">
-
-// Purple theme dock
-<motion.div className="flex h-[58px] items-center gap-2 rounded-2xl bg-purple-500/20 dark:bg-purple-900/50 px-2 border border-purple-300/30 dark:border-purple-700/30 backdrop-blur-lg">
-```
 
 ## Accessibility
 
-The dock component follows accessibility best practices:
+- The dock is a `nav` with the label you give it, and the items are normal links or buttons, so Tab, Enter and Space work.
+- Every item has a name (`label`) for screen readers. The tooltip is the same text, and it also shows on keyboard focus.
+- The current item has `aria-current`, not only the dot.
+- The growth does not run on touch screens or when the user prefers reduced motion. It also follows keyboard focus, so you can see where you are.
 
-- **Keyboard Navigation**: All dock icons are focusable and can be activated with Enter or Space
-- **Screen Reader Support**: Proper semantic HTML with meaningful link text
-- **ARIA Labels**: Use `aria-label` or `title` attributes for better screen reader experience
-- **Focus Management**: Clear focus indicators for keyboard users
-- **Color Contrast**: Ensure sufficient contrast ratios for text and icons
+## Props
 
-```tsx
-<DockIcon href="/home" aria-label="Navigate to home page">
-  <HomeIcon className="h-full w-full p-2" />
-</DockIcon>
-```
+### Dock
 
-## Use Cases
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| variant | "glass", "solid", "minimal", "floating" or "colorful" | "glass" | The look of the dock. |
+| size | number | 48 | Width and height of an item at rest, in pixels. |
+| magnification | number | 1.6 | How much the item under the pointer grows. 1 means no growth. |
+| distance | number | 130 | How far from the pointer the growth reaches, in pixels. |
+| gap | number | 8 | Space between items, in pixels. |
+| aria-label | string | "Dock" | What the dock is for, read by screen readers. |
+</MdxTable>
 
-### Application Launcher
-Perfect for creating desktop-style application launchers:
+### DockItem
 
-```tsx
-<Dock>
-  <DockIcon href="/finder">
-    <FinderIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/safari">
-    <SafariIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/mail">
-    <MailIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | string | — | The name of the item: accessible name and tooltip. |
+| href | string | — | Makes the item a link. Without it, it is a button. |
+| active | boolean | false | Shows the dot and sets aria-current. |
+| tone | string | — | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
+| disabled | boolean | false | Disables a button item. |
+| onClick | (event) => void | — | Called when the item is pressed. |
+</MdxTable>
 
-### Navigation Bar
-Use as a primary navigation component:
+### DockSeparator
 
-```tsx
-<Dock>
-  <DockIcon href="/dashboard">
-    <DashboardIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/projects">
-    <ProjectsIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="/team">
-    <TeamIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
+A thin line between two groups of items. It has no props except `className`.
 
-### Quick Actions Toolbar
-Ideal for frequently used actions:
+## Upgrading
 
-```tsx
-<Dock>
-  <DockIcon href="#" onClick={handleSave}>
-    <SaveIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="#" onClick={handleUndo}>
-    <UndoIcon className="h-full w-full p-2" />
-  </DockIcon>
-  <DockIcon href="#" onClick={handleRedo}>
-    <RedoIcon className="h-full w-full p-2" />
-  </DockIcon>
-</Dock>
-```
-
-### macOS-Style Desktop
-Perfect for creating desktop environments or OS interfaces:
-
-```tsx
-<Dock>
-  <DockIcon href="#">
-    <img src="https://macosicons.com/api/icons/finder/preview/512" alt="Finder" className="w-full h-full rounded-2xl" />
-  </DockIcon>
-  <DockIcon href="#">
-    <img src="https://macosicons.com/api/icons/safari/preview/512" alt="Safari" className="w-full h-full rounded-2xl" />
-  </DockIcon>
-  <DockIcon href="#">
-    <img src="https://macosicons.com/api/icons/mail/preview/512" alt="Mail" className="w-full h-full rounded-2xl" />
-  </DockIcon>
-</Dock>
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Magnification not working**: Ensure Framer Motion is properly installed and the `mouseX` prop is being passed correctly to `DockIcon` components.
-
-**Icons not displaying**: Check that your icon components are properly imported and have the correct className props.
-
-**Performance issues**: If you have many icons, consider optimizing by reducing the number of animated elements or adjusting spring physics values.
-
-**Theme not switching**: Verify that your theme provider is properly configured and the dark/light mode classes are applied correctly.
-
-### Performance Optimization
-
-For better performance with many dock icons:
-
-```tsx
-// Reduce spring stiffness for smoother animation
-const width = useSpring(widthSync, { mass: 0.2, stiffness: 100, damping: 15 });
-
-// Optimize distance calculation
-const iconDistance = 100; // Smaller distance for less computation
-```
-
-### Browser Compatibility
-
-The dock component works in all modern browsers that support:
-- CSS backdrop-filter (for glassmorphism effects)
-- Framer Motion animations
-- CSS transforms and transitions
-
-For older browsers, consider providing fallbacks:
-
-```tsx
-// Fallback for browsers without backdrop-filter support
-className="bg-white/80 dark:bg-black/50 [backdrop-filter:blur(16px)] supports-[backdrop-filter]:bg-white/60"
-```
+- `framer-motion` is no longer needed. Before, the registry file did not list it, so a CLI install could fail to build.
+- `DockIcon` is now `DockItem` and needs a `label`. The old items had no name, so screen readers could not tell them apart.
+- Items are real links or buttons. The old `href="#"` plus `preventDefault` trick is gone.
+- The growth now uses the position inside the dock. Before, it used the page position, which was wrong in a scrolled page or a moved box.
+- The five separate files (simple, colourful, minimal, floating and the base dock) are now one `variant` prop. Icons are not included, so use your own.
+- New: tooltips, the active dot, `DockSeparator`, growth on keyboard focus, and no growth for reduced motion.

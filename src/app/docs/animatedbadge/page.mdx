@@ -92,11 +92,14 @@ npm install class-variance-authority
 
 ```css
 @theme {
-  --animate-border-travel: border-travel 8s linear infinite;
+  --animate-badge-orbit: badge-orbit 3s linear infinite;
 
-  @keyframes border-travel {
+  @keyframes badge-orbit {
+    from {
+      offset-distance: 0%;
+    }
     to {
-      background-position: 400% 0;
+      offset-distance: 100%;
     }
   }
 }
@@ -173,7 +176,7 @@ Add an icon before or after the text with `leadingIcon` and `trailingIcon`.
 
 ### Speed
 
-`speed` sets how many seconds one pass of the light takes. Lower is faster.
+`speed` sets how many seconds the light takes to go once around the border. Lower is faster.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -216,7 +219,7 @@ Extends the `span` element props.
 | --- | --- | --- | --- |
 | `color` | `'default' \| 'brand' \| 'success' \| 'warning' \| 'destructive' \| 'info' \| 'neutral' \| string` | `'default'` | Color of the traveling light |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Sets the badge size |
-| `speed` | `number` | `8` | Seconds for one pass of the light |
+| `speed` | `number` | `3` | Seconds for the light to go once around the border, at a steady speed |
 | `leadingIcon` | `React.ReactNode` | - | Icon before the text |
 | `trailingIcon` | `React.ReactNode` | - | Icon after the text |
 | `asChild` | `boolean` | `false` | Apply the badge to your own element, such as a link |
@@ -225,5 +228,5 @@ Extends the `span` element props.
 
 ## Notes
 
-- The animation stops for users who prefer reduced motion; the badge keeps a plain border.
+- The animation stops for users who prefer reduced motion; the light is hidden and the badge keeps a plain border.
 - Icons are sized to 14px automatically unless they set their own `size-*` class.

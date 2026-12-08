@@ -1,229 +1,203 @@
 "use client";
 
-import React, { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  MotionValue,
-} from "framer-motion";
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-const HomeIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    <polyline points="9 22 9 12 15 12 15 22" />
-  </svg>
-);
-const EditIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-    <path d="m15 5 4 4" />
-  </svg>
-);
-const GithubIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35.0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35.0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-    <path d="M9 18c-4.51 2-5-2-7-2" />
-  </svg>
-);
-const LinkedinIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-    <rect width="4" height="12" x="2" y="9" />
-    <circle cx="4" cy="4" r="2" />
-  </svg>
-);
-const XIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M18 6 6 18" />
-    <path d="m6 6 12 12" />
-  </svg>
-);
-const MailIcon = ({ className }: { className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <rect width="20" height="16" x="2" y="4" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-  </svg>
-);
+/* -------------------------------------------------------------------------- */
+/* The magnification is done with two numbers per item (a scale and a shift),   */
+/* written straight to the element while the pointer moves. React does not      */
+/* render again for every move, and no animation library is needed.            */
+/* -------------------------------------------------------------------------- */
 
-interface DockIconProps {
-  mouseX?: MotionValue<number>;
-  href: string;
-  children: React.ReactNode;
-  onClick?: () => void;
+const dockVariants = cva("relative inline-flex w-fit max-w-full", {
+  variants: {
+    variant: {
+      glass: "rounded-2xl border bg-background/70 backdrop-blur-lg",
+      solid: "rounded-xl border bg-muted dark:bg-white/10",
+      minimal: "rounded-full",
+      floating: "rounded-3xl border border-white/20 bg-background/60 shadow-2xl backdrop-blur-xl dark:border-white/10",
+      colorful: "rounded-2xl border border-fuchsia-500/20 bg-gradient-to-r from-violet-500/15 via-fuchsia-500/15 to-rose-500/15 shadow-xl backdrop-blur-lg",
+    },
+  },
+  defaultVariants: { variant: "glass" },
+});
+
+const itemVariants = cva("flex size-full items-center justify-center text-foreground outline-none transition-[background-color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/60 [&_svg]:size-[58%]", {
+  variants: {
+    variant: {
+      glass: "rounded-xl",
+      solid: "rounded-lg",
+      minimal: "rounded-full",
+      floating: "rounded-2xl border border-black/5 bg-background/90 shadow-md hover:shadow-lg dark:border-white/10",
+      colorful: "rounded-full text-white shadow-lg",
+    },
+  },
+  defaultVariants: { variant: "glass" },
+});
+
+interface DockContext {
+  variant: NonNullable<VariantProps<typeof dockVariants>["variant"]>;
+  size: number;
+}
+const Ctx = React.createContext<DockContext>({ variant: "glass", size: 48 });
+
+/* ---------------------------------- Dock ----------------------------------- */
+
+export interface DockProps extends React.HTMLAttributes<HTMLElement>, VariantProps<typeof dockVariants> {
+  /** Width and height of one item at rest, in pixels. */
+  size?: number;
+  /** How much the item under the pointer grows. 1 means no growth. */
+  magnification?: number;
+  /** How far from the pointer, in pixels, the growth reaches. */
+  distance?: number;
+  /** Space between the items, in pixels. */
+  gap?: number;
 }
 
-const DockIcon: React.FC<DockIconProps> = ({
-  mouseX,
-  href,
-  children,
-  onClick,
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const defaultMouseX = useMotionValue(Infinity);
+/**
+ * A row of items that grows toward the pointer, like the macOS dock. It also grows around the item that has
+ * keyboard focus. It does not grow on touch screens, or when the user prefers reduced motion.
+ */
+export function Dock({ variant = "glass", size = 48, magnification = 1.6, distance = 130, gap = 8, className, children, "aria-label": label = "Dock", ...props }: DockProps) {
+  const list = React.useRef<HTMLUListElement>(null);
+  const centers = React.useRef<{ el: HTMLElement; x: number; w: number }[]>([]);
+  const grown = React.useRef(0); // extra padding on each side right now, in pixels
+  const restLeft = React.useRef(0); // where the dock starts when it is at rest
 
-  const iconSize = 36;
-  const iconMagnification = 60;
-  const iconDistance = 140;
-
-  const distance = useTransform(mouseX ?? defaultMouseX, (val) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-    return val - bounds.x - bounds.width / 2;
-  });
-
-  const widthSync = useTransform(
-    distance,
-    [-iconDistance, 0, iconDistance],
-    [iconSize, iconMagnification, iconSize]
-  );
-
-  const width = useSpring(widthSync, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  const handleClick = (e: React.MouseEvent) => {
-    if (onClick) {
-      e.preventDefault();
-      onClick();
-    }
+  // Positions are measured without the extra padding, so they stay the same while the dock grows.
+  const measure = () => {
+    const ul = list.current;
+    if (!ul) return;
+    if (grown.current === 0) restLeft.current = ul.getBoundingClientRect().left;
+    centers.current = [...ul.querySelectorAll<HTMLElement>("[data-dock-item]")].map((el) => ({ el, x: el.offsetLeft - grown.current + el.offsetWidth / 2, w: el.offsetWidth }));
   };
 
-  return (
-    <motion.div
-      ref={ref}
-      style={{ width }}
-      className="flex aspect-square items-center justify-center rounded-full"
-    >
-      <a
-        href={href}
-        className="flex h-full w-full items-center justify-center"
-        onClick={handleClick}
-      >
-        {children}
-      </a>
-    </motion.div>
-  );
-};
+  const reset = React.useCallback(() => {
+    grown.current = 0;
+    list.current?.style.setProperty("--dock-grow", "0px");
+    for (const { el } of centers.current) {
+      el.style.setProperty("--dock-s", "1");
+      el.style.setProperty("--dock-x", "0px");
+    }
+  }, []);
 
-interface DockProps {
-  children: React.ReactNode;
+  const apply = (x: number) => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = centers.current;
+    // 1. How strongly each item is pulled by the pointer: 1 right under it, 0 at `distance` or more.
+    const growth = items.map((it) => {
+      const t = Math.min(1, Math.abs(x - it.x) / distance);
+      return 0.5 * (1 + Math.cos(Math.PI * t));
+    });
+    // 2. Each item grows around its centre. Neighbours are pushed aside so they do not overlap.
+    const extra = items.map((it, i) => it.w * (magnification - 1) * growth[i]);
+    const total = extra.reduce((a, b) => a + b, 0);
+    // The dock itself gets wider by the same amount, half on each side, so no item leaves it.
+    grown.current = total / 2;
+    list.current?.style.setProperty("--dock-grow", `${total / 2}px`);
+    let before = 0;
+    items.forEach((it, i) => {
+      const shift = -total / 2 + before + extra[i] / 2;
+      it.el.style.setProperty("--dock-s", String(1 + (magnification - 1) * growth[i]));
+      it.el.style.setProperty("--dock-x", `${shift}px`);
+      before += extra[i];
+    });
+  };
+
+  React.useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [children, size, gap]);
+
+  return (
+    <Ctx.Provider value={{ variant: variant ?? "glass", size }}>
+      <nav
+        data-slot="dock"
+        aria-label={label}
+        className={cn(dockVariants({ variant }), className)}
+        onPointerEnter={(e) => e.pointerType !== "touch" && measure()}
+        onPointerMove={(e) => {
+          if (e.pointerType === "touch") return;
+          apply(e.clientX - restLeft.current);
+        }}
+        onPointerLeave={reset}
+        onFocus={(e) => {
+          const li = (e.target as HTMLElement).closest<HTMLElement>("[data-dock-item]");
+          if (!li || !(e.target as HTMLElement).matches(":focus-visible")) return;
+          measure();
+          const hit = centers.current.find((c) => c.el === li);
+          if (hit) apply(hit.x);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) reset();
+        }}
+        {...props}
+      >
+        <ul ref={list} role="list" className="relative m-0 flex list-none items-end py-2 pl-[calc(0.5rem+var(--dock-grow,0px))] pr-[calc(0.5rem+var(--dock-grow,0px))] transition-[padding] duration-150 ease-out motion-reduce:transition-none" style={{ gap, minHeight: size + 16 }}>
+          {children}
+        </ul>
+      </nav>
+    </Ctx.Provider>
+  );
 }
 
-const Dock: React.FC<DockProps> = ({ children }) => {
-  const mouseX = useMotionValue(Infinity);
+/* -------------------------------- DockItem --------------------------------- */
+
+export interface DockItemProps extends Omit<React.HTMLAttributes<HTMLElement>, "children"> {
+  /** The name of the item. It is the accessible name and the tooltip. */
+  label: string;
+  /** The icon. It fills about half of the item. */
+  children: React.ReactNode;
+  /** Makes the item a link. Without it, the item is a button. */
+  href?: string;
+  /** Marks the current item with a small dot. */
+  active?: boolean;
+  /** Classes for the colourful variant, for example `from-sky-400 to-blue-600`. */
+  tone?: string;
+  disabled?: boolean;
+}
+
+/** One item in the dock: a link or a button with an icon, a tooltip and an optional dot. */
+export function DockItem({ label, children, href, active, tone, disabled, className, onClick, ...props }: DockItemProps) {
+  const { variant, size } = React.useContext(Ctx);
+  const cls = cn(itemVariants({ variant }), variant === "colorful" && cn("bg-gradient-to-br", tone ?? "from-violet-400 to-fuchsia-600"), "cursor-pointer disabled:cursor-not-allowed disabled:opacity-50", className);
+  const shared = { "aria-label": label, "aria-current": active ? ("true" as const) : undefined, className: cls, onClick, ...props };
 
   return (
-    <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
-      className="flex h-[58px] items-center gap-2 rounded-2xl bg-white/80 dark:bg-black/50 px-2 border border-black/10 dark:border-white/10 backdrop-blur-lg"
+    <li
+      data-dock-item
+      className="group/dock relative origin-bottom will-change-transform [transform:translateX(var(--dock-x,0px))_scale(var(--dock-s,1))] [transition:transform_160ms_cubic-bezier(0.2,0.8,0.3,1)] motion-reduce:transition-none"
+      style={{ width: size, height: size }}
     >
-      {React.Children.map(children, (child) => {
-        if (React.isValidElement(child) && child.type === DockIcon) {
-          return React.cloneElement(
-            child as React.ReactElement<DockIconProps>,
-            {
-              ...(child.props as DockIconProps),
-              mouseX: mouseX,
-            }
-          );
-        }
-        return child;
-      })}
-    </motion.div>
+      {href ? (
+        <a href={href} {...(shared as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
+          {children}
+        </a>
+      ) : (
+        <button type="button" disabled={disabled} {...(shared as React.ButtonHTMLAttributes<HTMLButtonElement>)}>
+          {children}
+        </button>
+      )}
+      <span
+        role="presentation"
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 origin-bottom whitespace-nowrap rounded-lg bg-foreground px-2.5 py-1 text-xs font-medium text-background opacity-0 shadow-md transition-opacity duration-150 [transform:translateX(-50%)_scale(calc(1/var(--dock-s,1)))] group-hover/dock:opacity-100 group-has-[:focus-visible]/dock:opacity-100"
+      >
+        {label}
+        <span className="absolute left-1/2 top-full -mt-1 size-2 -translate-x-1/2 rotate-45 rounded-[2px] bg-foreground" />
+      </span>
+      {active && <span aria-hidden="true" className="absolute -bottom-1 left-1/2 size-1 origin-center rounded-full bg-foreground/70 [transform:translateX(-50%)_scale(calc(1/var(--dock-s,1)))]" />}
+    </li>
   );
-};
+}
 
-const DockApp: React.FC = () => {
-  const icons = [
-    { name: "Home", component: HomeIcon, href: "#" },
-    { name: "Edit", component: EditIcon, href: "#" },
-    { name: "GitHub", component: GithubIcon, href: "#" },
-    { name: "LinkedIn", component: LinkedinIcon, href: "#" },
-    { name: "X", component: XIcon, href: "#" },
-    { name: "Mail", component: MailIcon, href: "#" },
-  ];
+/** A thin line between two groups of items. */
+export function DockSeparator({ className }: { className?: string }) {
+  const { size } = React.useContext(Ctx);
+  return <li role="separator" aria-orientation="vertical" data-slot="dock-separator" className={cn("mx-1 w-px self-center bg-foreground/15", className)} style={{ height: size * 0.6 }} />;
+}
 
-  return (
-    <div className="flex flex-col items-center justify-end bg-zinc-50 dark:bg-black font-sans">
-      <Dock>
-        {icons.map((icon) => (
-          <DockIcon key={icon.name} href={icon.href}>
-            <icon.component className="h-full w-full p-2 text-zinc-700 dark:text-zinc-300" />
-          </DockIcon>
-        ))}
-      </Dock>
-    </div>
-  );
-};
-
-export default DockApp;
+export { dockVariants };
+export default Dock;

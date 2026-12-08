@@ -149,26 +149,24 @@ The animated output turns the angle with a `@property` rule for linear and conic
 
 ### GradientGenerator
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["defaultValue", "GradientValue", "indigo to cyan, 135°", "The first gradient: type, angle, x, y and stops."],
-    ["presets", "GradientPreset[]", "24 presets", "The list in the preset grid, as name and colors."],
-    ["showPresets", "boolean", "true", "Show the preset grid."],
-    ["showOutput", "boolean", "true", "Show the code box."],
-    ["onChange", "(value, css) => void", "—", "Called when anything changes."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| defaultValue | GradientValue | indigo to cyan, 135° | The first gradient: type, angle, x, y and stops. |
+| presets | GradientPreset[] | 24 presets | The list in the preset grid, as name and colors. |
+| showPresets | boolean | true | Show the preset grid. |
+| showOutput | boolean | true | Show the code box. |
+| onChange | (value, css) => void | — | Called when anything changes. |
+</MdxTable>
 
 ### GradientPreview
 
-<MdxTable
-  headers={["Prop", "Type", "Default", "Description"]}
-  rows={[
-    ["value", "GradientValue", "—", "The gradient to draw."],
-    ["className", "string", "—", "Size and shape of the box."],
-  ]}
-/>
+<MdxTable>
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| value | GradientValue | — | The gradient to draw. |
+| className | string | — | Size and shape of the box. |
+</MdxTable>
 
 ## Upgrading
 

@@ -11,7 +11,7 @@ export default function CardEdge() {
           <p className="font-semibold">Live status</p>
           <p className="mt-1 text-sm text-muted-foreground">
             With no <code>position</code>, the line sits in the flow and uses your
-            theme's primary color.
+            theme&apos;s primary color.
           </p>
         </div>
       </div>

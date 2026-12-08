@@ -22,11 +22,13 @@ import ComboBoxView from "@/app/docs/combo-box/combo-box-view";
 import CopyButton from "@/app/docs/copybutton/copybutton-view";
 import CopyButton2 from "@/app/docs/copybutton/examples/commands";
 import DecryptingText from "@/app/docs/decrypting/decrypting-view";
-import ColorfulDock from "@/app/docs/dock/colorful-dock";
-import Dock from "@/app/docs/dock/dock";
-import FloatingDock from "@/app/docs/dock/floating-dock";
-import MinimalDock from "@/app/docs/dock/minimal-dock";
-import SimpleDock from "@/app/docs/dock/simple-dock";
+import Dock from "@/app/docs/dock/dock-view";
+import LiquidGlassView from "@/app/docs/liquid-glass/liquid-glass-view";
+import LiquidGlassCard from "@/app/docs/liquid-glass/examples/card";
+import LiquidGlassTinted from "@/app/docs/liquid-glass/examples/tinted";
+import DockVariants from "@/app/docs/dock/examples/variants";
+import DockColorful from "@/app/docs/dock/examples/colorful";
+import DockLauncher from "@/app/docs/dock/examples/launcher";
 import DocTabs from "@/app/docs/doctabs/doctabs-view";
 import DocTabsGradient from "@/app/docs/doctabs/examples/gradient";
 import DocTabsVertical from "@/app/docs/doctabs/examples/vertical";
@@ -156,10 +158,12 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "user-profile-dropdown": UserProfileDropdown,
   "notification-dropdown": NotificationDropdown,
   dock: Dock,
-  "floating-dock": FloatingDock,
-  "minimal-dock": MinimalDock,
-  "colorful-dock": ColorfulDock,
-  "simple-dock": SimpleDock,
+  "liquid-glass": LiquidGlassView,
+  "liquid-glass-card": LiquidGlassCard,
+  "liquid-glass-tinted": LiquidGlassTinted,
+  "dock-variants": DockVariants,
+  "dock-colorful": DockColorful,
+  "dock-launcher": DockLauncher,
   accordion: AccordionPage,
   "accordion-last": AccordionLast,
   amazongift: AmazonGiftCard,

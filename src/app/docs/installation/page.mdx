@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Installation Guide | Sera UI',
-    description: 'Complete installation guide for Sera UI component library with step-by-step instructions, setup requirements, and configuration options.',
+    description: 'How to set up your project and add Sera UI components with the shadcn CLI or by hand. Requirements, steps for Tailwind CSS v4, and fixes for common problems.',
     keywords: [
         'Sera UI installation',
         'React component library setup',
@@ -53,172 +53,139 @@ import Install from "./install.tsx";
 
 # Installation
 
-## Shadcn/ui (Recommended) <AI dir="left"/>
+Sera UI components are plain React files. You add them to your project with the shadcn CLI, or copy them by hand. There is nothing to install globally.
 
-How to install dependencies and structure your app.
+## What you need
 
-> **Note:** We have the exact same installation process as shadcn/ui.
+* A **React project**: Next.js, Vite, Remix, Astro or another one. [Pick your framework](#set-up-your-project) below if you are starting new.
+* **Node.js 18 or newer**, with npm, pnpm, yarn or bun.
+* **Tailwind CSS v4.** Its theme lives in your CSS file, not in `tailwind.config.js`.
+* **A `cn` helper** in `lib/utils.ts` (`@/lib/utils`). It merges class names. The next step creates it for you.
+* **TypeScript** is recommended. The components are `.tsx`, and plain JavaScript projects can rename them to `.jsx`.
+
+Some components need a small extra package, such as `class-variance-authority`. The CLI installs it for you. With a manual install, the component page lists it.
+
+---
+
+## Set up your project <AI dir="left"/>
+
+Sera UI follows the shadcn/ui installation. Choose your framework and follow its guide up to the point where you run `shadcn init`:
 
 <Install />
 
-
-### CLI Usage
-
-Initialize your project with the CLI:
-
-```bash
-npx seraui@latest init
-```
-```md
-npx seraui@latest init
-✔ SeraUI initialized successfully!
-```
-
----
-
-## 🛠️Prerequisites
-
-* **Node.js 18+** and npm / yarn / pnpm
-* A **React/Next.js project** (or create one: `npx create-next-app@latest`)
-* **Tailwind CSS** installed
-  *(We’ll help if not set up yet — see the [Tailwind guide](https://tailwindcss.com/docs/guides/nextjs))*
-
----
-
-## 🚀 Which Installation Method?
-
-* **Already using shadcn/ui?** → Use [Option 1](#-option-1--use-shadcnui-recommended)
-* **Starting fresh / want a custom registry?** → Use [Option 2](#-option-2--use-seraui-cli-alternative)
-* **Just want to test a component quickly?** → Jump to [Quick Test](#-quick-test)
-
----
-
-## ✅ Option 1 — Use shadcn/ui (Recommended)
-
-If you’re already using shadcn/ui, **you’re done** — Sera UI uses the same setup.
-
-**New to shadcn/ui? Run:**
+If your project already uses shadcn/ui, you are ready. If not, run this once in your project:
 
 ```bash
 npx shadcn@latest init
 ```
 
-Then add a Sera UI component:
+It creates `components.json`, adds the `cn` helper in `lib/utils.ts`, and puts the theme variables in your CSS file.
+
+---
+
+## Add a component with the CLI (recommended)
+
+Every component has a registry file at `https://seraui.com/registry/<name>.json`:
+
+<PMTabs>
+  <PNPMTabContent>
 
 ```bash
-npx shadcn@latest add https://seraui.com/registry/button.json
+pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-📘 [Full shadcn setup guide →](https://ui.shadcn.com/docs/installation)
-
----
-
-## 🚀 Option 2 — Use SeraUI CLI (Alternative)
-
-Use the CLI to scaffold and manage components from the Sera UI registry.
-
-### 1️⃣ Initialize your project
+  </PNPMTabContent>
+  <NPMTabContent>
 
 ```bash
-npx seraui@latest init
+npx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-Example output:
-
-```shell
-✔ SeraUI initialized successfully!
-
-🌐 Registry URL: https://seraui.com/registry
-
-📦 Installed dependencies:
-  - clsx
-  - tailwind-merge
-
-📁 Created folders:
-  - lib/
-  - components/
-
-✨ Ready to add components!
-```
-
-📁 **What got created:**
-
-* `lib/utils.ts` — Helper utilities (e.g., `cn()` for merging classes)
-* `components/` — Where your UI components live
-* `tailwind.config.js` — Updated with Sera UI theme tokens
-
----
-
-### 2️⃣ Browse available components
+  </NPMTabContent>
+  <YarnTabContent>
 
 ```bash
-npx seraui@latest show
+yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
----
-
-### 3️⃣ Add a component
+  </YarnTabContent>
+  <BunTabContent>
 
 ```bash
-npx seraui@latest add button
+bunx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-Output:
+  </BunTabContent>
+</PMTabs>
 
-```shell
-✔ Button added successfully!
-```
+The command:
+
+1. writes the component file into your `components` folder (`components/ui` by default),
+2. installs the packages the component needs,
+3. adds CSS the component uses, such as animation keyframes, to your global CSS file.
+
+Replace `button` with the name from the component's Installation section, for example `dock`, `loaders` or `gradientgen`.
 
 ---
 
-### ⚙️ Advanced CLI Options
+## Add a component by hand
 
-**Initialize with a custom registry**
-
-  ```bash
-  npx seraui@latest init --url https://seraui.com/registry
-  ```
-
-**Add a single component from a custom registry**
-
-  ```bash
-  npx seraui@latest add button --url https://different-registry.com/registry
-  ```
-
-**Set a default registry URL**
-
-  ```bash
-  npx seraui@latest config --url https://seraui.com/registry
-  ```
+1. Open the component page and copy the file from **Manual** in the Installation section.
+2. Save it in your project, for example `components/ui/button.tsx`.
+3. Install any package the page lists, for example `npm install class-variance-authority`.
+4. Check the import of `cn`: the components use `import { cn } from "@/lib/utils"`. Change the path if your alias is different.
+5. If the page mentions CSS (animations), copy it into your global CSS. Add the keyframes, and add the `--animate-*` lines to your `@theme` block.
 
 ---
 
-## 🎨 Quick Test
+## Try it
 
-Add this to any page:
+Add the component to any page:
 
 ```tsx
-import { Button } from '@/components/button'
+import { Button } from "@/components/ui/button";
 
 export default function Page() {
-  return <Button>Click me!</Button>
+  return <Button>Click me</Button>;
 }
 ```
 
-Run your dev server — you should see a styled button.
+Run your dev server. You should see a styled button.
 
 ---
 
-## ✅ What’s Next?
+## Troubleshooting
 
-1. **Browse components:** `npx seraui@latest show`
-2. **Add more:** `npx seraui@latest add tabs`
-3. **Customize theme:** edit `tailwind.config.js` to match your brand
+**`Cannot find module '@/lib/utils'`**
+
+The `cn` helper is missing. Run `npx shadcn@latest init`, or create `lib/utils.ts`:
+
+```ts
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+**Colors or borders look wrong**
+
+The component uses theme tokens such as `bg-primary` and `text-muted-foreground`. They come from the CSS variables that `shadcn init` adds. Check that your global CSS file is imported in your root layout.
+
+**An animation does not move**
+
+The component needs keyframes in your CSS. Run the CLI install again (it adds them), or copy them by hand as in step 5 above.
+
+**The CLI cannot reach the registry**
+
+Open the registry URL in your browser. If it loads, check your network or proxy. If it does not, [open an issue](https://github.com/seraui/seraui/issues) with the component name.
 
 ---
 
-**Still stuck?**
+## What's next
 
-* Open an issue: [GitHub](https://github.com/sera-ui/sera-ui)
+* [Browse the components](/docs)
+* [Contribute on GitHub](https://github.com/seraui/seraui)
 
-
+Still stuck? [Open an issue](https://github.com/seraui/seraui/issues).

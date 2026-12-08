@@ -912,11 +912,14 @@ input[type="range"]:focus::-moz-range-thumb {
       transform: translateY(calc(-100% - var(--gap, 1rem)));
     }
   }
-  --animate-border-travel: border-travel 8s linear infinite;
+  --animate-badge-orbit: badge-orbit 3s linear infinite;
 
-  @keyframes border-travel {
+  @keyframes badge-orbit {
+    from {
+      offset-distance: 0%;
+    }
     to {
-      background-position: 400% 0;
+      offset-distance: 100%;
     }
   }
   --animate-jiggle: jiggle 0.4s ease-in-out;

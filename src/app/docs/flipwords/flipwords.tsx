@@ -23,7 +23,10 @@ export interface FlipWordsProps extends React.HTMLAttributes<HTMLSpanElement> {
   duration?: number;
   /** Milliseconds between letters when `effect="blur"`. */
   stagger?: number;
-  /** Reserve the width of the longest word so the text after it never moves. */
+  /**
+   * Hold the width of the longest word so the text after it never moves.
+   * By default the width follows the current word and changes smoothly.
+   */
   reserveSpace?: boolean;
   /** Stop cycling while the pointer is over the words. */
   pauseOnHover?: boolean;
@@ -61,14 +64,18 @@ function FlipWords({
   reserveSpace = false,
   pauseOnHover = true,
   className,
+  style: rootStyle,
   ...props
 }: FlipWordsProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
+  const currentRef = React.useRef<HTMLSpanElement>(null);
+  const [width, setWidth] = React.useState<number | null>(null);
   const [index, setIndex] = React.useState(0);
   const [leaving, setLeaving] = React.useState<{ id: number; word: string } | null>(null);
   const [hovered, setHovered] = React.useState(false);
   const [inView, setInView] = React.useState(true);
   const count = words.length;
+  const wordsKey = words.join("\u0000");
   const paused = (pauseOnHover && hovered) || !inView;
   const style = effects[effect];
 
@@ -90,6 +97,17 @@ function FlipWords({
     return () => clearTimeout(timer);
   }, [index, count, duration, paused, words]);
 
+  // Follow the width of the word on screen (unless the longest word is reserved).
+  React.useLayoutEffect(() => {
+    const el = currentRef.current;
+    if (!el || reserveSpace) return;
+    const measure = () => setWidth(el.offsetWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [index, reserveSpace, wordsKey]);
+
   if (count === 0) return null;
   const current = words[index % count];
   // `className` goes on every word layer, so gradients and colors apply to the visible text only.
@@ -99,7 +117,11 @@ function FlipWords({
     <span
       ref={ref}
       data-slot="flip-words"
-      className="relative inline-grid px-1 text-left [perspective:600px]"
+      className={cn(
+        "relative inline-grid px-1 text-left [perspective:600px]",
+        width !== null && !reserveSpace && "transition-[width] duration-300 ease-out motion-reduce:transition-none"
+      )}
+      style={width !== null && !reserveSpace ? { ...rootStyle, width: width + 8 } : rootStyle}
       onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
       onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
       {...props}
@@ -111,7 +133,12 @@ function FlipWords({
             {word}
           </span>
         ))}
-      <span key={index} aria-hidden="true" className={cn("col-start-1 row-start-1", layer, style.enter)}>
+      <span
+        key={index}
+        ref={currentRef}
+        aria-hidden="true"
+        className={cn("col-start-1 row-start-1 justify-self-start", layer, style.enter)}
+      >
         {style.letters ? <Letters word={current} stagger={stagger} /> : current}
       </span>
       {leaving && (

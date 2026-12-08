@@ -37,7 +37,6 @@ export default function FlipwordsView() {
           words={["creating", "building", "designing", "crafting", "coding"]}
           className="text-primary"
           duration={2200}
-          reserveSpace
         />
         <br />
         amazing experiences

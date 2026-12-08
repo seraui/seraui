@@ -1,31 +1,20 @@
 "use client";
-import React, { useEffect, useRef, useState, useId, useMemo } from "react";
-import { cva } from "class-variance-authority";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 
-// utility
-const cn = (...inputs: Parameters<typeof clsx>) => twMerge(clsx(inputs));
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-const useDarkMode = (): boolean => {
-  const [isDark, setIsDark] = useState(false);
+/**
+ * Liquid glass: a surface that bends and splits the light behind it.
+ *
+ * - Chromium browsers get the full effect: an SVG filter used as a
+ *   `backdrop-filter` shifts the red, green and blue of the background by
+ *   different amounts near the edges.
+ * - Safari and Firefox cannot use an SVG filter there, so they get a
+ *   frosted glass look (blur + saturation) instead.
+ */
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    setIsDark(mediaQuery.matches);
-
-    const handler = (e: MediaQueryListEvent) => setIsDark(e.matches);
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
-  }, []);
-
-  return isDark;
-};
-
-
-const GLASS_PRESETS = {
+export const liquidGlassPresets = {
   subtle: {
     backgroundOpacity: 0.06,
     saturation: 1.1,
@@ -74,491 +63,354 @@ const GLASS_PRESETS = {
     blueOffset: 0,
     mixBlendMode: "difference",
   },
-};
+} as const;
 
-type GlassVariant = keyof typeof GLASS_PRESETS;
+export type LiquidGlassVariant = keyof typeof liquidGlassPresets;
 
-const GLASS_DEFAULTS = {
-  width: "auto",
-  height: "auto",
+const surfaceDefaults = {
   borderRadius: 20,
   borderWidth: 0.07,
   opacity: 0.93,
-  xChannel: "R",
-  yChannel: "G",
+  xChannel: "R" as Channel,
+  yChannel: "G" as Channel,
 };
 
-interface GlassProps {
-  variant?: GlassVariant;
-  children?: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-  width?: number | string;
-  height?: number | string;
+type Channel = "R" | "G" | "B" | "A";
+
+type SurfaceOptions = {
+  /** Corner radius in pixels. */
   borderRadius?: number;
+  /** Width of the bending edge, as a share of the shorter side. */
   borderWidth?: number;
+  /** Brightness of the middle of the displacement map (0-100). */
   brightness?: number;
+  /** Opacity of the middle of the displacement map (0-1). */
   opacity?: number;
+  /** Blur of the displacement map, in pixels. */
   blur?: number;
+  /** Blur applied to the final result, in pixels. */
   displace?: number;
+  /** Strength of the white (or black in dark mode) veil, 0-1. */
   backgroundOpacity?: number;
+  /** Colour saturation of what shows through. */
   saturation?: number;
+  /** How far the edge bends the background. Negative bends inward. */
   distortionScale?: number;
   redOffset?: number;
   greenOffset?: number;
   blueOffset?: number;
-  xChannel?: "R" | "G" | "B" | "A";
-  yChannel?: "R" | "G" | "B" | "A";
+  xChannel?: Channel;
+  yChannel?: Channel;
   mixBlendMode?: string;
+  /** Any CSS colour. Gives the glass a coloured tint. */
+  tint?: string;
+};
+
+export type LiquidGlassProps = Omit<React.ComponentProps<"div">, "children"> &
+  SurfaceOptions & {
+    variant?: LiquidGlassVariant;
+    /** Adds a soft highlight that follows the pointer. */
+    shine?: boolean;
+    children?: React.ReactNode;
+  };
+
+function supportsSvgBackdrop() {
+  if (typeof navigator === "undefined" || typeof CSS === "undefined") return false;
+  const chromium = /Chrome|Chromium|CriOS|Edg\//.test(navigator.userAgent);
+  return chromium && CSS.supports("backdrop-filter", "blur(1px)");
 }
 
-const Glass: React.FC<GlassProps> = (rawProps) => {
-  const {
-    // new
-    variant = "default",
-    // core
-    children,
-    className = "",
-    style = {},
-    width,
-    height,
-    borderRadius,
-    borderWidth,
-    brightness,
-    opacity,
-    blur,
-    displace,
-    backgroundOpacity,
-    saturation,
-    distortionScale,
-    redOffset,
-    greenOffset,
-    blueOffset,
-    xChannel,
-    yChannel,
-    mixBlendMode,
-  } = rawProps;
+function defined<T extends object>(value: T): Partial<T> {
+  return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
 
-  const uniqueId = useId().replace(/:/g, "-");
-  const filterId = `glass-filter-${uniqueId}`;
-  const redGradId = `red-grad-${uniqueId}`;
-  const blueGradId = `blue-grad-${uniqueId}`;
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const feImageRef = useRef<SVGFEImageElement>(null);
-  const redChannelRef = useRef<SVGFEDisplacementMapElement>(null);
-  const greenChannelRef = useRef<SVGFEDisplacementMapElement>(null);
-  const blueChannelRef = useRef<SVGFEDisplacementMapElement>(null);
-  const gaussianBlurRef = useRef<SVGFEGaussianBlurElement>(null);
-
-  const isDarkMode = useDarkMode();
-
-  const v = useMemo(() => {
-    const p = GLASS_PRESETS[variant] ?? GLASS_PRESETS.default;
-    return {
-      ...GLASS_DEFAULTS,
-      ...p,
-      ...(width !== undefined && { width }),
-      ...(height !== undefined && { height }),
-      ...(borderRadius !== undefined && { borderRadius }),
-      ...(borderWidth !== undefined && { borderWidth }),
-      ...(brightness !== undefined && { brightness }),
-      ...(opacity !== undefined && { opacity }),
-      ...(blur !== undefined && { blur }),
-      ...(displace !== undefined && { displace }),
-      ...(backgroundOpacity !== undefined && { backgroundOpacity }),
-      ...(saturation !== undefined && { saturation }),
-      ...(distortionScale !== undefined && { distortionScale }),
-      ...(redOffset !== undefined && { redOffset }),
-      ...(greenOffset !== undefined && { greenOffset }),
-      ...(blueOffset !== undefined && { blueOffset }),
-      ...(xChannel !== undefined && { xChannel }),
-      ...(yChannel !== undefined && { yChannel }),
-      ...(mixBlendMode !== undefined && { mixBlendMode }),
-    };
-  }, [
-    variant,
-    width,
-    height,
-    borderRadius,
-    borderWidth,
-    brightness,
-    opacity,
-    blur,
-    displace,
-    backgroundOpacity,
-    saturation,
-    distortionScale,
-    redOffset,
-    greenOffset,
-    blueOffset,
-    xChannel,
-    yChannel,
-    mixBlendMode,
-  ]);
-
-  const generateDisplacementMap = () => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    const actualWidth = rect?.width || 400;
-    const actualHeight = rect?.height || 200;
-    const edgeSize =
-      Math.min(actualWidth, actualHeight) * (v.borderWidth * 0.5);
-
-    const svgContent = `
-      <svg viewBox="0 0 ${actualWidth} ${actualHeight}" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="${redGradId}" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#0000"/>
-            <stop offset="100%" stop-color="red"/>
-          </linearGradient>
-          <linearGradient id="${blueGradId}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#0000"/>
-            <stop offset="100%" stop-color="blue"/>
-          </linearGradient>
-        </defs>
-        <rect x="0" y="0" width="${actualWidth}" height="${actualHeight}" fill="black"></rect>
-        <rect x="0" y="0" width="${actualWidth}" height="${actualHeight}" rx="${v.borderRadius}" fill="url(#${redGradId})" />
-        <rect x="0" y="0" width="${actualWidth}" height="${actualHeight}" rx="${v.borderRadius}" fill="url(#${blueGradId})" style="mix-blend-mode: ${v.mixBlendMode}" />
-        <rect x="${edgeSize}" y="${edgeSize}" width="${
-      actualWidth - edgeSize * 2
-    }" height="${
-      actualHeight - edgeSize * 2
-    }" rx="${v.borderRadius}" fill="hsl(0 0% ${v.brightness}% / ${
-      v.opacity
-    })" style="filter:blur(${v.blur}px)" />
-      </svg>
-    `;
-
-    return `data:image/svg+xml,${encodeURIComponent(svgContent)}`;
+function LiquidGlass({
+  variant = "default",
+  shine = true,
+  tint,
+  className,
+  style,
+  children,
+  onPointerMove,
+  borderRadius,
+  borderWidth,
+  brightness,
+  opacity,
+  blur,
+  displace,
+  backgroundOpacity,
+  saturation,
+  distortionScale,
+  redOffset,
+  greenOffset,
+  blueOffset,
+  xChannel,
+  yChannel,
+  mixBlendMode,
+  ...props
+}: LiquidGlassProps) {
+  const v = {
+    ...surfaceDefaults,
+    ...liquidGlassPresets[variant],
+    ...defined({
+      borderRadius,
+      borderWidth,
+      brightness,
+      opacity,
+      blur,
+      displace,
+      backgroundOpacity,
+      saturation,
+      distortionScale,
+      redOffset,
+      greenOffset,
+      blueOffset,
+      xChannel,
+      yChannel,
+      mixBlendMode,
+    }),
   };
 
-  const updateDisplacementMap = () => {
-    if (feImageRef.current) {
-      feImageRef.current.setAttribute("href", generateDisplacementMap());
-    }
+  const id = React.useId().replace(/:/g, "");
+  const filterId = `lg-filter-${id}`;
+  const redId = `lg-red-${id}`;
+  const blueId = `lg-blue-${id}`;
+
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [size, setSize] = React.useState({ w: 0, h: 0 });
+  const [full, setFull] = React.useState(false);
+
+  // Decide after mount, so the server and the first render match.
+  React.useEffect(() => setFull(supportsSvgBackdrop()), []);
+
+  // The displacement map must have the size of the element.
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || !full) return;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      setSize((s) => {
+        const w = Math.round(r.width);
+        const h = Math.round(r.height);
+        return s.w === w && s.h === h ? s : { w, h };
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [full]);
+
+  const map = React.useMemo(() => {
+    const w = size.w || 200;
+    const h = size.h || 80;
+    const edge = Math.min(w, h) * (v.borderWidth * 0.5);
+    const svg = `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="${redId}" x1="100%" y1="0%" x2="0%" y2="0%"><stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="red"/></linearGradient>
+<linearGradient id="${blueId}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0000"/><stop offset="100%" stop-color="blue"/></linearGradient>
+</defs>
+<rect width="${w}" height="${h}" fill="black"/>
+<rect width="${w}" height="${h}" rx="${v.borderRadius}" fill="url(#${redId})"/>
+<rect width="${w}" height="${h}" rx="${v.borderRadius}" fill="url(#${blueId})" style="mix-blend-mode:${v.mixBlendMode}"/>
+<rect x="${edge}" y="${edge}" width="${w - edge * 2}" height="${h - edge * 2}" rx="${v.borderRadius}" fill="hsl(0 0% ${v.brightness}% / ${v.opacity})" style="filter:blur(${v.blur}px)"/>
+</svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }, [size, v.borderWidth, v.borderRadius, v.mixBlendMode, v.brightness, v.opacity, v.blur, redId, blueId]);
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    onPointerMove?.(event);
+    if (!shine) return;
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--lg-x", `${event.clientX - r.left}px`);
+    el.style.setProperty("--lg-y", `${event.clientY - r.top}px`);
+  }
+
+  const frost = v.backgroundOpacity;
+  const surface: React.CSSProperties & { "--lg-frost": number } = {
+    borderRadius: v.borderRadius,
+    "--lg-frost": frost,
+    ...(tint && {
+      backgroundColor: `color-mix(in oklab, ${tint} ${Math.max(frost * 100, 24)}%, transparent)`,
+    }),
+    ...(full
+      ? { backdropFilter: `url(#${filterId}) saturate(${v.saturation})` }
+      : {
+          backdropFilter: `blur(12px) saturate(${Math.max(v.saturation, 1.4)})`,
+          WebkitBackdropFilter: `blur(12px) saturate(${Math.max(v.saturation, 1.4)})`,
+        }),
+    ...style,
   };
 
-  useEffect(() => {
-    updateDisplacementMap();
-    [
-      { ref: redChannelRef, offset: v.redOffset },
-      { ref: greenChannelRef, offset: v.greenOffset },
-      { ref: blueChannelRef, offset: v.blueOffset },
-    ].forEach(({ ref, offset }) => {
-      if (ref.current) {
-        ref.current.setAttribute(
-          "scale",
-          (v.distortionScale + offset).toString()
-        );
-        ref.current.setAttribute("xChannelSelector", v.xChannel);
-        ref.current.setAttribute("yChannelSelector", v.yChannel);
-      }
-    });
-
-    if (gaussianBlurRef.current) {
-      gaussianBlurRef.current.setAttribute(
-        "stdDeviation",
-        v.displace.toString()
-      );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    v.width,
-    v.height,
-    v.borderRadius,
-    v.borderWidth,
-    v.brightness,
-    v.opacity,
-    v.blur,
-    v.displace,
-    v.distortionScale,
-    v.redOffset,
-    v.greenOffset,
-    v.blueOffset,
-    v.xChannel,
-    v.yChannel,
-    v.mixBlendMode,
-    variant,
-  ]);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-
-    const resizeObserver = new ResizeObserver(() => {
-      setTimeout(updateDisplacementMap, 0);
-    });
-
-    resizeObserver.observe(containerRef.current);
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    setTimeout(updateDisplacementMap, 0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [v.width, v.height]);
-
-  const [svgFilterSupported, setSvgFilterSupported] = useState(true);
-  const [backdropFilterSupported, setBackdropFilterSupported] =
-    useState(true);
-
-  useEffect(() => {
-    const checkSupport = () => {
-      const isWebkit =
-        /Safari/.test(navigator.userAgent) &&
-        !/Chrome/.test(navigator.userAgent);
-      const isFirefox = /Firefox/.test(navigator.userAgent);
-      setSvgFilterSupported(!isWebkit && !isFirefox);
-      setBackdropFilterSupported(CSS.supports("backdrop-filter", "blur(10px)"));
-    };
-    checkSupport();
-  }, [filterId]);
-
-  const getContainerStyles = (): React.CSSProperties => {
-    const baseStyles = {
-      ...style,
-      width: typeof v.width === "number" ? `${v.width}px` : v.width,
-      height: typeof v.height === "number" ? `${v.height}px` : v.height,
-      borderRadius: `${v.borderRadius}px`,
-      "--glass-frost": v.backgroundOpacity,
-      "--glass-saturation": v.saturation,
-    };
-
-    if (svgFilterSupported) {
-      return {
-        ...baseStyles,
-        background: isDarkMode
-          ? `hsl(0 0% 0% / ${v.backgroundOpacity})`
-          : `hsl(0 0% 100% / ${v.backgroundOpacity})`,
-        backdropFilter: `url(#${filterId}) saturate(${v.saturation})`,
-        boxShadow: isDarkMode
-          ? `0 0 2px 1px color-mix(in oklch, white, transparent 65%) inset,
-             0 0 10px 4px color-mix(in oklch, white, transparent 85%) inset,
-             0px 4px 16px rgba(17, 17, 26, 0.05),
-             0px 8px 24px rgba(17, 17, 26, 0.05),
-             0px 16px 56px rgba(17, 17, 26, 0.05),
-             0px 4px 16px rgba(17, 17, 26, 0.05) inset,
-             0px 8px 24px rgba(17, 17, 26, 0.05) inset,
-             0px 16px 56px rgba(17, 17, 26, 0.05) inset`
-          : `0 0 2px 1px color-mix(in oklch, black, transparent 85%) inset,
-             0 0 10px 4px color-mix(in oklch, black, transparent 90%) inset,
-             0px 4px 16px rgba(17, 17, 26, 0.05),
-             0px 8px 24px rgba(17, 17, 26, 0.05),
-             0px 16px 56px rgba(17, 17, 26, 0.05),
-             0px 4px 16px rgba(17, 17, 26, 0.05) inset,
-             0px 8px 24px rgba(17, 17, 26, 0.05) inset,
-             0px 16px 56px rgba(17, 17, 26, 0.05) inset`,
-      };
-    } else {
-      if (isDarkMode) {
-        if (!backdropFilterSupported) {
-          return {
-            ...baseStyles,
-            background: "rgba(0, 0, 0, 0.4)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)`,
-          };
-        } else {
-          return {
-            ...baseStyles,
-            background: "rgba(255, 255, 255, 0.1)",
-            backdropFilter: "blur(12px) saturate(1.8) brightness(1.2)",
-            WebkitBackdropFilter: "blur(12px) saturate(1.8) brightness(1.2)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)`,
-          };
-        }
-      } else {
-        if (!backdropFilterSupported) {
-          return {
-            ...baseStyles,
-            background: "rgba(255, 255, 255, 0.4)",
-            border: "1px solid rgba(255, 255, 255, 0.3)",
-            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.5),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.3)`,
-          };
-        } else {
-          return {
-            ...baseStyles,
-            background: "rgba(255, 255, 255, 0.25)",
-            backdropFilter: "blur(12px) saturate(1.8) brightness(1.1)",
-            WebkitBackdropFilter: "blur(12px) saturate(1.8) brightness(1.1)",
-            border: "1px solid rgba(255, 255, 255, 0.3)",
-            boxShadow: `0 8px 32px 0 rgba(31, 38, 135, 0.2),
-                        0 2px 16px 0 rgba(31, 38, 135, 0.1),
-                        inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.2)`,
-          };
-        }
-      }
-    }
-  };
-
-  const glassClasses =
-    "relative flex items-center justify-center overflow-hidden transition-opacity duration-[260ms] ease-out";
-  const focusVisibleClasses = isDarkMode
-    ? "focus-visible:outline-2 focus-visible:outline-[#0A84FF] focus-visible:outline-offset-2"
-    : "focus-visible:outline-2 focus-visible:outline-[#007AFF] focus-visible:outline-offset-2";
+  const scales = [v.redOffset, v.greenOffset, v.blueOffset].map((o) => v.distortionScale + o);
 
   return (
     <div
-      ref={containerRef}
-      className={cn(glassClasses, focusVisibleClasses, className)}
-      style={getContainerStyles()}
+      ref={ref}
+      data-slot="liquid-glass"
+      data-variant={variant}
+      className={cn(
+        "group/glass relative flex items-center justify-center overflow-hidden",
+        // veil: white in light mode, black in dark mode
+        "bg-[hsl(0_0%_100%/var(--lg-frost))] dark:bg-[hsl(0_0%_0%/var(--lg-frost))]",
+        // edge light and soft drop shadow
+        "shadow-[inset_0_1px_0_rgb(255_255_255/0.55),inset_0_0_2px_1px_rgb(0_0_0/0.14),inset_0_0_10px_4px_rgb(0_0_0/0.08),0_8px_24px_rgb(17_17_26/0.14)]",
+        "dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.4),inset_0_0_2px_1px_rgb(255_255_255/0.3),inset_0_0_10px_4px_rgb(255_255_255/0.12),0_8px_24px_rgb(0_0_0/0.35)]",
+        !full && "border border-white/30",
+        className,
+      )}
+      style={surface}
+      onPointerMove={handlePointerMove}
+      {...props}
     >
-      <svg
-        className="w-full h-full pointer-events-none absolute inset-0 opacity-0 -z-10"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <filter
-            id={filterId}
-            colorInterpolationFilters="sRGB"
-            x="0%"
-            y="0%"
-            width="100%"
-            height="100%"
-          >
-            <feImage
-              ref={feImageRef}
-              href={generateDisplacementMap() || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E"}
-              x="0"
-              y="0"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="map"
-            />
+      {full && (
+        <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id={filterId} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+              <feImage href={map} x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+              {(["red", "green", "blue"] as const).map((channel, i) => (
+                <React.Fragment key={channel}>
+                  <feDisplacementMap in="SourceGraphic" in2="map" scale={scales[i]} xChannelSelector={v.xChannel} yChannelSelector={v.yChannel} result={`disp-${channel}`} />
+                  <feColorMatrix
+                    in={`disp-${channel}`}
+                    type="matrix"
+                    values={
+                      channel === "red"
+                        ? "1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                        : channel === "green"
+                          ? "0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+                          : "0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+                    }
+                    result={channel}
+                  />
+                </React.Fragment>
+              ))}
+              <feBlend in="red" in2="green" mode="screen" result="rg" />
+              <feBlend in="rg" in2="blue" mode="screen" result="rgb" />
+              <feGaussianBlur in="rgb" stdDeviation={v.displace} />
+            </filter>
+          </defs>
+        </svg>
+      )}
 
-            <feDisplacementMap
-              ref={redChannelRef}
-              in="SourceGraphic"
-              in2="map"
-              id="redchannel"
-              result="dispRed"
-            />
-            <feColorMatrix
-              in="dispRed"
-              type="matrix"
-              values="1 0 0 0 0
-                      0 0 0 0 0
-                      0 0 0 0 0
-                      0 0 0 1 0"
-              result="red"
-            />
+      {shine && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/glass:opacity-100 motion-reduce:hidden"
+          style={{
+            background:
+              "radial-gradient(110px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgb(255 255 255 / 0.32), transparent 70%)",
+          }}
+        />
+      )}
 
-            <feDisplacementMap
-              ref={greenChannelRef}
-              in="SourceGraphic"
-              in2="map"
-              id="greenchannel"
-              result="dispGreen"
-            />
-            <feColorMatrix
-              in="dispGreen"
-              type="matrix"
-              values="0 0 0 0 0
-                      0 1 0 0 0
-                      0 0 0 0 0
-                      0 0 0 1 0"
-              result="green"
-            />
-
-            <feDisplacementMap
-              ref={blueChannelRef}
-              in="SourceGraphic"
-              in2="map"
-              id="bluechannel"
-              result="dispBlue"
-            />
-            <feColorMatrix
-              in="dispBlue"
-              type="matrix"
-              values="0 0 0 0 0
-                      0 0 0 0 0
-                      0 0 1 0 0
-                      0 0 0 1 0"
-              result="blue"
-            />
-
-            <feBlend in="red" in2="green" mode="screen" result="rg" />
-            <feBlend in="rg" in2="blue" mode="screen" result="output" />
-            <feGaussianBlur
-              ref={gaussianBlurRef}
-              in="output"
-              stdDeviation="0.7"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      <div className="w-full h-full flex items-center justify-center p-2 rounded-[inherit] relative z-10">
-        {children}
-      </div>
+      <div className="relative z-10 flex h-full w-full items-center justify-center rounded-[inherit]">{children}</div>
     </div>
   );
-};
+}
 
-const glassButtonSizes = cva("rounded-[inherit]", {
+const liquidGlassButtonVariants = cva(
+  "inline-flex cursor-pointer select-none items-center justify-center outline-none transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 active:scale-95 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+  {
+    variants: {
+      size: {
+        sm: "text-sm",
+        md: "text-base",
+        lg: "text-lg",
+        icon: "size-10",
+      },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+const liquidGlassPadding = cva("", {
   variants: {
     size: {
-      sm: "px-3 py-1.5 text-sm",
+      sm: "px-3 py-1.5",
       md: "px-4 py-2",
-      lg: "px-6 py-3 text-lg",
-      icon: "p-2 size-10",
+      lg: "px-6 py-3",
+      icon: "size-full",
     },
   },
-  defaultVariants: {
-    size: "md",
-  },
+  defaultVariants: { size: "md" },
 });
 
-type GlassButtonProps = {
-  children: React.ReactNode;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  className?: string;
-  variant?: GlassVariant;
-  size?: "sm" | "md" | "lg" | "icon";
-  textClassName?: string;
-  disabled?: boolean;
-} & Omit<GlassProps, "children" | "variant" | "className" | "style">;
+export type LiquidGlassButtonProps = Omit<React.ComponentProps<"button">, "color"> &
+  VariantProps<typeof liquidGlassButtonVariants> &
+  SurfaceOptions & {
+    variant?: LiquidGlassVariant;
+    shine?: boolean;
+    /** Classes for the text, for example to change its colour. */
+    textClassName?: string;
+  };
 
-const GlassButton: React.FC<GlassButtonProps> = ({
-  children,
-  onClick,
-  className = "",
+function LiquidGlassButton({
   variant = "default",
   size = "md",
-  textClassName = "text-white font-semibold",
-  disabled,
-  ...surfaceOverrides 
-}) => {
+  shine,
+  textClassName,
+  className,
+  children,
+  type = "button",
+  // surface options go to the glass, everything else to the button
+  borderRadius,
+  borderWidth,
+  brightness,
+  opacity,
+  blur,
+  displace,
+  backgroundOpacity,
+  saturation,
+  distortionScale,
+  redOffset,
+  greenOffset,
+  blueOffset,
+  xChannel,
+  yChannel,
+  mixBlendMode,
+  tint,
+  ...props
+}: LiquidGlassButtonProps) {
+  const radius = borderRadius ?? 20;
   return (
     <button
-      onClick={onClick}
-      disabled={disabled}
-      className={cn(
-        "relative inline-flex items-center justify-center cursor-pointer select-none",
-        "transform active:scale-95 transition-transform duration-150 ease-in-out",
-        "focus:outline-none disabled:opacity-50 disabled:pointer-events-none",
-        className
-      )}
+      data-slot="liquid-glass-button"
+      type={type}
+      className={cn(liquidGlassButtonVariants({ size }), className)}
+      style={{ borderRadius: radius }}
+      {...props}
     >
-      <Glass
+      <LiquidGlass
         variant={variant}
-        className={cn(glassButtonSizes({ size }))}
-        {...surfaceOverrides}
+        shine={shine}
+        tint={tint}
+        className={liquidGlassPadding({ size })}
+        borderRadius={radius}
+        {...defined({
+          borderWidth,
+          brightness,
+          opacity,
+          blur,
+          displace,
+          backgroundOpacity,
+          saturation,
+          distortionScale,
+          redOffset,
+          greenOffset,
+          blueOffset,
+          xChannel,
+          yChannel,
+          mixBlendMode,
+        })}
       >
-        <span className={cn(textClassName)}>{children}</span>
-      </Glass>
+        <span className={cn("font-semibold text-white [text-shadow:0_1px_3px_rgb(0_0_0/0.4)]", textClassName)}>{children}</span>
+      </LiquidGlass>
     </button>
   );
-};
+}
 
-export default GlassButton;
-
+export { LiquidGlass, LiquidGlassButton, liquidGlassButtonVariants };
+export default LiquidGlassButton;
