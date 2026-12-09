@@ -16,7 +16,7 @@ import {
 /** The middle card uses `tone="inverted"`: dark in light mode, light in dark mode. The section has a soft colour behind it. */
 export default function PricingInverted() {
   return (
-    <Pricing defaultPeriod="yearly" className="bg-linear-to-b from-primary/10 via-background to-background">
+    <Pricing defaultPeriod="yearly" className="bg-primary/5">
       <PricingHeader as="div" title="Plans for every studio" description="Pay for what your team uses. Switch plans whenever you like.">
         <PricingToggle yearlyBadge="Save 25%" />
       </PricingHeader>

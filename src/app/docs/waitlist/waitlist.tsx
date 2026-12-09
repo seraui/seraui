@@ -224,12 +224,6 @@ export function NewsletterSignup({
 
   return (
     <div data-slot="newsletter-signup" className={cn(rootVariants({ variant }), className)} {...props}>
-      {variant === "hero" && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-0">
-          <div className="absolute -left-16 -top-16 size-64 rounded-full bg-primary/15 blur-3xl" />
-          <div className="absolute -bottom-20 -right-10 size-72 rounded-full bg-fuchsia-500/15 blur-3xl" />
-        </div>
-      )}
       <div className="relative">
         {variant === "card" && (
           <div className="mb-4 flex size-10 items-center justify-center rounded-lg border bg-muted text-foreground">

@@ -155,12 +155,10 @@ export function MdxTable({
   const { headers, rows, alignments } = parseMarkdownTable(markdownText);
 
   const getVariantStyles = () => {
-    const baseContainer = responsive ? 'overflow-x-auto' : '';
-
     switch (variant) {
       case 'minimal':
         return {
-          container: `my-6 ${baseContainer}`,
+          container: 'my-6',
           table: 'w-full border-collapse',
           thead: 'border-b-2 border-gray-200/60 dark:border-white/20',
           th: 'px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider',
@@ -170,9 +168,8 @@ export function MdxTable({
         };
       case 'bordered':
         return {
-          container: `my-6 ${baseContainer}`,
-          table:
-            'w-full border-collapse border border-gray-200/60 dark:border-white/20 rounded-xl overflow-hidden shadow-sm backdrop-blur-sm',
+          container: 'my-6 overflow-hidden rounded-xl border border-gray-200/60 shadow-sm backdrop-blur-sm dark:border-white/20',
+          table: 'w-full border-collapse',
           thead:
             'bg-gray-50/80 dark:bg-black/40 border-b border-gray-200/60 dark:border-white/20 backdrop-blur-sm',
           th: 'border-r border-gray-200/60 dark:border-white/10 px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider last:border-r-0',
@@ -182,9 +179,8 @@ export function MdxTable({
         };
       default:
         return {
-          container: `my-8 ${baseContainer} not-prose`,
-          table:
-            'w-full border-collapse rounded-xl border border-gray-200/60 dark:border-white/20 overflow-hidden shadow-sm bg-white/80 dark:bg-black/60 backdrop-blur-sm',
+          container: 'not-prose my-8 overflow-hidden rounded-xl border border-gray-200/60 bg-white/80 shadow-sm backdrop-blur-sm dark:border-white/20 dark:bg-black/60',
+          table: 'w-full border-collapse',
           thead:
             'bg-gray-50/80 dark:bg-black/40 border-b border-gray-200/60 dark:border-white/20 backdrop-blur-sm',
           th: 'px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider border-r border-gray-200/60 dark:border-white/10 last:border-r-0',
@@ -354,6 +350,7 @@ export function MdxTable({
 
   return (
     <div className={`${styles.container} ${className}`}>
+      <div className={responsive ? 'overflow-x-auto' : undefined}>
       <table className={styles.table}>
         <thead className={styles.thead}>
           <tr>
@@ -387,6 +384,7 @@ export function MdxTable({
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

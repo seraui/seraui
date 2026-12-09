@@ -94,7 +94,7 @@ function Avatar({ avatar, name, className }: { avatar?: PortfolioAvatar; name: s
   return (
     <span
       className={cn(
-        "relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-b from-brand-400 to-brand-500 text-3xl font-semibold text-white ring-4 ring-background",
+        "relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-3xl font-semibold text-white ring-4 ring-background",
         className
       )}
     >
@@ -223,8 +223,6 @@ export function PortfolioHero({
       aria-label={`${name}, portfolio`}
       className={cn("@container relative w-full overflow-hidden rounded-2xl border bg-card px-6 py-12 @xl:px-10 @xl:py-16", className)}
     >
-      <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 size-80 rounded-full bg-primary/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-32 size-80 rounded-full bg-pink-500/10 blur-3xl" />
 
       {centered ? (
         <div className="relative mx-auto max-w-2xl">{text}</div>

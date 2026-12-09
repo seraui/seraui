@@ -33,9 +33,7 @@ export default function MagicView() {
     <div className="flex w-full justify-center p-4">
       <MagicCard className="w-full max-w-sm">
         {/* cover */}
-        <div className="relative h-28 overflow-hidden bg-gradient-to-br from-violet-500 via-sky-500 to-pink-500">
-          <div className="absolute -right-8 -top-12 size-40 rounded-full bg-white/25 blur-2xl" />
-          <div className="absolute -bottom-16 left-10 size-40 rounded-full bg-fuchsia-300/30 blur-2xl" />
+        <div className="relative h-28 overflow-hidden bg-muted">
         </div>
 
         <div className="px-6 pb-6">

@@ -92,15 +92,15 @@ const OrbitContext = React.createContext<{ pauseOnHover: boolean }>({
 });
 
 const nodeSizeClasses: Record<OrbitNodeSize, string> = {
-  sm: "size-10 @[340px]:size-12 rounded-xl p-2 [&_svg]:size-5 @[340px]:[&_svg]:size-6",
-  default: "size-12 @[340px]:size-14 rounded-2xl p-2.5 [&_svg]:size-6 @[340px]:[&_svg]:size-7",
-  lg: "size-14 @[340px]:size-16 rounded-2xl p-3 [&_svg]:size-7 @[340px]:[&_svg]:size-8",
+  sm: "size-10 @[340px]:size-12 rounded-xl p-2 [&_svg]:size-5 @[340px]:[&_svg]:size-6 [&_img]:size-5 @[340px]:[&_img]:size-6",
+  default: "size-12 @[340px]:size-14 rounded-2xl p-2.5 [&_svg]:size-6 @[340px]:[&_svg]:size-7 [&_img]:size-6 @[340px]:[&_img]:size-7",
+  lg: "size-14 @[340px]:size-16 rounded-2xl p-3 [&_svg]:size-7 @[340px]:[&_svg]:size-8 [&_img]:size-7 @[340px]:[&_img]:size-8",
 };
 
 const centerSizeClasses: Record<OrbitNodeSize, string> = {
-  sm: "size-14 @[340px]:size-16 rounded-2xl p-2.5 [&_svg]:size-8 @[340px]:[&_svg]:size-9",
-  default: "size-16 @[340px]:size-20 rounded-2xl p-3 [&_svg]:size-9 @[340px]:[&_svg]:size-11",
-  lg: "size-20 @[340px]:size-24 rounded-3xl p-3.5 [&_svg]:size-11 @[340px]:[&_svg]:size-14",
+  sm: "size-14 @[340px]:size-16 rounded-2xl p-2.5 [&_svg]:size-8 @[340px]:[&_svg]:size-9 [&_img]:size-8 @[340px]:[&_img]:size-9",
+  default: "size-16 @[340px]:size-20 rounded-2xl p-3 [&_svg]:size-9 @[340px]:[&_svg]:size-11 [&_img]:size-9 @[340px]:[&_img]:size-11",
+  lg: "size-20 @[340px]:size-24 rounded-3xl p-3.5 [&_svg]:size-11 @[340px]:[&_svg]:size-14 [&_img]:size-11 @[340px]:[&_img]:size-14",
 };
 
 type Edge = {
@@ -243,8 +243,6 @@ export function OrbitRing({
 
   const edges =
     connections !== "none" ? buildEdges(points, connections, activeIndex) : [];
-  const inactiveEdges = edges.filter((e) => !e.active);
-  const activeEdges = edges.filter((e) => e.active);
 
   const pauseClasses =
     shouldPause &&
@@ -276,7 +274,7 @@ export function OrbitRing({
         className={cn(
           "pointer-events-none absolute inset-0",
           isInteracting ? "z-15" : "z-10",
-          motion === "orbit" && "animate-orbit-spin motion-reduce:animate-none",
+          motion === "orbit" && "animate-orbit-spin will-change-transform motion-reduce:animate-none",
           motion === "orbit" && pauseClasses,
           className
         )}
@@ -312,7 +310,7 @@ export function OrbitRing({
               </filter>
             </defs>
             <g>
-              {inactiveEdges.map((edge) => (
+              {edges.map((edge) => (
                 <line
                   key={edge.key}
                   x1={edge.x1}
@@ -321,10 +319,12 @@ export function OrbitRing({
                   y2={edge.y2}
                   strokeWidth={connections === "mesh" ? 1 : 1.25}
                   strokeOpacity={connections === "mesh" ? 0.45 : 0.75}
-                  className="stroke-foreground/20 transition-all duration-300 dark:stroke-foreground/25"
+                  className="stroke-foreground/20 dark:stroke-foreground/25"
                 />
               ))}
-              {activeEdges.map((edge) => (
+            </g>
+            <g filter={`url(#orbit-glow-${uid})`}>
+              {edges.map((edge) => (
                 <line
                   key={edge.key}
                   x1={edge.x1}
@@ -332,9 +332,10 @@ export function OrbitRing({
                   x2={edge.x2}
                   y2={edge.y2}
                   strokeWidth={2}
-                  strokeOpacity={1}
-                  filter={`url(#orbit-glow-${uid})`}
-                  className="stroke-primary transition-all duration-300"
+                  className={cn(
+                    "stroke-primary transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                    edge.active ? "opacity-100" : "opacity-0"
+                  )}
                 />
               ))}
             </g>
@@ -351,7 +352,7 @@ export function OrbitRing({
             const isExternal = Boolean(item.href?.startsWith("http"));
 
             const tileClass = cn(
-              "pointer-events-auto relative flex items-center justify-center border bg-card text-title shadow-sm outline-none transition-all duration-300 focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              "pointer-events-auto relative flex items-center justify-center border bg-card text-title shadow-sm outline-none transition-[scale,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/50",
               nodeSizeClasses[nodeSize],
               isActive
                 ? "scale-110 border-primary/60 shadow-lg shadow-primary/20 ring-2 ring-primary/20"
@@ -363,7 +364,7 @@ export function OrbitRing({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute -inset-2.5 -z-10 rounded-full bg-primary/15 blur-xl transition-opacity duration-300 dark:bg-primary/25",
+                    "pointer-events-none absolute -inset-2.5 -z-10 rounded-full bg-primary/15 blur-xl transition-opacity duration-500 ease-out dark:bg-primary/25",
                     isActive ? "opacity-100" : "opacity-0"
                   )}
                 />
@@ -372,7 +373,7 @@ export function OrbitRing({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2 py-0.5 text-xs font-medium text-popover-foreground shadow-md transition-all duration-200",
+                      "pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-popover px-2 py-0.5 text-xs font-medium text-popover-foreground shadow-md transition-[opacity,translate] duration-200 ease-out",
                       isActive
                         ? "translate-y-0 opacity-100"
                         : "-translate-y-1 opacity-0"
@@ -407,7 +408,7 @@ export function OrbitRing({
                 <div
                   className={cn(
                     motion === "orbit" &&
-                      "animate-orbit-spin motion-reduce:animate-none",
+                      "animate-orbit-spin will-change-transform motion-reduce:animate-none",
                     motion === "orbit" && pauseClasses,
                     motion === "float" &&
                       "animate-orbit-float motion-reduce:animate-none"
@@ -493,10 +494,6 @@ export function Orbit({
       )}
       {...props}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 size-3/5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-3xl dark:bg-primary/15"
-      />
 
       <OrbitContext.Provider value={{ pauseOnHover }}>
         {children ??
@@ -525,7 +522,7 @@ export function Orbit({
           className={cn(
             "pointer-events-auto absolute top-1/2 left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-primary/35 bg-card text-title shadow-lg shadow-primary/10 dark:shadow-primary/20",
             centerSizeClasses[centerSize],
-            centerGlow && "animate-orbit-pulse motion-reduce:animate-none"
+            centerGlow && "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-primary/40 after:animate-orbit-pulse motion-reduce:after:animate-none"
           )}
         >
           {center}

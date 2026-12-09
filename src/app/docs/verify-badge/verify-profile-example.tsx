@@ -5,7 +5,7 @@ export default function VerifyProfileExample() {
     <div className="w-full max-w-sm rounded-xl border bg-card p-5 shadow-sm">
       <div className="flex items-center gap-4">
         <div className="relative shrink-0">
-          <span className="flex size-14 items-center justify-center rounded-full bg-linear-to-b from-brand-400 to-brand-500 text-lg font-semibold text-white">
+          <span className="flex size-14 items-center justify-center rounded-full bg-primary text-lg font-semibold text-white">
             MR
           </span>
           <span className="absolute -right-0.5 -bottom-0.5 flex rounded-full bg-card p-0.5">

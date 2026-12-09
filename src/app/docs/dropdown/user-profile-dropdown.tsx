@@ -57,7 +57,7 @@ const LogOutIcon = () => (
 const Avatar = ({ className = "size-8 text-xs" }: { className?: string }) => (
   <span
     aria-hidden
-    className={`flex shrink-0 items-center justify-center rounded-full bg-linear-to-b from-brand-400 to-brand-500 font-semibold text-white ${className}`}
+    className={`flex shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white ${className}`}
   >
     JD
   </span>

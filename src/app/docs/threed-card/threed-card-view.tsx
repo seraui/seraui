@@ -8,9 +8,7 @@ export default function ThreeDCardView() {
       <ThreeDCard className="w-80" parallaxOffset={50}>
         <div className="p-3">
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gradient-to-br from-indigo-500 via-fuchsia-500 to-orange-400">
-              <div className="absolute -right-8 -top-8 size-40 rounded-full bg-white/25 blur-2xl" />
-              <div className="absolute -bottom-10 -left-6 size-36 rounded-full bg-sky-300/40 blur-2xl" />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
             </div>
             <ThreeDCardLayer depth={0.6} className="absolute inset-x-0 bottom-3 flex justify-center">
               <span className="rounded-full border bg-background/90 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur">

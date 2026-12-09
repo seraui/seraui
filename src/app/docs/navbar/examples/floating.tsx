@@ -28,7 +28,7 @@ function DemoLogo() {
 
 export default function NavbarFloating() {
   return (
-    <div className="relative w-full self-start overflow-hidden rounded-lg bg-linear-to-br from-primary/10 via-fuchsia-500/10 to-sky-500/10 pb-24">
+    <div className="relative w-full self-start overflow-hidden rounded-lg bg-muted/50 pb-24">
       <Navbar variant="floating" sticky>
         <NavbarContent className="h-14 max-w-5xl">
           <NavbarBrand href="#" onClick={(e) => e.preventDefault()}>

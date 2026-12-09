@@ -90,7 +90,7 @@ Add the orbit animations to your global CSS file, then copy the component.
 @theme {
   --animate-orbit-spin: orbit-spin 24s linear infinite;
   --animate-orbit-float: orbit-float 4s ease-in-out infinite;
-  --animate-orbit-pulse: orbit-pulse 3.5s ease-in-out infinite;
+  --animate-orbit-pulse: orbit-pulse 3s ease-out infinite;
 
   @keyframes orbit-spin {
     from { transform: rotate(0deg); }
@@ -101,8 +101,8 @@ Add the orbit animations to your global CSS file, then copy the component.
     50% { transform: translateY(-6px); }
   }
   @keyframes orbit-pulse {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent); }
-    50% { box-shadow: 0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent); }
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.4); opacity: 0; }
   }
 }
 ```

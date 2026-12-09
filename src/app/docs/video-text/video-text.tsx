@@ -34,14 +34,6 @@ const DEFAULT_FONT =
   "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 const LINE_HEIGHT = 1.05;
 
-const escapeXml = (s: string) =>
-  s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
 function VideoText({
   children,
   src,
@@ -85,6 +77,18 @@ function VideoText({
     return () => ro.disconnect();
   }, []);
 
+  // Measure again when web fonts finish loading, so the fit uses the real font.
+  React.useEffect(() => {
+    let live = true;
+    document.fonts?.ready.then(() => {
+      const el = rootRef.current;
+      if (live && el) setBox({ w: el.clientWidth, h: el.clientHeight });
+    });
+    return () => {
+      live = false;
+    };
+  }, [fontFamily, fontWeight]);
+
   const size = React.useMemo(() => {
     if (fontSize) return fontSize;
     if (!box.w || !box.h) return 0;
@@ -108,21 +112,12 @@ function VideoText({
     return Math.floor(Math.min(byWidth, byHeight));
   }, [fontSize, box, padding, lines, fontWeight, fontFamily, letterSpacing]);
 
-  const mask = React.useMemo(() => {
-    if (!box.w || !box.h || !size) return undefined;
-    const lh = size * LINE_HEIGHT;
-    const startY = box.h / 2 - ((lines.length - 1) * lh) / 2;
-    const tspans = lines
-      .map(
-        (l, i) =>
-          `<text x='${box.w / 2}' y='${startY + i * lh}' text-anchor='middle' dominant-baseline='central' font-size='${size}' font-weight='${fontWeight}' font-family="${escapeXml(
-            fontFamily
-          )}" letter-spacing='${letterSpacing}em'>${escapeXml(l)}</text>`
-      )
-      .join("");
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${box.w}' height='${box.h}' viewBox='0 0 ${box.w} ${box.h}'>${tspans}</svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  }, [box, size, lines, fontWeight, fontFamily, letterSpacing]);
+  // The clip is an inline SVG <clipPath> holding the text, used through the CSS
+  // clip-path property. It lives in the page, so it uses the page's own fonts.
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const clipId = `video-text-clip-${uid}`;
+  const lineHeight = size * LINE_HEIGHT;
+  const startY = box.h / 2 - ((lines.length - 1) * lineHeight) / 2;
 
   // Respect reduced motion: show the first frame instead of playing.
   React.useEffect(() => {
@@ -149,17 +144,68 @@ function VideoText({
       className={cn("relative h-full min-h-24 w-full overflow-hidden", className)}
       {...props}
     >
+      {showMedia && size > 0 && (
+        <p
+          aria-hidden="true"
+          data-slot="video-text-fallback"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 m-0 select-none whitespace-nowrap text-center transition-opacity duration-500",
+            poster ? "text-transparent" : "text-muted-foreground/25",
+            loaded ? "opacity-0" : "opacity-100"
+          )}
+          style={{
+            top: box.h / 2 - (lines.length * size * LINE_HEIGHT) / 2,
+            fontSize: size,
+            lineHeight: LINE_HEIGHT,
+            fontWeight,
+            fontFamily,
+            letterSpacing: `${letterSpacing}em`,
+            ...(poster
+              ? {
+                  backgroundImage: `url("${poster}")`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                }
+              : null),
+          }}
+        >
+          {lines.map((l, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <br />}
+              {l}
+            </React.Fragment>
+          ))}
+        </p>
+      )}
+      {size > 0 && (
+        <svg aria-hidden="true" focusable="false" width="0" height="0" className="pointer-events-none absolute">
+          <defs>
+            <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+              {lines.map((l, i) => (
+                <text
+                  key={i}
+                  x={box.w / 2}
+                  y={startY + i * lineHeight}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  style={{ fontSize: size, fontWeight, fontFamily, letterSpacing: `${letterSpacing}em` }}
+                >
+                  {l}
+                </text>
+              ))}
+            </clipPath>
+          </defs>
+        </svg>
+      )}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-br from-primary via-primary/70 to-primary/30"
-        style={{
-          maskImage: mask,
-          WebkitMaskImage: mask,
-          maskRepeat: "no-repeat",
-          WebkitMaskRepeat: "no-repeat",
-          maskSize: "100% 100%",
-          WebkitMaskSize: "100% 100%",
-        }}
+        className={cn(
+          "absolute inset-0",
+          !showMedia && "bg-linear-to-br from-primary via-primary/70 to-primary/30"
+        )}
+        style={size > 0 ? { clipPath: `url(#${clipId})` } : { visibility: "hidden" }}
       >
         {showMedia && (
           <div

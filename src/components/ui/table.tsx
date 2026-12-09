@@ -13,7 +13,7 @@ export function Table({ headers, rows, className = "", variant = 'default' }: Ta
       case 'striped':
         return {
           table: "w-full border-collapse rounded-xl overflow-hidden shadow-lg bg-white dark:bg-gray-900",
-          thead: "bg-gradient-to-r from-blue-600 to-purple-600 text-white",
+          thead: "bg-primary text-primary-foreground",
           th: "px-6 py-4 text-left text-sm font-semibold uppercase tracking-wider",
           tbody: "divide-y divide-gray-100 dark:divide-gray-800",
           tr: "even:bg-gray-50 dark:even:bg-gray-800/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-200",
@@ -40,7 +40,7 @@ export function Table({ headers, rows, className = "", variant = 'default' }: Ta
       default:
         return {
           table: "w-full border-collapse rounded-lg overflow-hidden shadow-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900",
-          thead: "bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700",
+          thead: "bg-gray-50 dark:bg-gray-800",
           th: "px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider border-b border-gray-200 dark:border-gray-600",
           tbody: "divide-y divide-gray-100 dark:divide-gray-800",
           tr: "hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all duration-150 hover:shadow-sm",
@@ -112,13 +112,13 @@ export function TableHead({ children, variant = 'default' }: { children: React.R
   const getHeadStyles = () => {
     switch (variant) {
       case 'striped':
-        return "bg-gradient-to-r from-blue-600 to-purple-600 text-white";
+        return "bg-primary text-primary-foreground";
       case 'bordered':
         return "bg-gray-100 dark:bg-gray-800 border-b-2 border-gray-300 dark:border-gray-600";
       case 'minimal':
         return "border-b-2 border-gray-200 dark:border-gray-700";
       default:
-        return "bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700";
+        return "bg-gray-50 dark:bg-gray-800";
     }
   };
 

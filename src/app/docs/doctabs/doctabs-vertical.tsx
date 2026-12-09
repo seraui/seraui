@@ -89,10 +89,6 @@ function VerticalTabs({
       {...props}
     >
       {/* A soft glow in the corner of the panel, tinted by the theme. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-primary/10 blur-3xl"
-      />
 
       <div
         ref={listRef}

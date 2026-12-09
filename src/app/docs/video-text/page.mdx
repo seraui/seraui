@@ -55,7 +55,7 @@ import GradientExample from "./examples/gradient";
 
 # Video Text <AI dir="left" />
 
-Text that plays a video through its letters. The text is fitted to the component's own box, so it looks the same in a narrow card or a full-width hero. Without a video, or if the video fails to load, the letters show a theme gradient instead of disappearing.
+Text that plays a video through its letters. The letters are cut out with the CSS `clip-path` property, so the video stays a real video and the text uses your page fonts. The text is fitted to the component's own box, so it looks the same in a narrow card or a full-width hero. Without a video, or if the video fails to load, the letters show a theme gradient instead of disappearing.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -147,10 +147,10 @@ Leave out `src` to fill the letters with your theme's primary color.
 | `children` | `string` | - | The text. Use `\n` for line breaks |
 | `src` | `string` | - | Video or `.gif` URL. Without it a theme gradient is used |
 | `sources` | `{ src: string; type: string }[]` | `[]` | Extra sources, such as webm next to mp4 |
-| `poster` | `string` | - | Image shown until the video can play |
+| `poster` | `string` | - | Image clipped into the letters while the video loads. Without it the letters show as plain soft text |
 | `fontSize` | `number` | fitted | Fixed size in px. By default the text is fitted to the box |
 | `fontWeight` | `number \| string` | `800` | Font weight |
-| `fontFamily` | `string` | system sans | Font family. Use a font that is already loaded on the page |
+| `fontFamily` | `string` | system sans | Font family. Any font loaded on the page works, because the clip lives in the page |
 | `letterSpacing` | `number` | `0` | Letter spacing in em |
 | `uppercase` | `boolean` | `false` | Turns the text to upper case |
 | `padding` | `number` | `8` | Space kept around the text, in px, when fitting |

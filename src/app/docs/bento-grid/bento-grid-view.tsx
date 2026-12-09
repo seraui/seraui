@@ -13,7 +13,7 @@ const Globe = (p: IconProps) => (<svg {...base} {...p}><circle cx="12" cy="12" r
 const tint = (c: string) => (
   <div
     className="absolute inset-0"
-    style={{ background: `radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, ${c} 22%, transparent), transparent 60%)` }}
+    style={{ background: `color-mix(in oklab, ${c} 8%, transparent)` }}
   />
 );
 

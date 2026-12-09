@@ -145,7 +145,7 @@ export function GiftCard({
   };
 
   const button =
-    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--gc) px-4 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_var(--gc)] outline-none transition-[filter,box-shadow] hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-(--gc)/40 disabled:pointer-events-none disabled:opacity-70";
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--gc) px-4 text-sm font-semibold text-white outline-none transition-[filter] hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-(--gc)/40 disabled:pointer-events-none disabled:opacity-70";
 
   return (
     <div
@@ -154,8 +154,6 @@ export function GiftCard({
       style={{ "--gc": giftAccents[accent], ...style } as React.CSSProperties}
       {...props}
     >
-      {/* soft glow in the top corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-(--gc) opacity-15 blur-3xl" />
       {/* slot at the top, like a card on a lanyard */}
       <div aria-hidden="true" className="absolute left-1/2 top-3 h-2 w-14 -translate-x-1/2 rounded-full border bg-muted" />
 

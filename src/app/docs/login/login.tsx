@@ -302,7 +302,7 @@ export function LoginForm({
     <div data-slot="login-form" className={cn(rootVariants({ variant }), className)}>
       {variant === "gradient" ? (
         <>
-          <div className="bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 px-6 py-8">{header}</div>
+          <div className="bg-primary text-primary-foreground px-6 py-8">{header}</div>
           <div className="space-y-6 p-6">{body}</div>
         </>
       ) : (

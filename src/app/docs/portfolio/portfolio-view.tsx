@@ -27,7 +27,7 @@ export default function PortfolioView() {
       aside={
         <div className="rounded-xl border bg-background p-5 shadow-sm">
           <div className="flex items-center gap-4">
-            <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-linear-to-b from-brand-400 to-brand-500 text-lg font-semibold text-white">
+            <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-primary text-lg font-semibold text-white">
               ZW
             </span>
             <div>

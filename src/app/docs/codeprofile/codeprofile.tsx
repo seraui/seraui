@@ -147,12 +147,7 @@ export function CodeProfileCard({
         className
       )}
     >
-      {/* Soft glow behind the card (outside the scrolling area, so it adds no scrollbars) */}
-      <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 size-56 rounded-full bg-primary/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 size-56 rounded-full bg-pink-500/10 blur-3xl" />
 
-      {/* Brand line on top */}
-      <div aria-hidden className="h-0.5 w-full bg-linear-to-r from-transparent via-brand-400 to-brand-500" />
 
       {/* Title bar */}
       <div className="flex items-center justify-between gap-3 border-b bg-muted/60 px-4 py-3 dark:bg-secondary/60">
