@@ -13,11 +13,11 @@ import { cn } from "@/lib/utils";
 const dockVariants = cva("relative inline-flex w-fit max-w-full", {
   variants: {
     variant: {
-      glass: "rounded-2xl border bg-background/70 backdrop-blur-lg",
-      solid: "rounded-xl border bg-muted dark:bg-white/10",
+      glass: "rounded-2xl bg-background/70 shadow-lg shadow-black/10 backdrop-blur-lg dark:shadow-black/40",
+      solid: "rounded-xl bg-muted shadow-md shadow-black/10 dark:bg-white/10",
       minimal: "rounded-full",
-      floating: "rounded-3xl border border-white/20 bg-background/60 shadow-2xl backdrop-blur-xl dark:border-white/10",
-      colorful: "rounded-2xl border border-fuchsia-500/20 bg-gradient-to-r from-violet-500/15 via-fuchsia-500/15 to-rose-500/15 shadow-xl backdrop-blur-lg",
+      floating: "rounded-3xl bg-background/60 shadow-2xl backdrop-blur-xl",
+      colorful: "rounded-2xl bg-gradient-to-r from-violet-500/15 via-fuchsia-500/15 to-rose-500/15 shadow-xl backdrop-blur-lg",
     },
   },
   defaultVariants: { variant: "glass" },
@@ -29,7 +29,7 @@ const itemVariants = cva("flex size-full items-center justify-center text-foregr
       glass: "rounded-xl",
       solid: "rounded-lg",
       minimal: "rounded-full",
-      floating: "rounded-2xl border border-black/5 bg-background/90 shadow-md hover:shadow-lg dark:border-white/10",
+      floating: "rounded-2xl bg-background/90 shadow-md hover:shadow-lg",
       colorful: "rounded-full text-white shadow-lg",
     },
   },

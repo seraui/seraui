@@ -77,7 +77,7 @@ The CLI adds `carousel.tsx`, `enhanced-carousel.tsx` and `imagecarousel.tsx`. Us
 
 ## Basic Carousel
 
-A centered slider: the current image is large, its neighbors sit behind it, and clicking a neighbor brings it forward. It plays on its own, pauses on hover, focus and with the pause button, swipes on touch screens, and the arrow keys change the slide.
+A centered slider: the current image is large, its neighbors sit behind it, and clicking a neighbor brings it forward. It plays on its own, pauses on hover and focus, swipes on touch screens, and the arrow keys change the slide.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -166,8 +166,8 @@ import { ImageCarousel } from "@/components/ui/imagecarousel";
 ## Accessibility
 
 - Basic Carousel and Enhanced Carousel are regions with the `carousel` role description. Slides are named "1 of 9", and only the current slide is exposed to screen readers.
-- Auto play never runs under `prefers-reduced-motion`. Otherwise it pauses on hover and focus, and the pause button stops it for good.
-- Arrow keys work in all three. Dots, arrows and the pause button have text labels.
+- Auto play never runs under `prefers-reduced-motion`. Otherwise it pauses while the pointer is over the carousel or focus is inside it. Set `autoPlay={0}` if you want no automatic movement.
+- Arrow keys work in all three. Dots and arrows have text labels.
 - Image Carousel uses buttons with `aria-current` on the open image. Images are named by the button, so they are not read twice.
 - Give images useful text with `alt`. The title is the default.
 

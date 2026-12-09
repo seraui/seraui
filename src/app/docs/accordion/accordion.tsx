@@ -56,7 +56,7 @@ const itemVariants = cva("transition-colors", {
 });
 
 const triggerVariants = cva(
-  "group flex w-full items-center gap-3 text-left font-medium outline-none transition-colors hover:bg-accent/50 focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+  "group flex w-full cursor-pointer items-center gap-3 text-left font-medium outline-none transition-colors hover:bg-accent/50 focus-visible:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       size: {

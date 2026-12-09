@@ -59,7 +59,6 @@ function Carousel({
 }: CarouselProps) {
   const count = items.length;
   const [index, setIndex] = React.useState(initialIndex ?? Math.floor(count / 2));
-  const [playing, setPlaying] = React.useState(autoPlay > 0);
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
   const [reduced, setReduced] = React.useState(false);
@@ -78,7 +77,7 @@ function Carousel({
     [count, onIndexChange]
   );
 
-  const running = autoPlay > 0 && playing && !hovered && !focused && !reduced && count > 1;
+  const running = autoPlay > 0 && !hovered && !focused && !reduced && count > 1;
   React.useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => go(index + 1), autoPlay);
@@ -187,19 +186,6 @@ function Carousel({
           <Chevron dir="right" />
         </button>
 
-        {autoPlay > 0 && (
-          <button
-            type="button"
-            aria-label={playing ? "Pause auto play" : "Start auto play"}
-            aria-pressed={!playing}
-            className={cn(btn, "ml-2")}
-            onClick={() => setPlaying((p) => !p)}
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
-              {playing ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}
-            </svg>
-          </button>
-        )}
       </div>
     </section>
   );

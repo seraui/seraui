@@ -139,7 +139,7 @@ export function GradientAccordion({
                   aria-controls={panelId}
                   disabled={item.disabled}
                   onClick={() => toggle(id)}
-                  className="group flex w-full items-center gap-4 rounded-[inherit] px-5 py-4 text-left text-base font-medium outline-none transition-colors hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none"
+                  className="group flex w-full cursor-pointer items-center gap-4 rounded-[inherit] px-5 py-4 text-left text-base font-medium outline-none transition-colors hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none"
                 >
                   <span className="flex-1">
                     <span

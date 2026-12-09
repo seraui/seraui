@@ -12,7 +12,7 @@ export default function CornersExample() {
         defaultHeight={160}
         minWidth={160}
         minHeight={100}
-        className="rounded-lg"
+        className="rounded-none"
       >
         <div className="flex size-full flex-col justify-center gap-1 bg-card p-4 text-left">
           <p className="text-sm font-semibold text-foreground">Hover or focus to see the handles</p>

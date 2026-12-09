@@ -139,7 +139,7 @@ export function FancyAccordion({
                 aria-controls={panelId}
                 disabled={item.disabled}
                 onClick={() => toggle(id)}
-                className="group flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left text-base font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl px-5 py-4 text-left text-base font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
               >
                 {badge !== null && (
                   <span
