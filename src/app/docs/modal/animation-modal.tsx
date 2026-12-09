@@ -7,8 +7,10 @@ import { Button } from "@/components/ui/button";
 const animations: NonNullable<ModalProps["animation"]>[] = [
   "scale",
   "slide",
+  "slide-up",
   "fade",
   "bounce",
+  "flip",
 ];
 
 export default function AnimationModalView() {

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Modal Component | Sera UI',
-    description: 'Versatile modal and dialog components with animations, different sizes, and customizable content. Perfect for confirmations, forms, and content overlays.',
+    description: 'Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.',
     keywords: [
         'React modal component',
         'dialog component',
@@ -54,6 +54,9 @@ import SizeVariants from "./size-variants";
 import FormModal from "./form-modal";
 import ConfirmationModal from "./confirmation-modal";
 import SuccessModal from "./success-modal";
+import PositionModal from "./position-modal";
+import VariantModal from "./variant-modal";
+import IconModal from "./icon-modal";
 import AnimationModal from "./animation-modal";
 
 # Modal Dialog <AI dir="left" />
@@ -121,7 +124,7 @@ The older `isOpen` and `onClose` props still work.
 
 ### Animations
 
-Four entrance styles: `scale`, `slide`, `fade` and `bounce`.
+Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -148,6 +151,57 @@ Four entrance styles: `scale`, `slide`, `fade` and `bounce`.
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/modal/size-variants.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Position
+
+`position` puts the panel in the middle (`center`), near the top (`top`) or at the bottom (`bottom`). At the bottom it works like a sheet on phones. Pair it with `animation="slide-up"`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PositionModal />} componentName="modal-position" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/position-modal.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Looks
+
+`variant` is `default`, `centered` or `glass`. `centered` stacks and centers the header and buttons, and `glass` is a frosted panel.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantModal />} componentName="modal-variants" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/variant-modal.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Icons
+
+With `variant="centered"`, pass an `icon` and a `tone` (`neutral`, `success`, `info`, `warning` or `danger`) to get a status message.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<IconModal />} componentName="modal-icons" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/icon-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -215,11 +269,16 @@ With no `title`, pass `label` so the dialog still has a name.
 | `title` | `ReactNode` | - | Heading in the header. Also the dialog's name |
 | `description` | `ReactNode` | - | Text under the title. Read out with the dialog |
 | `footer` | `ReactNode` | - | Buttons in a bar below the content |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Maximum width |
-| `animation` | `'scale' \| 'slide' \| 'fade' \| 'bounce'` | `'scale'` | Entrance style |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Maximum width. `full` fills the screen |
+| `animation` | `'scale' \| 'slide' \| 'slide-up' \| 'fade' \| 'bounce' \| 'flip'` | `'scale'` | Entrance style |
+| `position` | `'center' \| 'top' \| 'bottom'` | `'center'` | Where the panel sits. `bottom` is a sheet on phones |
+| `variant` | `'default' \| 'centered' \| 'glass'` | `'default'` | The look of the panel |
+| `icon` | `ReactNode` | - | Icon in a colored circle, above the title when `centered` |
+| `tone` | `'neutral' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `'neutral'` | Color of the icon circle |
 | `dismissible` | `boolean` | `true` | Close with Esc and a click outside |
 | `hideClose` | `boolean` | `false` | Hide the X button |
 | `label` | `string` | - | Accessible name when there is no `title` |
+| `bodyClassName` | `string` | - | Classes for the content area, such as `p-8` |
 | `className` | `string` | - | Classes for the panel |
 </MdxTable>
 

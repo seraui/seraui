@@ -17,32 +17,60 @@ export interface ModalProps {
   children?: React.ReactNode;
   /** Buttons shown in a bar below the content. */
   footer?: React.ReactNode;
-  size?: "sm" | "md" | "lg" | "xl";
-  animation?: "scale" | "slide" | "fade" | "bounce";
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "full";
+  animation?: "scale" | "slide" | "slide-up" | "fade" | "bounce" | "flip";
+  /** Where the panel sits: the middle, near the top, or at the bottom (a sheet on phones). */
+  position?: "center" | "top" | "bottom";
+  /** `centered` stacks and centers the header and buttons. `glass` is a frosted panel. */
+  variant?: "default" | "centered" | "glass";
+  /** An icon shown above (centered) or before the title. */
+  icon?: React.ReactNode;
+  /** Color of the icon circle. */
+  tone?: "neutral" | "success" | "info" | "warning" | "danger";
   /** Allow closing with ESC and a click on the backdrop. */
   dismissible?: boolean;
   /** Hide the X button in the header. */
   hideClose?: boolean;
   /** Accessible name when there is no `title`. */
   label?: string;
+  /** Classes for the content area. Default is `p-4`. */
+  bodyClassName?: string;
   className?: string;
 }
 
 const DURATION = 250;
 
 const SIZES = {
+  xs: "max-w-xs",
   sm: "max-w-md",
   md: "max-w-lg",
   lg: "max-w-2xl",
   xl: "max-w-4xl",
+  full: "h-[calc(100dvh-2rem)] max-h-none max-w-[calc(100vw-2rem)]",
+} as const;
+
+const POSITIONS = {
+  center: "items-center",
+  top: "items-start pt-[8vh]",
+  bottom: "items-end p-0 sm:p-4",
+} as const;
+
+const TONES = {
+  neutral: "var(--muted-foreground)",
+  success: "var(--success)",
+  info: "var(--info)",
+  warning: "var(--warning)",
+  danger: "var(--destructive)",
 } as const;
 
 // Hidden state of the panel for each animation. Visible is always the neutral state.
 const HIDDEN = {
   scale: "scale-75 translate-y-5 opacity-0",
   slide: "-translate-y-12 scale-95 opacity-0",
+  "slide-up": "translate-y-16 opacity-0",
   fade: "opacity-0",
   bounce: "scale-50 -rotate-6 opacity-0",
+  flip: "[transform:perspective(800px)_rotateX(-60deg)] opacity-0",
 } as const;
 
 const FOCUSABLE =
@@ -59,12 +87,18 @@ function Modal({
   footer,
   size = "md",
   animation = "scale",
+  position = "center",
+  variant = "default",
+  icon,
+  tone = "neutral",
   dismissible = true,
   hideClose = false,
   label,
+  bodyClassName,
   className,
 }: ModalProps) {
   const open = openProp ?? isOpen ?? false;
+  const centered = variant === "centered";
   const id = React.useId();
   const titleId = `${id}-title`;
   const descId = `${id}-desc`;
@@ -154,7 +188,7 @@ function Modal({
     <div
       data-slot="modal"
       data-state={visible ? "open" : "closed"}
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+      className={cn("fixed inset-0 z-[9999] flex justify-center p-4", POSITIONS[position])}
       onKeyDown={onKeyDown}
     >
       <div
@@ -176,19 +210,47 @@ function Modal({
         tabIndex={-1}
         data-slot="modal-content"
         className={cn(
-          "relative flex max-h-[90vh] w-full flex-col rounded-xl border bg-background text-foreground shadow-xl outline-none",
+          "relative flex max-h-[90vh] w-full flex-col rounded-xl border text-foreground outline-none",
+          variant === "glass"
+            ? "border-white/30 bg-background/60 shadow-2xl backdrop-blur-xl"
+            : "bg-background shadow-xl",
+          position === "bottom" && "rounded-b-none sm:rounded-b-xl",
           "transition-all duration-[250ms] motion-reduce:transition-none",
           animation === "bounce"
             ? "ease-[cubic-bezier(0.34,1.56,0.64,1)]"
             : "ease-out",
           SIZES[size],
-          visible ? "translate-y-0 scale-100 rotate-0 opacity-100" : HIDDEN[animation],
+          visible
+            ? cn(
+                "translate-y-0 scale-100 rotate-0 opacity-100",
+                animation === "flip" && "[transform:perspective(800px)_rotateX(0deg)]"
+              )
+            : HIDDEN[animation],
           className
         )}
       >
-        {(title || description || !hideClose) && (
-          <div className="flex items-start justify-between gap-4 border-b p-4">
-            <div className="min-w-0">
+        {(title || description || icon || !hideClose) && (
+          <div
+            className={cn(
+              "relative flex gap-4 p-4",
+              centered
+                ? "flex-col items-center px-6 pb-2 pt-8 text-center"
+                : cn("items-start justify-between border-b", variant === "glass" && "border-white/20")
+            )}
+          >
+            {icon && (
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "flex shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--tone)_14%,transparent)] text-[var(--tone)] [&_svg]:size-6",
+                  centered ? "size-12" : "size-10"
+                )}
+                style={{ "--tone": TONES[tone] } as React.CSSProperties}
+              >
+                {icon}
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
               {title && (
                 <h2 id={titleId} className="text-lg font-semibold leading-tight">
                   {title}
@@ -206,7 +268,10 @@ function Modal({
                 data-modal-close
                 aria-label="Close"
                 onClick={close}
-                className="-m-1 inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className={cn(
+                  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                  centered ? "absolute right-3 top-3" : "-m-1"
+                )}
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M18 6 6 18M6 6l12 12" />
@@ -215,9 +280,16 @@ function Modal({
             )}
           </div>
         )}
-        <div className="overflow-y-auto p-4">{children}</div>
+        {children && (
+          <div className={cn("overflow-y-auto p-4", centered && "px-6 text-center", bodyClassName)}>{children}</div>
+        )}
         {footer && (
-          <div className="flex flex-col-reverse gap-2 border-t p-4 sm:flex-row sm:justify-end">
+          <div
+            className={cn(
+              "flex flex-col-reverse gap-2 p-4 sm:flex-row sm:justify-end",
+              centered ? "px-6 pb-6 sm:justify-center" : cn("border-t", variant === "glass" && "border-white/20")
+            )}
+          >
             {footer}
           </div>
         )}

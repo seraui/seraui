@@ -102,6 +102,9 @@ import ConfirmationModalView from "@/app/docs/modal/confirmation-modal";
 import FormModalView from "@/app/docs/modal/form-modal";
 import SizeVariantsView from "@/app/docs/modal/size-variants";
 import SuccessModalView from "@/app/docs/modal/success-modal";
+import ModalPosition from "@/app/docs/modal/position-modal";
+import ModalVariants from "@/app/docs/modal/variant-modal";
+import ModalIcons from "@/app/docs/modal/icon-modal";
 import Header from "@/app/docs/navbar/examples/floating";
 import Header2 from "@/app/docs/navbar/examples/glass";
 import Navbar from "@/app/docs/navbar/navbar-view";
@@ -292,8 +295,11 @@ export const ComponentRegistry: Record<string, React.ComponentType> = {
   "animation-modals": AnimationModalView,
   "modal-sizes": SizeVariantsView,
   "form-modal": FormModalView,
-  "confirmation-modals": ConfirmationModalView,
   "success-modals": SuccessModalView,
+  "modal-position": ModalPosition,
+  "modal-variants": ModalVariants,
+  "modal-icons": ModalIcons,
+  "confirmation-modals": ConfirmationModalView,
   "combo-box": ComboBoxView,
   // Add more components here...
 };

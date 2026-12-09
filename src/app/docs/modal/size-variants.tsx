@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Modal, type ModalProps } from "./modal";
 import { Button } from "@/components/ui/button";
 
-const sizes: NonNullable<ModalProps["size"]>[] = ["sm", "md", "lg", "xl"];
+const sizes: NonNullable<ModalProps["size"]>[] = ["xs", "sm", "md", "lg", "xl", "full"];
 
 export default function SizeVariantsView() {
   const [size, setSize] = useState<ModalProps["size"] | null>(null);
@@ -27,8 +27,9 @@ export default function SizeVariantsView() {
       >
         <div className="space-y-3 text-sm text-muted-foreground">
           <p>
-            Sizes are sm (28rem), md (32rem), lg (42rem) and xl (56rem). On a
-            phone every size fits the screen with a small margin.
+            Sizes are xs (20rem), sm (28rem), md (32rem), lg (42rem) and xl (56rem).
+            full fills the screen with a small margin. On a phone every size fits
+            the screen.
           </p>
           <p>
             Long content scrolls in the body while the header and footer stay
