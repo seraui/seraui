@@ -5,7 +5,7 @@ const row1 = [ReactLogo, NextjsLogo, VueLogo, SvelteLogo];
 const row2 = [AstroLogo, RemixLogo, TailwindLogo, TSLogo];
 
 const Tile = ({ Logo }: { Logo: () => React.JSX.Element }) => (
-  <div className="flex size-20 items-center justify-center rounded-2xl border bg-card p-5 text-muted-foreground">
+  <div className="flex size-20 items-center justify-center rounded-2xl border bg-card p-5 ">
     <Logo />
   </div>
 );

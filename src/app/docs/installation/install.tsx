@@ -1,53 +1,44 @@
-import { SiVite } from "react-icons/si";
-import { FaReact } from "react-icons/fa";
-import { FaLaravel } from "react-icons/fa";
-import { SiReactrouter } from "react-icons/si";
-import { SiAstro } from "react-icons/si";
-import { SiReactquery } from "react-icons/si";
-import { SiNextdotjs } from "react-icons/si"; 
+// Logos are the official ones from svgl.app, saved in public/logos/frameworks.
+// Where svgl has a light and a dark version, the one for the current theme shows.
+type Logo = { light: string; dark?: string };
 
-const frameworks = [
-  {
-    name: "Next.js",
-    url: "https://ui.shadcn.com/docs/installation/next",
-    icon: <SiNextdotjs className="w-10 h-10 text-blue-500 mb-2 group-hover:scale-110 transition-transform" />,
-  },
-  {
-    name: "Vite",
-    url: "https://ui.shadcn.com/docs/installation/vite",
-    icon: <SiVite className="w-10 h-10 text-purple-500 mb-2 group-hover:scale-110 transition-transform" />,
-  },
-  {
-    name: "Laravel",
-    url: "https://ui.shadcn.com/docs/installation/laravel",
-    icon: <FaLaravel className="w-10 h-10 text-red-500 mb-2 group-hover:scale-110 transition-transform" />,
-  },
+const base = "/logos/frameworks/";
+
+const frameworks: { name: string; url: string; logo: Logo }[] = [
+  { name: "Next.js", url: "https://ui.shadcn.com/docs/installation/next", logo: { light: "nextjs.svg" } },
+  { name: "Vite", url: "https://ui.shadcn.com/docs/installation/vite", logo: { light: "vite.svg" } },
+  { name: "Laravel", url: "https://ui.shadcn.com/docs/installation/laravel", logo: { light: "laravel.svg" } },
   {
     name: "React Router",
     url: "https://ui.shadcn.com/docs/installation/react-router",
-    icon: <SiReactrouter className="w-10 h-10 text-pink-500 mb-2 group-hover:scale-110 transition-transform" />,
+    logo: { light: "react-router-light.svg", dark: "react-router-dark.svg" },
   },
-  {
-    name: "Astro",
-    url: "https://ui.shadcn.com/docs/installation/astro",
-    icon: <SiAstro className="w-10 h-10 text-orange-500 mb-2 group-hover:scale-110 transition-transform" />,
-  },
+  { name: "Astro", url: "https://ui.shadcn.com/docs/installation/astro", logo: { light: "astro-light.svg", dark: "astro-dark.svg" } },
   {
     name: "TanStack Start",
     url: "https://ui.shadcn.com/docs/installation/tanstack",
-    icon: <SiReactquery className="w-10 h-10 text-yellow-500 mb-2 group-hover:scale-110 transition-transform" />,
+    logo: { light: "tanstack-light.svg", dark: "tanstack-dark.svg" },
   },
   {
     name: "TanStack Router",
     url: "https://ui.shadcn.com/docs/installation/tanstack-router",
-    icon: <SiReactquery className="w-10 h-10 text-yellow-500 mb-2 group-hover:scale-110 transition-transform" />,
+    logo: { light: "tanstack-light.svg", dark: "tanstack-dark.svg" },
   },
-  {
-    name: "Manual",
-    url: "https://ui.shadcn.com/docs/installation/manual",
-    icon: <FaReact className="w-10 h-10 text-gray-400 mb-2 group-hover:scale-110 transition-transform" />,
-  },
+  { name: "Manual", url: "https://ui.shadcn.com/docs/installation/manual", logo: { light: "react-light.svg", dark: "react-dark.svg" } },
 ];
+
+const logoClass = "mb-2 h-10 w-10 object-contain transition-transform group-hover:scale-110";
+
+function FrameworkLogo({ logo }: { logo: Logo }) {
+  return (
+    <>
+      <img src={base + logo.light} alt="" width={40} height={40} className={logo.dark ? `${logoClass} dark:hidden` : logoClass} />
+      {logo.dark && (
+        <img src={base + logo.dark} alt="" width={40} height={40} className={`${logoClass} hidden dark:block`} />
+      )}
+    </>
+  );
+}
 
 export default function Install() {
   return (
@@ -64,7 +55,7 @@ export default function Install() {
           >
             <span className="flex items-center justify-center mb-2">
               <span className="transition-all duration-300 group-hover:drop-shadow-[0_0_12px_rgba(59,130,246,0.25)]">
-                {fw.icon}
+                <FrameworkLogo logo={fw.logo} />
               </span>
             </span>
             <span className="font-semibold text-base text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">
