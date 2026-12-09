@@ -332,6 +332,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "love-react",
+    title: "Love React",
+    description: "A minimalistic love react component designed with React and Tailwind CSS.",
+    path: "../app/docs/love-react",
+    dependencies: [],
+  },
+  {
     name: "magic",
     title: "Magic",
     description: "A minimalistic magic component designed with React and Tailwind CSS.",
@@ -451,6 +458,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "pattern-lock",
+    title: "Pattern Lock",
+    description: "A minimalistic pattern lock component designed with React and Tailwind CSS.",
+    path: "../app/docs/pattern-lock",
+    dependencies: [],
+  },
+  {
     name: "portfolio",
     title: "Portfolio",
     description: "A minimalistic portfolio component designed with React and Tailwind CSS.",
@@ -490,6 +504,13 @@ export const components: ComponentType[] = [
     title: "Randomtextreveal",
     description: "A minimalistic randomtextreveal component designed with React and Tailwind CSS.",
     path: "../app/docs/randomtextreveal",
+    dependencies: [],
+  },
+  {
+    name: "rating",
+    title: "Rating",
+    description: "A minimalistic rating component designed with React and Tailwind CSS.",
+    path: "../app/docs/rating",
     dependencies: [],
   },
   {
@@ -679,6 +700,13 @@ export const components: ComponentType[] = [
     title: "Video Text",
     description: "A minimalistic video text component designed with React and Tailwind CSS.",
     path: "../app/docs/video-text",
+    dependencies: [],
+  },
+  {
+    name: "volume-slider",
+    title: "Volume Slider",
+    description: "A minimalistic volume slider component designed with React and Tailwind CSS.",
+    path: "../app/docs/volume-slider",
     dependencies: [],
   },
   {

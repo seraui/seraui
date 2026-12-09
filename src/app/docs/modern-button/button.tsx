@@ -85,8 +85,9 @@ export function CopyButton({
   return (
     <Button
       variant="outline"
+      size="lg"
       className={cn(
-        "group/copy min-w-36 border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/15 dark:hover:bg-success/20",
+        "group/copy min-w-44 border-success/30 bg-success/10 text-success hover:bg-success/15 hover:text-success dark:bg-success/15 dark:hover:bg-success/20",
         isCopied && "animate-jiggle bg-success/15",
         className
       )}
@@ -105,13 +106,7 @@ export function CopyButton({
 
 export default function CopyButtonView() {
   return (
-    <div className="flex flex-col items-center gap-6 p-4">
-      <div className="text-center">
-        <h3 className="text-2xl font-semibold text-title">Copy Button</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Click the button to copy the install command to your clipboard.
-        </p>
-      </div>
+    <div className="flex items-center justify-center p-10">
       <CopyButton textToCopy="npx shadcn@latest add button" />
     </div>
   );

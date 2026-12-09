@@ -16,5 +16,5 @@ const code = `<!-- A profile card -->
 </div>`;
 
 export default function CardExample() {
-  return <HtmlCodeTabs code={code} title="Card" fileName="card.html" height={400} />;
+  return <HtmlCodeTabs className="mx-auto max-w-md" code={code} title="Card" fileName="card.html" height={400} />;
 }

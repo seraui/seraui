@@ -57,7 +57,7 @@ export const Cli = ({ command }: CliProps) => {
                   "flex items-center gap-1 px-2 sm:px-4 py-2 text-sm font-medium border-b-2 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring00",
                   "cursor-pointer",
                   isActive
-                    ? "border-amber-400 text-zinc-900 dark:text-zinc-50 font-bold bg-white dark:bg-zinc-900/80 shadow-sm rounded-t-md"
+                    ? "border-brand-500 text-zinc-900 dark:text-zinc-50 font-bold bg-white dark:bg-zinc-900/80 shadow-sm rounded-t-md"
                     : "border-transparent text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60 rounded-t-md"
                 )}
                 style={{
@@ -78,7 +78,7 @@ export const Cli = ({ command }: CliProps) => {
                   <SiNpm size={18} color={isActive ? "#CB3837" : "#666"} />
                 )}
                 {name === "pnpm" && (
-                  <SiPnpm size={18} color={isActive ? "#F9DC3E" : "#666"} />
+                  <SiPnpm size={18} color={isActive ? "#2a7cff" : "#666"} />
                 )}
                 {name === "yarn" && (
                   <FaYarn size={18} color={isActive ? "#2C8EBB" : "#666"} />
@@ -93,7 +93,7 @@ export const Cli = ({ command }: CliProps) => {
         </div>
         <button
           onClick={handleCopy}
-          className="relative top-0 right-0 text-zinc-900 dark:text-zinc-50 p-2 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          className="relative top-0 right-0 text-zinc-900 dark:text-zinc-50 p-2 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           title={copied ? "Copied!" : "Copy command"}
         >
           {copied ? (
@@ -105,7 +105,7 @@ export const Cli = ({ command }: CliProps) => {
       </div>
 
       <div className="text-sm text-left font-mono text-nowrap font-medium bg-white dark:bg-zinc-950 px-4 py-4 overflow-x-auto max-w-full min-w-0">
-        <span className="text-amber-400">{PM_COMMANDS[pm]}</span>{" "}
+        <span className="text-brand-500">{PM_COMMANDS[pm]}</span>{" "}
         <span className="text-teal-500">shadcn@latest</span>{" "}
         <span className="text-zinc-700 dark:text-zinc-300">{finalCommand}</span>
       </div>

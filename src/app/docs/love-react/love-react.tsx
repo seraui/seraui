@@ -62,10 +62,10 @@ function LoveReact({
       {...props}
     >
       <svg
-        viewBox="0 0 24 24"
+        viewBox="-2 -1 28 26"
         aria-hidden
         className={cn(
-          "size-full transition-transform duration-300 group-hover:scale-110 group-active:scale-90",
+          "size-full overflow-visible transition-transform duration-300 group-hover:scale-110 group-active:scale-90",
           isOn ? "fill-(--heart-color) stroke-(--heart-color)" : "fill-transparent stroke-(--heart-color)",
           "stroke-2",
           animating && (isOn ? "animate-heart-pop" : "animate-heart-unpop"),

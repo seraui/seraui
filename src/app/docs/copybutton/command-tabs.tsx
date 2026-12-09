@@ -96,7 +96,7 @@ function CommandTabs({ commands, value, defaultValue, onValueChange, className, 
         className="overflow-x-auto px-4 py-4 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 [scrollbar-width:none]"
       >
         <code className="whitespace-nowrap">
-          <span className="text-amber-500">{bin}</span> <span className="text-foreground">{rest.join(" ")}</span>
+          <span className="text-brand-500">{bin}</span> <span className="text-foreground">{rest.join(" ")}</span>
         </code>
       </div>
     </div>

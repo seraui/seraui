@@ -47,7 +47,11 @@ import {
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 import { AI } from "@/components/site/ai-button";
 import ProgressView from "./progress-view";
-import { Progress } from "./progress";
+import VariantsExample from "./examples/variants";
+import SizesExample from "./examples/sizes";
+import StripedExample from "./examples/striped";
+import IndeterminateExample from "./examples/indeterminate";
+import CustomMaxExample from "./examples/custom-max";
 
 # Progress Bar <AI dir="left"/>
 
@@ -93,48 +97,80 @@ export function Example() {
 
 ## Variants
 
-```tsx live
-<div className="flex w-full flex-col gap-4">
-  <Progress label="Default" value={40} />
-  <Progress label="Gradient" value={60} variant="gradient" />
-  <Progress label="Success" value={100} variant="success" />
-  <Progress label="Warning" value={75} variant="warning" />
-  <Progress label="Error" value={30} variant="error" />
-</div>
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/progress/examples/variants.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Sizes
 
-```tsx live
-<div className="flex w-full flex-col gap-4">
-  <Progress value={50} size="sm" />
-  <Progress value={50} size="md" />
-  <Progress value={50} size="lg" />
-</div>
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SizesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/progress/examples/sizes.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Striped
 
-```tsx live
-<div className="flex w-full flex-col gap-4">
-  <Progress value={65} size="lg" striped />
-  <Progress value={65} size="lg" striped animateStripes={false} variant="warning" />
-</div>
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StripedExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/progress/examples/striped.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Indeterminate
 
 Pass `value={null}` when you don't know how long the task takes.
 
-```tsx live
-<Progress label="Loading" value={null} />
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<IndeterminateExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/progress/examples/indeterminate.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Custom Max
 
-```tsx live
-<Progress label="3 of 5 steps" value={3} max={5} variant="success" showValue />
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CustomMaxExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/progress/examples/custom-max.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Accessibility
 

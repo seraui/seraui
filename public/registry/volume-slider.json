@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "volume-slider",
+  "title": "Volume Slider",
+  "description": "A minimalistic volume slider component designed with React and Tailwind CSS.",
+  "author": "Reche Soares",
+  "type": "registry:ui",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "cssVars": {
+    "dark": {},
+    "light": {}
+  },
+  "files": [
+    {
+      "path": "volume-slider.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n// A volume slider on a native range input: keyboard, touch and screen reader\n// support come from the browser. The icon reflects the level.\n\nexport type VolumeSliderProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"type\" | \"value\" | \"defaultValue\" | \"onChange\" | \"size\"\n> & {\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  /** Accessible label. Default \"Volume\". */\n  label?: string;\n  /** Show the percentage next to the slider. Default true. */\n  showValue?: boolean;\n};\n\nfunction Icon({ level }: { level: \"mute\" | \"low\" | \"high\" }) {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden className=\"size-5 shrink-0\">\n      <path d=\"M11 5 6 9H2v6h4l5 4V5z\" fill=\"currentColor\" />\n      {level === \"mute\" && <path d=\"m22 9-6 6m0-6 6 6\" />}\n      {level !== \"mute\" && <path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\" />}\n      {level === \"high\" && <path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\" />}\n    </svg>\n  );\n}\n\nfunction VolumeSlider({\n  value,\n  defaultValue = 50,\n  onValueChange,\n  min = 0,\n  max = 100,\n  step = 1,\n  label = \"Volume\",\n  showValue = true,\n  className,\n  ...props\n}: VolumeSliderProps) {\n  const [internal, setInternal] = React.useState(defaultValue);\n  const current = value ?? internal;\n  const percent = ((current - min) / (max - min)) * 100;\n  const level = current <= min ? \"mute\" : percent < 50 ? \"low\" : \"high\";\n\n  return (\n    <div data-slot=\"volume-slider\" className={cn(\"text-foreground flex w-full max-w-sm items-center gap-3\", className)}>\n      <Icon level={level} />\n      <div className=\"relative h-5 flex-1\">\n        <span\n          aria-hidden\n          className=\"bg-muted absolute top-1/2 right-0 left-0 h-2 -translate-y-1/2 overflow-hidden rounded-full\"\n        >\n          <span className=\"bg-primary block h-full rounded-full\" style={{ width: `${percent}%` }} />\n        </span>\n        <input\n          type=\"range\"\n          aria-label={label}\n          min={min}\n          max={max}\n          step={step}\n          value={current}\n          onChange={(e) => {\n            const next = Number(e.target.value);\n            setInternal(next);\n            onValueChange?.(next);\n          }}\n          className={cn(\n            \"absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent outline-none\",\n            \"[&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:transition-transform hover:[&::-webkit-slider-thumb]:scale-110\",\n            \"[&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow\",\n            \"focus-visible:[&::-webkit-slider-thumb]:ring-[3px] focus-visible:[&::-webkit-slider-thumb]:ring-ring/50\",\n          )}\n          {...props}\n        />\n      </div>\n      {showValue && <span className=\"text-muted-foreground w-10 text-right text-sm tabular-nums\">{current}%</span>}\n    </div>\n  );\n}\n\nexport { VolumeSlider };\nexport default VolumeSlider;\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "volume-slider-view.tsx",
+      "content": "\"use client\";\n\nimport { VolumeSlider } from \"./volume-slider\";\n\nexport default function VolumeExample() {\n  return (\n    <div className=\"flex w-full justify-center p-8\">\n      <VolumeSlider defaultValue={60} />\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

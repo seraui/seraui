@@ -11,6 +11,7 @@ const code = `<form class="mx-auto max-w-sm space-y-3 p-6">
 export default function CodeFirst() {
   return (
     <HtmlCodeTabs
+      className="mx-auto max-w-md"
       code={code}
       title="Result"
       fileName="form.html"

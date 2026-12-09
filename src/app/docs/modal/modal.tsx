@@ -210,11 +210,11 @@ function Modal({
         tabIndex={-1}
         data-slot="modal-content"
         className={cn(
-          "relative flex max-h-[90vh] w-full flex-col rounded-xl border text-foreground outline-none",
+          "relative flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border text-foreground outline-none",
           variant === "glass"
             ? "border-white/30 bg-background/60 shadow-2xl backdrop-blur-xl"
             : "bg-background shadow-xl",
-          position === "bottom" && "rounded-b-none sm:rounded-b-xl",
+          position === "bottom" && "rounded-b-none sm:rounded-b-2xl",
           "transition-all duration-[250ms] motion-reduce:transition-none",
           animation === "bounce"
             ? "ease-[cubic-bezier(0.34,1.56,0.64,1)]"
@@ -232,10 +232,10 @@ function Modal({
         {(title || description || icon || !hideClose) && (
           <div
             className={cn(
-              "relative flex gap-4 p-4",
+              "relative flex gap-4",
               centered
                 ? "flex-col items-center px-6 pb-2 pt-8 text-center"
-                : cn("items-start justify-between border-b", variant === "glass" && "border-white/20")
+                : cn("items-start justify-between px-5 pt-5", children || footer ? "pb-3" : "pb-5")
             )}
           >
             {icon && (
@@ -252,12 +252,12 @@ function Modal({
             )}
             <div className="min-w-0 flex-1">
               {title && (
-                <h2 id={titleId} className="text-lg font-semibold leading-tight">
+                <h2 id={titleId} className="text-[17px] font-semibold leading-snug tracking-tight">
                   {title}
                 </h2>
               )}
               {description && (
-                <p id={descId} className="mt-1 text-sm text-muted-foreground">
+                <p id={descId} className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {description}
                 </p>
               )}
@@ -270,7 +270,7 @@ function Modal({
                 onClick={close}
                 className={cn(
                   "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                  centered ? "absolute right-3 top-3" : "-m-1"
+                  centered ? "absolute right-3 top-3" : "-mr-2 -mt-1.5"
                 )}
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -281,13 +281,28 @@ function Modal({
           </div>
         )}
         {children && (
-          <div className={cn("overflow-y-auto p-4", centered && "px-6 text-center", bodyClassName)}>{children}</div>
+          <div
+            className={cn(
+              "overflow-y-auto text-sm leading-relaxed",
+              centered
+                ? "px-6 pb-6 text-center"
+                : cn("px-5", title || description || icon ? "pb-5 pt-2" : "py-5"),
+              bodyClassName
+            )}
+          >
+            {children}
+          </div>
         )}
         {footer && (
           <div
             className={cn(
-              "flex flex-col-reverse gap-2 p-4 sm:flex-row sm:justify-end",
-              centered ? "px-6 pb-6 sm:justify-center" : cn("border-t", variant === "glass" && "border-white/20")
+              "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+              centered
+                ? "px-6 pb-6 sm:justify-center"
+                : cn(
+                    "border-t px-5 py-3.5",
+                    variant === "glass" ? "border-white/20 bg-white/5" : "bg-muted/40"
+                  )
             )}
           >
             {footer}

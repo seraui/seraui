@@ -1,0 +1,107 @@
+export const metadata = {
+  title: 'React Pattern Lock Component - Sera UI',
+  description: 'A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.',
+  keywords: [
+    'React pattern lock',
+    'Tailwind CSS pattern lock',
+    'unlock pattern component',
+    'Sera UI component library'
+  ],
+  openGraph: {
+    title: 'React Pattern Lock Component - Sera UI',
+    description: 'A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.',
+    type: 'article',
+    url: '/docs/pattern-lock',
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sera UI - Modern React Component Library" }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'React Pattern Lock Component - Sera UI',
+    description: 'A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.',
+    images: ["/og-image.png"],
+  },
+  alternates: {
+    canonical: '/docs/pattern-lock',
+  },
+};
+
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
+
+import View from './pattern-lock-view';
+
+# Pattern Lock <AI dir="left"/>
+
+A pattern lock for set and unlock flows. Draw with a mouse, finger or pen. Dots are numbered from the top left, starting at 0.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<View />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/pattern-lock/pattern-lock-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add pattern-lock.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Copy the component into your project. It needs no extra packages.
+
+<CodeBlock filePath="src/app/docs/pattern-lock/pattern-lock.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { PatternLock } from "@/components/ui/pattern-lock";
+
+// Save a pattern
+<PatternLock mode="set" onSetPattern={(pattern) => save(pattern)} />
+
+// Check a pattern
+<PatternLock mode="unlock" pattern={saved} onUnlock={(ok) => ok && open()} />
+```
+
+Hash the pattern before you store it, like a password, and limit retries on the server.
+
+## API Reference
+
+### PatternLock
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `mode` | `"set" \| "unlock"` | `"unlock"` | Save a new pattern, or compare with `pattern`. |
+| `pattern` | `number[]` | `[]` | Saved pattern to check in unlock mode. |
+| `size` | `number` | `3` | Grid size (n x n). |
+| `minLength` | `number` | `4` | Minimum dots for a valid pattern. |
+| `onSetPattern` | `(pattern: number[]) => void` | - | Called in set mode. |
+| `onUnlock` | `(success: boolean) => void` | - | Called in unlock mode. |
+| `resetDelay` | `number` | `1200` | Milliseconds before a wrong attempt clears. |
+
+</MdxTable>
+
+## Accessibility
+
+- The pattern lock is drawn with a pointer, so offer another way to unlock for keyboard and screen reader users.
+- Hash the saved pattern like a password and limit retries on the server.
+- Animations turn off for reduced motion.

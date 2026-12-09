@@ -31,6 +31,8 @@ export type TimelineItem = {
 
 export type TimelineProps = Omit<React.ComponentProps<"ol">, "children"> & {
   items: TimelineItem[];
+  /** "card" (default) puts each item in a soft card; "minimal" is a borderless feed with small markers. */
+  variant?: "card" | "minimal";
   /** "left" keeps the axis on the left; "alternate" uses a center axis from md up. */
   layout?: "left" | "alternate";
   /** Make items with details/tags collapsible. Default false. */
@@ -53,25 +55,46 @@ const statusLabel: Record<TimelineStatus, string> = {
   upcoming: "Upcoming",
 };
 
-function Marker({ item }: { item: TimelineItem }) {
+function Marker({ item, minimal }: { item: TimelineItem; minimal: boolean }) {
   const { status, icon } = item;
   return (
     <span
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full border-2 [&_svg]:size-4",
-        status === "completed" && "border-primary bg-primary text-primary-foreground",
-        status === "current" && "border-primary bg-background text-primary",
-        status === "upcoming" && "border-border bg-background text-muted-foreground",
-        !status && "border-border bg-muted text-foreground",
+        "ring-background relative flex shrink-0 items-center justify-center rounded-full ring-4 transition-colors",
+        minimal ? "mt-1 size-4 [&_svg]:size-2.5" : "size-9 [&_svg]:size-4",
+        status === "completed" && "bg-primary text-primary-foreground",
+        status === "current" && "bg-primary/15 text-primary",
+        status === "upcoming" && "bg-muted text-muted-foreground",
+        !status && "bg-muted text-foreground",
       )}
     >
       {status === "current" && (
         <span
           aria-hidden
-          className="bg-primary/30 absolute inset-0 -z-10 animate-ping rounded-full motion-reduce:animate-none"
+          className="bg-primary/25 absolute inset-0 animate-ping rounded-full motion-reduce:animate-none"
         />
       )}
-      {icon ?? (status === "completed" ? checkIcon : <span className="bg-current size-2 rounded-full" />)}
+      {minimal && !icon ? (
+        status === "completed" ? checkIcon : <span className="bg-current size-1.5 rounded-full" />
+      ) : (
+        icon ?? (status === "completed" ? checkIcon : <span className="bg-current size-2 rounded-full" />)
+      )}
+    </span>
+  );
+}
+
+function StatusPill({ status }: { status: TimelineStatus }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium",
+        status === "completed" && "bg-primary/10 text-primary",
+        status === "current" && "bg-primary text-primary-foreground",
+        status === "upcoming" && "bg-muted text-muted-foreground",
+      )}
+    >
+      {statusLabel[status]}
     </span>
   );
 }
@@ -95,6 +118,7 @@ function Chevron({ open }: { open: boolean }) {
 
 function Timeline({
   items,
+  variant = "card",
   layout = "left",
   expandable = false,
   expandMode = "multi",
@@ -118,9 +142,10 @@ function Timeline({
     });
 
   const alternate = layout === "alternate";
+  const minimal = variant === "minimal";
 
   return (
-    <ol data-slot="timeline" className={cn("w-full", className)} {...props}>
+    <ol data-slot="timeline" data-variant={variant} className={cn("w-full", className)} {...props}>
       {items.map((item, i) => {
         const key = keyOf(item);
         const last = i === items.length - 1;
@@ -133,11 +158,15 @@ function Timeline({
         const header = (
           <div className="flex w-full items-start justify-between gap-3">
             <div className={cn("min-w-0 flex-1", alternate && !right && "md:text-right")}>
-              <p className="text-foreground text-base font-semibold">{item.title}</p>
-              <p className="text-muted-foreground mt-0.5 text-sm">
-                {[item.subtitle, item.date].filter(Boolean).join(" • ")}
-                {item.status && <span className="sr-only"> ({statusLabel[item.status]})</span>}
-              </p>
+              {item.date && (
+                <p className="text-muted-foreground mb-1 text-xs font-medium tracking-wide tabular-nums">{item.date}</p>
+              )}
+              <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", alternate && !right && "md:justify-end")}>
+                <p className="text-foreground text-base font-semibold tracking-tight">{item.title}</p>
+                {!minimal && item.status && <StatusPill status={item.status} />}
+              </div>
+              {item.subtitle && <p className="text-muted-foreground mt-0.5 text-sm">{item.subtitle}</p>}
+              {item.status && <span className="sr-only">Status: {statusLabel[item.status]}</span>}
             </div>
             {collapsible && <Chevron open={isOpen} />}
           </div>
@@ -150,7 +179,8 @@ function Timeline({
             data-status={item.status}
             className={cn(
               "grid gap-x-4",
-              alternate ? "grid-cols-[2rem_1fr] md:grid-cols-[1fr_2rem_1fr]" : "grid-cols-[2rem_1fr]",
+              minimal ? "gap-x-3" : "gap-x-4",
+              alternate ? "grid-cols-[2.25rem_1fr] md:grid-cols-[1fr_2.25rem_1fr]" : "grid-cols-[2.25rem_1fr]",
             )}
           >
             <div
@@ -159,13 +189,13 @@ function Timeline({
                 alternate && "md:col-start-2",
               )}
             >
-              <Marker item={item} />
+              <Marker item={item} minimal={minimal} />
               {!last && (
                 <span
                   aria-hidden
                   className={cn(
-                    "my-1 w-px flex-1",
-                    item.status === "completed" ? "bg-primary/60" : "bg-border",
+                    "my-1 w-0.5 flex-1 rounded-full",
+                    item.status === "completed" ? "bg-primary/50" : "bg-border",
                   )}
                 />
               )}
@@ -173,15 +203,18 @@ function Timeline({
 
             <div
               className={cn(
-                "col-start-2 row-start-1 min-w-0 pb-8",
+                "col-start-2 row-start-1 min-w-0",
+                minimal ? "pb-7" : "pb-5",
                 alternate && (right ? "md:col-start-3" : "md:col-start-1"),
               )}
             >
               <div
                 className={cn(
-                  "bg-card text-card-foreground border-border rounded-lg border p-4 transition-colors",
-                  collapsible && "hover:bg-accent/40",
-                  item.status === "upcoming" && "opacity-80",
+                  "text-card-foreground transition-colors",
+                  !minimal && "bg-card border-border/60 rounded-2xl border p-4 shadow-xs",
+                  !minimal && collapsible && "hover:bg-accent/40",
+                  !minimal && item.status === "current" && "border-primary/30",
+                  item.status === "upcoming" && "opacity-70",
                 )}
               >
                 {collapsible ? (
@@ -190,7 +223,7 @@ function Timeline({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(key)}
-                    className="focus-visible:ring-ring/50 -m-1 w-[calc(100%+0.5rem)] cursor-pointer rounded-md p-1 text-left outline-none focus-visible:ring-[3px]"
+                    className="focus-visible:ring-ring/50 -m-1 w-[calc(100%+0.5rem)] cursor-pointer rounded-lg p-1 text-left outline-none focus-visible:ring-[3px]"
                   >
                     {header}
                   </button>
@@ -231,7 +264,7 @@ function Timeline({
                             {item.tags.map((t) => (
                               <li
                                 key={t}
-                                className="bg-secondary text-secondary-foreground rounded-md px-2.5 py-0.5 text-xs font-medium"
+                                className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-medium"
                               >
                                 {t}
                               </li>

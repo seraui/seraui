@@ -1,0 +1,100 @@
+export const metadata = {
+  title: 'React Rating Component - Sera UI',
+  description: 'Accessible star rating for React and Tailwind CSS, built on radio inputs with keyboard, hover preview and read-only mode.',
+  keywords: [
+    'React star rating component',
+    'Tailwind CSS rating',
+    'accessible rating input',
+    'Sera UI component library'
+  ],
+  openGraph: {
+    title: 'React Rating Component - Sera UI',
+    description: 'Accessible star rating for React and Tailwind CSS, built on radio inputs with keyboard, hover preview and read-only mode.',
+    type: 'article',
+    url: '/docs/rating',
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sera UI - Modern React Component Library" }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'React Rating Component - Sera UI',
+    description: 'Accessible star rating for React and Tailwind CSS, built on radio inputs with keyboard, hover preview and read-only mode.',
+    images: ["/og-image.png"],
+  },
+  alternates: {
+    canonical: '/docs/rating',
+  },
+};
+
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
+
+import View from './rating-view';
+
+# Star Rating <AI dir="left"/>
+
+A star rating built on radio inputs. Arrow keys change the value, hover previews it, and `readOnly` shows a static score.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<View />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/rating/rating-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add rating.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Copy the component into your project. It needs no extra packages.
+
+<CodeBlock filePath="src/app/docs/rating/rating.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+<Rating defaultValue={3} onValueChange={(n) => console.log(n)} label="Product rating" />
+```
+
+## API Reference
+
+### Rating
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number` | `0` | Controlled or initial value. |
+| `onValueChange` | `(value: number) => void` | - | Called when the rating changes. |
+| `max` | `number` | `5` | Number of stars. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Star size. |
+| `readOnly` | `boolean` | `false` | Show the score without input. |
+| `label` | `string` | `"Rating"` | Accessible label. |
+
+</MdxTable>
+
+## Accessibility
+
+- The rating is a radio group with a label for each star, and a read-only rating is announced as "n out of 5".
+- Arrow keys change the value; the focused star shows a ring.
+- Animations turn off for reduced motion.

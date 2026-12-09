@@ -1,0 +1,123 @@
+export const metadata = {
+  title: 'React Heart Like Button - Sera UI',
+  description: 'An animated heart toggle button for React and Tailwind CSS with a pop and burst effect and aria-pressed support.',
+  keywords: [
+    'React like button',
+    'heart toggle animation',
+    'Tailwind CSS love react',
+    'Sera UI component library'
+  ],
+  openGraph: {
+    title: 'React Heart Like Button - Sera UI',
+    description: 'An animated heart toggle button for React and Tailwind CSS with a pop and burst effect and aria-pressed support.',
+    type: 'article',
+    url: '/docs/love-react',
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sera UI - Modern React Component Library" }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'React Heart Like Button - Sera UI',
+    description: 'An animated heart toggle button for React and Tailwind CSS with a pop and burst effect and aria-pressed support.',
+    images: ["/og-image.png"],
+  },
+  alternates: {
+    canonical: '/docs/love-react',
+  },
+};
+
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
+
+import View from './love-react-view';
+
+# Love React <AI dir="left"/>
+
+A heart toggle button with a pop and burst animation. It uses `aria-pressed`, so it reads as a toggle.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<View />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/love-react/love-react-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add love-react.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the heart animations to your global CSS file, then copy the component.
+
+```css
+@theme {
+  --animate-heart-pop: heart-pop 0.5s ease forwards;
+  --animate-heart-unpop: heart-unpop 0.3s ease forwards;
+  --animate-heart-burst: heart-burst 0.7s ease-out forwards;
+
+  @keyframes heart-pop {
+    0% { transform: scale(0.8); }
+    40% { transform: scale(1.3); filter: brightness(1.3); }
+    70% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heart-unpop {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+  }
+  @keyframes heart-burst {
+    0% { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+}
+```
+
+
+<CodeBlock filePath="src/app/docs/love-react/love-react.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { LoveReact } from "@/components/ui/love-react";
+
+<LoveReact color="#ef4444" size={60} onPressedChange={(liked) => console.log(liked)} />
+```
+
+## API Reference
+
+### LoveReact
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pressed` / `defaultPressed` | `boolean` | `false` | Controlled or initial state. |
+| `onPressedChange` | `(pressed: boolean) => void` | - | Called when toggled. |
+| `color` | `string` | `rgb(255 91 137)` | Heart color. |
+| `size` | `number` | `50` | Size in pixels. |
+
+</MdxTable>
+
+## Accessibility
+
+- The heart is a button with `aria-pressed`, so it reads as a toggle.
+- The pressed state is shown by fill, not only by color change in the outline.
+- The pop and burst animations turn off for reduced motion.

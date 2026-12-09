@@ -81,9 +81,146 @@ A button and text utility with a shimmer highlight that sweeps across the label.
 
 ## Installation
 
-The shimmer utilities live in your global CSS file. Copy the `/* Shimmer text utilities */` block from Sera UI's `globals.css` into yours (it is the same CSS that ships with shadcn/ui, so projects created with `npx shadcn@latest init` already have it). Then copy `shimmer.tsx` for the button.
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add shimmer.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Install the dependencies:
+
+```bash
+npm install @radix-ui/react-slot class-variance-authority
+```
+
+Add the shimmer utilities to your global CSS file, after `@import "tailwindcss";`. The button also uses the `brand-400` and `brand-500` colors, so define them in your theme (for example `--color-brand-400: #6a9eff;` and `--color-brand-500: #2a7cff;` inside `@theme`).
+
+```css
+@property --shimmer-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 20deg;
+}
+
+@property --shimmer-image {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --shimmer-text-fill {
+  syntax: "*";
+  inherits: false;
+}
+
+@keyframes tw-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@utility shimmer {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px));
+  --_base: currentColor;
+  --_highlight: var(
+    --shimmer-color,
+    oklch(from currentColor l c h / calc(alpha* 0.2))
+  );
+
+  background-image: var(
+    --shimmer-image,
+    linear-gradient(
+      calc(90deg + var(--shimmer-angle)),
+      var(--_base) calc(50% - var(--_spread)),
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% - var(--_spread) * 0.5),
+      var(--_highlight) 50%,
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% + var(--_spread) * 0.5),
+      var(--_base) calc(50% + var(--_spread))
+    )
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--_spread) * 2) 100%;
+  background-position: 0 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: var(--shimmer-text-fill, transparent);
+  animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
+
+  @variant dark {
+    --_highlight: var(
+      --shimmer-color,
+      oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))
+    );
+  }
+
+  &:where([dir="rtl"], [dir="rtl"] *) {
+    animation-direction: reverse;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@utility shimmer-once {
+  animation-iteration-count: 1;
+}
+
+@utility shimmer-reverse {
+  animation-direction: reverse;
+}
+
+@utility shimmer-none {
+  --shimmer-image: none;
+  --shimmer-text-fill: currentColor;
+}
+
+@utility shimmer-color-* {
+  --shimmer-color: --value(--color, [color]);
+  --shimmer-color: color-mix(
+    in oklch,
+    --value(--color, [color]) calc(--modifier(integer) * 1%),
+    transparent
+  );
+}
+
+@utility shimmer-duration-* {
+  --shimmer-duration: calc(--value(integer) * 1ms);
+}
+
+@utility shimmer-spread-* {
+  --shimmer-spread: calc(var(--spacing) * --value(integer));
+  --shimmer-spread: --value([length], [percentage]);
+}
+
+@utility shimmer-angle-* {
+  --shimmer-angle: calc(--value(integer) * 1deg);
+}
+```
+
+Then copy the button into your project:
+
+<CodeBlock filePath="src/app/docs/shimmer/shimmer.tsx" />
+  </TabsContent>
+</Tabs>
+
+The CLI command adds `shimmer.tsx`, installs `@radix-ui/react-slot` and `class-variance-authority`, and writes the shimmer utilities and the `brand-400` / `brand-500` colors into your global CSS. It needs Tailwind CSS v4.
 
 ## Usage
+
+```tsx
+import { ShimmerButton } from "@/components/ui/shimmer";
+```
 
 Add `shimmer` to any text element. The highlight is derived from the text color, so it works on `text-muted-foreground`, brand colors and dark mode without extra setup.
 
@@ -283,6 +420,25 @@ Use `shimmer-none` to turn the effect off. It works in any class order, so it is
   </TabsContent>
 </Tabs>
 
-## Reduced Motion
+## Props
 
-When the user prefers reduced motion, the animation turns off automatically and the text renders normally.
+### ShimmerButton
+
+Also accepts every native `button` prop.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline" \| "ghost"` | `"default"` | Button look |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | Button height and padding |
+| `shimmerClassName` | `string` | - | Shimmer utilities for the label, such as `shimmer-duration-1000` |
+| `asChild` | `boolean` | `false` | Render your own element, such as a link. The label is not wrapped, so add `shimmer` to your own text |
+| `className` | `string` | - | Classes for the button |
+</MdxTable>
+
+## Accessibility
+
+- When the user prefers reduced motion, the animation turns off and the text renders normally.
+- The shimmer is only decoration, so it does not change the text a screen reader reads.
+- For loading text such as "Generating response", put `role="status"` on the element so the change is announced.
+- The effect uses `background-clip: text` and relative color syntax. Browsers without them show plain text.

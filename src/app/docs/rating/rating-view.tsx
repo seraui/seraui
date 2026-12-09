@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { Rating } from "../rating";
+import { Rating } from "./rating";
 
 const words = ["Tap a star to rate", "Poor", "Fair", "Good", "Very good", "Excellent"];
 

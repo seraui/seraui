@@ -1,6 +1,6 @@
 "use client";
 
-import { LoveReact } from "../love-react";
+import { LoveReact } from "./love-react";
 
 export default function LoveReactExample() {
   return (

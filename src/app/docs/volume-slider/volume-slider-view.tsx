@@ -1,6 +1,6 @@
 "use client";
 
-import { VolumeSlider } from "../volume-slider";
+import { VolumeSlider } from "./volume-slider";
 
 export default function VolumeExample() {
   return (

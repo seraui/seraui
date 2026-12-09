@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { PatternLock } from "../pattern-lock";
+import { PatternLock } from "./pattern-lock";
 
 export default function PatternLockExample() {
   const [saved, setSaved] = React.useState<number[] | null>(null);

@@ -76,11 +76,11 @@ export default function NotificationDropdown() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-        className="relative flex size-10 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-title focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="relative flex size-11 cursor-pointer items-center justify-center rounded-xl border border-border bg-card text-foreground outline-none transition-colors hover:bg-accent hover:text-title focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <BellIcon />
+        <BellIcon className="size-6" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-destructive text-[11px] font-semibold text-destructive-foreground">
+          <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[11px] font-semibold leading-none text-destructive-foreground ring-2 ring-background">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}

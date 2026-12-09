@@ -9,5 +9,5 @@ const code = `<div class="flex h-full items-center justify-center p-8">
 </div>`;
 
 export default function HtmlCodeDemo() {
-  return <HtmlCodeTabs code={code} title="Preview" fileName="button.html" />;
+  return <HtmlCodeTabs className="mx-auto max-w-md" code={code} title="Preview" fileName="button.html" />;
 }

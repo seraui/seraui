@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "title": "Rating",
+  "description": "A minimalistic rating component designed with React and Tailwind CSS.",
+  "author": "Reche Soares",
+  "type": "registry:ui",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "cssVars": {
+    "dark": {},
+    "light": {}
+  },
+  "files": [
+    {
+      "path": "rating.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n// A star rating built on native radio inputs: arrow keys change the value,\n// hover previews it, and a read-only mode renders a plain image.\n\nexport type RatingProps = Omit<React.ComponentProps<\"div\">, \"onChange\" | \"defaultValue\"> & {\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  /** Number of stars. Default 5. */\n  max?: number;\n  size?: \"sm\" | \"default\" | \"lg\";\n  /** Show the value without letting the user change it. */\n  readOnly?: boolean;\n  disabled?: boolean;\n  /** Input name for form submission. */\n  name?: string;\n  /** Accessible label. Default \"Rating\". */\n  label?: string;\n};\n\nconst starSize = { sm: \"size-5\", default: \"size-7\", lg: \"size-9\" };\n\nconst starPath =\n  \"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\";\n\nfunction Star({ filled, className }: { filled: boolean; className?: string }) {\n  return (\n    <svg\n      viewBox=\"0 0 24 24\"\n      aria-hidden\n      strokeWidth=\"1.5\"\n      strokeLinejoin=\"round\"\n      className={cn(\n        \"transition-colors duration-150\",\n        filled ? \"fill-amber-400 stroke-amber-500\" : \"fill-transparent stroke-muted-foreground/60\",\n        className,\n      )}\n    >\n      <path d={starPath} />\n    </svg>\n  );\n}\n\nfunction Rating({\n  value,\n  defaultValue = 0,\n  onValueChange,\n  max = 5,\n  size = \"default\",\n  readOnly,\n  disabled,\n  name,\n  label = \"Rating\",\n  className,\n  ...props\n}: RatingProps) {\n  const autoName = React.useId();\n  const [internal, setInternal] = React.useState(defaultValue);\n  const [hover, setHover] = React.useState(0);\n  const current = value ?? internal;\n  const shown = hover || current;\n  const stars = Array.from({ length: max }, (_, i) => i + 1);\n\n  if (readOnly) {\n    return (\n      <div\n        role=\"img\"\n        aria-label={`${label}: ${current} out of ${max}`}\n        data-slot=\"rating\"\n        className={cn(\"inline-flex gap-1\", className)}\n        {...props}\n      >\n        {stars.map((n) => (\n          <Star key={n} filled={n <= current} className={starSize[size]} />\n        ))}\n      </div>\n    );\n  }\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={label}\n      data-slot=\"rating\"\n      onMouseLeave={() => setHover(0)}\n      className={cn(\"inline-flex gap-1\", className)}\n      {...props}\n    >\n      {stars.map((n) => (\n        <label\n          key={n}\n          onMouseEnter={() => !disabled && setHover(n)}\n          className={cn(\n            \"has-[:focus-visible]:ring-ring/50 cursor-pointer rounded-md transition-transform duration-150 has-[:focus-visible]:ring-[3px] hover:scale-110 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50\",\n          )}\n        >\n          <input\n            type=\"radio\"\n            className=\"sr-only\"\n            name={name ?? autoName}\n            value={n}\n            aria-label={`${n} ${n === 1 ? \"star\" : \"stars\"}`}\n            checked={current === n}\n            disabled={disabled}\n            onChange={() => {\n              setInternal(n);\n              onValueChange?.(n);\n            }}\n          />\n          <Star filled={n <= shown} className={starSize[size]} />\n        </label>\n      ))}\n    </div>\n  );\n}\n\nexport { Rating };\nexport default Rating;\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "rating-view.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { Rating } from \"./rating\";\n\nconst words = [\"Tap a star to rate\", \"Poor\", \"Fair\", \"Good\", \"Very good\", \"Excellent\"];\n\nexport default function RatingExample() {\n  const [value, setValue] = React.useState(0);\n  return (\n    <div className=\"flex flex-col items-center gap-4 p-8\">\n      <p className=\"text-base font-semibold\">Rate this product</p>\n      <Rating value={value} onValueChange={setValue} size=\"lg\" label=\"Product rating\" />\n      <p className=\"text-muted-foreground h-5 text-sm\" aria-live=\"polite\">\n        {words[value]}\n      </p>\n      <div className=\"flex items-center gap-3 pt-2\">\n        <span className=\"text-muted-foreground text-sm\">Average</span>\n        <Rating readOnly defaultValue={4} size=\"sm\" label=\"Average rating\" />\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

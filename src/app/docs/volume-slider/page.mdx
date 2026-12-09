@@ -1,0 +1,98 @@
+export const metadata = {
+  title: 'React Volume Slider Component - Sera UI',
+  description: 'A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.',
+  keywords: [
+    'React volume slider',
+    'Tailwind CSS range slider',
+    'accessible slider',
+    'Sera UI component library'
+  ],
+  openGraph: {
+    title: 'React Volume Slider Component - Sera UI',
+    description: 'A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.',
+    type: 'article',
+    url: '/docs/volume-slider',
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Sera UI - Modern React Component Library" }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'React Volume Slider Component - Sera UI',
+    description: 'A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.',
+    images: ["/og-image.png"],
+  },
+  alternates: {
+    canonical: '/docs/volume-slider',
+  },
+};
+
+import { CodeBlock } from '@/components/site/code-block';
+import { ComponentRenderer } from '@/components/site/component-renderer';
+import { Cli } from '@/components/site/cli';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/site/tabs.tsx';
+import { MdxTable } from '@/components/site/mdx-table.tsx';
+
+import View from './volume-slider-view';
+
+# Volume Slider <AI dir="left"/>
+
+A volume slider on a native range input, so keyboard and touch work by default. The icon changes with the level.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<View />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/volume-slider/volume-slider-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add volume-slider.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Copy the component into your project. It needs no extra packages.
+
+<CodeBlock filePath="src/app/docs/volume-slider/volume-slider.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { VolumeSlider } from "@/components/ui/volume-slider";
+
+<VolumeSlider defaultValue={60} onValueChange={(v) => console.log(v)} />
+```
+
+## API Reference
+
+### VolumeSlider
+
+<MdxTable>
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number` | `50` | Controlled or initial level. |
+| `onValueChange` | `(value: number) => void` | - | Called as the slider moves. |
+| `min` / `max` / `step` | `number` | `0` / `100` / `1` | Range settings. |
+| `label` | `string` | `"Volume"` | Accessible label. |
+| `showValue` | `boolean` | `true` | Show the percentage. |
+
+</MdxTable>
+
+## Accessibility
+
+- The slider is a native range input, so arrow keys, Home, End, touch and screen readers work.
+- Pass `label` so the slider has an accessible name.

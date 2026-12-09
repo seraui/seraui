@@ -50,6 +50,7 @@ import { MdxTable } from '@/components/site/mdx-table.tsx';
 import TimelineView from './timeline-view';
 import AlternateExample from './examples/alternate';
 import RoadmapExample from './examples/roadmap';
+import MinimalExample from './examples/minimal';
 
 # Timeline <AI dir="left"/>
 
@@ -141,6 +142,23 @@ Set `status` to `completed`, `current` or `upcoming` to change the marker and li
   </TabsContent>
 </Tabs>
 
+### Minimal Variant
+
+Use `variant="minimal"` for a borderless feed with small markers. It suits changelogs and activity lists.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MinimalExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/timeline/examples/minimal.tsx" />
+  </TabsContent>
+</Tabs>
+
 ## API Reference
 
 ### Timeline
@@ -150,6 +168,7 @@ Set `status` to `completed`, `current` or `upcoming` to change the marker and li
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `TimelineItem[]` | required | Items in chronological order. |
+| `variant` | `"card" \| "minimal"` | `"card"` | Soft cards, or a borderless feed with small markers. |
 | `layout` | `"left" \| "alternate"` | `"left"` | Axis on the left, or centered from `md` up. |
 | `expandable` | `boolean` | `false` | Make items with details or tags collapsible. |
 | `expandMode` | `"multi" \| "single"` | `"multi"` | Allow several open items, or one at a time. |
