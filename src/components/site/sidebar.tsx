@@ -2,7 +2,7 @@
 import { ScrollArea } from "@/components/site/scroll-area";
 import { navigation } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -113,11 +113,12 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
           )}
           {!isNested && item.children && (
             <span>
-              {isOpen ? (
-                <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-              ) : (
-                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              )}
+              <ChevronDown
+                className={cn(
+                  "w-3.5 h-3.5 opacity-60 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                  !isOpen && "-rotate-90",
+                )}
+              />
             </span>
           )}
           {isNested && (
@@ -152,7 +153,16 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
         </div>
       </div>
 
-      {item.children && isOpen && (
+      {item.children && (
+        <div
+          inert={!isOpen}
+          aria-hidden={!isOpen}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+        <div className="min-h-0 overflow-hidden">
         <ul
           className={cn(
             "mt-0.5 space-y-0.5",
@@ -215,6 +225,8 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
             );
           })}
         </ul>
+        </div>
+        </div>
       )}
     </li>
   );

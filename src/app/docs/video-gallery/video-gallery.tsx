@@ -31,7 +31,8 @@ type IconProps = React.SVGProps<SVGSVGElement>;
 const base = (p: IconProps) => ({ "aria-hidden": true, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, ...p });
 const PlayIcon = (p: IconProps) => (
   <svg {...base(p)} fill="currentColor" stroke="none">
-    <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z" />
+    {/* The triangle is nudged left in its box so it looks centered in a round button. */}
+    <path transform="translate(-1.5 0)" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z" />
   </svg>
 );
 const CloseIcon = (p: IconProps) => (
@@ -144,7 +145,7 @@ function Thumbnail({ item, className }: { item: VideoItem; className?: string })
 function PlayBadge({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={cn("inline-flex size-12 items-center justify-center rounded-full bg-white/90 text-black shadow-lg backdrop-blur transition-transform duration-300 group-hover/card:scale-110 motion-reduce:transition-none", className)}>
-      <PlayIcon className="ml-0.5 size-5" />
+      <PlayIcon className="size-5" />
     </span>
   );
 }

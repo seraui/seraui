@@ -168,7 +168,7 @@ function StopRow({ stop, index, canRemove, onChange, onRemove }: { stop: Gradien
   const invalid = !isHex(draft);
   return (
     <li className="flex flex-wrap items-center gap-2 rounded-lg border p-2">
-      <input type="color" aria-label={`Color ${index + 1}`} value={stop.color} onChange={(e) => onChange({ color: e.target.value })} className="size-9 shrink-0 cursor-pointer rounded-md border bg-transparent p-0.5" />
+      <input type="color" aria-label={`Color ${index + 1}`} value={stop.color} onChange={(e) => onChange({ color: e.target.value })} className="size-9 shrink-0 cursor-pointer rounded-lg border bg-transparent p-1 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-md [&::-moz-color-swatch]:border-0" />
       <input
         aria-label={`Color ${index + 1} hex value`}
         aria-invalid={invalid}

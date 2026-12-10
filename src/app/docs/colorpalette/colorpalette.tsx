@@ -278,7 +278,7 @@ export function ColorPaletteGenerator({ defaultColor = "#8B5CF6", defaultHarmony
           <div className="space-y-1.5">
             <label htmlFor={`${id}-hex`} className="text-sm font-medium">Base color</label>
             <div className="flex items-center gap-2">
-              <input type="color" aria-label="Pick a base color" value={color.toLowerCase()} onChange={(e) => update(e.target.value.toUpperCase())} className="size-10 shrink-0 cursor-pointer rounded-md border bg-transparent p-0.5" />
+              <input type="color" aria-label="Pick a base color" value={color.toLowerCase()} onChange={(e) => update(e.target.value.toUpperCase())} className="size-10 shrink-0 cursor-pointer rounded-lg border bg-transparent p-1 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-md [&::-moz-color-swatch]:border-0" />
               <input
                 id={`${id}-hex`}
                 value={draft}
