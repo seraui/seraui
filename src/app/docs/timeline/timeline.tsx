@@ -61,22 +61,20 @@ function Marker({ item, minimal }: { item: TimelineItem; minimal: boolean }) {
     <span
       className={cn(
         "ring-background relative flex shrink-0 items-center justify-center rounded-full ring-4 transition-colors",
-        minimal ? "mt-1 size-4 [&_svg]:size-2.5" : "size-9 [&_svg]:size-4",
+        minimal ? "mt-1 size-4" : "size-9 [&_svg]:size-4",
         status === "completed" && "bg-primary text-primary-foreground",
-        status === "current" && "bg-primary/15 text-primary",
+        status === "current" && (minimal ? "bg-background border-primary text-primary ring-primary/20 border-2 ring-4" : "bg-primary/15 text-primary"),
         status === "upcoming" && "bg-muted text-muted-foreground",
         !status && "bg-muted text-foreground",
       )}
     >
-      {status === "current" && (
+      {!minimal && status === "current" && (
         <span
           aria-hidden
           className="bg-primary/25 absolute inset-0 animate-ping rounded-full motion-reduce:animate-none"
         />
       )}
-      {minimal && !icon ? (
-        status === "completed" ? checkIcon : <span className="bg-current size-1.5 rounded-full" />
-      ) : (
+      {minimal ? null : (
         icon ?? (status === "completed" ? checkIcon : <span className="bg-current size-2 rounded-full" />)
       )}
     </span>

@@ -30,9 +30,9 @@ const experience: TimelineItem[] = [
     id: "design",
     title: "UI Design Lead",
     subtitle: "Full-time",
-    date: "10.2022 — Present",
+    date: "10.2022 — 12.2025",
     icon: brush,
-    status: "current",
+    status: "completed",
     details: [
       "Keep UI and UX consistent across products.",
       "Define a cohesive visual style for the company.",
@@ -57,7 +57,7 @@ const experience: TimelineItem[] = [
 export default function TimelineView() {
   return (
     <div className="mx-auto w-full max-w-2xl p-4 sm:p-6">
-      <Timeline items={experience} expandable defaultExpanded={["senior"]} aria-label="Work experience" />
+      <Timeline variant="minimal" items={experience} expandable defaultExpanded={["senior"]} aria-label="Work experience" />
     </div>
   );
 }
