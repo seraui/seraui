@@ -82,6 +82,9 @@ function ClassicTabs({
   const index = items.findIndex((t) => t.id === selected);
   const listRef = React.useRef<HTMLDivElement>(null);
   const baseId = React.useId();
+  const panelWrapRef = React.useRef<HTMLDivElement>(null);
+  // Horizontal center of the selected card, so a notch on the content card can point at it.
+  const [notchX, setNotchX] = React.useState<number | null>(null);
 
   const [track, setTrack] = React.useState<{ index: number; dir: 1 | -1 }>({ index, dir: 1 });
   if (track.index !== index) setTrack({ index, dir: index > track.index ? 1 : -1 });
@@ -90,6 +93,23 @@ function ClassicTabs({
     if (valueProp === undefined) setInner(id);
     onValueChange?.(id);
   };
+
+  React.useLayoutEffect(() => {
+    const list = listRef.current;
+    const wrap = panelWrapRef.current;
+    if (!list || !wrap) return;
+    const measure = () => {
+      const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+      if (!tab) return setNotchX(null);
+      const t = tab.getBoundingClientRect();
+      const w = wrap.getBoundingClientRect();
+      setNotchX(Math.round(t.left + t.width / 2 - w.left));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [index, items.length]);
 
   const colorOf = (i: number) => items[i].color ?? PALETTE[i % PALETTE.length];
 
@@ -124,7 +144,7 @@ function ClassicTabs({
         ref={listRef}
         role="tablist"
         onKeyDown={onKeyDown}
-        className="mb-6 grid gap-4"
+        className="mb-4 grid gap-4"
         style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${minCardWidth}rem, 1fr))` }}
       >
         {items.map((tab, i) => {
@@ -148,7 +168,8 @@ function ClassicTabs({
                   : "border-border bg-card text-card-foreground shadow-sm hover:border-foreground/15"
               )}
             >
-              <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+              {/* -inset-px: the layer covers the 1px border too, so no page color shows through it. */}
+              <span className="pointer-events-none absolute -inset-px overflow-hidden rounded-[inherit]" aria-hidden="true">
                 {/* The tab's own gradient. It fades and grows in when selected. */}
                 <span
                   className={cn(
@@ -176,21 +197,24 @@ function ClassicTabs({
                   {tab.description}
                 </span>
               )}
-              {/* A small notch under the selected card, pointing at the content. */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute -bottom-[7px] left-1/2 size-3 -translate-x-1/2 rotate-45 bg-linear-to-br transition-[opacity,scale] duration-300 motion-reduce:transition-none",
-                  colorOf(i),
-                  isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"
-                )}
-              />
             </button>
           );
         })}
       </div>
 
       {active && (
+        <div ref={panelWrapRef} className="relative">
+          {/* A notch on the content card that points up at the selected card. */}
+          {notchX !== null && (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute -top-2.5 z-10 h-2.5 w-5 -translate-x-1/2 bg-linear-to-r transition-[left] duration-300 ease-out [clip-path:polygon(50%_0,0_100%,100%_100%)] motion-reduce:transition-none",
+                activeColor
+              )}
+              style={{ left: notchX }}
+            />
+          )}
         <Panel
           key={active.id}
           direction={track.dir}
@@ -232,6 +256,7 @@ function ClassicTabs({
             </div>
           )}
         </Panel>
+        </div>
       )}
     </div>
   );

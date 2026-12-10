@@ -299,7 +299,7 @@ export function Network({
                 "bg-card ring-border group/node absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-sm ring-1 transition-[transform,translate,scale,rotate,box-shadow] duration-200 outline-none",
                 "hover:scale-105 focus-visible:scale-105 focus-visible:ring-2 focus-visible:ring-[var(--primary)]",
                 active && "shadow-md ring-2 ring-[var(--primary)]",
-                isHub && "animate-orbit-pulse motion-reduce:animate-none",
+                isHub && "animate-network-pulse motion-reduce:animate-none",
                 (onSelect || point.node.href) && "cursor-pointer"
               ),
               "aria-label": point.node.role

@@ -87,13 +87,13 @@ Add the animations to your global CSS file, then copy the component. The pulse a
 ```css
 @theme {
   --animate-network-draw: network-draw 0.9s ease-out both;
-  --animate-orbit-pulse: orbit-pulse 3.5s ease-in-out infinite;
+  --animate-network-pulse: network-pulse 3.5s ease-in-out infinite;
 
   @keyframes network-draw {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
   }
-  @keyframes orbit-pulse {
+  @keyframes network-pulse {
     0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent); }
     50% { box-shadow: 0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent); }
   }

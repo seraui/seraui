@@ -96,6 +96,15 @@ export const navigation: NavigationItem[] = [
     ],
   },
   {
+    label: "Authentication",
+    children: [
+      { label: "Login Form", href: "/docs/login" },
+      { label: "Sign Up Form", href: "/docs/signin" },
+      { label: "Forgot Password Form", href: "/docs/forgotpassword" },
+      { label: "Two-Step Verification", href: "/docs/twostep" },
+    ],
+  },
+  {
     label: "Text Effects",
     children: [
       { label: "Text Animation", href: "/docs/text" },
@@ -149,11 +158,8 @@ export const navigation: NavigationItem[] = [
     label: "Forms & Cards",
     children: [
       { label: "3D Card", href: "/docs/threed-card", badge: "New" },
-      { label: "Login Form", href: "/docs/login" },
-      { label: "Sign Up Form", href: "/docs/signin" },
       { label: "Newsletter Signup", href: "/docs/waitlist" },
       { label: "Basic Card", href: "/docs/card" },
-      { label: "Two-Step Verification", href: "/docs/twostep" },
       { label: "Amazon Gift Card", href: "/docs/amazongift" },
       { label: "Magic Card Effect", href: "/docs/magic" },
       { label: "Gradient Card", href: "/docs/gradient" },
@@ -201,7 +207,6 @@ export const navigation: NavigationItem[] = [
       { label: "Pricing Section", href: "/docs/pricing", badge: "New" },
       { label: "Testimonial Section", href: "/docs/testimonial" },
       { label: "Footer Section", href: "/docs/footer", badge: "New" },
-      { label: "Forgot Password Form", href: "/docs/forgotpassword" },
       { label: "Team Member Card", href: "/docs/teammember" },
       { label: "FAQ Section", href: "/docs/faq", badge: "New" },
       { label: "Video Gallery", href: "/docs/video-gallery", badge: "New" },

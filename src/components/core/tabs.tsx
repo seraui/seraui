@@ -166,10 +166,10 @@ export default function Tabs({
               onClick={() => select(tab.id)}
               className={cn(
                 "relative z-10 flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap text-sm font-medium outline-none transition-colors duration-200",
-                "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
                 pill ? "rounded-lg px-4 py-2" : "px-5 py-3.5",
                 fullWidth && "flex-1",
-                isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground disabled:hover:text-muted-foreground"
               )}
             >
               {tab.icon && <span className="flex size-4 items-center justify-center [&_svg]:size-4">{tab.icon}</span>}

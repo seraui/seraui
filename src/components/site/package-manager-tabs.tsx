@@ -4,7 +4,7 @@ import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
 import { usePackageManager, type PackageManager } from "@/contexts/package-manager-context";
 import { FaYarn } from "react-icons/fa";
-import { SiNpm, SiPnpm, SiBun } from "react-icons/si";
+import { SiNpm, SiBun } from "react-icons/si";
 
 interface PackageManagerTabsProps {
   children: React.ReactNode;
@@ -36,7 +36,15 @@ export function PackageManagerTabs({ children, className }: PackageManagerTabsPr
       case "npm":
         return <SiNpm className="w-4 h-4" />;
       case "pnpm":
-        return <SiPnpm className="w-4 h-4" />;
+        return (
+          <>
+            {/* Official pnpm logo from svgl.app, light and dark versions */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logos/install/pnpm-light.svg" alt="" width={16} height={16} className="m-0! size-4 dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logos/install/pnpm-dark.svg" alt="" width={16} height={16} className="m-0! hidden size-4 dark:block" />
+          </>
+        );
       case "yarn":
         return <FaYarn className="w-4 h-4" />;
       case "bun":

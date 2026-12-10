@@ -58,6 +58,19 @@ import ImageCarouselView from "./imagecarousel-view";
 
 Three carousels for images and cards. They follow your theme in light and dark mode, work with the keyboard, touch and mouse, and have no dependencies. Each takes an `items` array, so you only pass your own data.
 
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<CarouselView />} componentName="carousel" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/carousel/carousel-view.tsx" />
+  </TabsContent>
+</Tabs>
+
 ## Installation
 
 <Tabs defaultValue="cli">

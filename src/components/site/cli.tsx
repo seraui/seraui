@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { FaYarn } from "react-icons/fa";
-import { SiNpm, SiPnpm, SiBun } from "react-icons/si";
+import { SiNpm, SiBun } from "react-icons/si";
 import { Copy, Check } from "lucide-react";
 import {
   usePackageManager,
@@ -73,19 +73,41 @@ export const Cli = ({ command }: CliProps) => {
                 role="tab"
                 tabIndex={isActive ? 0 : -1}
               >
-                {/* Icon for each package manager with color/fade */}
-                {name === "npm" && (
-                  <SiNpm size={18} color={isActive ? "#CB3837" : "#666"} />
-                )}
-                {name === "pnpm" && (
-                  <SiPnpm size={18} color={isActive ? "#2a7cff" : "#666"} />
-                )}
-                {name === "yarn" && (
-                  <FaYarn size={18} color={isActive ? "#2C8EBB" : "#666"} />
-                )}
-                {name === "bun" && (
-                  <SiBun size={18} color={isActive ? "#FBF0DF" : "#666"} />
-                )}
+                {/* Icons keep their brand colors; tabs that are not selected are grayed out. */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "flex shrink-0 items-center transition-[filter,opacity] duration-200",
+                    isActive ? "grayscale-0" : "opacity-60 grayscale",
+                  )}
+                >
+                  {name === "npm" && <SiNpm size={18} color="#CB3837" />}
+                  {name === "pnpm" && (
+                    <>
+                      {/* Official pnpm logo from svgl.app, light and dark versions */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/logos/install/pnpm-light.svg"
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="m-0! size-[18px] dark:hidden"
+                      />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/logos/install/pnpm-dark.svg"
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="m-0! hidden size-[18px] dark:block"
+                      />
+                    </>
+                  )}
+                  {name === "yarn" && <FaYarn size={18} color="#2C8EBB" />}
+                  {name === "bun" && (
+                    <SiBun size={18} className="text-[#14151A] dark:text-[#FBF0DF]" />
+                  )}
+                </span>
                 {name}
               </button>
             );

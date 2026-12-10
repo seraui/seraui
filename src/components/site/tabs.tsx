@@ -15,7 +15,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-10 items-center border border-zinc-800 bg-zinc-900 rounded-full p-1 gap-1 shadow-sm",
+      "inline-flex h-10 items-center rounded-full border border-zinc-200 bg-zinc-100 p-1 gap-1 dark:border-zinc-800 dark:bg-zinc-900",
       className
     )}
     {...props}
@@ -38,8 +38,9 @@ const TabsTrigger = React.forwardRef<
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
         "rounded-full",
         "cursor-pointer",
-        "data-[state=active]:bg-zinc-950 data-[state=active]:text-white data-[state=active]:shadow-md",
-        "data-[state=inactive]:bg-transparent data-[state=inactive]:text-zinc-400",
+        // The active tab is clearly lighter than the bar in light mode and clearly lighter in dark mode.
+        "data-[state=active]:bg-white data-[state=active]:text-zinc-900 data-[state=active]:ring-1 data-[state=active]:ring-zinc-200 dark:data-[state=active]:bg-zinc-700 dark:data-[state=active]:text-white dark:data-[state=active]:ring-0",
+        "data-[state=inactive]:bg-transparent data-[state=inactive]:text-zinc-500 data-[state=inactive]:hover:text-zinc-900 dark:data-[state=inactive]:text-zinc-400 dark:data-[state=inactive]:hover:text-zinc-200",
         className
       )}
       {...props}

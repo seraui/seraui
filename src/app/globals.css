@@ -494,6 +494,7 @@ input[type="range"]:focus::-moz-range-thumb {
   --animate-orbit-float: orbit-float 4s ease-in-out infinite;
   --animate-orbit-pulse: orbit-pulse 3s ease-out infinite;
   --animate-network-draw: network-draw 0.9s ease-out both;
+  --animate-network-pulse: network-pulse 3.5s ease-in-out infinite;
   --animate-spinner-bars: spinner-bars 1.1s ease-in-out infinite;
   --animate-spinner-scale: spinner-scale 1.2s ease-in-out infinite;
   --animate-spinner-pulse: spinner-pulse 1.2s ease-out infinite;
@@ -882,6 +883,16 @@ input[type="range"]:focus::-moz-range-thumb {
     }
     50% {
       transform: translateY(-6px);
+    }
+  }
+
+  @keyframes network-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 28%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 28px 6px color-mix(in oklch, var(--primary) 14%, transparent);
     }
   }
 
