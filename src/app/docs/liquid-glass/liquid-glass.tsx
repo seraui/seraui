@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils";
  *   `backdrop-filter` shifts the red, green and blue of the background by
  *   different amounts near the edges.
  * - Safari and Firefox cannot use an SVG filter there, so they get a
- *   frosted glass look (blur + saturation) instead.
+ *   lens look made from plain CSS: a clear center, blurred edges and a faint
+ *   red and blue fringe at the rim.
  */
 
 export const liquidGlassPresets = {
@@ -229,6 +230,11 @@ function LiquidGlass({
   }
 
   const frost = v.backgroundOpacity;
+  // Fallback: the center stays clear (only color and brightness change); the blur
+  // is limited to a ring around the edge, which imitates the bending of the real effect.
+  const frostedFilter = `saturate(${Math.max(v.saturation, 1.3)}) brightness(1.05)`;
+  const rimBlur = `blur(${Math.max(6, Math.round(v.blur * 0.9))}px) saturate(${Math.max(v.saturation, 1.6)}) brightness(1.1)`;
+  const rimWidth = Math.max(10, Math.round(Math.min(size.w || 80, size.h || 40) * 0.3));
   const surface: React.CSSProperties & { "--lg-frost": number } = {
     borderRadius: v.borderRadius,
     "--lg-frost": frost,
@@ -238,8 +244,8 @@ function LiquidGlass({
     ...(full
       ? { backdropFilter: `url(#${filterId}) saturate(${v.saturation})` }
       : {
-          backdropFilter: `blur(12px) saturate(${Math.max(v.saturation, 1.4)})`,
-          WebkitBackdropFilter: `blur(12px) saturate(${Math.max(v.saturation, 1.4)})`,
+          backdropFilter: frostedFilter,
+          WebkitBackdropFilter: frostedFilter,
         }),
     ...style,
   };
@@ -293,6 +299,28 @@ function LiquidGlass({
             </filter>
           </defs>
         </svg>
+      )}
+
+      {!full && (
+        <>
+          <span
+            aria-hidden="true"
+            data-slot="liquid-glass-rim"
+            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+            style={{
+              padding: rimWidth,
+              backdropFilter: rimBlur,
+              WebkitBackdropFilter: rimBlur,
+              WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+              WebkitMaskComposite: "xor",
+              mask: "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_3px_0_4px_-1px_rgb(255_90_90/0.45),inset_-3px_0_4px_-1px_rgb(90_130_255/0.45),inset_0_2px_3px_-1px_rgb(255_255_255/0.45)]"
+          />
+        </>
       )}
 
       {shine && (

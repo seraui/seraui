@@ -179,14 +179,13 @@ export function MdxTable({
         };
       default:
         return {
-          container: 'not-prose my-8 overflow-hidden rounded-xl border border-gray-200/60 bg-white/80 shadow-sm backdrop-blur-sm dark:border-white/20 dark:bg-black/60',
+          container: 'not-prose my-6 overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-700',
           table: 'w-full border-collapse',
-          thead:
-            'bg-gray-50/80 dark:bg-black/40 border-b border-gray-200/60 dark:border-white/20 backdrop-blur-sm',
-          th: 'px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider border-r border-gray-200/60 dark:border-white/10 last:border-r-0',
-          tbody: 'divide-y divide-gray-200/60 dark:divide-white/10',
-          tr: 'hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors',
-          td: 'px-6 py-4 text-sm text-gray-900 dark:text-gray-100 border-r border-gray-200/60 dark:border-white/10 last:border-r-0',
+          thead: 'bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-300 dark:border-zinc-700',
+          th: 'px-4 py-2.5 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-300 border-r border-zinc-200 dark:border-zinc-800 last:border-r-0',
+          tbody: 'divide-y divide-zinc-200 dark:divide-zinc-800',
+          tr: '',
+          td: 'px-4 py-2.5 text-sm leading-6 text-zinc-700 dark:text-zinc-300 align-top border-r border-zinc-200 dark:border-zinc-800 last:border-r-0',
         };
     }
   };
@@ -234,7 +233,7 @@ export function MdxTable({
         elements.push(
           <code
             key={match.index}
-            className="px-2 py-1 text-xs font-mono bg-zinc-100 dark:bg-zinc-800 rounded border mx-0.5"
+            className="px-1.5 py-0.5 text-[12.5px] font-mono bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 rounded-md border border-zinc-200 dark:border-zinc-800"
           >
             {codeContent}
           </code>

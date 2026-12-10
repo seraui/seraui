@@ -25,7 +25,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
   return (
     <h1
       id={id}
-      className="text-4xl font-bold mb-6 mt-8 first:mt-0"
+      className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 mt-0 scroll-mt-24"
       {...props}
     >
       React {children} 
@@ -38,7 +38,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       return (
         <h2
           id={id}
-          className="text-3xl font-semibold mb-4 mt-8 first:mt-0 border-b pb-2"
+          className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3 mt-12 scroll-mt-24"
           {...props}
         >
           {children}
@@ -49,7 +49,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     h3: ({ children, ...props }: React.ComponentProps<'h3'>) => {
       const id = createSlug(children?.toString() || '');
       return (
-        <h3 id={id} className="text-2xl font-semibold mb-3 mt-6 first:mt-0" {...props}>
+        <h3 id={id} className="text-base font-semibold text-zinc-900 dark:text-zinc-50 mb-2 mt-8 scroll-mt-24" {...props}>
           {children}
         </h3>
       );
@@ -58,7 +58,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     h4: ({ children, ...props }: React.ComponentProps<'h4'>) => {
       const id = createSlug(children?.toString() || '');
       return (
-        <h4 id={id} className="text-xl font-semibold mb-2 mt-4 first:mt-0" {...props}>
+        <h4 id={id} className="text-sm font-semibold text-zinc-900 dark:text-zinc-50 mb-2 mt-6 scroll-mt-24" {...props}>
           {children}
         </h4>
       );
@@ -66,7 +66,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     p: ({ children, ...props }: React.ComponentProps<'p'>) => {
       return (
-        <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300" {...props}>
+        <p className="mb-4 text-[15px] leading-7 text-zinc-600 dark:text-zinc-400" {...props}>
           {children}
         </p>
       );
@@ -74,7 +74,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     ul: ({ children, ...props }: React.ComponentProps<'ul'>) => {
       return (
-        <ul className="list-disc list-inside mb-6 ml-6 space-y-2" {...props}>
+        <ul className="list-disc mb-5 pl-5 space-y-1.5 marker:text-zinc-400" {...props}>
           {children}
         </ul>
       );
@@ -82,7 +82,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     ol: ({ children, ...props }: React.ComponentProps<'ol'>) => {
       return (
-        <ol className="list-decimal list-inside mb-6 ml-6 space-y-2" {...props}>
+        <ol className="list-decimal mb-5 pl-5 space-y-1.5 marker:text-zinc-400" {...props}>
           {children}
         </ol>
       );
@@ -90,7 +90,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     li: ({ children, ...props }: React.ComponentProps<'li'>) => {
       return (
-        <li className="text-gray-700 dark:text-gray-300" {...props}>
+        <li className="text-[15px] leading-7 text-zinc-600 dark:text-zinc-400" {...props}>
           {children}
         </li>
       );
@@ -99,7 +99,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     blockquote: ({ children, ...props }: React.ComponentProps<'blockquote'>) => {
       return (
         <blockquote
-          className="border-l-4 border-blue-500 pl-6 italic my-6 text-gray-600 dark:text-gray-400"
+          className="border-l-2 border-zinc-300 dark:border-zinc-700 pl-4 my-6 text-zinc-600 dark:text-zinc-400"
           {...props}
         >
           {children}
@@ -121,7 +121,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       // Otherwise, it's inline code, so style it appropriately
       return (
         <code
-          className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono text-red-600 dark:text-red-400 before:content-none after:content-none"
+          className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[13px] font-mono text-zinc-800 dark:text-zinc-200 before:content-none after:content-none"
           {...props}
         >
           {children}
@@ -140,9 +140,9 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     table: ({ children, ...props }: React.ComponentProps<'table'>) => {
       return (
-        <div className="my-8 w-full overflow-x-auto">
+        <div className="my-6 w-full overflow-x-auto rounded-lg border border-zinc-300 dark:border-zinc-700">
           <table
-            className="w-full border-collapse rounded-lg overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900"
+            className="w-full border-collapse text-left"
             {...props}
           >
             {children}
@@ -154,7 +154,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     thead: ({ children, ...props }: React.ComponentProps<'thead'>) => {
       return (
         <thead
-          className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700"
+          className="bg-zinc-100 dark:bg-zinc-900"
           {...props}
         >
           {children}
@@ -164,7 +164,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     tbody: ({ children, ...props }: React.ComponentProps<'tbody'>) => {
       return (
-        <tbody className="divide-y divide-gray-100 dark:divide-gray-800" {...props}>
+        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800" {...props}>
           {children}
         </tbody>
       );
@@ -173,7 +173,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     tr: ({ children, ...props }: React.ComponentProps<'tr'>) => {
       return (
         <tr
-          className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-all duration-150 hover:shadow-sm"
+          className="m-0 border-0"
           {...props}
         >
           {children}
@@ -184,7 +184,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     th: ({ children, ...props }: React.ComponentProps<'th'>) => {
       return (
         <th
-          className="px-6 py-4 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider border-b border-gray-200 dark:border-gray-600"
+          className="px-4 py-2.5 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-300 border-b border-r border-zinc-300 dark:border-zinc-700 last:border-r-0"
           {...props}
         >
           {children}
@@ -194,7 +194,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     td: ({ children, ...props }: React.ComponentProps<'td'>) => {
       return (
-        <td className="px-6 py-4 text-sm text-gray-900 dark:text-gray-100" {...props}>
+        <td className="px-4 py-2.5 text-sm text-zinc-700 dark:text-zinc-300 align-top border-r border-zinc-200 dark:border-zinc-800 last:border-r-0" {...props}>
           {children}
         </td>
       );
@@ -204,7 +204,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       return (
         <a
           href={href}
-          className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+          className="text-blue-600 dark:text-blue-400 underline decoration-blue-600/30 underline-offset-2 hover:decoration-current"
           {...props}
         >
           {children}
@@ -214,7 +214,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
 
     strong: ({ children, ...props }: React.ComponentProps<'strong'>) => {
       return (
-        <strong className="font-bold" {...props}>
+        <strong className="font-semibold text-zinc-900 dark:text-zinc-100" {...props}>
           {children}
         </strong>
       );
@@ -229,7 +229,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     },
 
     hr: ({ ...props }: React.ComponentProps<'hr'>) => {
-      return <hr className="my-8 border-gray-300 dark:border-gray-700" {...props} />;
+      return <hr className="my-10 border-zinc-200 dark:border-zinc-800" {...props} />;
     },
 
     // Strikethrough text (GitHub Flavored Markdown)
@@ -261,7 +261,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     kbd: ({ children, ...props }: React.ComponentProps<'kbd'>) => {
       return (
         <kbd
-          className="inline-flex items-center rounded border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 px-2 py-1 text-xs font-mono"
+          className="inline-flex items-center rounded border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-xs font-mono"
           {...props}
         >
           {children}

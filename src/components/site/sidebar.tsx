@@ -168,15 +168,18 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
               <MenuItem key={index} item={child} isNested />
             ) : (
               <li key={child.href} className="relative py-0 pl-4">
-                <div className="flex items-center">
-                  {/* Active indicator dot for child links */}
-                  {isChildActive && (
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 flex-shrink-0" />
-                  )}
+                {/* Active marker: a short bar on the border line, no extra dot taking row space */}
+                {isChildActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-px top-1 bottom-1 w-0.5 rounded-full bg-blue-500"
+                  />
+                )}
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
                   <Link
                     href={child.href}
                     className={cn(
-                      "block py-1 text-sm",
+                      "block truncate py-1 text-sm transition-colors",
                       isChildActive
                         ? "text-blue-600 dark:text-blue-400 font-medium"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200",
@@ -188,7 +191,7 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
                   {child.badge && (
                     <span
                       className={cn(
-                        "text-xs font-medium px-2 py-0.5 rounded-full ml-1.5",
+                        "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-full leading-none",
                         getBadgeStyle(child.badge),
                       )}
                     >
@@ -200,7 +203,7 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
                       <span
                         key={index}
                         className={cn(
-                          "text-xs font-medium px-2 py-0.5 rounded-full ml-1",
+                          "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-full leading-none",
                           getBadgeStyle(badge),
                         )}
                       >
