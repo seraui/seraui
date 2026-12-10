@@ -89,7 +89,7 @@ export function AnimatedBadge({
       />
       {asChild && React.isValidElement<{ className?: string; children?: React.ReactNode }>(children) ? (
         React.cloneElement(children, {
-          className: cn(inner, "outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50", children.props.className),
+          className: cn(inner, "outline-none transition-colors hover:bg-[color-mix(in_oklab,var(--background),var(--foreground)_8%)] focus-visible:ring-2 focus-visible:ring-ring/50", children.props.className),
           children: (
             <>
               {leadingIcon}

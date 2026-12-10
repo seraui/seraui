@@ -40,7 +40,7 @@ export function VerifyIcon({ type = "basic", label, className, ...props }: Verif
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="1.5 1 21 22"
+      viewBox="1 1 22 22"
       data-slot="verify-icon"
       data-type={type}
       role={name ? "img" : undefined}
@@ -56,7 +56,8 @@ export function VerifyIcon({ type = "basic", label, className, ...props }: Verif
           <stop offset="100%" stopColor={to} />
         </linearGradient>
       </defs>
-      <path d={seal} fill={`url(#${id}-fill)`} />
+      {/* The seal path is 19 wide and 21 tall; stretching it sideways makes it a true square. */}
+      <path d={seal} transform="translate(12 12) scale(1.105 1) translate(-12 -12)" fill={`url(#${id}-fill)`} />
       <path
         d="m8.5 12.2 2.4 2.4 4.6-4.8"
         fill="none"
