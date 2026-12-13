@@ -135,6 +135,23 @@ html.dark .shiki span {
   color: inherit !important;
 }
 
+.shiki[data-line-numbers="true"] code {
+  counter-reset: line;
+}
+
+.shiki[data-line-numbers="true"] code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--muted-foreground);
+  opacity: 0.55;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Scrollbar styling for code blocks */
 .shiki::-webkit-scrollbar {
   height: 8px;
@@ -683,6 +700,15 @@ input[type="range"]:focus::-moz-range-thumb {
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+
+  @keyframes tabs-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 

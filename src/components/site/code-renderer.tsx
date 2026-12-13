@@ -55,7 +55,7 @@ export const CodeRenderer = ({
         }
       } catch (error) {
         console.error("Error highlighting code:", error);
-        const fallback = `<pre><code>${trimmedCode}</code></pre>`;
+        const fallback = `<pre class="shiki"><code>${trimmedCode}</code></pre>`;
         if (!cancelled) {
           hasRenderedRef.current = true;
           setHtml(fallback);
@@ -77,19 +77,15 @@ export const CodeRenderer = ({
   if (isLoading && !html) {
     return (
       <div className="font-normal text-sm">
-        <div style={{ padding: "16px", paddingRight: "20px" }}>
-          <pre><code>{code}</code></pre>
-        </div>
+        <pre className="p-4"><code>{code}</code></pre>
       </div>
     );
   }
 
   return (
-    <div className="font-normal text-sm">
-      <div
-        style={{ padding: "16px", paddingRight: "20px" }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
-    </div>
+    <div
+      className="font-normal text-sm"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   );
 };
