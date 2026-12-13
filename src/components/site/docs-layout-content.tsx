@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 import Header from "@/components/site/header";
 import Sidebar from "@/components/site/sidebar";
 import { TableOfContents } from "@/components/site/table-of-contents";
+import { DocsPager } from "@/components/site/docs-pager";
 import { useTOC } from "@/contexts/toc-context";
 
 export function DocsLayoutContent({ children }: { children: ReactNode }) {
@@ -20,6 +21,7 @@ export function DocsLayoutContent({ children }: { children: ReactNode }) {
           <div className="prose prose-zinc dark:prose-invert max-w-full">
             {children}
           </div>
+          <DocsPager />
         </main>
         {showTOC && <TableOfContents />}
       </div>
