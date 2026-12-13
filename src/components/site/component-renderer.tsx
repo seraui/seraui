@@ -2,6 +2,7 @@
 import { cn } from "@/lib/utils";
 import { RotateCw, Expand, Minimize, ExternalLink } from "lucide-react";
 import { cloneElement, useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 
 type ComponentPreviewProps = {
   component: React.ReactElement;
@@ -56,12 +57,12 @@ export function ComponentRenderer({
 
 
 
-  return (
+  const content = (
     <div
       ref={containerRef}
       className={cn(
         "flex w-full items-center justify-center rounded-lg p-4 relative not-prose grid-bg bg-white dark:bg-black",
-        isFullPage ? "fixed inset-0 z-[10000] min-h-screen items-start rounded-none overflow-auto" : "min-h-[350px]",
+        isFullPage ? "fixed inset-0 z-[10000] min-h-screen items-start rounded-none overflow-auto" : "min-h-[350px] border border-border",
         className
       )}
     >
@@ -103,4 +104,15 @@ export function ComponentRenderer({
       </div>
     </div>
   );
+
+  if (isFullPage && typeof document !== "undefined") {
+    return (
+      <>
+        <div className={cn("min-h-[350px] w-full rounded-lg border border-border", className)} aria-hidden="true" />
+        {createPortal(content, document.body)}
+      </>
+    );
+  }
+
+  return content;
 }

@@ -1,7 +1,8 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { Check, Clipboard } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import React, { useState, useEffect, useId } from "react";
 import { transformTsxToJsx } from "@/lib/tsx-to-jsx-transformer";
 
 type LanguageType = 'tsx' | 'jsx';
@@ -43,6 +44,8 @@ const CodeCopy = ({
   onLanguageChange?: (language: LanguageType) => void;
 }) => {
   const [copied, setCopied] = useState(false);
+  const pillLayoutId = useId();
+  const shouldReduceMotion = useReducedMotion();
 
   // Transform code based on selected language
   const [transformedCode, setTransformedCode] = useState<string>(code);
@@ -70,56 +73,69 @@ const CodeCopy = ({
     }, 1000);
   };
 
+  const languages: { id: LanguageType; label: string; title: string; Icon: typeof TSXIcon }[] = [
+    { id: "tsx", label: "TS", title: "TypeScript React", Icon: TSXIcon },
+    { id: "jsx", label: "JS", title: "JavaScript React", Icon: JSXIcon },
+  ];
+
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-2">
       {/* Language selector */}
-      <div className="flex items-center bg-muted/50 rounded-md p-1">
-        <button
-          onClick={() => onLanguageChange?.('tsx')}
-          className={cn(
-            "px-2 py-1 text-xs font-medium rounded transition-all duration-200",
-            selectedLanguage === 'tsx'
-              ? "bg-white/10 text-foreground shadow-sm backdrop-blur-sm border border-white/20"
-              : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
-          )}
-          title="TypeScript React"
-        >
-          <TSXIcon className="h-4 w-4 inline mr-1" />
-          TS
-        </button>
-        <button
-          onClick={() => onLanguageChange?.('jsx')}
-          className={cn(
-            "px-2 py-1 text-xs font-medium rounded transition-all duration-200",
-            selectedLanguage === 'jsx'
-              ? "bg-white/10 text-foreground shadow-sm backdrop-blur-sm border border-white/20"
-              : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
-          )}
-          title="JavaScript React"
-        >
-          <JSXIcon className="h-4 w-4 inline mr-1" />
-          JS
-        </button>
+      <div className="inline-flex items-center gap-0.5 rounded-full border border-zinc-200 bg-zinc-100 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+        {languages.map(({ id, label, title, Icon }) => {
+          const isActive = selectedLanguage === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onLanguageChange?.(id)}
+              className={cn(
+                "relative isolate inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+                isActive
+                  ? "text-zinc-900 dark:text-white"
+                  : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-200"
+              )}
+              title={title}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId={pillLayoutId}
+                  aria-hidden="true"
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { type: "spring", duration: 0.28, bounce: 0.15 }
+                  }
+                  className="absolute inset-0 -z-10 rounded-full bg-white ring-1 ring-zinc-200 dark:bg-zinc-700 dark:ring-0"
+                />
+              )}
+              <Icon className="h-3.5 w-3.5" />
+              {label}
+            </button>
+          );
+        })}
       </div>
 
       {/* Copy button */}
       <button
+        type="button"
         onClick={copyCode}
         className={cn(
-          "relative cursor-pointer z-20 p-2 text-muted-foreground hover:text-foreground transition-colors",
+          "relative z-20 flex h-[1lh] w-[1lh] cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary",
           className
         )}
         title={`Copy ${selectedLanguage.toUpperCase()} code`}
+        aria-label={`Copy ${selectedLanguage.toUpperCase()} code`}
       >
         <div
-          className={`absolute inset-0 transform transition-all duration-300 ${
+          className={`absolute inset-0 flex items-center justify-center transform transition-all duration-300 ${
             copied ? "scale-0 opacity-0" : "scale-100 opacity-100"
           }`}
         >
           <Clipboard className="h-4 w-4" />
         </div>
         <div
-          className={`absolute inset-0 transform transition-all duration-300 ${
+          className={`absolute inset-0 flex items-center justify-center transform transition-all duration-300 ${
             copied ? "scale-100 opacity-100" : "scale-0 opacity-0"
           }`}
         >
