@@ -172,8 +172,6 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => vo
 };
 
 export const SidebarMobile = ({ onClose }: { onClose: () => void }) => {
-  const currentPath = useCurrentPath();
-
   return (
     <aside className="w-full h-[calc(100%-60px)] sticky top-[60px] border-t border-zinc-100 dark:border-zinc-800 overflow-visible">
       <ScrollArea className="h-full w-full">
@@ -185,27 +183,6 @@ export const SidebarMobile = ({ onClose }: { onClose: () => void }) => {
               ))}
             </ul>
           </nav>
-
-          <div className="mt-6 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-            <div className="flex items-center">
-              {/* Active indicator dot for Getting Started Guide - inline */}
-              {currentPath === '/docs' && (
-                <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 flex-shrink-0" />
-              )}
-              <Link
-                href="/docs"
-                className={cn(
-                  'block py-1.5 text-sm',
-                  currentPath === '/docs'
-                    ? 'text-blue-600 dark:text-blue-400 font-medium'
-                    : 'text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300'
-                )}
-                onClick={onClose}
-              >
-                Getting Started Guide
-              </Link>
-            </div>
-          </div>
         </div>
       </ScrollArea>
     </aside>
