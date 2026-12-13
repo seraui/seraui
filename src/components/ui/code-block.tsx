@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, isValidElement, ReactElement } from "react";
+import { useState, useEffect, useRef, isValidElement, ReactElement } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { codeToHtml } from "shiki";
+import { useAnimateHeightOnUpdate } from "@/hooks/use-animate-height";
 import { ReactIcon } from "@/assets/icons/react";
 import { TypeScriptIcon } from "@/assets/icons/typescript";
 import { JSXIcon } from "@/assets/icons/jsx";
@@ -125,6 +126,9 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
   const [isLoading, setIsLoading] = useState(true);
   const [rawCode, setRawCode] = useState<string>("");
   const [detectedLanguage, setDetectedLanguage] = useState<string>("");
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useAnimateHeightOnUpdate(contentRef, isLoading ? "loading" : highlightedHtml);
 
   // Extract code and language from children
   useEffect(() => {
@@ -178,6 +182,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
 
         // Try with the detected language first
         const langToUse = detectedLanguage;
+        const isMultiLine = rawCode.includes("\n");
 
         const html = await codeToHtml(rawCode, {
           lang: langToUse,
@@ -192,6 +197,9 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
               pre(node) {
                 // Remove background from pre to let our CSS handle it
                 delete node.properties.style;
+                if (isMultiLine) {
+                  node.properties["data-line-numbers"] = "true";
+                }
               }
             }
           ]
@@ -244,76 +252,85 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="relative group my-6">
-        <div className="flex items-center justify-between px-4 py-2 bg-muted/50 border border-b-0 border-border rounded-t-lg">
-          <div className="flex items-center">
-            <div className="w-4 h-4 mr-2 bg-muted animate-pulse rounded"></div>
-            <span className="text-xs font-mono text-muted-foreground uppercase tracking-wide">
-              Loading...
-            </span>
-          </div>
-        </div>
-        <div className="border border-border bg-muted p-4 rounded-t-none rounded-b-lg">
-          <div className="h-20 bg-muted-foreground/20 animate-pulse rounded"></div>
-        </div>
-      </div>
-    );
-  }
+  const hasHeader = isLoading || Boolean(detectedLanguage && detectedLanguage !== "text");
 
   return (
     <div className="relative group my-6">
-      {detectedLanguage && detectedLanguage !== "text" && (
+      {hasHeader && (
         <div className="flex items-center justify-between px-4 py-2 bg-muted/50 border border-b-0 border-border rounded-t-lg">
           <div className="flex items-center">
-            {getLanguageIcon(detectedLanguage)}
-            <span className="text-xs font-mono text-muted-foreground uppercase tracking-wide">
-              {detectedLanguage}
-            </span>
+            {isLoading ? (
+              <>
+                <div className="w-4 h-4 mr-2 bg-muted animate-pulse rounded"></div>
+                <span className="text-xs font-mono text-muted-foreground uppercase tracking-wide">
+                  Loading...
+                </span>
+              </>
+            ) : (
+              <>
+                {getLanguageIcon(detectedLanguage)}
+                <span className="text-xs font-mono text-muted-foreground uppercase tracking-wide">
+                  {detectedLanguage}
+                </span>
+              </>
+            )}
           </div>
         </div>
       )}
 
-      <div
-        className={cn(
-          "relative overflow-hidden border border-border",
-          "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border",
-          // Remove background colors to let Shiki handle them
-          "[&_pre]:!bg-transparent [&_pre]:!m-0 [&_pre]:!p-4",
-          "[&_code]:!bg-transparent [&_code]:!p-0",
-          // Ensure proper text sizing and font
-          "[&_pre]:text-sm [&_pre]:font-mono",
-          "[&_code]:text-sm [&_code]:font-mono",
-          // Handle scrolling
-          "[&_pre]:overflow-x-auto",
-          detectedLanguage && detectedLanguage !== "text"
-            ? "rounded-t-none rounded-b-lg"
-            : "rounded-lg",
-          className
-        )}
-        dangerouslySetInnerHTML={{ __html: highlightedHtml }}
-        {...props}
-      />
+      {isLoading ? (
+        <div
+          ref={contentRef}
+          className={cn(
+            "border border-border bg-muted p-4",
+            hasHeader ? "rounded-t-none rounded-b-lg" : "rounded-lg"
+          )}
+        >
+          <div className="h-20 bg-muted-foreground/20 animate-pulse rounded"></div>
+        </div>
+      ) : (
+        <div
+          ref={contentRef}
+          className={cn(
+            "relative overflow-hidden border border-border",
+            "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border",
+            // Remove background colors to let Shiki handle them
+            "[&_pre]:!bg-transparent [&_pre]:!m-0 [&_pre]:!p-4",
+            "[&_code]:!bg-transparent [&_code]:!p-0",
+            // Ensure proper text sizing and font
+            "[&_pre]:text-sm [&_pre]:font-mono",
+            "[&_code]:text-sm [&_code]:font-mono",
+            // Handle scrolling
+            "[&_pre]:overflow-x-auto",
+            hasHeader ? "rounded-t-none rounded-b-lg" : "rounded-lg",
+            className
+          )}
+          dangerouslySetInnerHTML={{ __html: highlightedHtml }}
+          {...props}
+        />
+      )}
 
-      <button
-        onClick={copyToClipboard}
-        className={cn(
-          "absolute right-2 p-2 rounded-md transition-all duration-200",
-          "bg-background/80 backdrop-blur-sm border border-border",
-          "opacity-0 group-hover:opacity-100",
-          "hover:bg-muted hover:scale-105",
-          "focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary",
-          detectedLanguage && detectedLanguage !== "text" ? "top-12" : "top-2"
-        )}
-        aria-label="Copy code to clipboard"
-      >
-        {copied ? (
-          <Check className="h-4 w-4 text-green-500" />
-        ) : (
-          <Copy className="h-4 w-4 text-muted-foreground" />
-        )}
-      </button>
+      {!isLoading && (
+        <button
+          onClick={copyToClipboard}
+          className={cn(
+            "absolute right-2 flex h-[1lh] w-[1lh] cursor-pointer items-center justify-center rounded-md transition-all duration-200",
+            "bg-background/80 backdrop-blur-sm border border-border",
+            "opacity-0 group-hover:opacity-100",
+            "hover:bg-muted hover:scale-105",
+            "focus:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary",
+            hasHeader ? "top-12" : "top-2"
+          )}
+          aria-label="Copy code to clipboard"
+          title={copied ? "Copied!" : "Copy code"}
+        >
+          {copied ? (
+            <Check className="h-4 w-4 text-green-500" />
+          ) : (
+            <Copy className="h-4 w-4 text-muted-foreground" />
+          )}
+        </button>
+      )}
     </div>
   );
 }

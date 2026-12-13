@@ -2,9 +2,8 @@
 
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
+import { PackageManagerIcon } from "@/components/site/package-manager-icon";
 import { usePackageManager, type PackageManager } from "@/contexts/package-manager-context";
-import { FaYarn } from "react-icons/fa";
-import { SiNpm, SiBun } from "react-icons/si";
 
 interface PackageManagerTabsProps {
   children: React.ReactNode;
@@ -19,7 +18,10 @@ interface TabContentProps {
 // Individual tab content component
 export function PMTabContent({ packageManager, children }: TabContentProps) {
   return (
-    <TabsContent value={packageManager}>
+    <TabsContent
+      value={packageManager}
+      className="motion-safe:animate-none [&>div]:mt-4 [&_code]:motion-safe:animate-[tabs-fade-in_150ms_ease-out_both]"
+    >
       {children}
     </TabsContent>
   );
@@ -31,27 +33,6 @@ export function PackageManagerTabs({ children, className }: PackageManagerTabsPr
 
   const packageManagers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"];
 
-  const getIcon = (pm: PackageManager) => {
-    switch (pm) {
-      case "npm":
-        return <SiNpm className="w-4 h-4" />;
-      case "pnpm":
-        return (
-          <>
-            {/* Official pnpm logo from svgl.app, light and dark versions */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/install/pnpm-light.svg" alt="" width={16} height={16} className="m-0! size-4 dark:hidden" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/install/pnpm-dark.svg" alt="" width={16} height={16} className="m-0! hidden size-4 dark:block" />
-          </>
-        );
-      case "yarn":
-        return <FaYarn className="w-4 h-4" />;
-      case "bun":
-        return <SiBun className="w-4 h-4" />;
-    }
-  };
-
   return (
     <Tabs 
       value={packageManager} 
@@ -61,7 +42,7 @@ export function PackageManagerTabs({ children, className }: PackageManagerTabsPr
       <TabsList>
         {packageManagers.map((pm) => (
           <TabsTrigger key={pm} value={pm} className="flex items-center gap-2">
-            {getIcon(pm)}
+            <PackageManagerIcon packageManager={pm} />
             {pm}
           </TabsTrigger>
         ))}
