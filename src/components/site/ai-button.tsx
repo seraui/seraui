@@ -84,6 +84,7 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
 
   return (
     <div
+      data-toc-ignore="true"
       className={`relative inline-block ${dir === "left" ? "justify-start" : "justify-end"} ml-3`}
       ref={dropdownRef}
     >
