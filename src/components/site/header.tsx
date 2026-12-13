@@ -164,7 +164,7 @@ const GitHubStarBadge = ({ repo }: { repo: string }) => {
         className="flex items-center gap-2 px-3 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors duration-200"
         aria-label="GitHub"
       >
-        <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400 animate-pulse">
+        <span className="inline-block min-w-[4ch] text-center text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400 animate-pulse">
           ...
         </span>
         <GitHubIcon className="h-4 w-4 fill-zinc-950 dark:fill-zinc-50" />
@@ -180,7 +180,7 @@ const GitHubStarBadge = ({ repo }: { repo: string }) => {
       className="flex items-center gap-2 px-3 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors duration-200"
       aria-label="GitHub"
     >
-      <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+      <span className="inline-block min-w-[4ch] text-center text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
         {stars !== null ? formatStars(stars) : "N/A"}
       </span>
       <GitHubIcon className="h-4 w-4 fill-zinc-950 dark:fill-zinc-50" />

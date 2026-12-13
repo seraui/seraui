@@ -47,7 +47,7 @@ export interface BentoCardProps extends Omit<React.HTMLAttributes<HTMLDivElement
 }
 
 const ArrowRight = (p: React.SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...p}>
+  <svg width={16} height={16} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" {...p}>
     <path fillRule="evenodd" d="M8.22 2.72a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 8.5H3.75a.75.75 0 0 1 0-1.5h8.19L8.22 3.78a.75.75 0 0 1 0-1.06Z" clipRule="evenodd" />
   </svg>
 );
@@ -68,7 +68,8 @@ export function BentoCard({
       data-slot="bento-card"
       className={cn(
         "group/bento relative flex flex-col justify-between overflow-hidden rounded-xl border bg-card text-card-foreground shadow-sm",
-        "transition-shadow duration-300 ease-out hover:shadow-md",
+        href &&
+          "transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.99] active:duration-150 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground/15 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-md",
         className
       )}
       {...props}
@@ -79,32 +80,39 @@ export function BentoCard({
       <div
         className={cn(
           // With a link, space is reserved at the bottom, so nothing has to move on hover.
-          "relative z-10 flex flex-col gap-1 p-6",
+          "relative z-10 flex flex-col gap-1.5 p-6",
           href && "pb-14"
         )}
       >
         {Icon && (
-          <Icon className="mb-2 size-10 text-foreground/80" />
+          <div className="mb-1 flex size-9 items-center justify-center rounded-lg border bg-background/80 text-foreground">
+            <Icon className="size-4" />
+          </div>
         )}
-        <div role="heading" aria-level={3} className="text-xl font-semibold tracking-tight">
+        <div role="heading" aria-level={3} className="text-lg font-semibold tracking-tight text-(--title,var(--card-foreground))">
           {name}
         </div>
-        {description && <p className="max-w-lg text-sm text-muted-foreground">{description}</p>}
+        {description && <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">{description}</p>}
       </div>
 
       {href && (
-        <div className="absolute bottom-0 z-10 flex w-full translate-y-2 items-center p-5 opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover/bento:translate-y-0 group-hover/bento:opacity-100 group-focus-within/bento:translate-y-0 group-focus-within/bento:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+        <div className="absolute bottom-0 z-10 flex w-full translate-y-1.5 items-center p-6 pt-0 opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/bento:translate-y-0 group-focus-within/bento:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
           <a
             href={href}
-            className="inline-flex items-center text-sm font-semibold text-primary outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+            className="inline-flex items-center text-sm font-medium text-(--title,var(--card-foreground)) outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
           >
             {cta}
-            <ArrowRight className="ml-2 size-4" />
+            <ArrowRight className="ml-1.5 size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-x-1" />
           </a>
         </div>
       )}
 
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-foreground/0 transition-colors duration-300 group-hover/bento:bg-foreground/[.03]" />
+      {href && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-foreground/0 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:bg-foreground/[.02]"
+        />
+      )}
     </div>
   );
 }
