@@ -1,9 +1,12 @@
 {
   "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
   "cssVars": {
     "theme": {
-      "animate-jiggle": "jiggle 0.4s ease-in-out",
-      "animate-pop": "pop 0.3s ease-in-out"
+      "animate-jiggle": "jiggle 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
+      "animate-pop": "pop 0.22s cubic-bezier(0.23, 1, 0.32, 1)"
     },
     "light": {
       "title": "oklch(0.21 0.034 263.436)",

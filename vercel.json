@@ -3,5 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "installCommand": "npm install",
-  "devCommand": "npm run dev"
+  "devCommand": "npm run dev",
+  "redirects": [
+    {
+      "source": "/docs/modern-button",
+      "destination": "/docs/interactive-button",
+      "statusCode": 301
+    }
+  ]
 }

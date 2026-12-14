@@ -1,23 +1,22 @@
 export const metadata = {
-    title: 'React Modern Button Component | Sera UI',
-    description: 'Contemporary modern button components with sleek designs, hover effects, and customizable styling. Perfect for modern web applications and interfaces.',
+    title: 'React Interactive Button Component | Sera UI',
+    description: 'Interactive React button components with built-in action feedback, including a copy-to-clipboard button and an async processing button with progress, success, and error states.',
     keywords: [
-        'React modern button',
-        'contemporary button',
-        'sleek button design',
-        'modern UI button',
-        'button with hover effects',
-        'stylish button',
-        'Tailwind CSS modern button',
-        'UI modern library',
-        'contemporary design',
+        'React interactive button',
+        'interactive button component',
+        'copy button',
+        'processing button',
+        'async button states',
+        'action feedback button',
+        'Tailwind CSS interactive button',
+        'accessible button',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Modern Button Component | Sera UI',
-        description: 'Contemporary React modern button components with sleek designs, hover effects, and customizable styling.',
+        title: 'React Interactive Button Component | Sera UI',
+        description: 'Interactive React button components with built-in action feedback for clipboard copy and async processing states.',
         type: 'article',
-        url: '/docs/modern-button',
+        url: '/docs/interactive-button',
         images: [
           {
             url: "/og-image.png",
@@ -29,12 +28,12 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Modern Button Component | Sera UI',
-        description: 'Contemporary React modern button components with sleek designs, hover effects, and customizable styling.',
+        title: 'Interactive Button Component | Sera UI',
+        description: 'Interactive React button components with built-in action feedback for clipboard copy and async processing states.',
         images: ["/og-image.png"]
     },
     alternates: {
-        canonical: '/docs/modern-button',
+        canonical: '/docs/interactive-button',
     },
 };
 
@@ -48,12 +47,11 @@ import {
   TabsContent,
 } from "@/components/site/tabs.tsx";
 
-import CopyButtonView from "./button";
-import CopyButtonView2 from "./button2";
+import { CopyButtonView, ProcessingButtonView } from "./interactive-button-view";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
-# Modern Button <AI dir="left"/>
+# Interactive Button <AI dir="left"/>
 
 Buttons that show the result of an action: a copy button that confirms the copy, and a processing button that shows progress, success and failure. Both build on the Sera UI [Button](/docs/button), use your theme colors, and announce their result to screen readers.
 
@@ -61,50 +59,36 @@ Buttons that show the result of an action: a copy button that confirms the copy,
 
 Copies text to the clipboard and shows a short "Copied!" confirmation. Without `textToCopy`, it copies the current page URL.
 
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-
-  {/* Preview tab renders the interactive CopyButtonView component */}
-  <TabsContent value="preview">
-    <ComponentRenderer component={<CopyButtonView />} />
-  </TabsContent>
-
-  {/* Code tab displays the source code of the CopyButtonView component */}
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modern-button/button.tsx" />
-  </TabsContent>
-</Tabs>
+<ComponentRenderer component={<CopyButtonView />} componentName="interactive-button" />
 
 
 ## Processing Button
 
 Runs an async task you pass in `onProcess`. Resolve to `true` for success, or `false` (or throw) for failure. The button resets after `resetAfter` milliseconds.
 
-<Tabs defaultValue="preview" className="">
+<ComponentRenderer component={<ProcessingButtonView />} componentName="interactive-button" />
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
   <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
   </TabsList>
 
-  {/* Preview tab renders the interactive CopyButtonView2 component */}
-  <TabsContent value="preview">
-    <ComponentRenderer component={<CopyButtonView2 />} />
+  <TabsContent value="cli">
+    <Cli command={`add interactive-button.json`} />
   </TabsContent>
 
-  {/* Code tab displays the source code of the CopyButtonView2 component */}
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modern-button/button2.tsx" />
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/interactive-button/interactive-button.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Usage
 
 ```tsx
-import { CopyButton } from "./button";
-import { ProcessingButton } from "./button2";
+import { CopyButton, ProcessingButton } from "@/components/ui/interactive-button";
 
 <CopyButton textToCopy="npx shadcn@latest add button" />
 
