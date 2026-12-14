@@ -1,15 +1,15 @@
 # Dropdown Menu 
 
-A flexible and accessible dropdown menu component with customizable triggers, items, and styling. Perfect for navigation menus, user profiles, settings panels, and action lists.
+A menu of actions or options that opens from a button. It has the same API as the shadcn/ui Dropdown Menu but needs no extra packages: plain React and Tailwind CSS, with full keyboard support.
 
 ## Features
 
-- **Accessible**: Built with proper ARIA attributes and keyboard navigation support
-- **Customizable**: Flexible trigger and content options with full styling control
-- **Click Outside**: Automatically closes when clicking outside the dropdown
-- **Responsive**: Adapts to different screen sizes and positions
-- **Dark Mode**: Full support for light and dark themes
-- **Animations**: Smooth fade-in and zoom animations
+- **Keyboard support**: Enter, Space or ↓ opens the menu; ↑ ↓ Home End move between items; typing a letter jumps to an item; Enter or Space chooses; ESC closes and returns focus to the button
+- **Closes when done**: choosing an item, pressing Tab or clicking outside closes the menu
+- **Accessible**: the button announces that it opens a menu and whether it is open; items use menu roles
+- **Composable**: labels, groups, separators, keyboard shortcuts, disabled and destructive items
+- **Theme aware**: uses your theme tokens in light and dark mode
+- **No dependencies**: just React and the `cn` helper
 
 ## Basic Example
 
@@ -19,7 +19,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dropdown/dropdown.tsx`
+See implementation in: `src/app/docs/dropdown/basic-dropdown.tsx`
 
 ## Simple Dropdown
 
@@ -70,144 +70,80 @@ npx shadcn@latest add dropdown.json
 
 ## Basic Usage
 
-Here's how to use the dropdown component in your project:
-
 ```tsx
 
-function MyComponent() {
+export function DropdownMenuDemo() {
   return (
-    
-          Open Menu
-        
-      }
-    >
-       console.log('Item 1')}>
-        Item 1
-      
-       console.log('Item 2')}>
-        Item 2
 
-       console.log('Item 3')}>
-        Item 3
+        Open
+
+        My Account
+         console.log("profile")}>
+          Profile
+          ⇧⌘P
+        
+        API
+        
+        Log out
 
   );
 }
 ```
 
+To keep the menu open after choosing an item (for example a toggle), call `event.preventDefault()` in `onSelect`.
+
 ## API Reference
 
 ### DropdownMenu
 
-The main dropdown container component.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | - | Controlled open state |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled |
+| `onOpenChange` | `(open: boolean) => void` | - | Called when the menu opens or closes |
 
-      Prop
-      Type
-      Default
-      Description
+### DropdownMenuTrigger
 
-      children
-      ReactNode
-      -
-      The dropdown menu items and content
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | `false` | Use your own element (such as a `Button`) as the trigger |
 
-      trigger
-      ReactNode
-      -
-      The element that triggers the dropdown when clicked
+### DropdownMenuContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Horizontal alignment to the trigger |
+| `side` | `"bottom" \| "top"` | `"bottom"` | Opens below or above the trigger |
+| `sideOffset` | `number` | `4` | Gap to the trigger in pixels |
 
 ### DropdownMenuItem
 
-Individual menu item component.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSelect` | `(event: Event) => void` | - | Called when the item is chosen by click or keyboard |
+| `variant` | `"default" \| "destructive"` | `"default"` | Red style for dangerous actions |
+| `disabled` | `boolean` | `false` | Skipped by the keyboard and not clickable |
+| `inset` | `boolean` | `false` | Adds left padding to line up with items that have icons |
 
-      Prop
-      Type
-      Default
-      Description
+### Other parts
 
-      children
-      ReactNode
-      -
-      The content of the menu item
+- **`DropdownMenuLabel`**: a heading inside the menu (`inset` supported)
+- **`DropdownMenuGroup`**: groups related items
+- **`DropdownMenuSeparator`**: a line between groups
+- **`DropdownMenuShortcut`**: a keyboard shortcut hint on the right of an item
 
-      onClick
-      () =&gt; void
-      -
-      Function called when the item is clicked
+## Keyboard
 
-      active
-      boolean
-      false
-      Whether the item should appear in an active/highlighted state
-
-### DropdownMenuSeparator
-
-A visual separator between menu items.
-
-      Prop
-      Type
-      Default
-      Description
-
-      -
-      -
-      -
-      No props required
-
-## Usage Guidelines
-
-### Best Practices
-
-- **Clear Triggers**: Use descriptive button text or recognizable icons for dropdown triggers
-- **Logical Grouping**: Group related items together and use separators to create visual sections
-- **Consistent Styling**: Maintain consistent styling across all dropdown instances in your application
-- **Keyboard Navigation**: The component supports keyboard navigation out of the box
-- **Mobile Friendly**: Ensure dropdown content is appropriately sized for mobile devices
-
-### Accessibility
-
-The dropdown component includes several accessibility features:
-
-- **ARIA Attributes**: Proper `role`, `aria-orientation`, and `aria-expanded` attributes
-- **Keyboard Support**: Navigate with arrow keys, close with Escape
-- **Focus Management**: Proper focus handling when opening and closing
-- **Screen Reader Support**: Semantic markup for assistive technologies
-
-### Common Patterns
-
-#### Navigation Menu
-Use dropdowns for secondary navigation items or sub-menus.
-
-#### User Account Menu
-Perfect for user profile actions, settings, and sign-out functionality.
-
-#### Action Menus
-Ideal for context-sensitive actions like edit, delete, share, etc.
-
-#### Filter/Sort Options
-Great for providing filtering and sorting options in data tables or lists.
-
-## Styling Customization
-
-The dropdown uses Tailwind CSS classes and can be easily customized:
-
-```tsx
-// Custom dropdown with different styling
-
-      Custom Trigger
-    
-  }
->
-  {/* Menu items */}
-
-```
-
-The dropdown menu container uses these default classes:
-- `origin-top-right absolute right-0 mt-2 w-64 rounded-2xl shadow-xl`
-- `bg-white dark:bg-zinc-900`
-- `ring-1 ring-black ring-opacity-5`
-- `animate-in fade-in-0 zoom-in-95`
-
-You can override these by modifying the component's CSS classes directly.
+| Key | Action |
+| --- | --- |
+| `Enter` / `Space` / `↓` | Open the menu and focus the first item |
+| `↑` | Open the menu and focus the last item |
+| `↓` / `↑` | Move to the next / previous item |
+| `Home` / `End` | Move to the first / last item |
+| Letter | Jump to the next item that starts with it |
+| `Enter` / `Space` | Choose the focused item |
+| `Esc` | Close and return focus to the trigger |
+| `Tab` | Close the menu |
 
 ---
 

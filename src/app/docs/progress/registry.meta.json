@@ -1,0 +1,19 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-progress-indeterminate": "progress-indeterminate 1.4s ease-in-out infinite",
+      "animate-progress-stripes": "progress-stripes 1s linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes progress-indeterminate": {
+      "0%": { "transform": "translateX(-100%)" },
+      "100%": { "transform": "translateX(250%)" }
+    },
+    "@keyframes progress-stripes": {
+      "from": { "background-position": "1rem 0" },
+      "to": { "background-position": "0 0" }
+    }
+  }
+}

@@ -1,7 +1,6 @@
-# Text highlighter 
-The text highlighter component is a powerful tool that allows you to highlight specific text within a given text string. It is designed to be used in various scenarios, such as displaying search results, code snippets, or any other text-based content.
+# Text Highlighter 
 
-## Preview
+A highlighter pen for text. A color sweeps across a word or phrase when it scrolls into view, on hover, on mount, or when you call it from code. It wraps across lines, takes any CSS color or gradient, and follows your theme by default. It has no dependencies.
 
 ## Preview
 
@@ -9,145 +8,86 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text-highlighter/text-highlighter.tsx`
+See implementation in: `src/app/docs/text-highlighter/text-highlighter-view.tsx`
 
-## How to Use
+## Installation
 
-### Basic Usage
+## Preview
 
-```tsx
+Interactive component preview available in the web version.
 
-export default function Example() {
-  return (
-    
-      Welcome to Sera UI
-    
-  );
-}
-```
+## Code
 
-### Trigger Types
+See implementation in: `src/app/docs/text-highlighter/examples/hover.tsx`
 
-The component supports different trigger types for animations:
+## Directions
 
-    In View
-    Hover
-    Auto
-    Ref Control
+`direction` sets where the sweep starts: `ltr`, `rtl`, `ttb` or `btt`.
 
-    ```tsx
-    
-      This text highlights when it comes into view
-    
-    ```
+## Preview
 
-    ```tsx
-    
-      This text highlights on hover
-    
-    ```
+Interactive component preview available in the web version.
 
-    ```tsx
-    
-      This text highlights automatically
-    
-    ```
+## Code
 
-    ```tsx
-    import { useRef } from 'react';
+See implementation in: `src/app/docs/text-highlighter/examples/directions.tsx`
 
-    function Example() {
-      const highlighterRef = useRef(null);
+## Colors
 
-      return (
-        <>
-          
-            Controlled text highlighting
-          
-           highlighterRef.current?.animate()}>
-            Animate
+`color` takes any CSS color or gradient, including `var(--primary)` and `color-mix()`. Without it, the highlight is a soft tint of the theme's primary color.
 
-      );
-    }
-    ```
+## Preview
 
-### Highlight Directions
+Interactive component preview available in the web version.
 
-Control the direction of the highlight animation:
+## Code
+
+See implementation in: `src/app/docs/text-highlighter/examples/colors.tsx`
+
+## Variants
+
+`variant` changes the shape of the highlight. The first example above shows all three.
 
 ```tsx
-// Left to right (default)
-Left to right
-
-// Right to left
-Right to left
-
-// Top to bottom
-Top to bottom
-
-// Bottom to top
-Bottom to top
+Fills the whole text
+Covers the lower part
+A line below
 ```
 
-### Custom Colors
+## Controlled
 
-    CSS Colors
-    Tailwind Classes
+With `trigger="ref"`, call `animate()` and `reset()` on the ref. `animate` can take a new direction.
 
-    ```tsx
-    // Solid color
-    
-      Blue highlight
+## Preview
 
-    // Gradient
-    
-      Gradient highlight
-    
-    ```
+Interactive component preview available in the web version.
 
-    ```tsx
-    
-      Tailwind gradient
-    
-    ```
+## Code
 
-### Animation Transitions
+See implementation in: `src/app/docs/text-highlighter/examples/controlled.tsx`
 
-Customize the animation timing and easing:
+## Accessibility
 
-```tsx
+- The text is never changed or duplicated, so screen readers read it as normal.
+- Hover is a visual extra only. Don't rely on it to show important content. Use `inView`, `auto` or `ref` on touch screens.
+- Under `prefers-reduced-motion`, the highlight shows at once with no sweep.
+- Keep enough contrast between the highlight color and the text, in light and dark mode.
 
-  Custom animation
+## Props
 
-```
-
-### InView Options
-
-Configure when the highlight triggers based on viewport intersection:
-
-```tsx
-
-  Advanced in-view highlighting
-
-```
-
-### Different HTML Elements
-
-Use different HTML elements as the container:
-
-```tsx
-// As a heading
-Highlighted Heading
-
-// As a div
-
-  Highlighted block content
-
-// As a button
-
-  Highlighted Button
-
-```
+| Prop                 | Type                                        | Default                  | Description                                                    |
+| -------------------- | ------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| `trigger`            | `'inView' \| 'hover' \| 'auto' \| 'ref'`     | `'inView'`               | What starts the highlight                                      |
+| `direction`          | `'ltr' \| 'rtl' \| 'ttb' \| 'btt'`           | `'ltr'`                  | Where the sweep starts                                         |
+| `variant`            | `'block' \| 'marker' \| 'underline'`          | `'block'`                | Shape of the highlight. Horizontal sweeps only                 |
+| `color`              | `string`                                    | tint of `--primary`      | Any CSS color or gradient                                      |
+| `duration`           | `number`                                    | `800`                    | Milliseconds the sweep takes                                   |
+| `delay`              | `number`                                    | `0`                      | Milliseconds before it starts                                  |
+| `once`               | `boolean`                                   | `true`                   | Keep the highlight. When false, it resets when out of view     |
+| `amount`             | `number`                                    | `0.3`                    | Fraction of the text visible before `inView` starts            |
+| `highlightClassName` | `string`                                    | —                        | Classes for the highlighted span, such as `rounded px-1`       |
+| `as`                 | `React.ElementType`                         | `'span'`                 | Wrapper element                                                |
+| `ref`                | `TextHighlighterRef`                        | —                        | Gives `animate(direction?)` and `reset()`                      |
 
 ---
 

@@ -1,8 +1,6 @@
 # Dock 
 
-A macOS-style dock component with smooth magnification animations and glassmorphism effects. Perfect for navigation bars, quick access toolbars, and application launchers with an elegant, interactive design.
-
-## Preview
+A row of icons that grows toward the pointer, like the macOS dock. Each item is a link or a button with a name that shows as a tooltip, and the current item can have a small dot. There are five looks, and the growth also follows the keyboard focus. It needs no animation library: the size is set straight from the pointer position, so the page does not render again on every mouse move.
 
 ## Preview
 
@@ -10,7 +8,9 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dock/dock.tsx`
+See implementation in: `src/app/docs/dock/dock-view.tsx`
+
+Move the pointer along the dock, or press Tab to go from item to item.
 
 ## Installation
 
@@ -20,23 +20,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dock/simple-dock.tsx`
+See implementation in: `src/app/docs/dock/examples/variants.tsx`
 
-### Colorful Dock
+## Colourful
 
-A vibrant dock with gradient backgrounds and colorful icons for a more playful design.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/dock/colorful-dock.tsx`
-
-### Minimal Dock
-
-An ultra-minimal dock with no background, perfect for clean interfaces.
+In the `colorful` look each item takes gradient classes through `tone`.
 
 ## Preview
 
@@ -44,11 +32,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dock/minimal-dock.tsx`
+See implementation in: `src/app/docs/dock/examples/colorful.tsx`
 
-### Floating Dock
+## Buttons and Open Apps
 
-A floating dock with enhanced shadow effects and rounded corners.
+Items without `href` are buttons. Use `active` for the dot that shows an open app, and `disabled` for an action that cannot run now.
 
 ## Preview
 
@@ -56,203 +44,51 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dock/floating-dock.tsx`
-
-## Basic Usage Examples
-
-### Simple Implementation
-
-```tsx
-
-```
-
-### With Separator
-
-```tsx
-
-  {/* Separator */}
-
-```
-
-### With Click Handlers
-
-```tsx
-
-   console.log('Home clicked')}>
-
-   alert('Action triggered!')}>
-
-```
-
-## API Reference
-
-### Dock Component
-
-### DockIcon Component
-
- void",
-      description: "Optional click handler function",
-      required: false,
-    },
-    {
-      name: "mouseX",
-      type: "MotionValue",
-      description: "Internal prop for mouse tracking (automatically injected)",
-      required: false,
-    },
-  ]}
-/>
-
-## Animation Properties
-
-| Property | Value | Description |
-|----------|-------|-------------|
-| **Icon Size** | 36px | Default size of dock icons |
-| **Magnification** | 60px | Maximum size when magnified |
-| **Distance** | 140px | Mouse proximity distance for magnification |
-| **Spring Config** | mass: 0.1, stiffness: 150, damping: 12 | Animation spring physics |
-
-### Visual Effects
-- **Backdrop Blur**: 16px blur effect with `backdrop-blur-lg` class
-- **Glassmorphism**: Semi-transparent backgrounds (white/80% in light, black/50% in dark)
-- **Border Styling**: Subtle borders with 10% opacity for depth
-- **Rounded Corners**: 16px border radius for modern appearance
-
-## Customization
-
-### Styling the Dock Container
-
-You can customize the dock's appearance by modifying the classes in the `Dock` component:
-
-```tsx
-// Custom gradient dock
-
-// Solid color dock
-
-// Minimal transparent dock
-
-```
-
-### Icon Styling
-
-Style your icons with consistent classes for best results:
-
-```tsx
-
-```
-
-### Theme Integration
-
-The component automatically adapts to your theme system using CSS classes:
-
-```tsx
-
-const [isDark, setIsDark] = useState(false);
-
-// Theme toggle icon
- setIsDark(!isDark)}>
-  {isDark ? (
-    
-  ) : (
-    
-  )}
-
-```
-
-### Color Variations
-
-Create different color schemes for your dock:
-
-```tsx
-// Blue theme dock
-
-// Green theme dock
-
-// Purple theme dock
-
-```
+See implementation in: `src/app/docs/dock/examples/launcher.tsx`
 
 ## Accessibility
 
-The dock component follows accessibility best practices:
+- The dock is a `nav` with the label you give it, and the items are normal links or buttons, so Tab, Enter and Space work.
+- Every item has a name (`label`) for screen readers. The tooltip is the same text, and it also shows on keyboard focus.
+- The current item has `aria-current`, not only the dot.
+- The growth does not run on touch screens or when the user prefers reduced motion. It also follows keyboard focus, so you can see where you are.
 
-- **Keyboard Navigation**: All dock icons are focusable and can be activated with Enter or Space
-- **Screen Reader Support**: Proper semantic HTML with meaningful link text
-- **ARIA Labels**: Use `aria-label` or `title` attributes for better screen reader experience
-- **Focus Management**: Clear focus indicators for keyboard users
-- **Color Contrast**: Ensure sufficient contrast ratios for text and icons
+## Props
 
-```tsx
+### Dock
 
-```
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| variant | "glass", "solid", "minimal", "floating" or "colorful" | "glass" | The look of the dock. |
+| size | number | 48 | Width and height of an item at rest, in pixels. |
+| magnification | number | 1.6 | How much the item under the pointer grows. 1 means no growth. |
+| distance | number | 130 | How far from the pointer the growth reaches, in pixels. |
+| gap | number | 8 | Space between items, in pixels. |
+| aria-label | string | "Dock" | What the dock is for, read by screen readers. |
 
-## Use Cases
+### DockItem
 
-### Application Launcher
-Perfect for creating desktop-style application launchers:
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| label | string | — | The name of the item: accessible name and tooltip. |
+| href | string | — | Makes the item a link. Without it, it is a button. |
+| active | boolean | false | Shows the dot and sets aria-current. |
+| tone | string | — | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
+| disabled | boolean | false | Disables a button item. |
+| onClick | (event) => void | — | Called when the item is pressed. |
 
-```tsx
+### DockSeparator
 
-```
+A thin line between two groups of items. It has no props except `className`.
 
-### Navigation Bar
-Use as a primary navigation component:
+## Upgrading
 
-```tsx
-
-```
-
-### Quick Actions Toolbar
-Ideal for frequently used actions:
-
-```tsx
-
-```
-
-### macOS-Style Desktop
-Perfect for creating desktop environments or OS interfaces:
-
-```tsx
-
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Magnification not working**: Ensure Framer Motion is properly installed and the `mouseX` prop is being passed correctly to `DockIcon` components.
-
-**Icons not displaying**: Check that your icon components are properly imported and have the correct className props.
-
-**Performance issues**: If you have many icons, consider optimizing by reducing the number of animated elements or adjusting spring physics values.
-
-**Theme not switching**: Verify that your theme provider is properly configured and the dark/light mode classes are applied correctly.
-
-### Performance Optimization
-
-For better performance with many dock icons:
-
-```tsx
-// Reduce spring stiffness for smoother animation
-const width = useSpring(widthSync, { mass: 0.2, stiffness: 100, damping: 15 });
-
-// Optimize distance calculation
-const iconDistance = 100; // Smaller distance for less computation
-```
-
-### Browser Compatibility
-
-The dock component works in all modern browsers that support:
-- CSS backdrop-filter (for glassmorphism effects)
-- Framer Motion animations
-- CSS transforms and transitions
-
-For older browsers, consider providing fallbacks:
-
-```tsx
-// Fallback for browsers without backdrop-filter support
-className="bg-white/80 dark:bg-black/50 [backdrop-filter:blur(16px)] supports-[backdrop-filter]:bg-white/60"
-```
+- `framer-motion` is no longer needed. Before, the registry file did not list it, so a CLI install could fail to build.
+- `DockIcon` is now `DockItem` and needs a `label`. The old items had no name, so screen readers could not tell them apart.
+- Items are real links or buttons. The old `href="#"` plus `preventDefault` trick is gone.
+- The growth now uses the position inside the dock. Before, it used the page position, which was wrong in a scrolled page or a moved box.
+- The five separate files (simple, colourful, minimal, floating and the base dock) are now one `variant` prop. Icons are not included, so use your own.
+- New: tooltips, the active dot, `DockSeparator`, growth on keyboard focus, and no growth for reduced motion.
 
 ---
 

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React File Tree Component | Sera UI',
-    description: 'Interactive file tree component with expandable folders, file icons, and hierarchical structure. Perfect for file explorers and directory navigation interfaces.',
+    description: 'A file tree with smooth folders, file type icons, selection and full keyboard support. No dependencies, and it follows your light and dark theme.',
     keywords: [
         'React file tree',
         'file explorer component',
@@ -47,47 +47,189 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
-import FileTree from "./filetree.tsx"
-import FileTree2 from "./filetree2.tsx"
-
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import FileTreeView from "./filetree-view";
+import ControlledExample from "./examples/controlled";
+import FilterExample from "./examples/filter";
+import SmallExample from "./examples/small";
 
 # File Tree <AI dir="left"/>
-A customizable and interactive file tree component with a built-in ripple effect.
 
+A file tree for showing folders and files. Folders open and close smoothly, files get an icon from their extension, and the chosen file is highlighted. It follows your theme in light and dark mode, works fully with the keyboard, and has no dependencies.
 
-## Advanced Example
- A more advanced file tree example with a built-in ripple effect.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<FileTree />} />
+    <ComponentRenderer component={<FileTreeView />} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/filetree/filetree-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add filetree.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/filetree/filetree.tsx" />
   </TabsContent>
 </Tabs>
 
+## Usage
 
-## Basic Example
- A minimal file tree example with basic menu items.
+```tsx
+import { FileTree, type FileTreeNode } from "@/components/ui/filetree";
 
+const nodes: FileTreeNode[] = [
+  {
+    name: "src",
+    children: [{ name: "App.tsx" }, { name: "styles.css" }],
+  },
+  { name: "package.json" },
+];
 
-<Tabs defaultValue="preview" className="">
+export function Example() {
+  return (
+    <FileTree
+      nodes={nodes}
+      defaultExpanded={["src"]}
+      defaultValue="src/App.tsx"
+      onValueChange={(id) => console.log("Opened", id)}
+    />
+  );
+}
+```
+
+A node with a `children` array is a folder, even when the array is empty. A node without it is a file. Ids default to the path, so `App.tsx` inside `src` has the id `src/App.tsx`. Set `id` yourself if two paths could clash.
+
+## Controlled
+
+Keep the selected file and the open folders in your own state. This demo adds expand all and collapse all buttons, using the `getFolderIds` helper.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<FileTree2 />} />
+    <ComponentRenderer component={<ControlledExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/filetree/filetree2.tsx" />
+    <CodeBlock filePath="src/app/docs/filetree/examples/controlled.tsx" />
   </TabsContent>
 </Tabs>
+
+## Search Filter
+
+Filter the nodes yourself and pass the result in. A new `key` opens every folder again each time the search text changes.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FilterExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/filetree/examples/filter.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Small Tree
+
+`size="sm"` tightens the rows, and `showGuides={false}` removes the vertical lines. Good for sidebars.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SmallExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/filetree/examples/small.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Custom Icons
+
+Give any node an `icon` to replace the one picked from its name.
+
+```tsx
+const nodes: FileTreeNode[] = [
+  { name: "notes.txt", icon: <NotesIcon className="size-4 text-pink-500" /> },
+];
+```
+
+## Keyboard
+
+<MdxTable>
+| Key                    | Action                                                          |
+| ---------------------- | --------------------------------------------------------------- |
+| `Tab`                  | Moves focus into and out of the tree                            |
+| `ArrowDown` `ArrowUp`  | Moves to the next or previous visible item                      |
+| `ArrowRight`           | Opens a closed folder, or moves to its first item               |
+| `ArrowLeft`            | Closes an open folder, or moves to its parent folder            |
+| `Home` `End`           | Moves to the first or last visible item                         |
+| `Enter` `Space`        | Opens or closes a folder, or selects a file                     |
+| `*`                    | Opens every folder at the current level                         |
+| Letters                | Jumps to the next item whose name starts with what you type     |
+</MdxTable>
+
+## Accessibility
+
+- It follows the ARIA tree pattern: `role="tree"`, `treeitem` and `group`, with `aria-expanded`, `aria-selected` and `aria-level` set for you.
+- Only one item is in the tab order at a time. Arrow keys move between items, so Tab never gets stuck in a long list.
+- Items inside a closed folder are hidden from the keyboard and screen readers.
+- Give the tree a name with `label`, such as `label="Project files"`.
+- Animations are turned off when the user prefers reduced motion.
+
+## Props
+
+### FileTree
+
+<MdxTable>
+| Prop               | Type                                    | Default       | Description                                           |
+| ------------------ | --------------------------------------- | ------------- | ----------------------------------------------------- |
+| `nodes`            | `FileTreeNode[]`                        | —             | The files and folders to show                         |
+| `value`            | `string \| null`                        | —             | Selected file id, for controlled use                  |
+| `defaultValue`     | `string \| null`                        | `null`        | File selected at the start                            |
+| `onValueChange`    | `(id: string, node: FileTreeNode) => void` | —          | Called when a file is selected                        |
+| `expanded`         | `string[]`                              | —             | Ids of open folders, for controlled use               |
+| `defaultExpanded`  | `string[] \| 'all'`                     | `[]`          | Folders open at the start                             |
+| `onExpandedChange` | `(ids: string[]) => void`               | —             | Called when folders open or close                     |
+| `showGuides`       | `boolean`                               | `true`        | Shows vertical lines next to open folders             |
+| `size`             | `'sm' \| 'md'`                          | `'md'`        | Row size                                              |
+| `label`            | `string`                                | `'File tree'` | Accessible name of the tree                           |
+| `className`        | `string`                                | —             | Extra classes                                         |
+</MdxTable>
+
+### FileTreeNode
+
+<MdxTable>
+| Prop       | Type              | Default | Description                                         |
+| ---------- | ----------------- | ------- | --------------------------------------------------- |
+| `name`     | `string`          | —       | Text shown for the item                             |
+| `id`       | `string`          | path    | Unique id, such as `src/App.tsx`                    |
+| `children` | `FileTreeNode[]`  | —       | Makes the node a folder                             |
+| `icon`     | `ReactNode`       | —       | Replaces the icon picked from the name              |
+</MdxTable>
+
+## Troubleshooting
+
+- **A folder does not open.** In controlled mode, update your `expanded` state inside `onExpandedChange`.
+- **Two items highlight or toggle together.** Their ids are the same. Give one of them its own `id`.
+- **The tree resets when I type in my search box.** That is the `key` trick from the filter demo. Remove the `key` if you want folders to keep their state.

@@ -1,5 +1,6 @@
 # Number Ticker 
-A smooth animated number counter component that animates from 0 to any target value with customizable formatting and styling.
+
+A number that counts up (or down) to its value. It formats currency, percentages and compact numbers with the browser's own number formatting, starts when it scrolls into view, and keeps counting smoothly if the value changes. No dependencies.
 
 ## Preview
 
@@ -7,83 +8,55 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/ticker/ticker.tsx`
+See implementation in: `src/app/docs/ticker/ticker-view.tsx`
 
-## Usage
+## Installation
 
-```tsx
+## Preview
 
-export default function Example() {
-  return (
-    
-  )
-}
-```
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/ticker/examples/stats.tsx`
+
+## Count Down
+
+Set `from` higher than `value` to count down.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/ticker/examples/countdown.tsx`
+
+## Changing The Value
+
+When `value` changes, the number counts from where it is now to the new value. The first demo above has a button that sets a random value.
+
+## Accessibility
+
+- Screen readers read the final value right away. The moving digits are hidden with `aria-hidden`, so they aren't read out one by one.
+- Under `prefers-reduced-motion`, the final value is shown at once.
 
 ## Props
 
-        Prop
-        Type
-        Default
-        Description
-
-        value
-        number
-        –
-        The target number to animate to
-
-        duration
-        number
-        2000
-        Animation duration in milliseconds
-
-        delay
-        number
-        0
-        Delay before animation starts in milliseconds
-
-        decimalPlaces
-        number
-        0
-        Number of decimal places to display
-
-        prefix
-        string
-        ""
-        Text to display before the number (e.g. `$`, `€`)
-
-        suffix
-        string
-        ""
-        Text to display after the number (e.g. `%`, `+`, `K`)
-
-        className
-        string
-        ""
-        Additional CSS classes for styling
-
-        onComplete
-        function
-        –
-        Callback function called when animation completes
-
-## Examples
-
-### Basic Counter
-```tsx
-
-```
-
-### Currency Display
-```tsx
-
-```
-
-### Percentage with Callback
-```tsx
- console.log('Animation complete!')}
-/>
-```
+| Prop            | Type                       | Default      | Description                                              |
+| --------------- | -------------------------- | ------------ | -------------------------------------------------------- |
+| `value`         | `number`                   | —            | The number to count to                                   |
+| `from`          | `number`                   | `0`          | Where the first count starts                             |
+| `duration`      | `number`                   | `2000`       | Milliseconds for one count                               |
+| `delay`         | `number`                   | `0`          | Milliseconds to wait before counting                     |
+| `decimalPlaces` | `number`                   | `0`          | Digits after the decimal point                           |
+| `locale`        | `string`                   | `'en-US'`    | Locale for separators, such as `de-DE`                   |
+| `notation`      | `'standard' \| 'compact'`  | `'standard'` | `compact` shows 1.2K or 3.4M                             |
+| `prefix`        | `string`                   | `''`         | Text before the number, such as `$`                      |
+| `suffix`        | `string`                   | `''`         | Text after the number, such as `%`                       |
+| `trigger`       | `'view' \| 'mount'`        | `'view'`     | Start when scrolled into view, or at once                |
+| `onComplete`    | `() => void`               | —            | Called when a count finishes                             |
+| `className`     | `string`                   | —            | Classes for size, weight and color                       |
 
 ---
 

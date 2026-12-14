@@ -1,4 +1,4 @@
-'use client';
+// Server component: it reads the table text from its children, which are only fully available on the server.
 
 import React from 'react';
 
@@ -89,10 +89,11 @@ export function MdxTable({
     // Parse headers
     const parseTableRow = (line: string): string[] => {
       // Remove leading/trailing pipes and split
-      const cleaned = line.replace(/^\s*\|/, '').replace(/\|\s*$/, '');
+      const cleaned = line.replace(/^\s*\|/, '').replace(/(?<!\\)\|\s*$/, '');
+      // Split on unescaped pipes only, so `'a' \| 'b'` stays in one cell.
       return cleaned
-        .split('|')
-        .map(cell => cell.trim())
+        .split(/(?<!\\)\|/)
+        .map(cell => cell.replace(/\\\|/g, '|').trim())
         .filter((cell, index, arr) => {
           // Keep all cells, even empty ones in the middle
           return index < arr.length;
@@ -154,12 +155,10 @@ export function MdxTable({
   const { headers, rows, alignments } = parseMarkdownTable(markdownText);
 
   const getVariantStyles = () => {
-    const baseContainer = responsive ? 'overflow-x-auto' : '';
-
     switch (variant) {
       case 'minimal':
         return {
-          container: `my-6 ${baseContainer}`,
+          container: 'my-6',
           table: 'w-full border-collapse',
           thead: 'border-b-2 border-gray-200/60 dark:border-white/20',
           th: 'px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider',
@@ -169,9 +168,8 @@ export function MdxTable({
         };
       case 'bordered':
         return {
-          container: `my-6 ${baseContainer}`,
-          table:
-            'w-full border-collapse border border-gray-200/60 dark:border-white/20 rounded-xl overflow-hidden shadow-sm backdrop-blur-sm',
+          container: 'my-6 overflow-hidden rounded-xl border border-gray-200/60 shadow-sm backdrop-blur-sm dark:border-white/20',
+          table: 'w-full border-collapse',
           thead:
             'bg-gray-50/80 dark:bg-black/40 border-b border-gray-200/60 dark:border-white/20 backdrop-blur-sm',
           th: 'border-r border-gray-200/60 dark:border-white/10 px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider last:border-r-0',
@@ -181,15 +179,13 @@ export function MdxTable({
         };
       default:
         return {
-          container: `my-8 ${baseContainer} not-prose`,
-          table:
-            'w-full border-collapse rounded-xl border border-gray-200/60 dark:border-white/20 overflow-hidden shadow-sm bg-white/80 dark:bg-black/60 backdrop-blur-sm',
-          thead:
-            'bg-gray-50/80 dark:bg-black/40 border-b border-gray-200/60 dark:border-white/20 backdrop-blur-sm',
-          th: 'px-6 py-4 text-left text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wider border-r border-gray-200/60 dark:border-white/10 last:border-r-0',
-          tbody: 'divide-y divide-gray-200/60 dark:divide-white/10',
-          tr: 'hover:bg-gray-50/80 dark:hover:bg-white/5 transition-colors',
-          td: 'px-6 py-4 text-sm text-gray-900 dark:text-gray-100 border-r border-gray-200/60 dark:border-white/10 last:border-r-0',
+          container: 'not-prose my-6 overflow-hidden rounded-lg border border-zinc-300 dark:border-zinc-700',
+          table: 'w-full border-collapse',
+          thead: 'bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-300 dark:border-zinc-700',
+          th: 'px-4 py-2.5 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-300 border-r border-zinc-200 dark:border-zinc-800 last:border-r-0',
+          tbody: 'divide-y divide-zinc-200 dark:divide-zinc-800',
+          tr: '',
+          td: 'px-4 py-2.5 text-sm leading-6 text-zinc-700 dark:text-zinc-300 align-top border-r border-zinc-200 dark:border-zinc-800 last:border-r-0',
         };
     }
   };
@@ -237,7 +233,7 @@ export function MdxTable({
         elements.push(
           <code
             key={match.index}
-            className="px-2 py-1 text-xs font-mono bg-zinc-100 dark:bg-zinc-800 rounded border mx-0.5"
+            className="px-1.5 py-0.5 text-[12.5px] font-mono bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 rounded-md border border-zinc-200 dark:border-zinc-800"
           >
             {codeContent}
           </code>
@@ -353,6 +349,7 @@ export function MdxTable({
 
   return (
     <div className={`${styles.container} ${className}`}>
+      <div className={responsive ? 'overflow-x-auto' : undefined}>
       <table className={styles.table}>
         <thead className={styles.thead}>
           <tr>
@@ -386,6 +383,7 @@ export function MdxTable({
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,244 @@
+export const metadata = {
+    title: 'React Navbar Component | Sera UI',
+    description: 'A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and no dependencies. Built with React and Tailwind CSS.',
+    keywords: [
+        'React navbar component',
+        'navigation bar',
+        'responsive navbar',
+        'mobile menu',
+        'dropdown menu',
+        'sticky header',
+        'Tailwind CSS navbar',
+        'Sera UI components'
+    ],
+    openGraph: {
+        title: 'React Navbar Component | Sera UI',
+        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu.',
+        type: 'article',
+        url: '/docs/navbar',
+        images: [
+          {
+            url: "/og-image.png",
+            width: 1200,
+            height: 630,
+            alt: "Sera UI - Modern React Component Library",
+          },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Navbar Component | Sera UI',
+        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu.',
+        images: ["/og-image.png"]
+    },
+    alternates: {
+        canonical: '/docs/navbar',
+    },
+};
+
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import NavbarView from "./navbar-view";
+import NavbarFloating from "./examples/floating";
+import NavbarGlass from "./examples/glass";
+import NavbarApp from "./examples/app";
+
+# Navigation Header <AI dir="left"/>
+
+The bar at the top of a site. It is built from small parts that you place in any order: a brand, links, a dropdown list, buttons and a menu button. When the bar becomes narrow, the links hide and a menu button opens a panel under the bar. It has four styles (default, glass, floating and transparent), can stay at the top while the page scrolls, follows your theme, works fully with the keyboard, has no dependencies, and the movement stops for reduced motion.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NavbarView />} componentName="navbar" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/navbar/navbar-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+Resize the window under about 600px to see the mobile menu.
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add navbar.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/navbar/navbar.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import {
+  Navbar,
+  NavbarActions,
+  NavbarBrand,
+  NavbarButton,
+  NavbarContent,
+  NavbarLink,
+  NavbarMobileMenu,
+  NavbarNav,
+  NavbarToggle,
+} from "@/components/ui/navbar";
+
+export function Header() {
+  return (
+    <Navbar sticky>
+      <NavbarContent>
+        <NavbarBrand href="/">Acme</NavbarBrand>
+        <NavbarNav className="ml-4">
+          <NavbarLink href="/docs" active>Docs</NavbarLink>
+          <NavbarLink href="/blog">Blog</NavbarLink>
+        </NavbarNav>
+        <NavbarActions>
+          <NavbarButton href="/signup">Get started</NavbarButton>
+        </NavbarActions>
+        <NavbarToggle />
+      </NavbarContent>
+
+      <NavbarMobileMenu>
+        <NavbarLink href="/docs" active>Docs</NavbarLink>
+        <NavbarLink href="/blog">Blog</NavbarLink>
+        <NavbarButton href="/signup">Get started</NavbarButton>
+      </NavbarMobileMenu>
+    </Navbar>
+  );
+}
+```
+
+`NavbarNav` and `NavbarActions` show on wide bars, and `NavbarToggle` and `NavbarMobileMenu` show on narrow ones, so you list the links twice: once for each. It follows the width of the bar itself, not the screen, so it also works inside a narrow column. The mobile menu closes when a link in it is chosen, or on Escape.
+
+With a framework link, use `asChild`: `<NavbarLink asChild active><Link href="/docs">Docs</Link></NavbarLink>`. Set `active` on the link of the current page, and it gets `aria-current="page"`.
+
+## Dropdown
+
+`NavbarDropdown` opens a list of `NavbarDropdownItem`, each with an optional icon and description. It closes on Escape, on an outside click, when focus leaves, and when an item is chosen. The first demo above uses it.
+
+## Floating
+
+`variant="floating"` makes a rounded bar with a gap around it. Add `sticky` and it floats over the page while scrolling.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NavbarFloating />} componentName="navbar-floating" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/navbar/examples/floating.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Glass
+
+`variant="glass"` blurs what is behind the bar. It looks best over an image or a colour. Here the text colours are set with classes, because the bar sits on a bright background.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NavbarGlass />} componentName="navbar-glass" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/navbar/examples/glass.tsx" />
+  </TabsContent>
+</Tabs>
+
+## App Bar
+
+For a dashboard, use `NavbarSpacer` to push a search field and a profile button to the right. You can place any element inside `NavbarContent`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<NavbarApp />} componentName="navbar-app" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/navbar/examples/app.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The bar is a `header` and the links are in a `nav` with a label (change it with `aria-label`).
+- The current page link has `aria-current="page"`.
+- The menu button has a label that changes with its state, `aria-expanded` and `aria-controls`.
+- The closed mobile menu and the closed dropdown are inert, so keyboard focus cannot reach hidden links.
+- The dropdown button has `aria-expanded`. Escape closes it and returns focus to the button.
+- Every control has a visible focus ring.
+- Under `prefers-reduced-motion`, the menu, the dropdown and the menu icon do not animate.
+
+## Props
+
+### Navbar
+
+It also accepts the normal `header` props.
+
+<MdxTable>
+| Prop           | Type                                                    | Default     | Description                                      |
+| -------------- | ------------------------------------------------------- | ----------- | ------------------------------------------------ |
+| `variant`      | `"default" \| "glass" \| "floating" \| "transparent"`   | `"default"` | Look of the bar                                  |
+| `sticky`       | `boolean`                                               | `false`     | Stay at the top while the page scrolls           |
+| `open`         | `boolean`                                               | —           | Controlled state of the mobile menu              |
+| `onOpenChange` | `(open: boolean) => void`                               | —           | Called when the mobile menu opens or closes      |
+| `className`    | `string`                                                | —           | Classes for the header                           |
+</MdxTable>
+
+With `transparent`, the bar has no background at the top of the page, and gets one after the page scrolls.
+
+### Parts
+
+<MdxTable>
+| Part                  | Props                                  | What it does                                                         |
+| --------------------- | -------------------------------------- | -------------------------------------------------------------------- |
+| `NavbarContent`       | `div` props                            | The row with a maximum width. Put the parts in it                    |
+| `NavbarBrand`         | `asChild`, `a` props                   | The logo and name, as a link                                         |
+| `NavbarNav`           | `aria-label`, `nav` props              | The links, shown on wide bars                                        |
+| `NavbarLink`          | `active`, `asChild`, `a` props         | One link                                                             |
+| `NavbarDropdown`      | `label`                                | A button that opens a list                                           |
+| `NavbarDropdownItem`  | `icon`, `description`, `asChild`       | One item of the list                                                 |
+| `NavbarActions`       | `div` props                            | Buttons on the right, shown on wide bars                             |
+| `NavbarButton`        | `variant`: `primary`, `ghost`, `outline`, `asChild` | A link that looks like a button                         |
+| `NavbarSpacer`        | `div` props                            | Pushes the next parts to the right                                   |
+| `NavbarToggle`        | `button` props                         | The menu button, shown on narrow bars                                |
+| `NavbarMobileMenu`    | `div` props                            | The panel under the bar, shown on narrow bars                        |
+</MdxTable>
+
+`navbarVariants` and `navbarButtonVariants` are also exported.
+
+## Upgrading
+
+The file is now `navbar.tsx` and holds one reusable `Navbar` made of parts. Before, the page had nine separate headers, each a full copy to paste.
+
+- Removed: `framer-motion`, `lucide-react` and `next-themes`. The component has no dependencies and uses only inline SVG.
+- Dark mode now comes from your theme, so no theme hook is needed.
+- The animated icon menu, the blog and portfolio headers and the other copies are removed. Build them from the parts: the demos above show the main styles.
+- The mobile menu now opens under the bar and uses `aria-expanded`, and closed links cannot be reached with the keyboard.
+- The registry name `navbar` is unchanged, so `add navbar.json` still works, but the installed file is different.

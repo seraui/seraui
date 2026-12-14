@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React Magic Card Component | Sera UI',
-    description: 'Interactive magic card component with hover effects, 3D transformations, and stunning visual animations. Perfect for showcasing content with magical interactions.',
+    title: 'React Magic Card Effect | Sera UI',
+    description: 'A card with a glowing border and light that follow the pointer. Custom colours, size, inner spotlight, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.',
     keywords: [
         'React magic card',
-        'interactive card',
-        '3D card effect',
-        'hover card animation',
-        'magic card component',
-        'card with effects',
-        'Tailwind CSS magic card',
-        'UI magic component',
-        'animated card',
+        'spotlight card',
+        'glow border effect',
+        'mouse follow gradient',
+        'Tailwind CSS card',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Magic Card Component | Sera UI',
-        description: 'Interactive React magic card component with hover effects, 3D transformations, and stunning visual animations.',
+        title: 'React Magic Card Effect | Sera UI',
+        description: 'A React card with a glowing border and light that follow the pointer.',
         type: 'article',
         url: '/docs/magic',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Magic Card Component | Sera UI',
-        description: 'Interactive React magic card component with hover effects, 3D transformations, and stunning visual animations.',
+        title: 'Magic Card Effect | Sera UI',
+        description: 'A React card with a glowing border and light that follow the pointer.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,160 +43,132 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import MagicCardView from "./magiccard-view"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import MagicView from "./magic-view";
+import ColorsExample from "./examples/colors";
+import FeaturesExample from "./examples/features";
 
+# Magic Card Effect <AI dir="left"/>
 
+A card wrapper with a glowing border. A soft coloured light follows the pointer, lights up the 1px edge of the card, and also tints the inside a little. It works with mouse, pen and touch, and it also shows up when someone tabs into a button inside the card. You choose the colours and the size of the light. It uses your theme colours for the card, has no dependencies, and fades without motion when the visitor asks for reduced motion.
 
-# Magic Card <AI dir="left"/>
-
-A stunning profile card component with an interactive glowing border effect that follows your mouse cursor. Features a modern design with cover image, profile picture, user stats, skills, and a magical hover animation that creates a beautiful gradient border.
-
-## Features
-
-- ✨ **Interactive Glowing Border**: Border follows mouse movement with smooth gradient animation
-- 🎯 **Customizable**: Easy to customize colors, content, and styling
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<MagicCardView />} />
+    <ComponentRenderer component={<MagicView />} componentName="magic" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/magic/magiccard.tsx" />
+    <CodeBlock filePath="src/app/docs/magic/magic-view.tsx" />
   </TabsContent>
 </Tabs>
 
+Move your pointer over the card. The light stays off until the pointer is on the card.
+
 ## Installation
 
-<Cli command="npm install" />
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add magic.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/magic/magic.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Usage
 
-The MagicCard component consists of two main parts:
-
-1. **MagicContainer**: The wrapper that provides the glowing border effect
-2. **Card Content**: Your custom content inside the container
-
-### Basic Usage
-
 ```tsx
-import MagicContainer from './magiccard';
+import { MagicCard } from "@/components/ui/magic";
 
-function MyProfileCard() {
+export function Example() {
   return (
-    <MagicContainer className="w-full max-w-sm">
-      <div className="w-full rounded-[23px] bg-white dark:bg-gray-900 shadow-lg overflow-hidden">
-        {/* Your card content here */}
-        <div className="p-6">
-          <h2 className="text-2xl font-bold">Your Name</h2>
-          <p className="text-gray-600">Your description</p>
-        </div>
+    <MagicCard className="w-full max-w-sm">
+      <div className="p-6">
+        <p className="font-semibold">Hello</p>
+        <p className="text-sm text-muted-foreground">Anything can go inside.</p>
       </div>
-    </MagicContainer>
+    </MagicCard>
   );
 }
 ```
 
-### Advanced Usage with Full Profile Card
+Put your content inside, and give the card a width with `className`. The corners are round by default (`rounded-3xl`). To change them, pass another radius class, such as `rounded-2xl`. The inside follows the same radius.
 
-```tsx
-'use client';
+## Colours And Size
 
-import React from 'react';
-import MagicContainer from './magiccard';
+`colors` takes any CSS colours, from the centre of the light outwards. `gradientSize` is the size of the light in pixels. A smaller light looks sharper on small cards.
 
-export default function ProfileCard() {
-  return (
-    <div className="flex items-center justify-center p-4">
-      <MagicContainer className="w-full max-w-sm">
-        <div className="w-full rounded-[23px] bg-white dark:bg-gray-900 shadow-lg overflow-hidden">
-          {/* Cover Image */}
-          <div className="relative h-32">
-            <img
-              src="your-cover-image.jpg"
-              alt="Cover"
-              className="w-full h-full object-cover"
-            />
-          </div>
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/magic/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
 
-          {/* Profile Content */}
-          <div className="relative p-6 pt-0">
-            {/* Profile Image */}
-            <div className="absolute left-6 -top-12">
-              <img
-                src="your-profile-image.jpg"
-                alt="Profile"
-                className="w-24 h-24 rounded-full border-4 border-white dark:border-gray-800 object-cover"
-              />
-            </div>
+## Spotlight And Focus
 
-            {/* User Info */}
-            <div className="text-left pt-2">
-              <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                Your Name
-              </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">@username</p>
-              <p className="text-gray-700 dark:text-gray-300 leading-snug">
-                Your bio description here
-              </p>
-            </div>
-          </div>
-        </div>
-      </MagicContainer>
-    </div>
-  );
-}
-```
+The `spotlight` prop, on by default, also tints the inside of the card with the first colour. Change its strength with `spotlightOpacity` (0 to 1), or turn it off with `spotlight={false}` to light only the border. When someone moves focus into the card with the keyboard, the light appears in the middle of the card, so the effect is not only for mouse users.
 
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<FeaturesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/magic/examples/features.tsx" />
+  </TabsContent>
+</Tabs>
 
-## Customization
+## Accessibility
 
-### Changing the Glow Colors
+- The light is decoration only. It is hidden from screen readers and never catches clicks.
+- Keyboard focus inside the card shows the light too, but only for keyboard focus, not after a mouse click.
+- Under `prefers-reduced-motion`, the light still follows the pointer, but the fade is removed.
+- Text colours come from your theme, so contrast follows your design. Check the contrast of text over very bright light colours.
+- The card is a plain `div`. Add `role`, `tabIndex` or a link inside it if the whole card should be clickable.
 
-You can customize the gradient colors by modifying the `background` style in the MagicContainer:
+## Props
 
-```tsx
-// Custom colors
-background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px,
-  #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, transparent 80%)`
-```
+### MagicCard
 
-### Adjusting the Glow Size
+It also accepts every normal `div` prop.
 
-Modify the circle size in the radial gradient:
+<MdxTable>
+| Prop               | Type       | Default                                | Description                                                |
+| ------------------ | ---------- | -------------------------------------- | ---------------------------------------------------------- |
+| `gradientSize`     | `number`   | `350`                                  | Size of the light, in px                                   |
+| `colors`           | `string[]` | violet, sky, red, pink                 | CSS colours of the light, from the centre outwards         |
+| `spotlight`        | `boolean`  | `true`                                 | Also tint the inside of the card near the pointer          |
+| `spotlightOpacity` | `number`   | `0.1`                                  | Strength of the inside tint, 0 to 1                        |
+| `disabled`         | `boolean`  | `false`                                | Turn the effect off                                        |
+| `className`        | `string`   | —                                      | Classes for the outer element, such as width and radius    |
+</MdxTable>
 
-```tsx
-// Larger glow (500px instead of 350px)
-background: `radial-gradient(500px circle at ${mousePos.x}px ${mousePos.y}px,
-  #9E7AFF, #38bdf8, #FF5C5C, #FE8BBB, transparent 80%)`
-```
+`magicColors` is also exported, if you want the default colours.
 
-### Custom Border Radius
+## Upgrading
 
-Change the border radius by modifying the className:
+The old `MagicContainer` is still exported, now as another name for `MagicCard`, and it is also the file's default export. Changes you will see:
 
-```tsx
-<MagicContainer className="w-full max-w-sm rounded-2xl">
-  {/* content */}
-</MagicContainer>
-```
-
-## Examples
-
-### Social Media Profile Card
-
-Perfect for displaying user profiles with stats, bio, and social links.
-
-### Portfolio Card
-
-Great for showcasing work with images, descriptions, and skills.
-
-### Product Card
-
-Ideal for e-commerce with product images, prices, and action buttons.
+- The light now follows mouse, pen and touch, and uses a CSS variable instead of React state on every move, so it is lighter to run.
+- The inside of the card now uses your theme colours instead of fixed white and gray, and the border colour at rest comes from your theme too.
+- New props: `colors`, `gradientSize`, `spotlight`, `spotlightOpacity` and `disabled`. Before, you had to edit the gradient string in the file.
+- The file is now `magic.tsx` (was `magiccard.tsx`). Your content must no longer add its own rounded background, because the card draws one.
+- The demo no longer loads pictures from other sites.

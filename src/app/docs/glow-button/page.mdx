@@ -47,7 +47,7 @@ import {
     TabsTrigger,
     TabsContent,
 } from "@/components/site/tabs.tsx";
-import SeraButtonView from "./glow-button"
+import SeraButtonView from "./glow-button-view"
 
 
 
@@ -146,3 +146,8 @@ interface GlowButtonProps {
   variant?: "blue" | "pink" | "green" | "purple"; // Add your new variant here
 }
 ```
+
+
+### Props
+
+`GlowButton` extends `React.ButtonHTMLAttributes<HTMLButtonElement>`: `onClick`, `disabled`, `className`, `ref` and the rest are forwarded to the `<button>`. `type` defaults to `"button"`. The travelling glow is hidden when the user prefers reduced motion.

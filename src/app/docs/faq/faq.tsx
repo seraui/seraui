@@ -1,229 +1,292 @@
 "use client";
 
-import React, { useState, forwardRef } from "react";
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-interface FAQItem {
-  index?: number;
+/* ----------------------------------- Faq ----------------------------------- */
+
+/** The section. It measures its own width, so the layout also fits a narrow column. */
+export const Faq = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(({ className, children, ...props }, ref) => (
+  <section ref={ref} data-slot="faq" className={cn("@container/faq w-full bg-background text-foreground", className)} {...props}>
+    <div className="mx-auto w-full max-w-5xl px-4 py-12 @2xl/faq:px-6 @2xl/faq:py-16">{children}</div>
+  </section>
+));
+Faq.displayName = "Faq";
+
+export interface FaqHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** The element for the title. Use `div` when the page already has the headings it needs. */
+  as?: "h1" | "h2" | "h3" | "div";
+  /** `center` for a stacked section, `left` for the side column of `FaqSplit`. */
+  align?: "center" | "left";
+}
+
+export function FaqHeader({ title, description, as: Tag = "h2", align = "center", className, children, ...props }: FaqHeaderProps) {
+  return (
+    <div data-slot="faq-header" className={cn("flex flex-col gap-4", align === "center" ? "mx-auto mb-10 max-w-2xl items-center text-center" : "items-start text-left", className)} {...props}>
+      <Tag className="text-balance text-3xl font-bold tracking-tight @2xl/faq:text-4xl" {...(Tag === "div" ? { role: "heading", "aria-level": 2 } : {})}>
+        {title}
+      </Tag>
+      {description && <p className="text-pretty text-base text-muted-foreground @2xl/faq:text-lg">{description}</p>}
+      {children}
+    </div>
+  );
+}
+
+/** A two-column layout: the side content on the left (it sticks while you scroll), the list on the right. One column when narrow. */
+export function FaqSplit({ aside, className, children, ...props }: React.HTMLAttributes<HTMLDivElement> & { aside: React.ReactNode }) {
+  return (
+    <div data-slot="faq-split" className={cn("grid gap-10 @3xl/faq:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/faq:gap-14", className)} {...props}>
+      <div className="@3xl/faq:sticky @3xl/faq:top-6 @3xl/faq:self-start">{aside}</div>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+/* --------------------------------- FaqList --------------------------------- */
+
+export interface FaqItem {
+  /** Unique id. Defaults to the position in the list. */
+  id?: string;
   question: string;
-  answer: string;
+  /** Text or any content, such as links. */
+  answer: React.ReactNode;
+  /** Used for the category buttons and for search. */
+  category?: string;
+  /** Extra words that search should match, for an answer that is not plain text. */
+  keywords?: string;
 }
 
-interface FAQProps extends React.HTMLAttributes<HTMLDivElement> {
-  faqs: FAQItem[];
-  title?: string;
-  searchable?: boolean;
-  colorScheme?: "blue" | "purple" | "green";
-}
-
-// --- SVG ICONS ---
-const PlusIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-  </svg>
-);
-
-const MinusIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-  </svg>
-);
-
-const SearchIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-  </svg>
-);
-
-const HelpIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" className="w-16 h-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 14v.01M12 12a2 2 0 10-2-2m2 6h0a2 2 0 100-4m0 0V9m0 0a9 9 0 11-6.219 2.781" />
-  </svg>
-);
-
-const FAQ = forwardRef<HTMLDivElement, FAQProps>(
-  (
-    {
-      faqs,
-      title = "Frequently Asked Questions",
-      searchable = false,
-      colorScheme = "blue",
-      className,
-      ...props
+const listVariants = cva("", {
+  variants: {
+    variant: {
+      /** Lines between the questions. */
+      divided: "divide-y border-y",
+      /** Each question in its own card. */
+      cards: "flex flex-col gap-3",
+      /** Like divided, with a large number before each question. */
+      numbered: "divide-y border-y",
     },
-    ref
-  ) => {
-    const [openItems, setOpenItems] = useState(new Set<number>());
-    const [searchTerm, setSearchTerm] = useState("");
+  },
+  defaultVariants: { variant: "divided" },
+});
 
-    const toggleItem = (index: number) => {
-      const newOpenItems = new Set(openItems);
-      if (newOpenItems.has(index)) newOpenItems.delete(index);
-      else newOpenItems.add(index);
-      setOpenItems(newOpenItems);
-    };
+export interface FaqListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue">, VariantProps<typeof listVariants> {
+  items: FaqItem[];
+  /** `single` keeps one answer open at a time. `multiple` lets any number be open. */
+  type?: "single" | "multiple";
+  /** Ids of the answers that start open. A position works as an id when an item has none. */
+  defaultValue?: string[];
+  /** Ids of the open answers, for controlled use. Pair with `onValueChange`. */
+  value?: string[];
+  /** Called with the new list of open ids. */
+  onValueChange?: (value: string[]) => void;
+  /** Show a search field. */
+  searchable?: boolean;
+  /** Show buttons to filter by `category`. */
+  categories?: boolean;
+  /** Element of each question: use `div` when the page already has the headings it needs. */
+  as?: "h3" | "h4" | "div";
+  searchLabel?: string;
+  emptyText?: string;
+}
 
-    const filteredFaqs = faqs.filter(
-      (faq) =>
-        faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        faq.answer.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+const chevronPath = "M6 9l6 6 6-6";
 
-    const colorSchemes = {
-      blue: {
-        gradient: "from-blue-600 via-purple-600 to-indigo-600",
-        accent: "text-blue-600",
-        border: "border-blue-200",
-        hover: "hover:border-blue-300",
-        bg: "bg-blue-50",
-        searchBg: "bg-blue-100",
-      },
-      purple: {
-        gradient: "from-purple-600 via-pink-600 to-rose-600",
-        accent: "text-purple-600",
-        border: "border-purple-200",
-        hover: "hover:border-purple-300",
-        bg: "bg-purple-50",
-        searchBg: "bg-purple-100",
-      },
-      green: {
-        gradient: "from-green-600 via-teal-600 to-cyan-600",
-        accent: "text-green-600",
-        border: "border-green-200",
-        hover: "hover:border-green-300",
-        bg: "bg-green-50",
-        searchBg: "bg-green-100",
-      },
-    };
+/** Strong ease-out: responds at once, settles gently. */
+const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
 
-    const colors = colorSchemes[colorScheme];
+/** The questions and answers. Each question is a button that opens its answer; arrow keys, Home and End move between them. */
+export function FaqList({
+  items,
+  type = "single",
+  defaultValue,
+  value,
+  onValueChange,
+  variant,
+  searchable = false,
+  categories = false,
+  as: Tag = "h3",
+  searchLabel = "Search questions",
+  emptyText = "No questions match your search.",
+  className,
+  ...props
+}: FaqListProps) {
+  const base = React.useId();
+  const [inner, setInner] = React.useState<string[]>(defaultValue ?? []);
+  const open = value ?? inner;
+  const [query, setQuery] = React.useState("");
+  const [category, setCategory] = React.useState<string | null>(null);
+  const root = React.useRef<HTMLDivElement>(null);
 
-    return (
-      <div
-        ref={ref}
-        className={cn("w-full max-w-4xl mx-auto p-6 space-y-8", className)}
-        {...props}
-      >
-        {/* Header */}
-        <div className="text-center space-y-4">
-          <div className="relative inline-block">
-            <h2
-              className={cn(
-                "text-4xl md:text-5xl font-bold bg-gradient-to-r",
-                colors.gradient,
-                "bg-clip-text text-transparent animate-pulse"
-              )}
-            >
-              {title}
-            </h2>
-          </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Find answers to common questions. Click on any question to expand.
+  const all = items.map((it, i) => ({ ...it, key: it.id ?? String(i + 1), number: i + 1 }));
+  const cats = Array.from(new Set(items.map((i) => i.category).filter(Boolean))) as string[];
+  const q = query.trim().toLowerCase();
+  const shown = all.filter((it) => {
+    if (category && it.category !== category) return false;
+    if (!q) return true;
+    const hay = `${it.question} ${typeof it.answer === "string" ? it.answer : ""} ${it.keywords ?? ""}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const toggle = (key: string) => {
+    const next = open.includes(key) ? open.filter((k) => k !== key) : type === "single" ? [key] : [...open, key];
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const buttons = Array.from(root.current?.querySelectorAll<HTMLButtonElement>("[data-faq-trigger]") ?? []);
+    const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = e.key === "Home" ? 0 : e.key === "End" ? buttons.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+    buttons[next]?.focus();
+  };
+
+  const v = variant ?? "divided";
+  const pill = "inline-flex h-8 cursor-pointer items-center rounded-full border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
+
+  return (
+    <div data-slot="faq-list" className={cn("flex flex-col gap-6", className)} {...props}>
+      {(searchable || (categories && cats.length > 0)) && (
+        <div className="flex flex-col gap-4">
+          {searchable && (
+            <div role="search" className="relative">
+              <label htmlFor={`${base}-search`} className="sr-only">
+                {searchLabel}
+              </label>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id={`${base}-search`}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`${searchLabel}…`}
+                autoComplete="off"
+                className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              />
+            </div>
+          )}
+          {categories && cats.length > 0 && (
+            <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
+              {[null, ...cats].map((c) => (
+                <button
+                  key={c ?? "all"}
+                  type="button"
+                  aria-pressed={category === c}
+                  onClick={() => setCategory(c)}
+                  className={cn(pill, category === c ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
+                >
+                  {c ?? "All"}
+                </button>
+              ))}
+            </div>
+          )}
+          <p role="status" className="sr-only">
+            {q || category ? `${shown.length} ${shown.length === 1 ? "question" : "questions"} found` : ""}
           </p>
         </div>
+      )}
 
-        {/* Search Bar */}
-        {searchable && (
-          <div className="relative max-w-md mx-auto">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <SearchIcon />
-            </div>
-            <input
-              type="text"
-              placeholder="Search FAQs..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className={cn(
-                "w-full pl-12 pr-4 py-3 border-2 rounded-xl focus:outline-none focus:ring-4 focus:ring-opacity-20 transition-all duration-300 transform hover:scale-105",
-                colors.border,
-                colors.searchBg,
-                "focus:ring-blue-500"
-              )}
-              aria-label="Search FAQs"
-            />
-          </div>
-        )}
-
-        {/* FAQ Items */}
-        <div className="space-y-4">
-          {filteredFaqs.map((faq, index) => {
-            const isOpen = openItems.has(index);
-            const displayIndex = faq.index ?? index + 1;
-
+      {shown.length === 0 ? (
+        <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">{emptyText}</p>
+      ) : (
+        <div ref={root} onKeyDown={onKeyDown} className={listVariants({ variant })}>
+          {shown.map((it) => {
+            const isOpen = open.includes(it.key);
+            const tid = `${base}-t-${it.key}`;
+            const pid = `${base}-p-${it.key}`;
             return (
               <div
-                key={index}
-                className={cn(
-                  "group border-2 rounded-2xl overflow-hidden transition-all duration-500 transform hover:scale-[1.02] hover:shadow-xl backdrop-blur-sm",
-                  colors.border,
-                  colors.hover,
-                  colors.bg
-                )}
+                key={it.key}
+                data-slot="faq-item"
+                data-state={isOpen ? "open" : "closed"}
+                className={cn(v === "cards" && "rounded-xl border bg-card text-card-foreground transition-[box-shadow,border-color] duration-200 data-[state=open]:border-ring/40 data-[state=open]:shadow-md motion-reduce:transition-none")}
               >
-                <button
-                  onClick={() => toggleItem(index)}
-                  className="w-full px-6 py-5 text-left focus:outline-none focus:ring-4 focus:ring-blue-200 transition-all duration-300"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4">
-                      <div
-                        className={cn(
-                          "w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm transition-transform duration-300",
-                          colors.gradient,
-                          isOpen ? "rotate-12" : ""
-                        )}
-                      >
-                        {displayIndex}
-                      </div>
-                      <h3 className="text-lg md:text-xl font-semibold text-gray-800 group-hover:text-gray-900 transition-colors duration-300">
-                        {faq.question}
-                      </h3>
-                    </div>
-                    <div
-                      className={cn(
-                        "flex items-center space-x-2 transition-transform duration-500",
-                        isOpen ? "rotate-180" : ""
-                      )}
+                <Tag className="m-0" {...(Tag === "div" ? { role: "heading", "aria-level": 3 } : {})}>
+                  <button
+                    id={tid}
+                    type="button"
+                    data-faq-trigger
+                    aria-expanded={isOpen}
+                    aria-controls={pid}
+                    onClick={() => toggle(it.key)}
+                    className={cn(
+                      "flex w-full cursor-pointer items-center gap-4 text-left text-base font-medium outline-none transition-colors hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+                      v === "cards" ? "rounded-xl px-5 py-4" : "rounded-md px-1 py-5 @2xl/faq:px-2"
+                    )}
+                  >
+                    {v === "numbered" && <span aria-hidden="true" className="w-8 shrink-0 text-sm font-semibold tabular-nums text-muted-foreground">{String(it.number).padStart(2, "0")}</span>}
+                    <span className="flex-1 text-pretty">{it.question}</span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={cn("size-5 shrink-0 text-muted-foreground transition-transform duration-200", ease, "motion-reduce:transition-none", isOpen && "rotate-180")}
                     >
-                      {isOpen ? <MinusIcon /> : <PlusIcon />}
-                    </div>
-                  </div>
-                </button>
-
+                      <path d={chevronPath} />
+                    </svg>
+                  </button>
+                </Tag>
                 <div
-                  id={`faq-answer-${index}`}
-                  className={cn(
-                    "overflow-hidden transition-all duration-500 ease-in-out",
-                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                  )}
+                  id={pid}
+                  role="region"
+                  aria-labelledby={tid}
+                  inert={!isOpen}
+                  className={cn("grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none", ease, isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
                 >
-                  <div className="px-6 pb-6">
-                    <div className="pl-12">
-                      <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent mb-4"></div>
-                      <p className="text-gray-700 leading-relaxed text-base md:text-lg animate-fadeIn">
-                        {faq.answer}
-                      </p>
-                    </div>
+                  <div className="overflow-hidden">
+                    <div className={cn("text-pretty text-sm leading-relaxed text-muted-foreground @2xl/faq:text-base", v === "cards" ? "px-5 pb-5" : "px-1 pb-5 @2xl/faq:px-2", v === "numbered" && "pl-13 @2xl/faq:pl-15")}>{it.answer}</div>
                   </div>
                 </div>
               </div>
             );
           })}
         </div>
+      )}
+    </div>
+  );
+}
 
-        {filteredFaqs.length === 0 && searchTerm && (
-          <div className="text-center py-12">
-            <HelpIcon />
-            <p className="text-gray-600 text-lg">No FAQs found matching your search.</p>
-          </div>
-        )}
+/* -------------------------------- FaqContact ------------------------------- */
+
+export interface FaqContactProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Link for the button, such as `mailto:` or `/contact`. */
+  href: string;
+  label?: string;
+}
+
+/** A box for readers who did not find their answer. */
+export function FaqContact({ title = "Still have questions?", description = "We usually reply within one working day.", href, label = "Contact support", className, ...props }: FaqContactProps) {
+  return (
+    <div data-slot="faq-contact" className={cn("flex flex-col items-start gap-4 rounded-xl border bg-muted/40 p-5 @xl/faq:flex-row @xl/faq:items-center @xl/faq:justify-between", className)} {...props}>
+      <div>
+        <p className="font-semibold">{title}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       </div>
-    );
-  }
-);
+      <a
+        href={href}
+        className="inline-flex h-9 shrink-0 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        {label}
+      </a>
+    </div>
+  );
+}
 
-FAQ.displayName = "FAQ";
-
-export { FAQ };
+export { listVariants as faqListVariants };
+export default Faq;

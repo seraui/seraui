@@ -1,0 +1,97 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-flip-letter-in": "flip-letter-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-word-out": "flip-word-out 0.5s ease-in both",
+      "animate-flip-3d-in": "flip-3d-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-3d-out": "flip-3d-out 0.4s ease-in both",
+      "animate-flip-slide-in": "flip-slide-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both",
+      "animate-flip-slide-out": "flip-slide-out 0.4s ease-in both",
+      "animate-flip-fade-in": "flip-fade-in var(--flip-duration,0.5s) ease-out both",
+      "animate-flip-fade-out": "flip-fade-out 0.4s ease-in both"
+    }
+  },
+  "css": {
+    "@keyframes flip-letter-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(0.4em)",
+        "filter": "blur(8px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)",
+        "filter": "blur(0)"
+      }
+    },
+    "@keyframes flip-word-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "translate(0, 0) scale(1)",
+        "filter": "blur(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "translate(0.6em, -0.6em) scale(1.8)",
+        "filter": "blur(8px)"
+      }
+    },
+    "@keyframes flip-3d-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "rotateX(-90deg) translateY(0.3em)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "rotateX(0) translateY(0)"
+      }
+    },
+    "@keyframes flip-3d-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "rotateX(0) translateY(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "rotateX(90deg) translateY(-0.3em)"
+      }
+    },
+    "@keyframes flip-slide-in": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(100%)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      }
+    },
+    "@keyframes flip-slide-out": {
+      "from": {
+        "opacity": "1",
+        "transform": "translateY(0)"
+      },
+      "to": {
+        "opacity": "0",
+        "transform": "translateY(-100%)"
+      }
+    },
+    "@keyframes flip-fade-in": {
+      "from": {
+        "opacity": "0"
+      },
+      "to": {
+        "opacity": "1"
+      }
+    },
+    "@keyframes flip-fade-out": {
+      "from": {
+        "opacity": "1"
+      },
+      "to": {
+        "opacity": "0"
+      }
+    }
+  }
+}

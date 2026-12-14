@@ -1,12 +1,12 @@
 export const metadata = {
     title: 'React Badge Component | Sera UI',
-    description: 'A comprehensive collection of 30+ customizable badge components with stunning glassy effects, animations, and modern styling. Built with React and Tailwind CSS.',
+    description: 'A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.',
     keywords: [
         'React badge component',
         'status badge',
         'notification badge',
-        'glassy badge effects',
-        'animated badges',
+        'status dot badge',
+        'removable tag badge',
         'Tailwind CSS badges',
         'UI badge library',
         'customizable badges',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Badge Component | Sera UI',
-        description: 'Comprehensive collection of 30+ customizable React badge components with stunning glassy effects and animations.',
+        description: 'A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.',
         type: 'article',
         url: '/docs/badge',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Badge Component | Sera UI',
-        description: 'Comprehensive collection of 30+ customizable React badge components with stunning glassy effects and animations.',
+        description: 'A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,15 +47,18 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import BadgePreview from "./badge-view"
+import BadgeSizes from "./examples/badge-sizes"
+import BadgeVariants from "./examples/badge-variants"
+import BadgeIcons from "./examples/badge-icons"
+import BadgeStatus from "./examples/badge-status"
+import BadgeRemovable from "./examples/badge-removable"
+import BadgeCustom from "./examples/badge-custom"
 
-import BadgeView from "./badge-view"
+# Status Badge <AI dir="left"/>
 
-
-# Badges <AI dir="left"/>
-A comprehensive collection of 30+ customizable and interactive badge components with stunning glassy effects, animations, and modern styling.
-
+Badges show small labels, counts, status indicators or metadata. Use them for statuses, categories, tags and notification counts. Built with React and Tailwind CSS, with semantic colors that follow your theme in light and dark mode.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -63,17 +66,14 @@ A comprehensive collection of 30+ customizable and interactive badge components 
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<BadgeView />} componentName="badge" />
+    <ComponentRenderer component={<BadgePreview />} />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/badge/badge-view.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Installation
-
-You can add this component to your project using the CLI or by manually copying the code.
 
 <Tabs defaultValue="cli" className="">
   <TabsList>
@@ -83,251 +83,156 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add badge.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
-    <CodeBlock filePath="src/app/docs/badge/badge.tsx" />
+
+Install the dependency, then copy the component into your project.
+
+```bash
+npm install class-variance-authority
+```
+
+<CodeBlock filePath="src/app/docs/badge/badge.tsx" />
   </TabsContent>
 </Tabs>
 
-
 ## Usage
-after installing the component, import it into your page or component file. The `Badge`
-component is the main component that you will use. It has many props that you can use to customize it.
-
 
 ```tsx
-import { Badge } from './badge'
+import { Badge } from "@/components/ui/badge";
 
-const BadgeView = () => {
-  return (
-    <>
-      <Badge>Badge</Badge>
-    </>
-  )
+export function BadgeDemo() {
+  return <Badge variant="success">Active</Badge>;
 }
 ```
 
-## Props
+## Examples
 
-The Badge component accepts the following props for comprehensive customization:
+### Sizes
 
-<PropsTable props={[
-  {
-    name: "children",
-    type: "ReactNode",
-    description: "The content to display inside the badge"
-  },
-  {
-    name: "size",
-    type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-    default: "'md'",
-    description: "Controls the size of the badge"
-  },
-  {
-    name: "shape",
-    type: "'rounded' | 'pill' | 'square' | 'circle'",
-    default: "'rounded'",
-    description: "Defines the shape of the badge"
-  },
-  {
-    name: "animation",
-    type: "'none' | 'pulse' | 'bounce' | 'float' | 'glow' | 'shake' | 'rotate' | 'scale' | 'gradient-shift'",
-    default: "'none'",
-    description: "Applies animation effects to the badge"
-  },
-  {
-    name: "position",
-    type: "'static' | 'absolute' | 'fixed' | 'sticky'",
-    default: "'static'",
-    description: "CSS position property for the badge"
-  },
-  {
-    name: "iconLeft",
-    type: "ReactElement",
-    description: "Icon to display on the left side of the badge content"
-  },
-  {
-    name: "iconRight",
-    type: "ReactElement",
-    description: "Icon to display on the right side of the badge content"
-  },
-  {
-    name: "badge",
-    type: "string | number",
-    description: "Notification badge to display (e.g., count)"
-  },
-  {
-    name: "loading",
-    type: "boolean",
-    default: "false",
-    description: "Shows a loading spinner when true"
-  },
-  {
-    name: "className",
-    type: "string",
-    description: "Additional CSS classes for custom styling"
-  },
-  {
-    name: "style",
-    type: "React.CSSProperties",
-    default: "{}",
-    description: "Inline styles for the badge"
-  },
-  {
-    name: "blur",
-    type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'",
-    default: "'none'",
-    description: "Backdrop blur effect intensity"
-  },
-  {
-    name: "opacity",
-    type: "number",
-    description: "Opacity value for the badge (0-1)"
-  },
-  {
-    name: "shadow",
-    type: "'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'inner'",
-    default: "'none'",
-    description: "Shadow effect for the badge"
-  },
-  {
-    name: "glow",
-    type: "boolean",
-    default: "false",
-    description: "Adds a glowing effect to the badge"
-  },
-  {
-    name: "animationDuration",
-    type: "'fast' | 'normal' | 'slow'",
-    default: "'normal'",
-    description: "Duration of animations and transitions"
-  },
-  {
-    name: "disabled",
-    type: "boolean",
-    default: "false",
-    description: "Disables the badge and applies disabled styling"
-  },
-  {
-    name: "active",
-    type: "boolean",
-    default: "false",
-    description: "Applies active state styling"
-  },
-  {
-    name: "onDismiss",
-    type: "(event: MouseEvent<HTMLButtonElement>) => void",
-    description: "Callback when dismiss button is clicked"
-  },
-  {
-    name: "onHover",
-    type: "(event: MouseEvent<HTMLElement>) => void",
-    description: "Callback when badge is hovered"
-  },
-  {
-    name: "onFocus",
-    type: "(event: React.FocusEvent<HTMLElement>) => void",
-    description: "Callback when badge receives focus"
-  },
-  {
-    name: "onClick",
-    type: "(event: MouseEvent<HTMLButtonElement>) => void",
-    description: "Makes badge clickable as a button"
-  },
-  {
-    name: "href",
-    type: "string",
-    description: "Makes badge a link to the specified URL"
-  },
-  {
-    name: "top",
-    type: "string | number",
-    description: "Top position for absolute/fixed positioned badges"
-  },
-  {
-    name: "right",
-    type: "string | number",
-    description: "Right position for absolute/fixed positioned badges"
-  },
-  {
-    name: "bottom",
-    type: "string | number",
-    description: "Bottom position for absolute/fixed positioned badges"
-  },
-  {
-    name: "left",
-    type: "string | number",
-    description: "Left position for absolute/fixed positioned badges"
-  },
-  {
-    name: "zIndex",
-    type: "number",
-    description: "Z-index for layering positioned badges"
-  },
-  {
-    name: "aria-label",
-    type: "string",
-    description: "Accessibility label for screen readers"
-  },
-  {
-    name: "aria-describedby",
-    type: "string",
-    description: "ID of element that describes the badge"
-  },
-  {
-    name: "role",
-    type: "string",
-    description: "ARIA role for accessibility"
-  }
-]} />
+Three sizes: `sm` (default), `md` and `lg`.
 
-### Examples
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeSizes />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-sizes.tsx" />
+  </TabsContent>
+</Tabs>
 
-Here are some examples of how to use different props:
+### Variants
 
-```tsx
-// Basic badge with size and shape
-<Badge size="lg" shape="pill">
-  Large Pill Badge
-</Badge>
+The `variant` prop picks the style: `default`, `secondary`, `success`, `warning`, `destructive`, `info`, `outline`, `ghost` and `link`. Colors come from your theme tokens.
 
-// Badge with icons and animation
-<Badge
-  iconLeft={<StarIcon />}
-  iconRight={<ChevronRightIcon />}
-  animation="pulse"
-  glow
->
-  Premium Feature
-</Badge>
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeVariants />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-variants.tsx" />
+  </TabsContent>
+</Tabs>
 
-// Dismissible badge with notification count
-<Badge
-  badge={5}
-  onDismiss={() => console.log('Dismissed')}
-  className="bg-red-100 text-red-800"
->
-  Notifications
-</Badge>
+### With Icons
 
-// Clickable badge with glass effect
-<Badge
-  onClick={() => alert('Clicked!')}
-  blur="md"
-  shadow="lg"
-  className="bg-white/20 backdrop-blur-md"
->
-  Click Me
-</Badge>
+Add an icon before or after the text with `leadingIcon` and `trailingIcon`. Icons are sized to 12px and the padding adjusts on the icon side.
 
-// Positioned badge
-<Badge
-  position="absolute"
-  top={10}
-  right={10}
-  zIndex={50}
-  className="bg-green-500 text-white"
->
-  New
-</Badge>
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeIcons />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-icons.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Status Dot
+
+Set `dot` to show a colored status dot, or `dot="pulse"` for a live, pulsing dot. The dot takes the badge's text color.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeStatus />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-status.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Removable
+
+Pass `onRemove` to show a remove button, useful for tags and filters. Give it a clear `removeLabel` for screen readers.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeRemovable />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-removable.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Custom
+
+Use `className` for one-off styles such as square corners, gradients or a notification count on another element.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgeCustom />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/badge/examples/badge-custom.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### Badge
+
+Extends the `span` element props.
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'secondary' \| 'success' \| 'warning' \| 'destructive' \| 'info' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Sets the badge style |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Sets the badge size |
+| `leadingIcon` | `React.ReactNode` | - | Icon before the text |
+| `trailingIcon` | `React.ReactNode` | - | Icon after the text |
+| `dot` | `boolean \| 'pulse'` | `false` | Shows a status dot before the text (replaces `leadingIcon`) |
+| `onRemove` | `(event) => void` | - | Shows a remove button after the text (replaces `trailingIcon`) |
+| `removeLabel` | `string` | `'Remove'` | Accessible name of the remove button |
+| `className` | `string` | - | Additional CSS classes |
+| `children` | `React.ReactNode` | - | Badge content |
+</MdxTable>
+
+`badgeVariants` is also exported, so other elements, such as a link, can use the badge style: `className={badgeVariants({ variant: "outline" })}`.
+
+## Notes
+
+- Icons are sized to 12px automatically unless they set their own `size-*` class.
+- The pulsing dot stops for users who prefer reduced motion.
+- All standard `span` attributes are supported.

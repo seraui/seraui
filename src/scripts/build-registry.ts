@@ -1,7 +1,26 @@
 import fs from "fs";
 import path from "path";
 import { components } from "./components";
-import { RegistryItemSchema, RegistryType } from "./types";
+import { CssVars, RegistryCss, RegistryItemSchema, RegistryType } from "./types";
+
+// Optional per-component metadata: src/app/docs/<name>/registry.meta.json
+type RegistryMeta = {
+  dependencies?: string[];
+  devDependencies?: string[];
+  registryDependencies?: string[];
+  cssVars?: CssVars;
+  css?: RegistryCss;
+};
+
+function readMeta(componentPath: string): RegistryMeta {
+  try {
+    const dir = path.resolve(__dirname, componentPath);
+    const metaPath = path.join(fs.statSync(dir).isDirectory() ? dir : path.dirname(dir), "registry.meta.json");
+    return fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf-8")) : {};
+  } catch {
+    return {};
+  }
+}
 
 const registryPath = path.join(__dirname, "../../public/registry");
 
@@ -29,11 +48,12 @@ for (const component of components) {
       const dirContents = fs.readdirSync(componentDir);
 
       // Find the main component file (usually matches the component name)
-      const mainComponentFile = dirContents.find(file =>
-        file === `${component.name}.tsx` ||
-        file === `${component.name}-view.tsx` ||
-        file === `${component.name.split('-')[0]}.tsx`
-      );
+      // Prefer the exact component file over a "-view" demo file.
+      const mainComponentFile = [
+        `${component.name}.tsx`,
+        `${component.name}-view.tsx`,
+        `${component.name.split('-')[0]}.tsx`,
+      ].find(name => dirContents.includes(name));
 
       if (mainComponentFile) {
         const mainContent = fs.readFileSync(path.join(componentDir, mainComponentFile), "utf-8");
@@ -115,6 +135,8 @@ for (const component of components) {
     continue;
   }
 
+  const meta = readMeta(component.path);
+
   const componentSchema = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: component.name,
@@ -122,13 +144,14 @@ for (const component of components) {
     description: component.description,
     author: component.author ?? "Reche Soares",
     type: "registry:ui",
-    dependencies: component.dependencies ?? [],
-    devDependencies: component.devDependencies ?? [],
-    registryDependencies: component.registryDependencies ?? [],
-    cssVars: component.cssVars ?? {
+    dependencies: meta.dependencies ?? component.dependencies ?? [],
+    devDependencies: meta.devDependencies ?? component.devDependencies ?? [],
+    registryDependencies: meta.registryDependencies ?? component.registryDependencies ?? [],
+    cssVars: meta.cssVars ?? component.cssVars ?? {
       dark: {},
       light: {},
     },
+    ...(meta.css ? { css: meta.css } : {}),
     files,
   } satisfies RegistryItemSchema;
 

@@ -1,46 +1,21 @@
 "use client";
 
-import { FAQ } from "./faq";
+import { Faq, FaqHeader, FaqList, type FaqItem } from "./faq";
 
-const sampleFaqs = [
-  {
-    index: 1,
-    question: "What makes this FAQ component special?",
-    answer:
-      "This FAQ component features modern design with smooth animations, responsive layout, search functionality, and customizable color schemes. It's built with React and Tailwind CSS for optimal performance and beautiful aesthetics.",
-  },
-  {
-    index: 2,
-    question: "How do I customize the color scheme?",
-    answer:
-      "You can customize the color scheme by passing a 'colorScheme' prop with values like 'blue', 'purple', or 'green'. The component automatically applies gradients, hover effects, and accent colors based on your choice.",
-  },
-  {
-    index: 3,
-    question: "Is the component mobile-responsive?",
-    answer:
-      "Absolutely! The component is fully responsive and works seamlessly across all device sizes. It features adaptive typography, flexible layouts, and touch-friendly interactions for mobile devices.",
-  },
+const items: FaqItem[] = [
+  { category: "Getting started", question: "How do I add a component to my project?", answer: "Run the add command from the Installation tab. It copies the file into your project, so the code is yours and you can edit it." },
+  { category: "Getting started", question: "Do I need any extra packages?", answer: "No. The components use only React, Tailwind CSS and the small helpers that shadcn already adds, such as class-variance-authority." },
+  { category: "Design", question: "Can I change the colours?", answer: "Yes. Colours come from your theme variables, such as primary and muted, so a new theme or dark mode changes every component without extra classes." },
+  { category: "Design", question: "Does it work in dark mode?", answer: "Yes. All parts follow your light and dark theme and keep enough contrast in both." },
+  { category: "Accessibility", question: "Can I use it with a keyboard and a screen reader?", answer: "Yes. Each question is a button with an expanded state, the answer is a labelled region, and the arrow keys, Home and End move between questions." },
+  { category: "Accessibility", question: "What happens when the user prefers reduced motion?", answer: "The answers open at once, without the sliding animation, and the arrow turns without moving." },
 ];
 
-export default function FAQViewDemo() {
+export default function FaqView() {
   return (
-    <div className="space-y-12">
-      <div>
-        <h3 className="text-2xl font-semibold mb-4 text-center">Accordion View</h3>
-        <FAQ faqs={sampleFaqs} colorScheme="blue" searchable />
-      </div>
-      <div>
-        <h3 className="text-2xl font-semibold mb-4 text-center">Grid View (custom)</h3>
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {sampleFaqs.map((faq, i) => (
-            <div key={i} className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-gradient-to-b from-blue-500 to-purple-600">
-              <h3 className="font-semibold text-lg mb-2">{faq.question}</h3>
-              <p className="text-gray-600">{faq.answer}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <Faq>
+      <FaqHeader as="div" title="Frequently asked questions" description="Search, or pick a topic. Can't find it? Ask us." />
+      <FaqList items={items} as="div" searchable categories defaultValue={["1"]} />
+    </Faq>
   );
 }

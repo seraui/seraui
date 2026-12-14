@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Prompt Component | Sera UI',
-    description: 'Interactive prompt and command input components with autocomplete, syntax highlighting, and terminal-like styling. Perfect for CLI interfaces and developer tools.',
+    description: 'An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.',
     keywords: [
         'React prompt component',
         'command prompt',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Prompt Component | Sera UI',
-        description: 'Interactive React prompt and command input components with autocomplete and terminal-like styling for CLI interfaces.',
+        description: 'An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.',
         type: 'article',
         url: '/docs/prompt',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Prompt Component | Sera UI',
-        description: 'Interactive React prompt and command input components with autocomplete and terminal-like styling for CLI interfaces.',
+        description: 'An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,32 +47,15 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import Prompt from "./prompt.tsx"
-import VercelV0Chat from "./v0.tsx"
-import Prompting from "./prompt2.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import PromptView from "./prompt-view"
+import PromptBasic from "./examples/basic"
+import PromptCommands from "./examples/commands"
+import PromptTools from "./examples/tools"
 
+# Command Prompt <AI dir="left"/>
 
-
-# Chatbot UI <AI dir="left"/>
-A chatbot UI component with a sleek design and modern features. Features a clean and minimalistic design with a modern glassmorphism effect, dark mode compatibility, and a seamless transition between messages. Perfect for creating engaging and interactive user experiences.
-
-
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Prompting />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/prompt/prompt.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-## Vercel v0 Chat
+A prompt box for AI chat apps. The text area grows as you type, `/` opens a command menu, the `+` menu attaches files and turns tools on, and you can pick a model. While a reply streams, the send button becomes a stop button. Plain React and Tailwind CSS, no dependencies.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -80,44 +63,146 @@ A chatbot UI component with a sleek design and modern features. Features a clean
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<VercelV0Chat />} />
+    <ComponentRenderer component={<PromptView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/prompt/prompt.tsx" />
+    <CodeBlock filePath="src/app/docs/prompt/prompt-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
 
-## Basic Prompt Input
-A basic prompt input component with model selection and file attachment.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="cli" className="">
   <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
   </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Prompt />} />
+  <TabsContent value="cli">
+    <Cli command={`add prompt.json`} />
   </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/prompt/prompt.tsx" />
+  <TabsContent value="manual">
+
+Copy the component into your project. It has no dependencies beyond React and the `cn` helper.
+
+<CodeBlock filePath="src/app/docs/prompt/prompt.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
-## Basic Usage
-
-After installation, import and use the component in your React application:
+## Usage
 
 ```tsx
-import PromptComponent from './prompt';
+import { PromptInput } from "@/components/ui/prompt";
 
-function App() {
+export function Chat() {
+  const [loading, setLoading] = React.useState(false);
+
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-8">
-      <PromptComponent />
-    </div>
+    <PromptInput
+      models={["Sera Pro", "Sera Fast"]}
+      loading={loading}
+      onStop={() => setLoading(false)}
+      onSubmit={async ({ text, model, tools, files }) => {
+        setLoading(true);
+        await sendToYourApi({ text, model, tools, files });
+        setLoading(false);
+      }}
+    />
   );
 }
 ```
+
+## Examples
+
+### Basic
+
+Enter sends, Shift+Enter adds a new line, and the box grows up to `maxHeight`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PromptBasic />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/prompt/examples/basic.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Slash Commands
+
+Pass `commands`. Typing `/` opens the menu; pick with ↑ ↓ and Enter or Tab. The chosen command shows as a chip and is sent with the message. Backspace in an empty box removes it.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PromptCommands />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/prompt/examples/commands.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Attachments, Tools and Model
+
+The `+` menu attaches files and turns `tools` on; active tools show as chips you can remove. `models` adds a model picker. Everything is passed to `onSubmit`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PromptTools />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/prompt/examples/tools.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### PromptInput
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onSubmit` | `(data: PromptSubmit) => void` | - | Called on Enter or send with `text`, `command`, `tools`, `model` and `files` |
+| `value` / `defaultValue` | `string` | `''` | Controlled or initial text |
+| `onValueChange` | `(value: string) => void` | - | Called on every change |
+| `placeholder` | `string` | `'Ask anything...'` | Placeholder text |
+| `commands` | `PromptCommand[]` | `[]` | Slash commands: `{ id, label, description?, icon? }` |
+| `tools` | `PromptTool[]` | `[]` | Tools in the + menu: `{ id, label, icon? }` |
+| `defaultTools` | `string[]` | `[]` | Tool ids turned on at start |
+| `allowAttachments` | `boolean` | `true` | Show "Attach files" in the + menu |
+| `models` | `string[]` | `[]` | Models in the picker; hidden when empty |
+| `defaultModel` | `string` | first model | Selected model at start |
+| `loading` | `boolean` | `false` | Shows the stop button |
+| `onStop` | `() => void` | - | Called by the stop button |
+| `disabled` | `boolean` | `false` | Turns the box off |
+| `maxHeight` | `number` | `200` | Max text area height in px |
+| `footer` | `React.ReactNode` | - | Small text under the box |
+</MdxTable>
+
+## Keyboard
+
+<MdxTable>
+| Key | Action |
+| --- | --- |
+| `Enter` | Send |
+| `Shift` + `Enter` | New line |
+| `/` | Open commands (at the start of an empty message) |
+| `↑` `↓` then `Enter` / `Tab` | Pick a command |
+| `Esc` | Close a menu |
+| `Backspace` | Remove the command chip when the box is empty |
+</MdxTable>
+
+## Accessibility
+
+- The command menu uses the listbox pattern, so screen readers announce the highlighted command.
+- Every icon button has a name, such as "Send message", "Stop generating" and "Turn off Web search".
+- In the chat demo, new messages are announced as they arrive.

@@ -1,0 +1,24 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-glow-sweep-x": "glow-sweep-x 2.8s ease-in-out infinite",
+      "animate-glow-sweep-y": "glow-sweep-y 2.8s ease-in-out infinite",
+      "animate-glow-pulse": "glow-pulse 2.4s ease-in-out infinite"
+    }
+  },
+  "css": {
+    "@keyframes glow-sweep-x": {
+      "from": { "transform": "translateX(-100%)" },
+      "to": { "transform": "translateX(400%)" }
+    },
+    "@keyframes glow-sweep-y": {
+      "from": { "transform": "translateY(-100%)" },
+      "to": { "transform": "translateY(400%)" }
+    },
+    "@keyframes glow-pulse": {
+      "0%, 100%": { "opacity": "0.45" },
+      "50%": { "opacity": "1" }
+    }
+  }
+}

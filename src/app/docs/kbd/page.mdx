@@ -1,15 +1,15 @@
 export const metadata = {
     title: 'React keyboard Component | Sera UI',
-    description: 'A minimalistic keyboard key component designed with React and Tailwind CSS.',
+    description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.',
     keywords: [
         'React keyboard',
-        'glitch text animation',
-        'letter animation',
-        'cyberpunk text effect',
-        'digital glitch',
-        'text distortion',
-        'Tailwind CSS glitch',
-        'UI glitch effects',
+        'keyboard shortcut',
+        'kbd component',
+        'keycap UI',
+        'shortcut hint',
+        'Tailwind CSS kbd',
+        'accessible keyboard hints',
+        'UI components',
         'animated letters',
         'Sera UI components'
     ],
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'React keyboard Component | Sera UI',
-        description: 'A minimalistic keyboard key component designed with React and Tailwind CSS.',
+        description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -39,21 +39,27 @@ export const metadata = {
 };
 
 
+
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
 import {
   Tabs,
   TabsList,
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
 import KbdView from "./kbd-view";
-import Kbd from "./kbd";
-import { PropsTable } from "@/components/site/props-table.tsx";
+import VariantsExample from "./examples/variants";
+import SizesExample from "./examples/sizes";
+import MenuExample from "./examples/menu";
+import LiveExample from "./examples/live";
 
 # Kbd <AI dir="left"/>
 
-A minimalistic keyboard key component designed with React and Tailwind CSS. Use it to display shortcuts (like Ctrl + C) and keypress hints inline with your content for better usability and accessibility.
+A keyboard key for shortcuts and key hints, such as Ctrl + C. It uses the real `<kbd>` element, follows your theme in light and dark mode, and comes with three variants, three sizes, a group for key combinations, and a pressed state. It has no dependencies.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -64,55 +70,135 @@ A minimalistic keyboard key component designed with React and Tailwind CSS. Use 
     <ComponentRenderer component={<KbdView />} />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/kbd/kbd-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add kbd.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/kbd/kbd.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+
+export function Example() {
+  return (
+    <p>
+      Press <Kbd>Esc</Kbd> to close, or{" "}
+      <KbdGroup>
+        <Kbd>Ctrl</Kbd>
+        <Kbd>K</Kbd>
+      </KbdGroup>{" "}
+      to search.
+    </p>
+  );
+}
+```
+
+`KbdGroup` puts a `+` between the keys. Change it with `separator`, or pass `null` for none.
+
+## Variants
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/kbd/examples/variants.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Sizes
 
-<div className="mt-4 flex items-center gap-4">
-  <Kbd size="sm">Esc</Kbd>
-  <Kbd size="md">Esc</Kbd>
-  <Kbd size="lg">Esc</Kbd>
-</div>
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SizesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/kbd/examples/sizes.tsx" />
+  </TabsContent>
+</Tabs>
 
+## In A Menu
 
-```tsx
-import Kbd from "./kbd";
+Shortcuts next to menu items. Use `variant="ghost"` and `size="sm"` to keep them quiet.
 
-export function Sizes() {
-  return (
-    <div className="flex items-center gap-4">
-      <Kbd size="sm">Esc</Kbd>
-      <Kbd size="md">Esc</Kbd>
-      <Kbd size="lg">Esc</Kbd>
-    </div>
-  );
-}
-```
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MenuExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/kbd/examples/menu.tsx" />
+  </TabsContent>
+</Tabs>
 
+## Pressed State
 
-## Usage
+`pressed` shows a key as pushed down. This demo listens to your keyboard.
 
-```tsx
-import Kbd from "./kbd";
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LiveExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/kbd/examples/live.tsx" />
+  </TabsContent>
+</Tabs>
 
-export function Example() {
-  return (
-    <div>
-      <Kbd>Esc</Kbd>
-      <span> to close, </span>
-      <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> to copy
-    </div>
-  );
-}
-```
+## Accessibility
+
+- It renders the semantic `<kbd>` element, which screen readers announce as keyboard input.
+- Write keys as text, such as `Ctrl` or `Esc`. For symbols like `⌘`, add an `aria-label`, for example `<Kbd aria-label="Command">⌘</Kbd>`.
+- The `+` between keys is hidden from screen readers. Write the combination in nearby text when it matters.
+- A shortcut hint is not a shortcut. You still need to handle the keys in your code.
 
 ## Props
 
-<PropsTable
-  props={[
-    { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "Visual size of the keycap." },
-    { name: "className", type: "string", description: "Additional Tailwind classes to customize styling." },
-  ]}
-/>
+### Kbd
+
+<MdxTable>
+| Prop        | Type                                | Default     | Description                              |
+| ----------- | ----------------------------------- | ----------- | ---------------------------------------- |
+| `size`      | `'sm' \| 'md' \| 'lg'`              | `'md'`      | Size of the key                          |
+| `variant`   | `'default' \| 'outline' \| 'ghost'` | `'default'` | Look of the key                          |
+| `pressed`   | `boolean`                           | `false`     | Shows the key as pressed                 |
+| `className` | `string`                            | —           | Extra classes                            |
+</MdxTable>
+
+### KbdGroup
+
+<MdxTable>
+| Prop        | Type        | Default | Description                                          |
+| ----------- | ----------- | ------- | ---------------------------------------------------- |
+| `separator` | `ReactNode` | `'+'`   | Shown between the keys. `null` for none              |
+| `className` | `string`    | —       | Extra classes                                        |
+</MdxTable>

@@ -1,229 +1,444 @@
-'use client'
-import React from 'react';
+"use client";
 
-// TypeScript interfaces
-interface PricingFeature {
-  text: string;
-  included: boolean;
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+/* -------------------------------- Context ---------------------------------- */
+
+type Period = "monthly" | "yearly";
+
+interface PricingContextValue {
+  period: Period;
+  setPeriod: (period: Period) => void;
 }
 
-interface PricingPlan {
-  name: string;
-  price: string;
-  pricePeriod: string | null;
-  description: string;
-  features: PricingFeature[];
-  buttonText: string;
-  isPopular: boolean;
+const PricingContext = React.createContext<PricingContextValue | null>(null);
+
+function usePricing() {
+  const ctx = React.useContext(PricingContext);
+  if (!ctx) throw new Error("Pricing parts must be used inside <Pricing>.");
+  return ctx;
 }
 
-interface PricingCardProps {
-  plan: PricingPlan;
+const CardContext = React.createContext<{ featured: boolean; inverted: boolean }>({ featured: false, inverted: false });
+
+/* --------------------------------- Pricing --------------------------------- */
+
+export interface PricingProps extends React.HTMLAttributes<HTMLElement> {
+  /** Starting billing period when you do not control it. */
+  defaultPeriod?: Period;
+  /** Controlled billing period. */
+  period?: Period;
+  /** Called when the person switches between monthly and yearly. */
+  onPeriodChange?: (period: Period) => void;
 }
 
-// SVG Icon for included features
-const CheckIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-5 w-5 text-green-500 dark:text-green-400 mr-3 flex-shrink-0"
-    viewBox="0 0 20 20"
-    fill="currentColor"
-  >
-    <path
-      fillRule="evenodd"
-      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-      clipRule="evenodd"
-    />
-  </svg>
+/** The section. It holds the billing period that the toggle and every `PricingPrice` share. */
+export const Pricing = React.forwardRef<HTMLElement, PricingProps>(
+  ({ defaultPeriod = "monthly", period: periodProp, onPeriodChange, className, children, ...props }, ref) => {
+    const [inner, setInner] = React.useState<Period>(defaultPeriod);
+    const period = periodProp ?? inner;
+    const setPeriod = React.useCallback(
+      (next: Period) => {
+        if (periodProp === undefined) setInner(next);
+        onPeriodChange?.(next);
+      },
+      [periodProp, onPeriodChange]
+    );
+    const ctx = React.useMemo(() => ({ period, setPeriod }), [period, setPeriod]);
+    return (
+      <PricingContext.Provider value={ctx}>
+        <section
+          ref={ref}
+          data-slot="pricing"
+          className={cn("@container/pricing w-full bg-background text-foreground", className)}
+          {...props}
+        >
+          <div className="mx-auto w-full max-w-6xl px-4 py-12 @2xl/pricing:px-6 @2xl/pricing:py-16">{children}</div>
+        </section>
+      </PricingContext.Provider>
+    );
+  }
 );
+Pricing.displayName = "Pricing";
 
-// SVG Icon for excluded features
-const TimesIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="h-5 w-5 text-gray-400 dark:text-gray-500 mr-3 flex-shrink-0"
-    viewBox="0 0 20 20"
-    fill="currentColor"
-  >
-    <path
-      fillRule="evenodd"
-      d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-      clipRule="evenodd"
-    />
-  </svg>
-);
+/* ------------------------------- PricingHeader ------------------------------ */
 
-// Data for the pricing plans
-const pricingPlans: PricingPlan[] = [
-  {
-    name: 'Starter',
-    price: '$19',
-    pricePeriod: '/month',
-    description: 'Perfect for individuals and small teams starting out.',
-    features: [
-      { text: 'Up to 3 users', included: true },
-      { text: 'Basic automations', included: true },
-      { text: '5GB storage', included: true },
-      { text: 'Advanced analytics', included: false },
-      { text: 'Priority support', included: false },
-    ],
-    buttonText: 'Get Started',
-    isPopular: false,
-  },
-  {
-    name: 'Professional',
-    price: '$49',
-    pricePeriod: '/month',
-    description: 'For growing teams that need more power and features.',
-    features: [
-      { text: 'Up to 10 users', included: true },
-      { text: 'Advanced automations', included: true },
-      { text: '50GB storage', included: true },
-      { text: 'AI-powered analytics', included: true },
-      { text: 'Priority support', included: true },
-    ],
-    buttonText: 'Start Free Trial',
-    isPopular: true,
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    pricePeriod: null,
-    description: 'For large organizations with complex needs and scale.',
-    features: [
-      { text: 'Unlimited users', included: true },
-      { text: 'Custom automations & SSO', included: true },
-      { text: 'Unlimited storage', included: true },
-      { text: 'Advanced analytics & reporting', included: true },
-      { text: '24/7 dedicated support', included: true },
-    ],
-    buttonText: 'Contact Sales',
-    isPopular: false,
-  },
-];
+export interface PricingHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** The element for the title. Use `div` when the page already has the headings it needs. */
+  as?: "h1" | "h2" | "h3" | "div";
+}
 
-// Individual Pricing Card Component
-const PricingCard: React.FC<PricingCardProps> = ({ plan }) => {
-  const cardClasses = `
-    pricing-card bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl
-    border rounded-2xl p-6 md:p-8 flex flex-col transition-all duration-300
-    hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-2xl
-    ${plan.isPopular
-      ? 'border-2 border-indigo-500 dark:border-indigo-400 relative shadow-lg shadow-indigo-500/20 dark:shadow-indigo-400/20'
-      : 'border-gray-200 dark:border-zinc-700 hover:border-gray-300 dark:hover:border-zinc-600'
-    }
-  `;
-
-  const buttonClasses = `
-    w-full py-3 px-6 rounded-lg font-medium mt-auto transition-all duration-300
-    border border-transparent focus:outline-none focus:ring-2 focus:ring-offset-2
-    ${plan.isPopular
-      ? 'bg-indigo-500 dark:bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 dark:shadow-indigo-600/30 hover:bg-indigo-600 dark:hover:bg-indigo-700 focus:ring-indigo-500 dark:focus:ring-indigo-400'
-      : `
-        bg-white/70 dark:bg-zinc-800/70 hover:bg-white dark:hover:bg-zinc-800
-        text-slate-800 dark:text-zinc-200
-        border border-slate-200 dark:border-zinc-600
-        backdrop-blur-sm hover:shadow-md dark:hover:shadow-lg
-        focus:ring-slate-500 dark:focus:ring-zinc-400
-       `
-    }
-  `;
-
+export function PricingHeader({ title, description, as: Tag = "h2", className, children, ...props }: PricingHeaderProps) {
   return (
-    <div className={cardClasses}>
-      {plan.isPopular && (
-        <div className="absolute top-0 right-4 -mt-3 bg-indigo-500 dark:bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
-          MOST POPULAR
-        </div>
-      )}
-      <h3 className="text-2xl font-bold text-gray-800 dark:text-zinc-100 mb-4">{plan.name}</h3>
-      <p className="text-gray-800 dark:text-zinc-100 text-4xl font-bold mb-2">
-        {plan.price}
-        {plan.pricePeriod && (
-          <span className="text-lg text-gray-500 dark:text-zinc-400 font-medium">{plan.pricePeriod}</span>
-        )}
-      </p>
-      <p className="text-gray-600 dark:text-zinc-400 mb-8 text-sm h-10">{plan.description}</p>
-      <ul className="space-y-4 mb-8">
-        {plan.features.map((feature: PricingFeature, index: number) => (
-          <li
-            key={index}
-            className={`flex items-center ${
-              feature.included
-                ? 'text-gray-700 dark:text-zinc-300'
-                : 'text-gray-400 dark:text-zinc-500'
-            }`}
-          >
-            {feature.included ? <CheckIcon /> : <TimesIcon />}
-            <span>{feature.text}</span>
-          </li>
-        ))}
-      </ul>
-      <button className={buttonClasses}>
-        {plan.buttonText}
-      </button>
+    <div data-slot="pricing-header" className={cn("mx-auto mb-10 flex max-w-2xl flex-col items-center gap-4 text-center", className)} {...props}>
+      <Tag
+        className="text-balance text-3xl font-bold tracking-tight @2xl/pricing:text-4xl"
+        {...(Tag === "div" ? { role: "heading", "aria-level": 2 } : {})}
+      >
+        {title}
+      </Tag>
+      {description && <p className="text-pretty text-base text-muted-foreground @2xl/pricing:text-lg">{description}</p>}
+      {children}
     </div>
   );
-};
+}
 
+/* ------------------------------- PricingToggle ------------------------------ */
 
-// Main Pricing Section Component
-const PricingSection: React.FC = () => {
+export interface PricingToggleProps extends React.HTMLAttributes<HTMLDivElement> {
+  monthlyLabel?: string;
+  yearlyLabel?: string;
+  /** A small tag next to the yearly option, such as "Save 20%". */
+  yearlyBadge?: string;
+}
+
+/** A switch between monthly and yearly. It is a radio group, so arrow keys move between the two. */
+export function PricingToggle({ monthlyLabel = "Monthly", yearlyLabel = "Yearly", yearlyBadge, className, ...props }: PricingToggleProps) {
+  const { period, setPeriod } = usePricing();
+  const refs = React.useRef<Record<Period, HTMLButtonElement | null>>({ monthly: null, yearly: null });
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const next: Period = period === "monthly" ? "yearly" : "monthly";
+    setPeriod(next);
+    refs.current[next]?.focus();
+  };
+
+  const option = (value: Period, label: string, badge?: string) => {
+    const checked = period === value;
+    return (
+      <button
+        key={value}
+        ref={(el) => {
+          refs.current[value] = el;
+        }}
+        type="button"
+        role="radio"
+        aria-checked={checked}
+        tabIndex={checked ? 0 : -1}
+        onClick={() => setPeriod(value)}
+        className={cn(
+          "relative inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium outline-none transition-[background-color,color,box-shadow] duration-200 motion-reduce:transition-none",
+          "focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          checked ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+        )}
+      >
+        {label}
+        {badge && (
+          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">{badge}</span>
+        )}
+      </button>
+    );
+  };
+
   return (
-    <section id="pricing" className="relative py-16 sm:py-24 overflow-hidden">
-      {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-30 dark:opacity-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.1) 0%, transparent 50%)
-            `
-          }}
-        />
-      </div>
-
-      <div className="relative container mx-auto px-4">
-        <div className="text-center max-w-4xl mx-auto mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 dark:text-zinc-100 mb-6 tracking-tight">
-            Simple, Transparent Pricing
-          </h2>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            Choose the plan that works best for your team. No hidden fees, no surprises.
-            Start with a free trial and scale as you grow.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {pricingPlans.map((plan: PricingPlan, index: number) => (
-            <PricingCard key={index} plan={plan} />
-          ))}
-        </div>
-
-        {/* Additional info section */}
-        <div className="text-center mt-16 max-w-3xl mx-auto">
-          <p className="text-sm text-gray-500 dark:text-zinc-500 mb-4">
-            All plans include a 14-day free trial. No credit card required.
-          </p>
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600 dark:text-zinc-400">
-            <span className="flex items-center">
-              <CheckIcon />
-              Cancel anytime
-            </span>
-            <span className="flex items-center">
-              <CheckIcon />
-              24/7 support
-            </span>
-            <span className="flex items-center">
-              <CheckIcon />
-              99.9% uptime SLA
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div
+      role="radiogroup"
+      aria-label="Billing period"
+      data-slot="pricing-toggle"
+      onKeyDown={onKeyDown}
+      className={cn("inline-flex items-center gap-1 rounded-full border bg-muted p-1", className)}
+      {...props}
+    >
+      {option("monthly", monthlyLabel)}
+      {option("yearly", yearlyLabel, yearlyBadge)}
+    </div>
   );
-};
+}
 
-export default PricingSection;
+/* -------------------------------- PricingGrid ------------------------------- */
+
+const gridVariants = cva("mx-auto grid items-stretch gap-4 @4xl/pricing:gap-6", {
+  variants: {
+    columns: {
+      1: "max-w-md",
+      2: "max-w-4xl @xl/pricing:grid-cols-2",
+      3: "max-w-md @[36rem]/pricing:max-w-none @[36rem]/pricing:grid-cols-3",
+      4: "max-w-md @xl/pricing:max-w-none @xl/pricing:grid-cols-2 @5xl/pricing:grid-cols-4",
+    },
+  },
+  defaultVariants: { columns: 3 },
+});
+
+export interface PricingGridProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof gridVariants> {}
+
+/**
+ * Lays the cards out by the width of the section, not the screen, so it also works in a narrow column.
+ * `3` is one column under 576px and three columns above. `4` is one, then two (from 576px), then four (from 1024px).
+ */
+export function PricingGrid({ columns, className, ...props }: PricingGridProps) {
+  return <div data-slot="pricing-grid" className={cn(gridVariants({ columns }), className)} {...props} />;
+}
+
+/* -------------------------------- PricingCard ------------------------------- */
+
+export interface PricingCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Highlight this plan with a coloured border. */
+  featured?: boolean;
+  /** A tag on the top edge, such as "Most popular". Shown on a featured card. */
+  badge?: string;
+  /** `inverted` swaps the colours: a dark card in light mode and a light card in dark mode. */
+  tone?: "default" | "inverted";
+}
+
+export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
+  ({ featured = false, badge, tone = "default", className, children, ...props }, ref) => (
+    <CardContext.Provider value={{ featured, inverted: tone === "inverted" }}>
+      <div
+        ref={ref}
+        data-slot="pricing-card"
+        data-featured={featured}
+        className={cn(
+          "relative flex flex-col gap-6 rounded-2xl border bg-card p-5 text-card-foreground @4xl/pricing:p-8",
+          "transition-shadow duration-300 motion-reduce:transition-none hover:shadow-lg",
+          featured && "border-primary shadow-lg shadow-primary/10 ring-1 ring-primary",
+          // inverted: re-point the theme colours inside the card, so text, checks, borders and the button all adapt
+          tone === "inverted" &&
+            "border-(--inv-bg) bg-(--inv-bg) text-(--inv-fg) shadow-xl ring-0 [--inv-bg:#0a0a0a] [--inv-fg:#ffffff] dark:[--inv-bg:#ffffff] dark:[--inv-fg:#0a0a0a] [--border:color-mix(in_oklab,var(--inv-fg)_22%,transparent)] [--muted-foreground:color-mix(in_oklab,var(--inv-fg)_68%,transparent)] [--primary-foreground:var(--inv-bg)] [--primary:var(--inv-fg)]",
+          className
+        )}
+        {...props}
+      >
+        {featured && badge && (
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground shadow-sm">
+            {badge}
+          </span>
+        )}
+        {children}
+      </div>
+    </CardContext.Provider>
+  )
+);
+PricingCard.displayName = "PricingCard";
+
+export interface PricingCardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  name: string;
+  description?: string;
+  /** The element for the name. Use `div` in demos so they do not add headings to the page. */
+  as?: "h2" | "h3" | "h4" | "div";
+}
+
+export function PricingCardHeader({ name, description, as: Tag = "h3", className, ...props }: PricingCardHeaderProps) {
+  return (
+    <div data-slot="pricing-card-header" className={cn("flex flex-col gap-1.5", className)} {...props}>
+      <Tag className="text-lg font-semibold" {...(Tag === "div" ? { role: "heading", "aria-level": 3 } : {})}>
+        {name}
+      </Tag>
+      {description && <p className="text-sm text-muted-foreground">{description}</p>}
+    </div>
+  );
+}
+
+/* -------------------------------- PricingPrice ------------------------------ */
+
+export interface PricingPriceProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Price when billed monthly. Use a string such as "Custom" for a plan without a number. */
+  monthly: number | string;
+  /** Price per month when billed yearly. Leave out for a price that does not change. */
+  yearly?: number | string;
+  currency?: string;
+  /** Text after the price, such as "/month". Use "" for none. */
+  suffix?: string;
+  /** Small line under the price when billed yearly, such as "billed yearly". */
+  yearlyNote?: string;
+  /** Let screen readers announce the price when it changes. Turn it off for a price that changes while sliding. */
+  announce?: boolean;
+}
+
+/** The price. It changes with the billing period and fades in when it does. */
+export function PricingPrice({ monthly, yearly, currency = "$", suffix = "/month", yearlyNote = "billed yearly", announce = true, className, ...props }: PricingPriceProps) {
+  const { period } = usePricing();
+  const value = period === "yearly" && yearly !== undefined ? yearly : monthly;
+  const isNumber = typeof value === "number";
+  const reduce = useReducedMotion();
+  const mounted = React.useRef(false);
+  React.useEffect(() => {
+    mounted.current = true;
+  }, []);
+
+  return (
+    <div data-slot="pricing-price" className={cn("flex flex-col gap-1", className)} {...props}>
+      <div aria-live={announce ? "polite" : "off"} aria-atomic="true">
+        <motion.div
+          // remounting on a new value restarts the fade; the first render stays still
+          key={`${period}-${String(value)}`}
+          initial={mounted.current && !reduce ? { opacity: 0, y: 6 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          className="flex items-baseline gap-1"
+        >
+          {isNumber && <span className="text-xl font-semibold text-muted-foreground @4xl/pricing:text-2xl">{currency}</span>}
+          <span className="text-4xl font-bold tracking-tight @4xl/pricing:text-5xl">{value}</span>
+          {isNumber && suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
+        </motion.div>
+      </div>
+      <p className="min-h-5 text-xs text-muted-foreground">{period === "yearly" && yearly !== undefined ? yearlyNote : ""}</p>
+    </div>
+  );
+}
+
+/* ------------------------------- PricingFeatures ---------------------------- */
+
+export function PricingFeatures({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) {
+  return <ul data-slot="pricing-features" className={cn("flex flex-1 flex-col gap-3 text-sm", className)} {...props} />;
+}
+
+export interface PricingFeatureProps extends React.HTMLAttributes<HTMLLIElement> {
+  /** Set to `false` to show the feature as not included. */
+  included?: boolean;
+}
+
+export function PricingFeature({ included = true, className, children, ...props }: PricingFeatureProps) {
+  return (
+    <li data-slot="pricing-feature" data-included={included} className={cn("flex items-start gap-3", !included && "text-muted-foreground", className)} {...props}>
+      {included ? (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 size-4 shrink-0 text-primary">
+          <path d="m5 12 5 5L20 7" />
+        </svg>
+      ) : (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className="mt-0.5 size-4 shrink-0 opacity-60">
+          <path d="M6 12h12" />
+        </svg>
+      )}
+      <span className={cn(!included && "line-through decoration-muted-foreground/50")}>
+        {children}
+        <span className="sr-only">{included ? " (included)" : " (not included)"}</span>
+      </span>
+    </li>
+  );
+}
+
+/* -------------------------------- PricingButton ----------------------------- */
+
+const pricingButtonVariants = cva(
+  [
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold outline-none",
+    "transition-[background-color,color,box-shadow,translate] duration-200 motion-reduce:transition-none",
+    "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "motion-safe:active:translate-y-px",
+  ],
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90",
+        outline: "border bg-background hover:bg-muted",
+      },
+    },
+  }
+);
+
+export interface PricingButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Makes it a link. */
+  href?: string;
+  /** Render the child, for example a framework link, as the button. */
+  asChild?: boolean;
+  /** Defaults to `primary` on a featured or inverted card and `outline` on the others. */
+  variant?: "primary" | "outline";
+}
+
+export const PricingButton = React.forwardRef<HTMLButtonElement, PricingButtonProps>(
+  ({ href, asChild = false, variant, className, children, type, ...props }, ref) => {
+    const { featured, inverted } = React.useContext(CardContext);
+    const classes = cn(
+      pricingButtonVariants({ variant: variant ?? (featured || inverted ? "primary" : "outline") }),
+      // an outline button on an inverted card must not use the page background
+      inverted && variant === "outline" && "border-(--inv-fg)/30 bg-transparent text-(--inv-fg) hover:bg-(--inv-fg)/10",
+      className
+    );
+    if (asChild && React.isValidElement<{ className?: string }>(children)) {
+      return React.cloneElement(children, {
+        ...props,
+        "data-slot": "pricing-button",
+        className: cn(classes, children.props.className),
+      } as React.HTMLAttributes<HTMLElement>);
+    }
+    if (href !== undefined) {
+      return (
+        <a data-slot="pricing-button" href={href} className={classes} {...(props as React.HTMLAttributes<HTMLAnchorElement>)}>
+          {children}
+        </a>
+      );
+    }
+    return (
+      <button ref={ref} data-slot="pricing-button" type={type ?? "button"} className={classes} {...props}>
+        {children}
+      </button>
+    );
+  }
+);
+PricingButton.displayName = "PricingButton";
+
+/* -------------------------------- PricingTable ------------------------------ */
+
+export interface PricingTableProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Names of the plans, one per column. */
+  plans: string[];
+  /** Index of the plan to highlight. */
+  featured?: number;
+  /** Each row has a label and one value per plan: `true` and `false` show a check or a dash, text is shown as is. */
+  rows: { label: string; values: (boolean | string)[] }[];
+  /** Describes the table for screen readers. */
+  caption?: string;
+}
+
+/** A table that compares plans feature by feature. It scrolls sideways when it does not fit. */
+export function PricingTable({ plans, featured, rows, caption = "Compare plans", className, ...props }: PricingTableProps) {
+  return (
+    <div data-slot="pricing-table" className={cn("w-full overflow-x-auto rounded-2xl border", className)} tabIndex={0} role="region" aria-label={caption} {...props}>
+      <table className="w-full min-w-[32rem] border-collapse text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
+          <tr className="border-b bg-muted/50">
+            <th scope="col" className="p-4 text-left font-medium text-muted-foreground">
+              Features
+            </th>
+            {plans.map((p, i) => (
+              <th key={p} scope="col" className={cn("p-4 text-center font-semibold", featured === i && "text-primary")}>
+                {p}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.label} className="border-b last:border-0">
+              <th scope="row" className="p-4 text-left font-normal">
+                {row.label}
+              </th>
+              {row.values.map((v, i) => (
+                <td key={i} className={cn("p-4 text-center", featured === i && "bg-primary/5")}>
+                  {v === true ? (
+                    <>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="mx-auto size-4 text-primary">
+                        <path d="m5 12 5 5L20 7" />
+                      </svg>
+                      <span className="sr-only">Included</span>
+                    </>
+                  ) : v === false ? (
+                    <>
+                      <span aria-hidden="true" className="text-muted-foreground">
+                        —
+                      </span>
+                      <span className="sr-only">Not included</span>
+                    </>
+                  ) : (
+                    v
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export { pricingButtonVariants };
+export default Pricing;

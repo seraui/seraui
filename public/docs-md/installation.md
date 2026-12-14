@@ -1,95 +1,125 @@
-# Shadcn/ui (Recommended) 
+# Installation
 
-How to install dependencies and structure your app.
+Sera UI components are plain React files. You add them to your project with the shadcn CLI, or copy them by hand. There is nothing to install globally.
 
-> **Note:** We have the exact same installation process as shadcn/ui.
+## What you need
 
-## Seraui (Alternative) without Shadcn/ui
+* A **React project**: Next.js, Vite, Remix, Astro or another one. [Pick your framework](#set-up-your-project) below if you are starting new.
+* **Node.js 18 or newer**, with npm, pnpm, yarn or bun.
+* **Tailwind CSS v4.** Its theme lives in your CSS file, not in `tailwind.config.js`.
+* **A `cn` helper** in `lib/utils.ts` (`@/lib/utils`). It merges class names. The next step creates it for you.
+* **TypeScript** is recommended. The components are `.tsx`, and plain JavaScript projects can rename them to `.jsx`.
 
-### CLI Usage
+Some components need a small extra package, such as `class-variance-authority`. The CLI installs it for you. With a manual install, the component page lists it.
 
-Initialize your project with the CLI:
+---
 
-```bash
-npx seraui@latest init
-```
-```md
-npx seraui@latest init
-✔ SeraUI initialized successfully!
+## Set up your project 
 
-🌐 Registry URL: https://seraui.com/registry
+Sera UI follows the shadcn/ui installation. Choose your framework and follow its guide up to the point where you run `shadcn init`:
 
-📦 Dependencies installed:
-  - clsx
-  - tailwind-merge
-
-📁 Directories created:
-  - lib/
-  - components/
-
-✨ Ready to add components!
-```
-
-To see all available components:
+If your project already uses shadcn/ui, you are ready. If not, run this once in your project:
 
 ```bash
-npx seraui@latest show
+npx shadcn@latest init
 ```
 
-```md
-npx seraui@latest show
-Need to install the following packages:
-seraui@0.0.2
-Ok to proceed? (y)
+It creates `components.json`, adds the `cn` helper in `lib/utils.ts`, and puts the theme variables in your CSS file.
 
-✔ SeraUI Available Components:
+---
 
-🧩 Components available for installation:
-Last updated: 6/27/2025, 1:08:46 PM
-Total components: 5
+## Add a component with the CLI (recommended)
 
-  1. accordion
-  2. button
-  3. tabs-classic
-  4. tabs-fancy
-  5. tabs
+Every component has a registry file at `https://seraui.com/registry/.json`:
 
-📖 For installation, type:
-  npx seraui@latest add 
-
-💡 Example:
-  npx seraui@latest add button
-
-```
-
-### Initialize with a custom registry URL
-
+### NPM
 ```bash
-npx seraui@latest init --url https://seraui.com/registry
+npx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-### Add a component (uses saved URL)
-
+### PNPM
 ```bash
-npx seraui@latest add button
+pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-```md
-npx seraui@latest add button
-✔ Button added successfully!
-```
-
-### Add a component with a custom URL (one-time)
-
+### Yarn
 ```bash
-npx seraui@latest add button --url https://different-registry.com/registry
+yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
-### Configure the default registry URL
-
+### Bun
 ```bash
-npx seraui@latest config --url https://seraui.com/registry
+bunx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
+
+The command:
+
+1. writes the component file into your `components` folder (`components/ui` by default),
+2. installs the packages the component needs,
+3. adds CSS the component uses, such as animation keyframes, to your global CSS file.
+
+Replace `button` with the name from the component's Installation section, for example `dock`, `loaders` or `gradientgen`.
+
+---
+
+## Add a component by hand
+
+1. Open the component page and copy the file from **Manual** in the Installation section.
+2. Save it in your project, for example `components/ui/button.tsx`.
+3. Install any package the page lists, for example `npm install class-variance-authority`.
+4. Check the import of `cn`: the components use `import { cn } from "@/lib/utils"`. Change the path if your alias is different.
+5. If the page mentions CSS (animations), copy it into your global CSS. Add the keyframes, and add the `--animate-*` lines to your `@theme` block.
+
+---
+
+## Try it
+
+Add the component to any page:
+
+```tsx
+
+export default function Page() {
+  return Click me;
+}
+```
+
+Run your dev server. You should see a styled button.
+
+---
+
+## Troubleshooting
+
+**`Cannot find module '@/lib/utils'`**
+
+The `cn` helper is missing. Run `npx shadcn@latest init`, or create `lib/utils.ts`:
+
+```ts
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+**Colors or borders look wrong**
+
+The component uses theme tokens such as `bg-primary` and `text-muted-foreground`. They come from the CSS variables that `shadcn init` adds. Check that your global CSS file is imported in your root layout.
+
+**An animation does not move**
+
+The component needs keyframes in your CSS. Run the CLI install again (it adds them), or copy them by hand as in step 5 above.
+
+**The CLI cannot reach the registry**
+
+Open the registry URL in your browser. If it loads, check your network or proxy. If it does not, [open an issue](https://github.com/seraui/seraui/issues) with the component name.
+
+---
+
+## What's next
+
+* [Browse the components](/docs)
+* [Contribute on GitHub](https://github.com/seraui/seraui)
+
+Still stuck? [Open an issue](https://github.com/seraui/seraui/issues).
 
 ---
 

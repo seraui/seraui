@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Sera UI Documentation – Beautiful React & Next.js Components",
   description:
-    "Sera UI is a modern, beautifully designed React component library. Accessible, customizable, and open source. Built with Tailwind CSS and Framer Motion for sleek animations and fast performance.",
+    "Sera UI is a modern, beautifully designed React component library. Accessible, customizable, and open source. Built with Tailwind CSS, with few dependencies, keyboard support and sensible defaults.",
   keywords: [
     "React components",
     "Next.js UI components",
@@ -11,13 +11,13 @@ export const metadata = {
     "accessible React components",
     "customizable UI",
     "open source UI kit",
-    "Framer Motion animations",
+    "accessible components",
     "Sera UI docs",
   ],
   openGraph: {
     title: "Sera UI Documentation – Beautiful React & Next.js Components",
     description:
-      "Beautifully designed React components you can copy, paste, and customize. Built with Tailwind CSS and Framer Motion.",
+      "Beautifully designed React components you can copy, paste, and customize. Built with Tailwind CSS and almost no dependencies.",
     type: "website",
     url: "/docs",
     images: [
@@ -33,7 +33,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Sera UI Documentation – Beautiful React & Next.js Components",
     description:
-      "Beautifully designed React components you can copy, paste, and customize. Built with Tailwind CSS and Framer Motion.",
+      "Beautifully designed React components you can copy, paste, and customize. Built with Tailwind CSS and almost no dependencies.",
     images: ["/og-image.png"],
   },
   alternates: { canonical: "/docs" },
@@ -65,59 +65,56 @@ import { Table, StatusBadge } from "@/components/ui/table";
 
 # Sera UI
 
-**A modern React & Next.js component library — beautifully designed, accessible, and easy to customize.**
-Built with **Tailwind CSS** for theming and **Framer Motion** for smooth, delightful animations.
+**A React & Next.js component library you copy into your project: accessible, easy to change, and built with Tailwind CSS.**
 
 ---
 
 ## What is Sera UI?
 
-Sera UI is built **by a developer, for developers** — to help you ship elegant, production-ready UIs without fighting with bloated libraries or rigid design systems.
+Sera UI is a growing set of hand-written, reusable React components. You do not install it as a package. You add a component with one command, or copy its code, and from then on the file is yours to edit.
 
-It’s a growing collection of **hand-crafted, reusable React components** built with Tailwind CSS and modern web standards.
-Copy the code, drop it into your project, and make it yours.
-
-> ⚡ Not a package. Not a black box. Just code you own and control. -Musharof Chowdhury
+> Not a package. Not a black box. Just code you own and control.
 
 ---
 
 ### Features at a Glance
 
-* 🎨 **Modern & Accessible** — Built with web best practices, ARIA patterns, and performance in mind.
-* 🎯 **Fully Customizable** — Styled with Tailwind utilities; change anything to match your brand.
-* 🌀 **Smooth Animations** — Framer Motion powers polished, delightful transitions.
-* 🧩 **TypeScript Support** — Full type safety out of the box.
-* 🔎 **Icon System** — Pre-integrated with `lucide-react` icons.
-* ⚡ **Framework Ready** — Works seamlessly with **React**, **Next.js**, and any JSX-based stack.
+* **Accessible** — Real links and buttons, labels for screen readers, visible focus, and keyboard support. Moving effects switch off for people who prefer reduced motion.
+* **Easy to customize** — Styled with Tailwind utilities and your theme colors, so a component follows your brand and your dark mode.
+* **Few dependencies** — Most components use only React, Tailwind CSS and two small helpers (`cn` and `class-variance-authority`). Animations are CSS, so there is no animation library to add. A component that needs something else says so on its page.
+* **TypeScript** — Typed props, and examples you can copy.
+* **Works with shadcn/ui** — The registry uses the shadcn CLI, so it fits any project that already has it.
+* **Framework ready** — Next.js, Vite, Remix, Astro and any other React setup that runs Tailwind CSS.
 
 ---
 
 ### Philosophy
 
-Building beautiful interfaces shouldn’t mean wrestling with opinionated component libraries or complex APIs.
-Sera UI keeps things simple:
+Nice interfaces should not need an opinionated library or a complicated API. Sera UI keeps it simple:
 
-* **Full control** – Every line of code is yours to edit.
-* **Modern stack** – React + Tailwind CSS + TypeScript.
-* **Faster shipping** – Skip boilerplate, focus on features.
-* **Polished design** – Components that look great out of the box.
+* **Full control** — Every line is yours to edit.
+* **Modern stack** — React, Tailwind CSS v4 and TypeScript.
+* **Faster shipping** — Skip the boilerplate and work on your features.
+* **No lock-in** — No version to keep up with. Updating a component is optional.
 
-Whether you’re building a **landing page**, a **dashboard**, or a full-blown web app, Sera UI gives you flexible, production-ready building blocks — **without version conflicts or lock-in**.
+Whether you build a landing page, a dashboard or a full web app, you get flexible building blocks that you can read.
 
 ---
 
 ## Getting Started
 
-You can use Sera UI in two ways:
+Two ways to use a component:
 
-1. **Quick Setup with CLI** *(recommended)*
-2. **Manual Copy & Paste** *(full control)*
+1. **The CLI** (recommended): one command adds the file and its dependencies.
+2. **Copy and paste**: take the code from the page and add it yourself.
+
+New to the setup? Read the [Installation guide](/docs/installation) first. It takes a few minutes.
 
 ---
 
-### Installation
+### Add a component
 
-Run one of the following commands to add a Sera UI component (e.g., `Button`) to your project:
+Run one of these commands in your project to add a component (here, `Button`):
 
 <PMTabs>
   <PNPMTabContent>
@@ -150,21 +147,23 @@ bunx shadcn@latest add "https://seraui.com/registry/button.json"
   </BunTabContent>
 </PMTabs>
 
-The CLI sets up the component with Tailwind styling and Framer Motion animations — ready to use right away.
+The CLI writes the component into your project, installs the packages it needs, and adds any CSS it uses, such as animation keyframes. Every component page shows its own command in the **Installation** section.
 
 ---
 
-### Manual Installation
+### Copy and paste
 
-Prefer a **copy-paste** workflow? You can grab components manually.
+Prefer to do it by hand?
 
-1. **Browse Components** – Explore the [Sera UI library](https://seraui.com/docs)
-2. **Copy the Code** – Each component includes full source code.
-3. **Paste & Customize** – Edit Tailwind classes or animation props to match your brand.
+1. **Pick a component** in the [component list](/docs).
+2. **Copy the code** from the **Code** tab, or from **Manual** in the Installation section.
+3. **Check what it needs.** The page lists extra packages, and some components also need a few lines of CSS for animations (the page says so). Your project needs Tailwind CSS v4 and a `cn` helper, as in the [Installation guide](/docs/installation#what-you-need).
+4. **Paste and edit.** Change the Tailwind classes and props to match your design.
 
 ---
 
 ### What's Next
 
-* 📖 [View All Components](https://seraui.com/docs)
-* 🤝 [Contribute on GitHub](https://github.com/seraui/seraui)
+* [Installation guide](/docs/installation)
+* [All components](/docs)
+* [Contribute on GitHub](https://github.com/seraui/seraui)

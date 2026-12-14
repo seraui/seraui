@@ -1,21 +1,17 @@
 export const metadata = {
-    title: 'React NFT Marketplace Component | Sera UI',
-    description: 'Modern NFT marketplace component with card layouts, bidding interfaces, and crypto-themed styling. Perfect for blockchain applications and digital asset platforms.',
+    title: 'React NFT Marketplace Card | Sera UI',
+    description: 'A responsive NFT card with a live auction countdown, like button, price, last bid and optional link. Works without remote images, follows your theme and has no dependencies. Built with React and Tailwind CSS.',
     keywords: [
-        'React NFT marketplace',
-        'NFT component',
-        'blockchain UI',
-        'crypto marketplace',
-        'digital assets',
-        'NFT card component',
-        'Tailwind CSS NFT',
-        'UI blockchain library',
-        'marketplace interface',
+        'React NFT card',
+        'NFT marketplace',
+        'auction countdown',
+        'product card',
+        'Tailwind CSS card',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React NFT Marketplace Component | Sera UI',
-        description: 'Modern React NFT marketplace component with card layouts, bidding interfaces, and crypto-themed styling for blockchain applications.',
+        title: 'React NFT Marketplace Card | Sera UI',
+        description: 'A React NFT card with a live countdown, like button and bid button.',
         type: 'article',
         url: '/docs/nftmarketplace',
         images: [
@@ -29,8 +25,8 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'NFT Marketplace Component | Sera UI',
-        description: 'Modern React NFT marketplace component with card layouts, bidding interfaces, and crypto-themed styling for blockchain applications.',
+        title: 'NFT Marketplace Card | Sera UI',
+        description: 'A React NFT card with a live countdown, like button and bid button.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,23 +43,144 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { HideTOC } from "@/components/site/hide-toc";
-import NftMarketplace from "./nftmarketplace"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import NftMarketplaceView from "./nftmarketplace-view";
+import StatesExample from "./examples/states";
+import LinkExample from "./examples/link";
 
-<HideTOC />
+# NFT Marketplace Card <AI dir="left"/>
 
-# NFT Marketplace <AI dir="left"/>
-A fully responsive NFT marketplace component with a clean design.
+A card for one NFT in a marketplace grid. It shows the artwork, a live auction countdown, a like button, the title, the creator, the last bid, the price and a bid button. Without an `image`, it draws a gradient artwork from the title, so the demo needs no pictures from other sites. The countdown ticks every second, switches to "Ended" and disables the button when the auction is over. It follows your theme, lifts a little on hover (not for reduced motion), and has no dependencies. The page used to show a whole marketplace with a title and 12 fixed cards. Now it is one card that you place in your own grid.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<NftMarketplace />} componentName="NftMarketplace" />
+    <ComponentRenderer component={<NftMarketplaceView />} componentName="nftmarketplace" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/nftmarketplace/nftmarketplace-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add nftmarketplace.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/nftmarketplace/nftmarketplace.tsx" />
   </TabsContent>
 </Tabs>
+
+## Usage
+
+```tsx
+import NftCard from "@/components/ui/nftmarketplace";
+
+export function Example() {
+  return (
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <NftCard
+        title="Ethereal Dreams"
+        image="/nft/ethereal-dreams.jpg"
+        creator="@lumen"
+        price="0.047"
+        lastBid="0.04 ETH"
+        endsAt={Date.now() + 8 * 60 * 60 * 1000}
+        onAction={() => placeBid("ethereal-dreams")}
+      />
+    </div>
+  );
+}
+```
+
+The card fills the width of its grid cell, so you set the columns yourself. `endsAt` takes a `Date` or a timestamp in milliseconds. The countdown starts after the page loads, and shows `--:--:--` before that, so server and browser never disagree. For more than a day, it shows days and hours, such as `2d 05h`.
+
+## States
+
+Without `endsAt`, the card is a fixed-price item with no timer. With an `endsAt` in the past, it shows "Ended" and disables the button. The like button works on its own, or you can control it with `liked` and `onLikedChange`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<StatesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/nftmarketplace/examples/states.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Clickable Card
+
+Pass `href`, and the title becomes a link that covers the whole card. The like and bid buttons stay separate and keep working.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LinkExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/nftmarketplace/examples/link.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The artwork is decoration (empty `alt`), because the title says what the card is.
+- The like button has `aria-pressed` and a label with the NFT name, such as "Like Ethereal Dreams".
+- The countdown has `role="timer"`, which does not announce every second.
+- With `href`, the title is a real link, and its focus ring goes around the whole card.
+- Under `prefers-reduced-motion`, the card does not lift and the image does not zoom.
+
+## Props
+
+### NftCard
+
+It also accepts every normal `article` prop.
+
+<MdxTable>
+| Prop            | Type                       | Default     | Description                                                  |
+| --------------- | -------------------------- | ----------- | ------------------------------------------------------------ |
+| `title`         | `string`                   | —           | Name of the NFT                                              |
+| `image`         | `string`                   | —           | Image address. A gradient made from the title if left out    |
+| `creator`       | `string`                   | —           | Creator or collection name                                   |
+| `price`         | `string \| number`         | —           | Current price                                                |
+| `currency`      | `string`                   | `"ETH"`     | Text after the price                                         |
+| `priceLabel`    | `string`                   | `"Price"`   | Text above the price                                         |
+| `lastBid`       | `string`                   | —           | Last bid, under the title                                    |
+| `endsAt`        | `Date \| number`           | —           | When the auction ends. Without it, there is no timer         |
+| `edition`       | `string`                   | —           | Edition label on the artwork, such as `"1/1"`                |
+| `liked`         | `boolean`                  | —           | Like state, for a controlled card                            |
+| `defaultLiked`  | `boolean`                  | `false`     | Starting like state                                          |
+| `onLikedChange` | `(liked: boolean) => void` | —           | Called when the like button is pressed                       |
+| `onAction`      | `() => void`               | —           | Called by the button. Without it, there is no button         |
+| `actionLabel`   | `string`                   | `"Place bid"` | Text of the button                                         |
+| `href`          | `string`                   | —           | Makes the title a link that covers the card                  |
+| `className`     | `string`                   | —           | Classes for the card                                         |
+</MdxTable>
+
+`formatTimeLeft(ms)` is also exported, if you need the same time text elsewhere.
+
+## Upgrading
+
+The old file exported `NftMarketplace`, a full page with a heading, a Google font import and 12 hard-coded cards with Pinterest images. It is now `NftCard`, the default export of `nftmarketplace.tsx`, and you build the grid.
+
+- Props changed. `imageUrl` is now `image`, `highestBid` is now `lastBid`, and `timeLeft` text is replaced by `endsAt`, which counts down.
+- The card no longer loads pictures from other sites or a web font.
+- The like button now works. It was a button that did nothing.
+- The card uses your theme instead of fixed white, black and gray, and it has no separate mobile text sizes that hid the clock text.

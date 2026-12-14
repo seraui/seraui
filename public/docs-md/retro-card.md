@@ -1,179 +1,84 @@
 # Retro Card 
 
-A nostalgic card component with a retro aesthetic featuring bold borders, vibrant colors, and interactive shadow effects.
+A card with a thick bright frame, bold black borders and a hard offset shadow, around a plain panel for your content. It comes with parts you can combine: a header with a title and a description, a content area and a footer. There are six accent colours, and you can use any colour of your own. A card can be interactive, so it lifts on hover and shows a focus ring, and it can be a link with `asChild`. The borders and the shadow are black in light mode and white in dark mode. It has no dependencies, and the hover movement stops for reduced motion.
 
-## Features
+## Preview
 
-- **Retro Design**: Bold black borders with vibrant accent colors
-- **Interactive Shadows**: Hover effects that expand the shadow and lift the card
-- **Flexible Content**: Supports any React children
-- **Accessible**: Built with proper semantic HTML and keyboard navigation
-- **Customizable**: Extends standard div props for easy customization
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/retro-card/retro-card-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add retroCard.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/retro-card/retro-card.tsx`
+## Code
 
-## Usage
+See implementation in: `src/app/docs/retro-card/examples/accents.tsx`
 
-### Basic Usage
+## Forms
 
-```tsx
+The card works well as the frame of a form. Use real labels and inputs, as in this example.
 
-export default function Example() {
-  return (
-    
-      Hello Retro World!
-      This is a basic retro card.
-    
-  );
-}
-```
+## Preview
 
-### With Custom Styling
+Interactive component preview available in the web version.
 
-```tsx
+## Code
 
-    CUSTOM CARD
-    With additional styling
+See implementation in: `src/app/docs/retro-card/examples/form.tsx`
 
-```
+## Clickable Cards
 
-## Examples
+With `interactive`, the card lifts a little on hover, sinks when pressed, and shows a focus ring. Add `asChild` and give it a link as the single child, and the whole card is that link.
 
-### Basic Examples
+## Preview
 
-Perfect for simple content display, statistics, and status indicators. These examples show the fundamental usage patterns.
+Interactive component preview available in the web version.
 
-```tsx
-// Simple Content Card
+## Code
 
-      HELLO WORLD
-
-      A simple retro card with basic content.
-
-// Stats Card
-
-    1,337
-    
-      USERS ONLINE
-
-    ↑ 12% from yesterday
-
-```
-
-### Form Examples
-
-Ideal for authentication interfaces and data collection forms with retro styling.
-
-```tsx
-// Login Form
-
-      LOGIN
-
-        Email
-
-      Access System
-
-```
-
-### Profile & Info Cards
-
-Great for displaying user information, product details, and notifications with retro flair.
-
-```tsx
-// User Profile Card
-
-        JD
-
-      JOHN DOE
-      
-        Full Stack Developer
-
-      📧 john@dev.com
-
-```
-
-### Gaming & Interactive
-
-Perfect for retro gaming interfaces, scoreboards, and terminal-style displays.
-
-```tsx
-// Terminal-style Card
-
-    $ system --status
-    
-      CPU: 45% usage
-      RAM: 2.1GB / 8GB
-      DISK: 156GB free
-      NET: Connected
-
-      █
-
-```
-
-### Interactive Features
-
-Showcase hover effects, interactive buttons, and progress indicators.
-
-```tsx
-// Progress Card
-
-    LOADING...
-
-      67% Complete
-
-```
-
-## Use Cases
-
-### 1. Login Forms
-Perfect for creating retro-styled authentication interfaces with a nostalgic computing feel. The bold borders and monospace fonts create an authentic terminal-like experience.
-
-### 2. Dashboard Cards
-Use for displaying metrics, stats, or information in a retro dashboard layout. The bright accent colors make important data stand out.
-
-### 3. Product Showcases
-Great for highlighting products or features with a unique vintage aesthetic. The card's distinctive style draws attention to key content.
-
-### 4. Notification Cards
-Ideal for alerts, messages, or status updates with retro styling. The visual design makes notifications feel less intrusive and more engaging.
-
-### 5. Profile Cards
-Display user information, team members, or contact details with retro flair. Perfect for developer portfolios or team pages.
-
-### 6. Game UI Elements
-Perfect for retro gaming interfaces, scoreboards, or game menus. The aesthetic matches classic arcade and computer game designs.
-
-## Props
-
-## Styling
-
-The RetroCard uses a distinctive visual style:
-
-- **Border**: 2px solid black border
-- **Background**: Bright green (#00ff84) accent with white content area
-- **Shadow**: Dynamic shadow that grows on hover (4px → 8px)
-- **Animation**: Smooth transitions with slight upward movement on hover
-- **Typography**: Works best with monospace fonts for authentic retro feel
+See implementation in: `src/app/docs/retro-card/examples/link.tsx`
 
 ## Accessibility
 
-- Supports keyboard navigation
-- Maintains proper focus states
-- Compatible with screen readers
-- Follows semantic HTML structure
+- The card is a plain `div` and adds no roles. Use `as` on the title, such as ``, when the card should be a heading in your page's outline.
+- With `asChild`, the card is a real link, with Tab, Enter and a visible focus ring.
+- The hover area is larger than the card, so the card never moves out from under the pointer while it lifts.
+- Under `prefers-reduced-motion`, the card does not move.
+- The text inside the panel is black on white, or white on dark gray, which is high contrast. Check your own text if you put it on the frame colour.
 
-## Browser Support
+## Props
 
-Works in all modern browsers that support CSS transforms and transitions.
+### RetroCard
+
+It also accepts every normal `div` prop.
+
+| Prop          | Type                                                              | Default   | Description                                          |
+| ------------- | ----------------------------------------------------------------- | --------- | ---------------------------------------------------- |
+| `accent`      | `"green" \| "pink" \| "yellow" \| "blue" \| "purple" \| "orange" \| string` | `"green"` | A preset, or any CSS colour, for the frame |
+| `interactive` | `boolean`                                                         | `false`   | Lift on hover, sink when pressed, show a focus ring  |
+| `asChild`     | `boolean`                                                         | `false`   | Render the single child, such as a link, as the card |
+| `className`   | `string`                                                          | —         | Classes for the card, such as its width              |
+
+### Parts
+
+`RetroCardHeader`, `RetroCardTitle`, `RetroCardDescription`, `RetroCardContent` and `RetroCardFooter` take normal HTML props and `className`. `RetroCardTitle` also takes `as`, one of `"div"` (default), `"h2"`, `"h3"` or `"h4"`. `retroAccents` is also exported, with the colour of each preset.
+
+## Upgrading
+
+`RetroCard` is still the default export, and still wraps any children. It is now also a named export, together with the parts.
+
+- The card no longer lifts on hover by default. Add `interactive` where you want it, because a card that moves but does nothing is confusing. The hover also uses a smaller 6px shadow, and it stays under the pointer.
+- The frame colour is now the `accent` prop. Before, it was fixed green, and you had to override it with a class.
+- The padding inside the panel moved to the new parts. Before, the card added `p-4` around your content. Now, use `RetroCardContent`, or add your own padding.
+- The borders and shadow now follow one variable (black in light mode, white in dark mode), so you can change them in one place. The panel stays white or dark gray.
+- The page used to ship five long example files. They are replaced by a small demo and three examples.
+- The old docs imported from `@seraui/retro-card`. Use your own path, as in the usage above.
 
 ---
 

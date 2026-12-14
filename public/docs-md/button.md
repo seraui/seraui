@@ -40,7 +40,7 @@ Interactive component preview available in the web version.
 
 See implementation in: `src/app/docs/button/action.tsx`
 
-## Right Icon Buttons
+{/* ## Right Icon Buttons
 
 ## Preview
 
@@ -49,6 +49,8 @@ Interactive component preview available in the web version.
 ## Code
 
 See implementation in: `src/app/docs/button/righticon.tsx`
+
+ */}
 
 ## Icon Only Buttons
 

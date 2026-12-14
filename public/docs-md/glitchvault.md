@@ -1,9 +1,6 @@
-# GlitchVault Card 
+# Glitch Vault Card 
 
-A dynamic interactive component that creates a matrix-style glitch effect on hover. Perfect for adding cyberpunk aesthetics to profiles, cards, and interactive elements.
-
-### Profile Card
-A sleek profile card with cyan glitch effects perfect for showcasing team members or user profiles.
+A wrapper that fills its background with letters that light up around your pointer and fade out behind it. The effect draws on one small canvas, only runs while the pointer is over the card, and follows your theme colors.
 
 ## Preview
 
@@ -13,8 +10,7 @@ Interactive component preview available in the web version.
 
 See implementation in: `src/app/docs/glitchvault/glitchvault-view.tsx`
 
-### Project Card
-A notification-style card with red glitch effects, ideal for status updates or project announcements.
+## Installation
 
 ## Preview
 
@@ -22,80 +18,39 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/glitchvault/glitchvault-card.tsx`
+See implementation in: `src/app/docs/glitchvault/examples/project.tsx`
 
-## Installation
+### Colors And Characters
 
-You can add this component to your project using the CLI or by manually copying the code.
+Pass any CSS color, or your own `characters`, for example just `01`.
 
-    CLI
-    Manual
+## Preview
 
-    Code available at: `src/app/docs/glitchvault/glitchvault.tsx`
+Interactive component preview available in the web version.
 
-## Basic Usage
+## Code
 
-```tsx
+See implementation in: `src/app/docs/glitchvault/examples/colors.tsx`
 
-export default function MyComponent() {
-  return (
+## API Reference
 
-        Your Content Here
-        Any content can go inside the GlitchVault
-
-  );
-}
-```
-
-## Props
+### GlitchVault
 
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `children` | `ReactNode` | - | Content to display inside the component |
-| `className` | `string` | - | Additional CSS classes for styling |
-| `glitchColor` | `string` | `"#0AF0F0"` | Hex color for the glitch effect |
-| `glitchRadius` | `number` | `120` | Radius of the mouse interaction area |
-| `performanceMode` | `"high" \| "balanced" \| "low"` | `"balanced"` | Performance optimization level |
-| `disabled` | `boolean` | `false` | Disable the glitch effect |
-| `theme` | `"light" \| "dark" \| "auto"` | - | Theme variant (future feature) |
+| --- | --- | --- | --- |
+| `glitchColor` | `string` | `'var(--primary)'` | Any CSS color, including variables |
+| `glitchRadius` | `number` | `120` | Radius around the pointer, in px |
+| `characters` | `string` | letters, digits and symbols | Characters the grid is drawn with |
+| `disabled` | `boolean` | `false` | Render only the children |
+| `as` | `ElementType` | `'div'` | Element to render |
+| `className` | `string` | - | Background, border, size and radius |
 
-## Examples
+## Accessibility
 
-### Different Colors
-```tsx
-// Cyan glitch effect (default)
-
-  Cyan Effect
-
-// Red glitch effect
-
-  Red Effect
-
-// Green glitch effect
-
-  Green Effect
-
-```
-
-### Performance Modes
-```tsx
-// High performance mode (more responsive)
-
-  High Performance
-
-// Low performance mode (better for mobile)
-
-  Low Performance
-
-```
-
-### Disabled State
-```tsx
-// Disable the glitch effect
-
-  No Glitch Effect
-
-```
+- The letters are decorative: the canvas is hidden from screen readers and ignores the pointer, so buttons and links inside the card work as usual.
+- The effect is off for people who prefer reduced motion. The card then shows only its content.
+- The effect only reacts to a pointer. Keep every action available without it.
+- The animation runs only while the pointer is over the card and while the letters fade out, then it stops.
 
 ---
 

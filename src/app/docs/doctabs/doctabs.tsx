@@ -1,185 +1,160 @@
 "use client";
-import React, { useState, useRef, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
-const HomeIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-    <polyline points="9 22 9 12 15 12 15 22" />
-  </svg>
-);
-const UserIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </svg>
-);
-const SettingsIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 0 2l-.15.08a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1 0-2l.15-.08a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
-const MailIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-  </svg>
-);
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-interface Tab {
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  type?: never;
+export interface DockTab {
+  value: string;
+  label: string;
+  icon: React.ReactNode;
+  /** A small count shown on the icon. */
+  badge?: number;
+  disabled?: boolean;
 }
-interface Separator {
+export interface DockSeparator {
   type: "separator";
-  title?: never;
-  icon?: never;
 }
-type TabItem = Tab | Separator;
-interface ExpandedTabsProps {
-  tabs: TabItem[];
-  className?: string;
-  onChange?: (index: number | null) => void;
+export type DockItem = DockTab | DockSeparator;
+
+export interface DockTabsProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  items: DockItem[];
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+  /** `active` shows the label only on the selected tab. `always` shows every label. */
+  labels?: "active" | "always";
+  /** Clicking outside clears the selection, so every tab collapses. */
+  clearOnOutsideClick?: boolean;
+  /** Prefix for tab and panel ids, used to connect panels with `aria-controls`. */
+  idPrefix?: string;
 }
 
-const spanVariants = {
-  initial: { width: 0, opacity: 0 },
-  animate: {
-    width: "auto",
-    opacity: 1,
-    transition: { delay: 0.05, duration: 0.2, ease: "easeOut" as const },
-  },
-  exit: {
-    width: 0,
-    opacity: 0,
-    transition: { duration: 0.1, ease: "easeIn" as const },
-  },
-};
+const isSeparator = (item: DockItem): item is DockSeparator =>
+  (item as DockSeparator).type === "separator";
 
-function ExpandedTabs({ tabs, className, onChange }: ExpandedTabsProps) {
-  const [selected, setSelected] = useState<number | null>(0);
-  const containerRef = useRef<HTMLDivElement>(null);
+function DockTabs({
+  items,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  labels = "active",
+  clearOnOutsideClick = false,
+  idPrefix,
+  className,
+  ...props
+}: DockTabsProps) {
+  const tabs = items.filter((i): i is DockTab => !isSeparator(i));
+  const [inner, setInner] = React.useState<string | null>(
+    defaultValue === undefined ? (tabs[0]?.value ?? null) : defaultValue
+  );
+  const controlled = valueProp !== undefined;
+  const selected = controlled ? valueProp : inner;
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const autoId = React.useId();
+  const prefix = idPrefix ?? autoId;
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setSelected(null);
-        if (onChange) onChange(null);
-      }
+  const select = React.useCallback(
+    (next: string | null) => {
+      if (!controlled) setInner(next);
+      onValueChange?.(next);
+    },
+    [controlled, onValueChange]
+  );
+
+  React.useEffect(() => {
+    if (!clearOnOutsideClick) return;
+    const onDown = (e: PointerEvent) => {
+      if (listRef.current && !listRef.current.contains(e.target as Node)) select(null);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onChange]);
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [clearOnOutsideClick, select]);
 
-  const handleSelect = (index: number) => {
-    setSelected(index);
-    if (onChange) onChange(index);
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(e.key)) return;
+    const buttons = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)') ?? []
+    );
+    if (!buttons.length) return;
+    e.preventDefault();
+    const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    let next = current;
+    if (e.key === "ArrowRight") next = (current + 1) % buttons.length;
+    if (e.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = buttons.length - 1;
+    buttons[next].focus();
+    buttons[next].click();
   };
 
-  const SeparatorComponent = () => (
-    <div
-      className="h-7 w-px bg-slate-200 dark:bg-slate-700"
-      aria-hidden="true"
-    />
-  );
+  // With nothing selected, the first enabled tab stays reachable with the Tab key.
+  const tabStop = selected ?? tabs.find((t) => !t.disabled)?.value;
 
   return (
     <div
-      ref={containerRef}
-      className={`flex items-center gap-1 rounded-full border border-slate-200 bg-white/70 dark:bg-black dark:border-slate-700 p-1 shadow-md backdrop-blur-sm ${className || ""}`}
+      ref={listRef}
+      role="tablist"
+      aria-orientation="horizontal"
+      data-slot="dock-tabs"
+      onKeyDown={onKeyDown}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1 shadow-sm backdrop-blur-sm",
+        className
+      )}
+      {...props}
     >
-      {tabs.map((tab, index) => {
-        if (tab.type === "separator") {
-          return <SeparatorComponent key={`separator-${index}`} />;
+      {items.map((item, i) => {
+        if (isSeparator(item)) {
+          return <div key={`sep-${i}`} role="separator" aria-orientation="vertical" className="mx-0.5 h-6 w-px bg-border" />;
         }
-
-        const Icon = tab.icon;
-        const isSelected = selected === index;
-
+        const active = selected === item.value;
+        const showLabel = labels === "always" || active;
         return (
           <button
-            key={tab.title}
-            onClick={() => handleSelect(index)}
-            className={`relative z-10 flex items-center rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none 
-              ${
-                isSelected
-                  ? "text-slate-900 dark:text-green-300"
-                  : "text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100"
-              }
-            `}
-          >
-            {isSelected && (
-              <motion.div
-                layoutId="pill"
-                className="absolute inset-0 z-0 rounded-full bg-white dark:bg-green-500/20 backdrop-blur-sm border border-green-400/30 shadow-sm"
-                transition={{ type: "spring", stiffness: 500, damping: 40 }}
-              />
+            key={item.value}
+            type="button"
+            role="tab"
+            id={`${prefix}-tab-${item.value}`}
+            aria-selected={active}
+            aria-controls={`${prefix}-panel-${item.value}`}
+            aria-label={item.label}
+            tabIndex={tabStop === item.value ? 0 : -1}
+            disabled={item.disabled}
+            data-state={active ? "active" : "inactive"}
+            onClick={() => select(item.value)}
+            className={cn(
+              "relative flex cursor-pointer items-center rounded-full px-3 py-2 text-sm font-medium outline-none transition-colors duration-200",
+              "focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+              active
+                ? "bg-background text-foreground shadow-sm ring-1 ring-border"
+                : "text-muted-foreground hover:text-foreground"
             )}
-
-            <span className="relative z-10 flex items-center gap-2">
-              <Icon className="h-5 w-5 flex-shrink-0" />
-              <AnimatePresence initial={false}>
-                {isSelected && (
-                  <motion.span
-                    variants={spanVariants}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                    className="overflow-hidden whitespace-nowrap"
-                  >
-                    {tab.title}
-                  </motion.span>
-                )}
-              </AnimatePresence>
+          >
+            <span className="relative flex size-5 shrink-0 items-center justify-center [&_svg]:size-5">
+              {item.icon}
+              {item.badge !== undefined && item.badge > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
+                >
+                  {item.badge > 99 ? "99+" : item.badge}
+                </span>
+              )}
+            </span>
+            {item.badge !== undefined && item.badge > 0 && <span className="sr-only">{item.badge}</span>}
+            {/* The label slides open with a grid track, so no width is measured. */}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "grid transition-[grid-template-columns,opacity] duration-300 ease-out motion-reduce:transition-none",
+                showLabel ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"
+              )}
+            >
+              <span className="overflow-hidden whitespace-nowrap">
+                <span className="block pl-2">{item.label}</span>
+              </span>
             </span>
           </button>
         );
@@ -188,14 +163,5 @@ function ExpandedTabs({ tabs, className, onChange }: ExpandedTabsProps) {
   );
 }
 
-export default function Tabs2() {
-  const TABS: TabItem[] = [
-    { title: "Home", icon: HomeIcon },
-    { title: "Profile", icon: UserIcon },
-    { title: "Messages", icon: MailIcon },
-    { type: "separator" },
-    { title: "Settings", icon: SettingsIcon },
-  ];
-
-  return <ExpandedTabs tabs={TABS} />;
-}
+export { DockTabs };
+export default DockTabs;

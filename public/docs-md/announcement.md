@@ -1,6 +1,6 @@
-# Announcement 
+# Announcement Banner 
 
-A versatile announcement component that displays important messages with different visual styles and states. Perfect for notifications, alerts, and call-to-action messages.
+Tell visitors about launches, offers and status updates. Use `Announcement` for a pill, for example above a hero heading, and `AnnouncementBanner` for a full-width bar at the top of the page. Both use your theme colors in light and dark mode.
 
 ## Preview
 
@@ -12,74 +12,81 @@ See implementation in: `src/app/docs/announcement/announcement-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add announcement.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/announcement/announcement.tsx`
+## Code
 
-## Usage
+See implementation in: `src/app/docs/announcement/examples/variants.tsx`
 
-```tsx
+### With Tag
 
-function AnnouncementView() {
-  return (
-        
-          New feature added
-        
-  );
-}
-```
+`tag` adds a short label at the start, such as "New" or a version number.
 
-## Features
+## Preview
 
-- Multiple variants (default, success, error, warning, info, gradient)
-- Dark mode support
-- Keyboard accessibility
-- Disabled state
-- Click interactions
-- Smooth animations and transitions
+Interactive component preview available in the web version.
 
-## variant
-The visual style variant of the announcement. Can be one of the following:
+## Code
 
-- `"default"`: Default style
-- `"success"`: Success style
-- `"error"`: Error style
-- `"warning"`: Warning style
-- `"info"`: Info style
-- `"gradient"`: Gradient style
+See implementation in: `src/app/docs/announcement/examples/with-tag.tsx`
 
-```tsx
+### Link, Button and Static
 
-  New feature added
+With `href` the announcement is a link, with `onClick` a button, and otherwise plain text. The arrow shows only when it can be clicked; set `showArrow` to change that.
 
-  Update successful
+## Preview
 
-  Action failed
+Interactive component preview available in the web version.
 
-  Please check input
+## Code
 
-  For your information
+See implementation in: `src/app/docs/announcement/examples/states.tsx`
 
-  Announcing Gradients!
+### Banner
 
-  Disabled state
+`AnnouncementBanner` spans the full width. Add an `action` link and an `icon`, and turn off the close button with `dismissible={false}`. With `storageKey`, a closed banner stays closed on the next visit.
 
-```
+## Preview
 
-## Props
+Interactive component preview available in the web version.
 
-| Name | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `"default"` \| `"success"` \| `"error"` \| `"warning"` \| `"info"` \| `"gradient"` | `"default"` | The visual style variant of the announcement |
-| `children` | `React.ReactNode` | - | The content to display inside the announcement |
-| `onClick` | `(e: React.MouseEvent \| React.KeyboardEvent) => void` | - | Callback function triggered when the announcement is clicked |
-| `className` | `string` | `""` | Additional CSS classes to apply to the component |
-| `disabled` | `boolean` | `false` | Whether the announcement is disabled and non-interactive |
+## Code
+
+See implementation in: `src/app/docs/announcement/examples/banner.tsx`
+
+## API Reference
+
+### Announcement
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'success' \| 'warning' \| 'error' \| 'info' \| 'gradient'` | `'default'` | Color style |
+| `tag` | `React.ReactNode` | - | Short label at the start |
+| `href` | `string` | - | Renders a link |
+| `target` | `string` | - | Link target, e.g. `'_blank'` |
+| `onClick` | `(event) => void` | - | Renders a button |
+| `showArrow` | `boolean` | `true` when clickable | Show the arrow |
+| `disabled` | `boolean` | `false` | Faded and not clickable |
+| `className` | `string` | - | Additional CSS classes |
+
+### AnnouncementBanner
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'primary' \| 'gradient' \| 'success' \| 'warning' \| 'destructive'` | `'default'` | Color style |
+| `action` | `{ label: ReactNode; href: string; target?: string }` | - | Link after the text |
+| `icon` | `React.ReactNode` | - | Icon before the text |
+| `dismissible` | `boolean` | `true` | Show the close button |
+| `onDismiss` | `() => void` | - | Called when the banner is closed |
+| `storageKey` | `string` | - | Remember the close in `localStorage` |
+| `className` | `string` | - | Additional CSS classes |
+
+## Accessibility
+
+- Clickable announcements are real links or buttons, so they work with the keyboard and show a focus ring.
+- The banner is a labeled region ("Announcement"), and its close button is named "Dismiss announcement".
 
 ---
 

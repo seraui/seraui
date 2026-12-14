@@ -2,7 +2,7 @@
 import { ScrollArea } from "@/components/site/scroll-area";
 import { navigation } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -113,11 +113,12 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
           )}
           {!isNested && item.children && (
             <span>
-              {isOpen ? (
-                <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-              ) : (
-                <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-              )}
+              <ChevronDown
+                className={cn(
+                  "w-3.5 h-3.5 opacity-60 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                  !isOpen && "-rotate-90",
+                )}
+              />
             </span>
           )}
           {isNested && (
@@ -152,7 +153,16 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
         </div>
       </div>
 
-      {item.children && isOpen && (
+      {item.children && (
+        <div
+          inert={!isOpen}
+          aria-hidden={!isOpen}
+          className={cn(
+            "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+        <div className="min-h-0 overflow-hidden">
         <ul
           className={cn(
             "mt-0.5 space-y-0.5",
@@ -168,15 +178,18 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
               <MenuItem key={index} item={child} isNested />
             ) : (
               <li key={child.href} className="relative py-0 pl-4">
-                <div className="flex items-center">
-                  {/* Active indicator dot for child links */}
-                  {isChildActive && (
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-2 flex-shrink-0" />
-                  )}
+                {/* Active marker: a short bar on the border line, no extra dot taking row space */}
+                {isChildActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-px top-1 bottom-1 w-0.5 rounded-full bg-blue-500"
+                  />
+                )}
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
                   <Link
                     href={child.href}
                     className={cn(
-                      "block py-1 text-sm",
+                      "block truncate py-1 text-sm transition-colors",
                       isChildActive
                         ? "text-blue-600 dark:text-blue-400 font-medium"
                         : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200",
@@ -188,7 +201,7 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
                   {child.badge && (
                     <span
                       className={cn(
-                        "text-xs font-medium px-2 py-0.5 rounded-full ml-1.5",
+                        "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-full leading-none",
                         getBadgeStyle(child.badge),
                       )}
                     >
@@ -200,7 +213,7 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
                       <span
                         key={index}
                         className={cn(
-                          "text-xs font-medium px-2 py-0.5 rounded-full ml-1",
+                          "shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded-full leading-none",
                           getBadgeStyle(badge),
                         )}
                       >
@@ -212,14 +225,14 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean }> = ({
             );
           })}
         </ul>
+        </div>
+        </div>
       )}
     </li>
   );
 };
 
 const Sidebar = () => {
-  const currentPath = useCurrentPath();
-
   return (
     <aside className="hidden md:block w-[260px] h-[calc(100dvh-57px)] sticky top-[57px] border-r border-zinc-100 dark:border-zinc-800">
       <ScrollArea className="h-full w-full">
@@ -231,24 +244,6 @@ const Sidebar = () => {
               ))}
             </ul>
           </nav>
-
-          <div className="mt-6 pt-3 border-t border-zinc-100 dark:border-zinc-800">
-            <div className="flex items-center">
-              {/* Active indicator dot for Getting Started Guide */}
-
-              <Link
-                href="/docs"
-                className={cn(
-                  "block py-1.5 text-sm",
-                  currentPath === "/docs"
-                    ? "text-blue-600 dark:text-blue-400 font-medium"
-                    : "text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300",
-                )}
-              >
-                Getting Started Guide
-              </Link>
-            </div>
-          </div>
         </div>
       </ScrollArea>
     </aside>

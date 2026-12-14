@@ -1,0 +1,128 @@
+export const metadata = {
+    title: 'React Interactive Button Component | Sera UI',
+    description: 'Interactive React button components with built-in action feedback, including a copy-to-clipboard button and an async processing button with progress, success, and error states.',
+    keywords: [
+        'React interactive button',
+        'interactive button component',
+        'copy button',
+        'processing button',
+        'async button states',
+        'action feedback button',
+        'Tailwind CSS interactive button',
+        'accessible button',
+        'Sera UI components'
+    ],
+    openGraph: {
+        title: 'React Interactive Button Component | Sera UI',
+        description: 'Interactive React button components with built-in action feedback for clipboard copy and async processing states.',
+        type: 'article',
+        url: '/docs/interactive-button',
+        images: [
+          {
+            url: "/og-image.png",
+            width: 1200,
+            height: 630,
+            alt: "Sera UI - Modern React Component Library",
+          },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Interactive Button Component | Sera UI',
+        description: 'Interactive React button components with built-in action feedback for clipboard copy and async processing states.',
+        images: ["/og-image.png"]
+    },
+    alternates: {
+        canonical: '/docs/interactive-button',
+    },
+};
+
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+
+import { CopyButtonView, ProcessingButtonView } from "./interactive-button-view";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+
+
+# Interactive Button <AI dir="left"/>
+
+Buttons that show the result of an action: a copy button that confirms the copy, and a processing button that shows progress, success and failure. Both build on the Sera UI [Button](/docs/button), use your theme colors, and announce their result to screen readers.
+
+## Copy Button
+
+Copies text to the clipboard and shows a short "Copied!" confirmation. Without `textToCopy`, it copies the current page URL.
+
+<ComponentRenderer component={<CopyButtonView />} componentName="interactive-button" />
+
+
+## Processing Button
+
+Runs an async task you pass in `onProcess`. Resolve to `true` for success, or `false` (or throw) for failure. The button resets after `resetAfter` milliseconds.
+
+<ComponentRenderer component={<ProcessingButtonView />} componentName="interactive-button" />
+
+## Installation
+
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+    <Cli command={`add interactive-button.json`} />
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/interactive-button/interactive-button.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { CopyButton, ProcessingButton } from "@/components/ui/interactive-button";
+
+<CopyButton textToCopy="npx shadcn@latest add button" />
+
+<ProcessingButton onProcess={async () => {
+  const res = await fetch("/api/export");
+  return res.ok;
+}}>
+  Download file
+</ProcessingButton>
+```
+
+## Props
+
+### CopyButton
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `textToCopy` | `string` | current page URL | Text to copy |
+| `successDuration` | `number` | `2000` | How long "Copied!" stays, in ms |
+| `label` | `string` | `"Copy code"` | Button text |
+| `copiedLabel` | `string` | `"Copied!"` | Text after copying |
+</MdxTable>
+
+### ProcessingButton
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onProcess` | `() => Promise<boolean>` | - | The task to run |
+| `processingLabel` | `string` | `"Processing..."` | Text while running |
+| `successLabel` | `string` | `"Complete!"` | Text on success |
+| `errorLabel` | `string` | `"Failed"` | Text on failure |
+| `resetAfter` | `number` | `2000` | When to reset to the start state, in ms |
+</MdxTable>
+
+Both also accept the [Button](/docs/button) props, such as `size` and `disabled`.

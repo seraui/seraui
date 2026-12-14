@@ -1,8 +1,6 @@
-# Liquid Glass Component 
+# Liquid Glass 
 
-A sophisticated glassmorphism React component that creates stunning liquid glass effects using advanced SVG filters. Features chromatic aberration, customizable distortion, and multiple visual variants for modern UI design.
-
-## Preview
+A glass button and a glass surface that bend the light behind them. In Chromium browsers (Chrome, Edge, Brave, Opera) the edges shift the red, green and blue of the background by different amounts, which gives the liquid look. Safari and Firefox cannot do that, so they show frosted glass (blur and saturation) instead. It needs no extra library besides `class-variance-authority`.
 
 ## Preview
 
@@ -10,78 +8,90 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/liquid-glass/liquid-glass.tsx`
+See implementation in: `src/app/docs/liquid-glass/liquid-glass-view.tsx`
 
-## Features
+Move the pointer over a button: a soft highlight follows it.
 
-- **Advanced SVG Filters**: Chromatic aberration and displacement mapping for realistic glass effects
-- **Multiple Variants**: Subtle, default, bold, and ghost presets with customizable parameters
-- **Responsive Design**: Automatically adapts to container size changes
-- **Cross-browser Support**: Fallback rendering for browsers without SVG filter support
-- **Dark Mode Compatible**: Automatic theme detection and appropriate styling
-- **Accessibility**: Focus-visible states and proper ARIA support
-- **TypeScript**: Full type safety with comprehensive prop interfaces
+## Installation
 
-## Usage
+## Preview
 
-### Basic Glass Button
+Interactive component preview available in the web version.
 
-```tsx
+## Code
 
-function App() {
-  return (
-     console.log('Clicked!')}
-    >
-      Click me
-    
-  );
-}
-```
+See implementation in: `src/app/docs/liquid-glass/examples/card.tsx`
 
-## Variants
+## Tint
 
-The component includes four built-in variants:
+`tint` takes any CSS colour and colours the glass. Use `borderRadius` for the shape.
 
-- **subtle**: Minimal glass effect with low opacity and gentle distortion
-- **default**: Balanced glass effect suitable for most use cases
-- **bold**: Strong glass effect with high saturation and pronounced distortion
-- **ghost**: Transparent variant with minimal background opacity
+## Preview
 
-## Props
+Interactive component preview available in the web version.
 
-### GlassButton Props
+## Code
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'subtle' \| 'default' \| 'bold' \| 'ghost'` | `'default'` | Visual variant preset for the glass effect |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'icon'` | `'md'` | Button size variant |
-| `children` | `React.ReactNode` | `undefined` | Button content |
-| `onClick` | `MouseEventHandler` | `undefined` | Click event handler |
-| `disabled` | `boolean` | `false` | Whether the button is disabled |
-| `className` | `string` | `''` | Additional CSS classes |
-| `textClassName` | `string` | `'text-white font-semibold'` | CSS classes for button text |
+See implementation in: `src/app/docs/liquid-glass/examples/tinted.tsx`
 
-## Browser Support
+## Browser support
 
-The component automatically detects browser capabilities and provides appropriate fallbacks:
+- **Chromium browsers**: the full effect, with the SVG filter.
+- **Safari and Firefox**: frosted glass, with `backdrop-filter` blur and saturation and a thin light border.
+- Browsers without `backdrop-filter` show only the light veil.
 
-- **Modern browsers**: Full SVG filter support with chromatic aberration
-- **Safari/Firefox**: Backdrop filter fallback with blur and saturation
-- **Legacy browsers**: Static glass appearance with border and shadow effects
+The choice is made after the page loads, so the first paint is the frosted version and Chromium then switches to the full one.
 
-## Performance Considerations
+## Performance
 
-- SVG filters are GPU-accelerated in modern browsers
-- ResizeObserver efficiently handles container size changes
-- Memoized calculations prevent unnecessary re-renders
-- Automatic cleanup of event listeners and observers
+A backdrop filter redraws every frame while the background behind it moves. A few glass items are fine, but do not cover a whole page with them, and avoid them on top of video or on long scrolling lists. The size of the filter map follows the element through a `ResizeObserver`, so resizing is handled.
 
 ## Accessibility
 
-- Focus-visible states for keyboard navigation
-- Proper ARIA attributes for interactive elements
-- High contrast support in fallback modes
-- Screen reader compatible content structure
+- `LiquidGlassButton` is a real `button` (type `button` unless you set another), so Tab, Enter and Space work, and any attribute such as `aria-label` or `disabled` goes to it.
+- Icon-only buttons need an `aria-label`.
+- The focus ring is a clear outline outside the glass.
+- The filter graphics are hidden from screen readers. The highlight and the press effect stop when the user prefers reduced motion.
+- Check the contrast of the text on your own background. Glass can make text hard to read on a light, busy image.
+
+## Props
+
+### LiquidGlassButton
+
+It takes every button attribute, and all `LiquidGlass` options below.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. |
+| size | "sm", "md", "lg" or "icon" | "md" | Size and padding of the button. |
+| textClassName | string | — | Classes for the text. The default is white with a small shadow. |
+| tint | string | — | Any CSS colour, to colour the glass. |
+| shine | boolean | true | Shows the highlight that follows the pointer. |
+
+### LiquidGlass
+
+It takes every `div` attribute.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. The options below change one part of it. |
+| tint | string | — | Any CSS colour, to colour the glass. |
+| shine | boolean | true | Shows the highlight that follows the pointer. |
+| borderRadius | number | 20 | Corner radius, in pixels. |
+| backgroundOpacity | number | from the look | Strength of the veil, from 0 to 1. |
+| saturation | number | from the look | Colour saturation of the background. |
+| distortionScale | number | from the look | How far the edges bend the light. A negative number bends inward. |
+| blur | number | from the look | Blur of the edge map, in pixels. |
+| displace | number | from the look | Blur of the final result, in pixels. |
+| borderWidth | number | 0.07 | Width of the bending edge, as a share of the shorter side. |
+| redOffset, greenOffset, blueOffset | number | from the look | Extra bend for each colour. Different values give the colour split. |
+
+## Upgrading
+
+- `GlassButton` is now `LiquidGlassButton`. The default export still points to it.
+- The button now passes extra attributes (such as `aria-label`) to the real `button`. Before, they were lost.
+- Dark mode follows the site theme (the `dark` class), not only the system setting.
+- New: `LiquidGlass` for cards and panels, `tint`, `shine`, and the button now has `type="button"` by default.
 
 ---
 

@@ -48,138 +48,115 @@ import {
   TabsContent,
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table";
-import GlitchVaultProfile from "./glitchvault-view"
-import GlitchVaultCard from "./glitchvault-card"
 
+import GlitchVaultView from "./glitchvault-view";
+import ProjectExample from "./examples/project";
+import ColorsExample from "./examples/colors";
 
+# Glitch Vault Card <AI dir="left" />
 
-# GlitchVault Card <AI dir="left"/>
+A wrapper that fills its background with letters that light up around your pointer and fade out behind it. The effect draws on one small canvas, only runs while the pointer is over the card, and follows your theme colors.
 
-A dynamic interactive component that creates a matrix-style glitch effect on hover. Perfect for adding cyberpunk aesthetics to profiles, cards, and interactive elements.
-
-### Profile Card
-A sleek profile card with cyan glitch effects perfect for showcasing team members or user profiles.
-
-<Tabs defaultValue="preview" className="mb-8">
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<GlitchVaultProfile />} />
+    <ComponentRenderer component={<GlitchVaultView />} />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/glitchvault/glitchvault-view.tsx" />
   </TabsContent>
 </Tabs>
 
-### Project Card
-A notification-style card with red glitch effects, ideal for status updates or project announcements.
-
-<Tabs defaultValue="preview" className="mb-8">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<GlitchVaultCard />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/glitchvault/glitchvault-card.tsx" />
-  </TabsContent>
-</Tabs>
-
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
-
-<Tabs defaultValue="cli" className="mb-8">
+<Tabs defaultValue="cli" className="">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
   </TabsList>
   <TabsContent value="cli">
-    <Cli command="add glitchvault.json" />
+    <Cli command={`add glitchvault.json`} />
   </TabsContent>
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/glitchvault/glitchvault.tsx" />
   </TabsContent>
 </Tabs>
 
-## Basic Usage
+## Usage
 
 ```tsx
-import GlitchVault from "./glitchvault";
+import { GlitchVault } from "@/components/ui/glitchvault";
 
-export default function MyComponent() {
+export function Profile() {
   return (
-    <GlitchVault
-      className="w-full max-w-sm border rounded-lg"
-      glitchColor="#0AF0F0"
-      glitchRadius={120}
-    >
+    <GlitchVault className="w-full max-w-sm border bg-card">
       <div className="p-6">
-        <h2>Your Content Here</h2>
-        <p>Any content can go inside the GlitchVault</p>
+        <h2>Your content here</h2>
       </div>
     </GlitchVault>
   );
 }
 ```
 
-
-
-## Props
-
-<MdxTable>
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `children` | `ReactNode` | - | Content to display inside the component |
-| `className` | `string` | - | Additional CSS classes for styling |
-| `glitchColor` | `string` | `"#0AF0F0"` | Hex color for the glitch effect |
-| `glitchRadius` | `number` | `120` | Radius of the mouse interaction area |
-| `performanceMode` | `"high" \| "balanced" \| "low"` | `"balanced"` | Performance optimization level |
-| `disabled` | `boolean` | `false` | Disable the glitch effect |
-| `theme` | `"light" \| "dark" \| "auto"` | - | Theme variant (future feature) |
-</MdxTable>
+Set the background, border, size and radius with `className`. Your content sits above the letters.
 
 ## Examples
 
-### Different Colors
-```tsx
-// Cyan glitch effect (default)
-<GlitchVault glitchColor="#0AF0F0">
-  <div className="p-6">Cyan Effect</div>
-</GlitchVault>
+### Project Card
 
-// Red glitch effect
-<GlitchVault glitchColor="#FF0040">
-  <div className="p-6">Red Effect</div>
-</GlitchVault>
+A red glitch color on a project card with status, stats and actions.
 
-// Green glitch effect
-<GlitchVault glitchColor="#00FF41">
-  <div className="p-6">Green Effect</div>
-</GlitchVault>
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ProjectExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/glitchvault/examples/project.tsx" />
+  </TabsContent>
+</Tabs>
 
-### Performance Modes
-```tsx
-// High performance mode (more responsive)
-<GlitchVault performanceMode="high">
-  <div className="p-6">High Performance</div>
-</GlitchVault>
+### Colors And Characters
 
-// Low performance mode (better for mobile)
-<GlitchVault performanceMode="low">
-  <div className="p-6">Low Performance</div>
-</GlitchVault>
-```
+Pass any CSS color, or your own `characters`, for example just `01`.
 
-### Disabled State
-```tsx
-// Disable the glitch effect
-<GlitchVault disabled>
-  <div className="p-6">No Glitch Effect</div>
-</GlitchVault>
-```
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/glitchvault/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
+
+## API Reference
+
+### GlitchVault
+
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `glitchColor` | `string` | `'var(--primary)'` | Any CSS color, including variables |
+| `glitchRadius` | `number` | `120` | Radius around the pointer, in px |
+| `characters` | `string` | letters, digits and symbols | Characters the grid is drawn with |
+| `disabled` | `boolean` | `false` | Render only the children |
+| `as` | `ElementType` | `'div'` | Element to render |
+| `className` | `string` | - | Background, border, size and radius |
+</MdxTable>
+
+## Accessibility
+
+- The letters are decorative: the canvas is hidden from screen readers and ignores the pointer, so buttons and links inside the card work as usual.
+- The effect is off for people who prefer reduced motion. The card then shows only its content.
+- The effect only reacts to a pointer. Keep every action available without it.
+- The animation runs only while the pointer is over the card and while the letters fade out, then it stops.

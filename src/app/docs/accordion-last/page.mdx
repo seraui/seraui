@@ -47,33 +47,33 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import AccordionLast from "./accordion-last.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import AccordionLastView from "./accordion-last-view";
+import AccentsExample from "./examples/accents";
+import BadgesExample from "./examples/badges";
+import ControlledExample from "./examples/controlled";
 
+# Fancy Accordion <AI dir="left"/>
 
+An accordion where every question is its own card. A numbered badge fills with an accent color when its item opens, an accent bar grows down the side, and a soft glow lights the card. Cards lift a little on hover. Choose one open item or several, pick an accent color, and use your own icons in the badge. It follows your theme in light and dark mode and has no dependencies.
 
-# Accordion Last <AI dir="left"/>
-A minimalistic accordion component with last item styling designed with React and Tailwind CSS.
-
-## Preview
-
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<AccordionLast />} />
+    <ComponentRenderer component={<AccordionLastView />} componentName="accordion-last" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/accordion-last/accordion-last.tsx" />
+    <CodeBlock filePath="src/app/docs/accordion-last/accordion-last-view.tsx" />
   </TabsContent>
 </Tabs>
 
-## 🚀 Installation
-You can add this component to your project using the CLI or by manually copying the code.
+## Installation
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -81,24 +81,114 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add accordion-last.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/accordion-last/accordion-last.tsx" />
   </TabsContent>
 </Tabs>
 
-## 🛠️ Usage
-
-After installation, import and use the accordion component in your React application:
+## Usage
 
 ```tsx
-import AccordionLast from './accordion-last';
+import { FancyAccordion } from "@/components/ui/accordion-last";
 
-function App() {
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
-      <AccordionLast />
-    </div>
-  );
+const items = [
+  { title: "What is Sera UI?", content: "A set of React components." },
+  { title: "Is it free?", content: "Yes." },
+];
+
+export function Example() {
+  return <FancyAccordion items={items} accent="violet" />;
 }
 ```
+
+Item ids default to their position (`"0"`, `"1"`, ...). Set `id` on an item to use your own. `title` and `content` can be text or any React element. The default export `AccordionLast` of older versions is now `FancyAccordion`, which is also the default export.
+
+## Accent Colors
+
+`accent` sets the color of the badge, the bar and the glow: `primary`, `blue`, `violet`, `emerald`, `rose` or `amber`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AccentsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/accordion-last/examples/accents.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Icons, Multiple Open And Disabled
+
+Give an item a `badge` to show an icon instead of its number. `type="multiple"` lets items open independently. An item with `disabled` can not be opened. Set `numbered={false}` to hide the badge on items without one.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<BadgesExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/accordion-last/examples/badges.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Controlled
+
+Use `value` and `onValueChange` to control which items are open. `value` is always a list of ids, also in `single` mode.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlledExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/accordion-last/examples/controlled.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Each header is a `button` inside a heading, with `aria-expanded` and `aria-controls`. Each panel is a `region` labelled by its header.
+- Up and Down arrows move between headers, Home and End jump to the first and last. Enter and Space open or close.
+- Closed panels are removed from the Tab order.
+- The badge is decoration. The question text is the label.
+- Under `prefers-reduced-motion`, cards change without animation.
+- Keep enough contrast between white badge text and your accent color.
+
+## Props
+
+### FancyAccordion
+
+<MdxTable>
+| Prop            | Type                                                                  | Default     | Description                                      |
+| --------------- | --------------------------------------------------------------------- | ----------- | ------------------------------------------------ |
+| `items`         | `FancyAccordionItem[]`                                                | —           | The items                                        |
+| `type`          | `"single" \| "multiple"`                                              | `"single"`  | One open item at a time, or several              |
+| `collapsible`   | `boolean`                                                             | `true`      | In `single` mode, allow closing the open item    |
+| `value`         | `string[]`                                                            | —           | Open item ids, for controlled use                |
+| `defaultValue`  | `string[]`                                                            | `[]`        | Item ids open at first                           |
+| `onValueChange` | `(value: string[]) => void`                                           | —           | Called when the open items change                |
+| `accent`        | `"primary" \| "blue" \| "violet" \| "emerald" \| "rose" \| "amber"`  | `"primary"` | Color of the badge, bar and glow                 |
+| `numbered`      | `boolean`                                                             | `true`      | Show 01, 02, 03 in the badge                     |
+| `className`     | `string`                                                              | —           | Classes for the root element                     |
+</MdxTable>
+
+### FancyAccordionItem
+
+<MdxTable>
+| Prop       | Type         | Description                                   |
+| ---------- | ------------ | --------------------------------------------- |
+| `id`       | `string`     | Unique id. Defaults to the item's position    |
+| `title`    | `ReactNode`  | Header text                                   |
+| `content`  | `ReactNode`  | Panel content                                 |
+| `badge`    | `ReactNode`  | Replaces the number, for example an icon      |
+| `disabled` | `boolean`    | Cannot be opened                              |
+</MdxTable>

@@ -1,13 +1,6 @@
-# Magic Card 
+# Magic Card Effect 
 
-A stunning profile card component with an interactive glowing border effect that follows your mouse cursor. Features a modern design with cover image, profile picture, user stats, skills, and a magical hover animation that creates a beautiful gradient border.
-
-## Features
-
-- ✨ **Interactive Glowing Border**: Border follows mouse movement with smooth gradient animation
-- 🎯 **Customizable**: Easy to customize colors, content, and styling
-
-## Preview
+A card wrapper with a glowing border. A soft coloured light follows the pointer, lights up the 1px edge of the card, and also tints the inside a little. It works with mouse, pen and touch, and it also shows up when someone tabs into a button inside the card. You choose the colours and the size of the light. It uses your theme colours for the card, has no dependencies, and fades without motion when the visitor asks for reduced motion.
 
 ## Preview
 
@@ -15,104 +8,66 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/magic/magiccard.tsx`
+See implementation in: `src/app/docs/magic/magic-view.tsx`
+
+Move your pointer over the card. The light stays off until the pointer is on the card.
 
 ## Installation
 
-## Usage
+## Preview
 
-The MagicCard component consists of two main parts:
+Interactive component preview available in the web version.
 
-1. **MagicContainer**: The wrapper that provides the glowing border effect
-2. **Card Content**: Your custom content inside the container
+## Code
 
-### Basic Usage
+See implementation in: `src/app/docs/magic/examples/colors.tsx`
 
-```tsx
+## Spotlight And Focus
 
-function MyProfileCard() {
-  return (
+The `spotlight` prop, on by default, also tints the inside of the card with the first colour. Change its strength with `spotlightOpacity` (0 to 1), or turn it off with `spotlight={false}` to light only the border. When someone moves focus into the card with the keyboard, the light appears in the middle of the card, so the effect is not only for mouse users.
 
-        {/* Your card content here */}
-        
-          Your Name
-          Your description
+## Preview
 
-  );
-}
-```
+Interactive component preview available in the web version.
 
-### Advanced Usage with Full Profile Card
+## Code
 
-```tsx
-'use client';
+See implementation in: `src/app/docs/magic/examples/features.tsx`
 
-export default function ProfileCard() {
-  return (
+## Accessibility
 
-          {/* Cover Image */}
+- The light is decoration only. It is hidden from screen readers and never catches clicks.
+- Keyboard focus inside the card shows the light too, but only for keyboard focus, not after a mouse click.
+- Under `prefers-reduced-motion`, the light still follows the pointer, but the fade is removed.
+- Text colours come from your theme, so contrast follows your design. Check the contrast of text over very bright light colours.
+- The card is a plain `div`. Add `role`, `tabIndex` or a link inside it if the whole card should be clickable.
 
-          {/* Profile Content */}
-          
-            {/* Profile Image */}
+## Props
 
-            {/* User Info */}
+### MagicCard
 
-                Your Name
-              
-              @username
-              
-                Your bio description here
+It also accepts every normal `div` prop.
 
-  );
-}
-```
+| Prop               | Type       | Default                                | Description                                                |
+| ------------------ | ---------- | -------------------------------------- | ---------------------------------------------------------- |
+| `gradientSize`     | `number`   | `350`                                  | Size of the light, in px                                   |
+| `colors`           | `string[]` | violet, sky, red, pink                 | CSS colours of the light, from the centre outwards         |
+| `spotlight`        | `boolean`  | `true`                                 | Also tint the inside of the card near the pointer          |
+| `spotlightOpacity` | `number`   | `0.1`                                  | Strength of the inside tint, 0 to 1                        |
+| `disabled`         | `boolean`  | `false`                                | Turn the effect off                                        |
+| `className`        | `string`   | —                                      | Classes for the outer element, such as width and radius    |
 
-## Customization
+`magicColors` is also exported, if you want the default colours.
 
-### Changing the Glow Colors
+## Upgrading
 
-You can customize the gradient colors by modifying the `background` style in the MagicContainer:
+The old `MagicContainer` is still exported, now as another name for `MagicCard`, and it is also the file's default export. Changes you will see:
 
-```tsx
-// Custom colors
-background: `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px,
-  #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, transparent 80%)`
-```
-
-### Adjusting the Glow Size
-
-Modify the circle size in the radial gradient:
-
-```tsx
-// Larger glow (500px instead of 350px)
-background: `radial-gradient(500px circle at ${mousePos.x}px ${mousePos.y}px,
-  #9E7AFF, #38bdf8, #FF5C5C, #FE8BBB, transparent 80%)`
-```
-
-### Custom Border Radius
-
-Change the border radius by modifying the className:
-
-```tsx
-
-  {/* content */}
-
-```
-
-## Examples
-
-### Social Media Profile Card
-
-Perfect for displaying user profiles with stats, bio, and social links.
-
-### Portfolio Card
-
-Great for showcasing work with images, descriptions, and skills.
-
-### Product Card
-
-Ideal for e-commerce with product images, prices, and action buttons.
+- The light now follows mouse, pen and touch, and uses a CSS variable instead of React state on every move, so it is lighter to run.
+- The inside of the card now uses your theme colours instead of fixed white and gray, and the border colour at rest comes from your theme too.
+- New props: `colors`, `gradientSize`, `spotlight`, `spotlightOpacity` and `disabled`. Before, you had to edit the gradient string in the file.
+- The file is now `magic.tsx` (was `magiccard.tsx`). Your content must no longer add its own rounded background, because the card draws one.
+- The demo no longer loads pictures from other sites.
 
 ---
 

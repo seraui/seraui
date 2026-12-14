@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
-interface GlowButtonProps {
+export interface GlowButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   variant?: "blue" | "pink" | "green";
 }
@@ -88,9 +90,12 @@ const useTheme = () => {
 
   useEffect(() => {
     const checkTheme = () => {
+      const root = document.documentElement.classList;
+      // An explicit class wins over the OS preference.
       const isDarkMode =
-        document.documentElement.classList.contains("dark") ||
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.contains("dark") ||
+        (!root.contains("light") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
       setIsDark(isDarkMode);
     };
 
@@ -115,62 +120,88 @@ const useTheme = () => {
   return isDark;
 };
 
-const GlowButton: React.FC<GlowButtonProps> = ({
-  children,
-  variant = "blue",
-}) => {
-  const isDark = useTheme();
-  const variantColors = variants[variant] || variants.blue;
-  const colors = isDark ? variantColors.dark : variantColors.light;
+const GlowButton = forwardRef<HTMLButtonElement, GlowButtonProps>(
+  ({ children, variant = "blue", className, type = "button", ...props }, ref) => {
+    const isDark = useTheme();
+    const variantColors = variants[variant] || variants.blue;
+    const colors = isDark ? variantColors.dark : variantColors.light;
 
-  return (
-    <button
-      className="relative cursor-pointer rounded-2xl border-none p-0.5 transition-transform duration-300 ease-in-out hover:scale-105 active:scale-95"
-      style={{
-        background: colors.outerBg,
-      }}
-    >
-      <div
-        className="absolute top-0 right-0 h-[60%] w-[65%] rounded-[120px] -z-10"
-        style={{ boxShadow: `0 0 30px ${colors.outerGlow}` }}
-      ></div>
-
-      <div
-        className="absolute bottom-0 left-0 h-full w-[70px] rounded-2xl"
-        style={{
-          boxShadow: `-10px 10px 30px ${colors.blobShadow}`,
-          background: `radial-gradient(circle 60px at 0% 100%, ${colors.blobHighlight}, ${colors.blobGlow}, transparent)`,
-        }}
-      ></div>
-
-      <div
-        className="relative z-20 flex h-11 items-center justify-center overflow-hidden rounded-[14px] px-8"
-        style={{
-          background: colors.innerBg,
-          color: colors.textColor,
-        }}
+    return (
+      <button
+        ref={ref}
+        type={type}
+        className={cn(
+          "relative cursor-pointer rounded-2xl border-none p-0.5 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-105 active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-50",
+          className,
+        )}
+        style={{ background: colors.outerBg }}
+        {...props}
       >
-        <div
-          className="absolute top-0 left-0 h-full w-full rounded-[14px]"
-          style={{
-            background: `radial-gradient(circle 60px at 0% 100%, ${colors.innerHighlight}, ${colors.innerGlow}, transparent)`,
-          }}
-        ></div>
+        <span
+          aria-hidden="true"
+          className="absolute top-0 right-0 -z-10 block h-[60%] w-[65%] rounded-[120px]"
+          style={{ boxShadow: `0 0 30px ${colors.outerGlow}` }}
+        />
 
-        <span className="relative z-10 whitespace-nowrap text-lg font-semibold">
-          {children}
+        {/* Border glow that travels all the way around the button */}
+        <style>{`
+          @keyframes sera-glow-around {
+            from { offset-distance: 0%; }
+            to { offset-distance: 100%; }
+          }
+        `}</style>
+        {/* Bright light, clipped to the 2px border */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 block overflow-hidden rounded-2xl"
+        >
+          <span
+            className="absolute left-0 top-0 block size-[70px] rounded-full motion-reduce:hidden"
+            style={{
+              offsetPath: "inset(0 round 16px)",
+              offsetRotate: "0deg",
+              animation: "sera-glow-around 4s linear infinite",
+              background: `radial-gradient(circle, ${colors.blobHighlight}, ${colors.blobGlow} 45%, transparent 70%)`,
+            }}
+          />
         </span>
-      </div>
-    </button>
-  );
-};
 
-export default function SeraButtonView() {
-  return (
-    <div className="flex gap-5">
-      <GlowButton variant="blue">Blue Glow</GlowButton>
-      <GlowButton variant="pink">Pink Glow</GlowButton>
-      <GlowButton variant="green">Green Glow</GlowButton>
-    </div>
-  );
-}
+        {/* Soft glow outside the button that follows the light */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 -z-10 block size-[70px] rounded-full blur-xl motion-reduce:hidden"
+          style={{
+            offsetPath: "inset(0 round 16px)",
+            offsetRotate: "0deg",
+            animation: "sera-glow-around 4s linear infinite",
+            background: colors.blobShadow,
+          }}
+        />
+
+        <span
+          className="relative z-20 flex h-11 items-center justify-center overflow-hidden rounded-[14px] px-8"
+          style={{
+            background: colors.innerBg,
+            color: colors.textColor,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-0 block h-full w-full rounded-[14px]"
+            style={{
+              background: `radial-gradient(circle 60px at 0% 100%, ${colors.innerHighlight}, ${colors.innerGlow}, transparent)`,
+            }}
+          />
+
+          <span className="relative z-10 whitespace-nowrap text-lg font-semibold">
+            {children}
+          </span>
+        </span>
+      </button>
+    );
+  },
+);
+GlowButton.displayName = "GlowButton";
+
+export { GlowButton };
+export default GlowButton;

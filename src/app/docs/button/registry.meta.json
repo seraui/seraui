@@ -1,0 +1,40 @@
+{
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-ripple": "ripple 0.7s ease-out forwards"
+    },
+    "light": {
+      "title": "oklch(0.21 0.034 263.436)",
+      "success": "oklch(0.632 0.186 147.369)",
+      "success-foreground": "oklch(1 0 0)",
+      "destructive-foreground": "oklch(1 0 0)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    },
+    "dark": {
+      "title": "oklch(1 0 0 / 90%)",
+      "success": "oklch(0.729 0.212 147.822)",
+      "success-foreground": "oklch(1 0 0)",
+      "destructive-foreground": "oklch(1 0 0)",
+      "brand-400": "#6a9eff",
+      "brand-500": "#2a7cff"
+    }
+  },
+  "css": {
+    "@keyframes ripple": {
+      "from": {
+        "transform": "scale(0)",
+        "opacity": "1"
+      },
+      "to": {
+        "transform": "scale(2)",
+        "opacity": "0"
+      }
+    }
+  }
+}

@@ -76,7 +76,7 @@ This documentation covers all basic aspects and components of Sera UI or seraui.
 - [Logomarquee](https://seraui.com/docs/marquee)
 - [Masonary Grid](https://seraui.com/docs/masonary)
 - [Modal](https://seraui.com/docs/modal)
-- [Section: Copy Button](https://seraui.com/docs/modern-button)
+- [Interactive Button](https://seraui.com/docs/interactive-button)
 - [Smooth Moving Grid](https://seraui.com/docs/moving-grid)
 - [Multi-Select Components](https://seraui.com/docs/multiselector)
 - [Navigation Components](https://seraui.com/docs/navbar)

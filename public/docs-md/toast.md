@@ -1,7 +1,6 @@
-# Toast 
-A modern, customizable toast notification system with support for multiple types, positions, and animations. Features automatic dismissal, progress bars, and seamless dark mode integration.
+# Toast Notification 
 
-## Preview
+Short, temporary messages about the result of an action. The API matches the shadcn/ui toast (Sonner): add `` once, then call `toast()` from anywhere. It needs no extra packages: plain React and Tailwind CSS.
 
 ## Preview
 
@@ -13,352 +12,143 @@ See implementation in: `src/app/docs/toast/toast-view.tsx`
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
+## Preview
 
-    CLI
-    Manual
+Interactive component preview available in the web version.
 
-    ```bash
-npx shadcn@latest add toast.json
-```
+## Code
 
-    Code available at: `src/app/docs/toast/toast.tsx`
+See implementation in: `src/app/docs/toast/examples/types.tsx`
 
-## Basic Usage
+### Description
 
-### Simple Toast Notifications
+## Preview
 
-```tsx
+Interactive component preview available in the web version.
 
-// Success notification
- console.log('Closed')}
-/>
+## Code
 
-// Error notification
- console.log('Closed')}
-/>
-```
+See implementation in: `src/app/docs/toast/examples/description.tsx`
 
-### Available Notification Types
+### Action
 
-- **`success`** - Green notification for successful operations
-- **`error`** - Red notification for errors and failures
-- **`warning`** - Yellow notification for warnings
-- **`info`** - Blue notification for informational messages
-- **`loading`** - Gray notification with spinning animation
+Add a button, for example to undo. Clicking it runs `onClick` and closes the toast. Add `cancel` for a quiet second button.
 
-## Advanced Usage
+## Preview
 
-### Toast Manager Hook
+Interactive component preview available in the web version.
 
-Create a custom hook for easy toast management:
+## Code
 
-```tsx
+See implementation in: `src/app/docs/toast/examples/action.tsx`
 
-export function useToast() {
-  const [notifications, setNotifications] = useState([]);
-  const nextIdRef = useRef(1);
-
-  const addToast = (type: NotificationType, title: string, message?: string, duration?: number) => {
-    const id = nextIdRef.current++;
-    const newToast = {
-      id,
-      type,
-      title,
-      message,
-      showIcon: true,
-      duration,
-    };
+### Custom Icon
 
-    setNotifications(prev => [...prev, newToast]);
-  };
-
-  const removeToast = (id: number) => {
-    setNotifications(prev => prev.filter(toast => toast.id !== id));
-  };
+Replace the type icon with `icon`, or hide it with `icon: null`.
 
-  const success = (title: string, message?: string, duration = 3000) =>
-    addToast('success', title, message, duration);
-
-  const error = (title: string, message?: string, duration = 5000) =>
-    addToast('error', title, message, duration);
-
-  const warning = (title: string, message?: string, duration = 4000) =>
-    addToast('warning', title, message, duration);
-
-  const info = (title: string, message?: string, duration = 4000) =>
-    addToast('info', title, message, duration);
-
-  const loading = (title: string, message?: string) =>
-    addToast('loading', title, message);
-
-  return {
-    notifications,
-    success,
-    error,
-    warning,
-    info,
-    loading,
-    removeToast,
-  };
-}
-```
+## Preview
 
-### Usage with Hook
+Interactive component preview available in the web version.
 
-```tsx
-function MyComponent() {
-  const { notifications, success, error, warning, info, loading, removeToast } = useToast();
+## Code
 
-  const handleSubmit = async () => {
-    try {
-      loading('Processing...', 'Please wait');
+See implementation in: `src/app/docs/toast/examples/custom-icon.tsx`
 
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      success('Success!', 'Data saved successfully');
-    } catch (err) {
-      error('Error!', 'Failed to save data');
-    }
-  };
-
-  return (
-    
-      Submit
-
-      {/* Toast Container */}
-      
-        {notifications.map(toast => (
-           removeToast(toast.id)}
-          />
-        ))}
-
-  );
-}
-```
-
-### Loading with Success Transition
-
-For operations that show loading state and then success:
-
-```tsx
-const handlePayment = () => {
-  const loadingId = addToast('loading', 'Processing Payment', 'Please wait...');
-
-  // Simulate payment processing
-  setTimeout(() => {
-    // Replace loading with success
-    setNotifications(prev =>
-      prev.map(toast =>
-        toast.id === loadingId
-          ? { ...toast, type: 'success', title: 'Payment Successful!', duration: 4000 }
-          : toast
-      )
-    );
-  }, 3000);
-};
-```
-
-## Positioning
-
-### Available Positions
-
-```tsx
-type NotificationPosition =
-  | 'top-left'
-  | 'top-right'
-  | 'top-center'
-  | 'bottom-left'
-  | 'bottom-right'
-  | 'bottom-center';
-```
-
-### Position Styling
-
-```tsx
-const getPositionClasses = (position: NotificationPosition) => {
-  switch (position) {
-    case 'top-left': return 'top-4 left-4';
-    case 'top-right': return 'top-4 right-4';
-    case 'top-center': return 'top-4 left-1/2 -translate-x-1/2';
-    case 'bottom-left': return 'bottom-4 left-4';
-    case 'bottom-right': return 'bottom-4 right-4';
-    case 'bottom-center': return 'bottom-4 left-1/2 -translate-x-1/2';
-    default: return 'bottom-4 right-4';
-  }
-};
-```
-
-## Styling & Customization
-
-### Custom Colors
-
-```tsx
-// Custom notification with different colors
-
-```
-
-### Dark Mode Support
-
-The component automatically supports dark mode with Tailwind's `dark:` prefix:
-
-```tsx
-// Dark mode classes are included by default
-className="bg-white/80 dark:bg-gray-900/80 border-gray-200/50 dark:border-gray-700/50"
-```
-
-## Best Practices
-
-### 1. **Keep Messages Concise**
-```tsx
-// ✅ Good
-success('Saved!', 'Your changes have been saved');
-
-// ❌ Avoid
-success('Success!', 'Your changes have been successfully saved to the database and are now available for all users');
-```
-
-### 2. **Use Appropriate Durations**
-```tsx
-// Quick success messages
-success('Saved!', undefined, 2000);
-
-// Important errors - longer duration
-error('Connection Failed', 'Please check your internet connection', 8000);
-
-// Loading - no auto-dismiss
-loading('Processing...', 'This may take a few minutes');
-```
-
-### 3. **Provide Context**
-```tsx
-// ✅ Good - provides context
-error('Upload Failed', 'File size exceeds 10MB limit');
-
-// ❌ Avoid - too generic
-error('Error', 'Something went wrong');
-```
-
-### 4. **Use Icons Appropriately**
-```tsx
-// ✅ Good - success with icon
-success('Payment Complete', 'Transaction processed successfully', 4000);
-
-// ✅ Good - simple info without icon
-info('New message', undefined, 3000);
-```
-
-### 5. **Handle Multiple Notifications**
-```tsx
-// Limit concurrent notifications
-const MAX_NOTIFICATIONS = 3;
-
-const addToast = (type, title, message) => {
-  if (notifications.length >= MAX_NOTIFICATIONS) {
-    // Remove oldest notification
-    setNotifications(prev => prev.slice(1));
-  }
-  // Add new notification
-  setNotifications(prev => [...prev, newToast]);
-};
-```
-
-## Common Use Cases
-
-### Form Submissions
-```tsx
-const handleFormSubmit = async (data) => {
-  try {
-    loading('Submitting...', 'Please wait');
-    await submitForm(data);
-    success('Success!', 'Form submitted successfully');
-  } catch (error) {
-    error('Error!', error.message);
-  }
-};
-```
-
-### File Uploads
-```tsx
-const handleFileUpload = async (file) => {
-  const loadingId = loading('Uploading...', 'Please wait');
-
-  try {
-    await uploadFile(file);
-    // Replace loading with success
-    success('Upload Complete!', 'File uploaded successfully');
-  } catch (error) {
-    error('Upload Failed', error.message);
-  }
-};
-```
-
-### API Calls
-```tsx
-const fetchData = async () => {
-  try {
-    loading('Loading...', 'Fetching data');
-    const data = await api.getData();
-    success('Data Loaded', `${data.length} items loaded`);
-  } catch (error) {
-    error('Failed to Load', 'Please try again later');
-  }
-};
-```
-
-## Props Reference
-
-        Prop
-        Type
-        Default
-        Description
-
-        `type`
-        'success' | 'error' | 'warning' | 'info' | 'loading'
-        -
-        Notification type
-
-        `title`
-        string
-        -
-        Main notification text
-
-        `message`
-        string
-        -
-        Optional description
-
-        `showIcon`
-        boolean
-        true
-        Whether to show the type icon
-
-        `duration`
-        number
-        -
-        Auto-dismiss duration in ms
-
-        `onClose`
-        () =&gt; void
-        -
-        Callback when notification is closed
+### Message
+
+`toast.custom()` renders your own content in the toast frame, for example a chat message with an avatar.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/toast/examples/message.tsx`
+
+### Promise
+
+`toast.promise()` shows a loading toast and turns it into success or error when the promise settles.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/toast/examples/promise.tsx`
+
+### Position
+
+Set `position` on the `Toaster` for all toasts, or on a single toast.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/toast/examples/positions.tsx`
+
+### Duration
+
+Toasts close after 4 seconds by default. Hovering or focusing a toast pauses the timer. Use `duration: Infinity` to keep it open, and `toast.dismiss()` to close toasts yourself.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/toast/examples/duration.tsx`
+
+## API Reference
+
+### toast(title, options)
+
+Returns the toast `id`. Also available as `toast.success`, `toast.info`, `toast.warning`, `toast.error` and `toast.loading`.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `description` | `React.ReactNode` | - | Second line under the title |
+| `action` | `{ label: string; onClick: () => void }` | - | Button inside the toast |
+| `cancel` | `{ label: string; onClick?: () => void }` | - | Quiet second button that closes the toast |
+| `icon` | `React.ReactNode` | type icon | Custom icon; `null` hides it |
+| `duration` | `number` | `4000` | Milliseconds before closing; `Infinity` keeps it open |
+| `position` | `ToastPosition` | Toaster position | Where this toast appears |
+| `id` | `string \| number` | auto | Pass an existing id to update that toast |
+| `dismissible` | `boolean` | `true` | Show the close button |
+| `onDismiss` | `() => void` | - | Called when the toast closes |
+
+### toast.promise(promise, messages, options)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `loading` | `React.ReactNode` | Shown while the promise is pending |
+| `success` | `React.ReactNode \| (data) => React.ReactNode` | Shown when it resolves |
+| `error` | `React.ReactNode \| (error) => React.ReactNode` | Shown when it rejects |
+
+### toast.custom(render, options)
+
+Renders `render(id)` inside the toast frame. Use the `id` with `toast.dismiss(id)` to close it from your content.
+
+### toast.dismiss(id?)
+
+Closes one toast, or all toasts when called without an id.
+
+### Toaster
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `'top-left' \| 'top-center' \| 'top-right' \| 'bottom-left' \| 'bottom-center' \| 'bottom-right'` | `'bottom-right'` | Default position for toasts |
+| `visibleToasts` | `number` | `3` | Most toasts shown at once per position |
+| `className` | `string` | - | Classes for the toast list |
 
 ## Accessibility
 
-- **Screen Reader Support**: Proper ARIA labels and roles
-- **Keyboard Navigation**: Close button is keyboard accessible
-- **Focus Management**: Maintains focus context
-- **Color Contrast**: Meets WCAG guidelines for text contrast
-- **Motion Preferences**: Respects `prefers-reduced-motion`
-
-## Performance Tips
-
-1. **Limit Concurrent Notifications**: Don't show too many at once
-2. **Use Appropriate Durations**: Balance visibility with user experience
-3. **Cleanup Timeouts**: Clear timeouts when components unmount
-4. **Memoize Callbacks**: Use `useCallback` for `onClose` handlers
-5. **Virtual Scrolling**: For many notifications, consider virtualization
+- Toasts are announced to screen readers: errors as alerts, others as status messages.
+- The timer pauses while a toast is hovered or has keyboard focus, so there is time to read it or use its action.
+- Toasts slide in from the side they appear on, and the others move smoothly to make room. The motion is turned off for users who prefer reduced motion.
 
 ---
 

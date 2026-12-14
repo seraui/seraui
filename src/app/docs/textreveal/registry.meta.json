@@ -1,0 +1,22 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-reveal-word": "reveal-word var(--reveal-duration,0.8s) cubic-bezier(0.23,1,0.32,1) both"
+    }
+  },
+  "css": {
+    "@keyframes reveal-word": {
+      "from": {
+        "opacity": "0",
+        "transform": "translateY(0.5em)",
+        "filter": "blur(10px)"
+      },
+      "to": {
+        "opacity": "1",
+        "transform": "translateY(0)",
+        "filter": "blur(0)"
+      }
+    }
+  }
+}

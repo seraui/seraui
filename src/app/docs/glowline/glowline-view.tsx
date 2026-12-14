@@ -1,16 +1,26 @@
-import GlowLine from './glowline';
+"use client";
 
-// Main App component
-const GlowlineView: React.FC = () => {
+import { GlowLine } from "./glowline";
+
+const lines = [
+  { top: "20%", color: "#3b82f6", animation: "none" as const },
+  { top: "40%", color: "#22c55e", animation: "sweep" as const },
+  { top: "60%", color: "#ef4444", animation: "pulse" as const },
+  { top: "80%", color: "#a855f7", animation: "none" as const },
+];
+
+export default function GlowLineView() {
   return (
-    <div className="relative w-full h-screen overflow-hidden">
-      {/* Glow lines */}
-
-      <GlowLine orientation="horizontal" position="50%" color="blue" />
-      <GlowLine orientation="horizontal" position="30%" color="green" />
-      <GlowLine orientation="horizontal" position="70%" color="red" />
+    <div className="relative h-72 w-full overflow-hidden rounded-xl bg-zinc-950">
+      {lines.map((l) => (
+        <GlowLine
+          key={l.top}
+          position={l.top}
+          color={l.color}
+          animation={l.animation}
+          thickness={2}
+        />
+      ))}
     </div>
   );
-};
-
-export default GlowlineView;
+}

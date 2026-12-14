@@ -1,9 +1,6 @@
 # Decrypting Text 
 
-A mesmerizing text animation component that simulates the process of decrypting or revealing text character by character. Perfect for creating dramatic reveals, loading states, or adding a cyberpunk aesthetic to your applications.
-
-## 🎬 Live Demo
-Watch the decrypting animation in action:
+Text that starts as random characters and resolves into the real message, one character at a time. It has no dependencies, follows your theme, keeps the final text readable for screen readers, and holds still for people who prefer reduced motion.
 
 ## Preview
 
@@ -11,188 +8,63 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/decrypting/decrypting.tsx`
+See implementation in: `src/app/docs/decrypting/decrypting-view.tsx`
 
-## ✨ Features
+## Installation
 
-- **🔐 Scrambling Effect**: Characters scramble with random symbols before revealing the final text
-- **⚡ Customizable Speed**: Control the animation speed to match your design needs
-- **🎯 Character-by-Character Reveal**: Progressive revelation from left to right
-- **🎨 Smooth Transitions**: Built with Framer Motion for buttery smooth animations
-- **📱 Responsive Design**: Adapts beautifully to different screen sizes
-- **🔧 TypeScript Support**: Fully typed for better development experience
+## Preview
 
-## 🚀 Quick Start
+Interactive component preview available in the web version.
 
-### Basic Usage
+## Code
 
-```tsx
+See implementation in: `src/app/docs/decrypting/examples/hover.tsx`
 
-function App() {
-  return (
-    
-  );
-}
-```
+## Reveal Order
 
-### Advanced Example
+`order` sets which characters resolve first: `start` (default), `end`, `center` or `random`.
 
-```tsx
+## Preview
 
-function CyberpunkInterface() {
-  const [currentMessage, setCurrentMessage] = useState("SYSTEM INITIALIZING...");
+Interactive component preview available in the web version.
 
-  const messages = [
-    "SYSTEM INITIALIZING...",
-    "ACCESSING MAINFRAME...",
-    "DECRYPTING DATA...",
-    "ACCESS GRANTED"
-  ];
+## Code
 
-  return (
+See implementation in: `src/app/docs/decrypting/examples/random.tsx`
 
-       {
-          const nextIndex = (messages.indexOf(currentMessage) + 1) % messages.length;
-          setCurrentMessage(messages[nextIndex]);
-        }}
-        className="mt-4 px-4 py-2 bg-green-500 text-black"
-      >
-        Next Message
+## Custom Characters
 
-  );
-}
-```
+Pass your own pool with `characters`, and color the scrambled letters with `scrambledClassName`.
 
-## 📋 API Reference
+## Preview
 
-### Props
+Interactive component preview available in the web version.
 
-targetText,
-      string,
-      Required,
-      "The final text to be revealed after decryption"
-    ],
-    [
-      speed,
-      number,
-      8,
-      "Controls animation speed (lower = faster, higher = slower)"
-    ]
-  ]}
-/>
+## Code
 
-### Animation Behavior
+See implementation in: `src/app/docs/decrypting/examples/custom-characters.tsx`
 
-- **Character Pool**: Uses A-Z, a-z, and special symbols (`!@#$%^&*()-+=[]{}|;:,.<>?`)
-- **Reveal Pattern**: Characters are revealed sequentially from left to right
-- **Space Handling**: Spaces are preserved and not scrambled
-- **Performance**: Uses `requestAnimationFrame` for smooth 60fps animations
+## Accessibility
 
-## 🎨 Styling Guide
+- Screen readers read the final text from the start. The scrambling characters are hidden with `aria-hidden`.
+- With `prefers-reduced-motion`, the final text is shown at once.
+- Space for the final text is reserved before the animation starts, so the layout never jumps.
 
-The component uses these default classes:
+## Props
 
-```css
-.decrypting-text {
-  @apply text-2xl md:text-4xl lg:text-5xl
-         font-bold text-center break-words
-         z-10 text-gray-200;
-}
-```
-
-### Custom Styling
-
-```tsx
-// Override with custom classes
-
-```
-
-## 🎯 Use Cases
-
-### 1. **Loading States**
-Perfect for indicating system processes or data loading:
-
-```tsx
-
-```
-
-### 2. **Hero Sections**
-Create dramatic text reveals for landing pages:
-
-```tsx
-
-```
-
-### 3. **Gaming Interfaces**
-Add cyberpunk aesthetics to game UIs:
-
-```tsx
-
-```
-
-### 4. **Terminal Simulations**
-Simulate command-line interfaces:
-
-```tsx
-
-```
-
-## 🔧 Customization Examples
-
-### Slow Dramatic Reveal
-
-```tsx
-
-```
-
-### Fast Hacker-Style
-
-```tsx
-
-```
-
-### Multi-line Poetry
-
-```tsx
-
-```
-
-## 🎪 Interactive Playground
-
-Try different configurations and see the results instantly:
-
-  🔬 Experiment Zone
-  
-    Modify the component above using the reload button to see different speed settings and text combinations.
-
-      Speed Settings:
-      
-        • Speed 1-3: Lightning fast
-        • Speed 4-8: Balanced
-        • Speed 9-15: Dramatic slow
-
-      Best Practices:
-      
-        • Use monospace fonts
-        • Dark backgrounds work best
-        • Keep text concise for impact
-
-## 🚨 Performance Notes
-
-- Uses `requestAnimationFrame` for optimal performance
-- Automatically cleans up animations on unmount
-- Minimal re-renders with efficient state management
-- Handles edge cases like empty strings and special characters
-
-## 🎭 Animation Inspiration
-
-This component draws inspiration from:
-- **Matrix-style** digital rain effects
-- **Cyberpunk** terminal interfaces
-- **Hacker movie** decryption sequences
-- **Retro computer** boot screens
-
-Perfect for creating that authentic "digital archaeology" feeling where secrets are gradually unearthed from the digital realm! 🕵️‍♂️✨
+| Prop                 | Type                                         | Default                 | Description                                         |
+| -------------------- | -------------------------------------------- | ----------------------- | --------------------------------------------------- |
+| `text`               | `string`                                     | —                       | The final text                                      |
+| `speed`              | `number`                                     | `60`                    | Milliseconds between each character resolving       |
+| `delay`              | `number`                                     | `0`                     | Milliseconds before the first character resolves    |
+| `scrambleInterval`   | `number`                                     | `40`                    | Milliseconds between scramble updates               |
+| `characters`         | `string`                                     | letters, digits, symbols | Characters used for the scramble                   |
+| `order`              | `'start' \| 'end' \| 'center' \| 'random'`   | `'start'`               | Which characters resolve first                      |
+| `trigger`            | `'view' \| 'mount'`                          | `'view'`                | Start when scrolled into view, or at once           |
+| `replayOnHover`      | `boolean`                                    | `false`                 | Play again when the pointer enters the text         |
+| `scrambledClassName` | `string`                                     | `'text-primary'`        | Classes for characters that are still scrambled     |
+| `onComplete`         | `() => void`                                 | —                       | Called when the text is fully resolved              |
+| `as`                 | `'p' \| 'span' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'p'`           | Element to render                                   |
 
 ---
 

@@ -30,17 +30,11 @@ const OthersButton = () => {
           {/* Status Buttons */}
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-center gap-4">
-                <Button className="bg-green-500 dark:bg-green-500 dark:text-white dark:hover:bg-green-800" variant="default" iconLeft={<CheckIcon />}>
+                <Button variant="success" iconLeft={<CheckIcon />}>
                     Success
                 </Button>
                 <Button variant="destructive" iconLeft={<XIcon />}>
                     Delete
-                </Button>
-                <Button variant="outline" iconLeft={<CheckIcon />}>
-                    Approve
-                </Button>
-                <Button variant="secondary" iconLeft={<XIcon />} className="bg-red-500"> 
-                    Reject
                 </Button>
             </div>
           </div>

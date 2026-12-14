@@ -1,5 +1,6 @@
-# Badges 
-A comprehensive collection of 30+ customizable and interactive badge components with stunning glassy effects, animations, and modern styling.
+# Status Badge 
+
+Badges show small labels, counts, status indicators or metadata. Use them for statuses, categories, tags and notification counts. Built with React and Tailwind CSS, with semantic colors that follow your theme in light and dark mode.
 
 ## Preview
 
@@ -11,137 +12,99 @@ See implementation in: `src/app/docs/badge/badge-view.tsx`
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
+## Preview
 
-    CLI
-    Manual
+Interactive component preview available in the web version.
 
-    ```bash
-npx shadcn@latest add badge.json
-```
+## Code
 
-    Code available at: `src/app/docs/badge/badge.tsx`
+See implementation in: `src/app/docs/badge/examples/badge-sizes.tsx`
 
-## Usage
-after installing the component, import it into your page or component file. The `Badge`
-component is the main component that you will use. It has many props that you can use to customize it.
+### Variants
 
-```tsx
+The `variant` prop picks the style: `default`, `secondary`, `success`, `warning`, `destructive`, `info`, `outline`, `ghost` and `link`. Colors come from your theme tokens.
 
-const BadgeView = () => {
-  return (
-    <>
-      Badge
-    
-  )
-}
-```
+## Preview
 
-## Props
+Interactive component preview available in the web version.
 
-The Badge component accepts the following props for comprehensive customization:
+## Code
 
-) => void",
-    description: "Callback when dismiss button is clicked"
-  },
-  {
-    name: "onHover",
-    type: "(event: MouseEvent) => void",
-    description: "Callback when badge is hovered"
-  },
-  {
-    name: "onFocus",
-    type: "(event: React.FocusEvent) => void",
-    description: "Callback when badge receives focus"
-  },
-  {
-    name: "onClick",
-    type: "(event: MouseEvent) => void",
-    description: "Makes badge clickable as a button"
-  },
-  {
-    name: "href",
-    type: "string",
-    description: "Makes badge a link to the specified URL"
-  },
-  {
-    name: "top",
-    type: "string | number",
-    description: "Top position for absolute/fixed positioned badges"
-  },
-  {
-    name: "right",
-    type: "string | number",
-    description: "Right position for absolute/fixed positioned badges"
-  },
-  {
-    name: "bottom",
-    type: "string | number",
-    description: "Bottom position for absolute/fixed positioned badges"
-  },
-  {
-    name: "left",
-    type: "string | number",
-    description: "Left position for absolute/fixed positioned badges"
-  },
-  {
-    name: "zIndex",
-    type: "number",
-    description: "Z-index for layering positioned badges"
-  },
-  {
-    name: "aria-label",
-    type: "string",
-    description: "Accessibility label for screen readers"
-  },
-  {
-    name: "aria-describedby",
-    type: "string",
-    description: "ID of element that describes the badge"
-  },
-  {
-    name: "role",
-    type: "string",
-    description: "ARIA role for accessibility"
-  }
-]} />
+See implementation in: `src/app/docs/badge/examples/badge-variants.tsx`
 
-### Examples
+### With Icons
 
-Here are some examples of how to use different props:
+Add an icon before or after the text with `leadingIcon` and `trailingIcon`. Icons are sized to 12px and the padding adjusts on the icon side.
 
-```tsx
-// Basic badge with size and shape
+## Preview
 
-  Large Pill Badge
+Interactive component preview available in the web version.
 
-// Badge with icons and animation
-}
-  iconRight={}
-  animation="pulse"
-  glow
->
-  Premium Feature
+## Code
 
-// Dismissible badge with notification count
- console.log('Dismissed')}
-  className="bg-red-100 text-red-800"
->
-  Notifications
+See implementation in: `src/app/docs/badge/examples/badge-icons.tsx`
 
-// Clickable badge with glass effect
- alert('Clicked!')}
-  blur="md"
-  shadow="lg"
-  className="bg-white/20 backdrop-blur-md"
->
-  Click Me
+### Status Dot
 
-// Positioned badge
+Set `dot` to show a colored status dot, or `dot="pulse"` for a live, pulsing dot. The dot takes the badge's text color.
 
-  New
+## Preview
 
-```
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/badge/examples/badge-status.tsx`
+
+### Removable
+
+Pass `onRemove` to show a remove button, useful for tags and filters. Give it a clear `removeLabel` for screen readers.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/badge/examples/badge-removable.tsx`
+
+### Custom
+
+Use `className` for one-off styles such as square corners, gradients or a notification count on another element.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/badge/examples/badge-custom.tsx`
+
+## API Reference
+
+### Badge
+
+Extends the `span` element props.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'secondary' \| 'success' \| 'warning' \| 'destructive' \| 'info' \| 'outline' \| 'ghost' \| 'link'` | `'default'` | Sets the badge style |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Sets the badge size |
+| `leadingIcon` | `React.ReactNode` | - | Icon before the text |
+| `trailingIcon` | `React.ReactNode` | - | Icon after the text |
+| `dot` | `boolean \| 'pulse'` | `false` | Shows a status dot before the text (replaces `leadingIcon`) |
+| `onRemove` | `(event) => void` | - | Shows a remove button after the text (replaces `trailingIcon`) |
+| `removeLabel` | `string` | `'Remove'` | Accessible name of the remove button |
+| `className` | `string` | - | Additional CSS classes |
+| `children` | `React.ReactNode` | - | Badge content |
+
+`badgeVariants` is also exported, so other elements, such as a link, can use the badge style: `className={badgeVariants({ variant: "outline" })}`.
+
+## Notes
+
+- Icons are sized to 12px automatically unless they set their own `size-*` class.
+- The pulsing dot stops for users who prefer reduced motion.
+- All standard `span` attributes are supported.
 
 ---
 

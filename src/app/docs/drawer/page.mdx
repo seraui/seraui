@@ -48,12 +48,13 @@ import {
     TabsContent,
 } from "@/components/site/tabs.tsx";
 import DrawerView from "./drawer-view"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
 
 # Drawer <AI dir="left"/>
 
-A flexible, animated drawer component that slides in from any side of the screen. Built with Framer Motion for smooth animations and supports keyboard navigation.
+A drawer that slides in from any side of the screen. It has the same API as the shadcn/ui Drawer but needs no extra packages: plain React and Tailwind CSS, with focus trapping and keyboard navigation built in.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -68,154 +69,113 @@ A flexible, animated drawer component that slides in from any side of the screen
   </TabsContent>
 </Tabs>
 
+## Installation
 
-
-## Description
-
-The Drawer component provides a modal-like interface that slides in from the top, bottom, left, or right side of the screen. It features a semi-transparent overlay, smooth animations, and accessibility features like keyboard navigation (ESC to close).
+Copy `drawer.tsx` into your project. It has no dependencies beyond React and the `cn` helper.
 
 ## Features
 
-- **Multi-directional**: Slides from top, bottom, left, or right
-- **Smooth animations**: Powered by Framer Motion
-- **Keyboard accessible**: ESC key to close
-- **Click outside to close**: Overlay interaction
-- **Responsive design**: Adapts to different screen sizes
-- **Dark mode support**: Built-in dark theme compatibility
+- **Any side**: opens from the top, bottom, left or right with `direction`
+- **Accessible**: focus is trapped inside and returns to the trigger on close, ESC and the overlay close it, the page behind stops scrolling, and the title and description are announced to screen readers
+- **Above the page**: renders in a portal on top of sticky headers
+- **Theme aware**: uses your theme tokens in light and dark mode
+- **Reduced motion**: the slide turns off for users who prefer less motion
 
 ## Usage
 
-### Basic Example
-
 ```tsx
+import { Button } from "@/components/ui/button";
 import {
   Drawer,
-  DrawerOverlay,
+  DrawerClose,
   DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
   DrawerDescription,
   DrawerFooter,
-  Button,
-} from "./drawer";
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
 
-function MyComponent() {
-  const [isOpen, setIsOpen] = useState(false);
-
+export function DrawerDemo() {
   return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>
-        Open Drawer
-      </Button>
-
-      <Drawer open={isOpen} onOpenChange={setIsOpen} side="right">
-        <DrawerOverlay />
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Drawer Title</DrawerTitle>
-            <DrawerDescription>
-              This is a description of what this drawer contains.
-            </DrawerDescription>
-          </DrawerHeader>
-
-          <div className="p-6">
-            {/* Your content here */}
-          </div>
-
-          <DrawerFooter>
-            <Button variant="outline" onClick={() => setIsOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setIsOpen(false)}>
-              Save
-            </Button>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
-    </>
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button variant="outline">Open Drawer</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Are you absolutely sure?</DrawerTitle>
+          <DrawerDescription>This action cannot be undone.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerFooter>
+          <Button>Submit</Button>
+          <DrawerClose asChild>
+            <Button variant="outline">Cancel</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
   );
 }
 ```
 
-### Different Sides
+### Sides
+
+Use the `direction` prop. The older Sera UI `side` prop still works as an alias.
 
 ```tsx
-// Right side (default)
-<Drawer open={isOpen} onOpenChange={setIsOpen} side="right">
-
-// Left side
-<Drawer open={isOpen} onOpenChange={setIsOpen} side="left">
-
-// Top
-<Drawer open={isOpen} onOpenChange={setIsOpen} side="top">
-
-// Bottom
-<Drawer open={isOpen} onOpenChange={setIsOpen} side="bottom">
+<Drawer direction="right">...</Drawer>
+<Drawer direction="left">...</Drawer>
+<Drawer direction="top">...</Drawer>
+<Drawer direction="bottom">...</Drawer>
 ```
 
-### Form Example
+### Controlled
 
 ```tsx
-<Drawer open={isOpen} onOpenChange={setIsOpen} side="right">
-  <DrawerOverlay />
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Edit Profile</DrawerTitle>
-      <DrawerDescription>
-        Make changes to your profile here.
-      </DrawerDescription>
-    </DrawerHeader>
+const [open, setOpen] = React.useState(false);
 
-    <div className="p-6">
-      <form className="grid gap-4">
-        <div className="grid gap-2">
-          <label htmlFor="name">Name</label>
-          <input id="name" defaultValue="John Doe" />
-        </div>
-        <div className="grid gap-2">
-          <label htmlFor="email">Email</label>
-          <input id="email" type="email" defaultValue="john@example.com" />
-        </div>
-      </form>
-    </div>
-
-    <DrawerFooter>
-      <Button variant="outline" onClick={() => setIsOpen(false)}>
-        Cancel
-      </Button>
-      <Button onClick={() => setIsOpen(false)}>
-        Save Changes
-      </Button>
-    </DrawerFooter>
-  </DrawerContent>
+<Drawer open={open} onOpenChange={setOpen} direction="right">
+  <DrawerContent>...</DrawerContent>
 </Drawer>
 ```
 
 ## API Reference
 
-### Drawer Props
+### Drawer
 
+<MdxTable>
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `open` | `boolean` | - | Controls whether the drawer is open |
-| `onOpenChange` | `(open: boolean) => void` | - | Callback when drawer open state changes |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Which side the drawer slides from |
-| `children` | `ReactNode` | - | Drawer content components |
+| `direction` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Side the drawer opens from |
+| `side` | same as `direction` | - | Alias kept for older Sera UI code |
+| `open` | `boolean` | - | Controlled open state |
+| `onOpenChange` | `(open: boolean) => void` | - | Called when the open state changes |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled |
+| `dismissible` | `boolean` | `true` | Allow closing by overlay click or ESC |
+</MdxTable>
+
+### DrawerContent
+
+<MdxTable>
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `showCloseButton` | `boolean` | `true` | Shows the X button (hidden on bottom drawers, which show a handle) |
+</MdxTable>
 
 ### Components
 
-- **`DrawerOverlay`**: Semi-transparent background overlay
-- **`DrawerContent`**: Main drawer panel with close button
-- **`DrawerHeader`**: Header section for title and description
-- **`DrawerTitle`**: Drawer title heading
-- **`DrawerDescription`**: Subtitle or description text
-- **`DrawerFooter`**: Footer section for action buttons
+- **`DrawerTrigger`**: opens the drawer; use `asChild` to style your own button
+- **`DrawerContent`**: the panel, with overlay and portal built in
+- **`DrawerHeader`**, **`DrawerTitle`**, **`DrawerDescription`**: heading area
+- **`DrawerFooter`**: action buttons
+- **`DrawerClose`**: closes the drawer; use `asChild` on a button
+- **`DrawerOverlay`**, **`DrawerPortal`**: lower-level parts for custom layouts
 
 ## Use Cases
 
-- **Navigation menus**: Mobile-friendly side navigation
-- **Forms**: Edit profiles, settings, or create new items
-- **Details panels**: Show additional information without leaving the page
-- **Filters**: Search and filter options in a slide-out panel
-- **Shopping cart**: E-commerce cart sidebar
-- **Notifications**: Slide-in notification panels
+- **Navigation menus**: mobile-friendly side navigation
+- **Forms**: edit profiles, settings, or create new items
+- **Details panels**: show more information without leaving the page
+- **Filters**: search and filter options in a slide-out panel
+- **Shopping cart**: e-commerce cart sidebar

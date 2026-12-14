@@ -1,252 +1,219 @@
 "use client";
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
-const StarIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
-  </svg>
-);
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-const HeartIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-  </svg>
-);
-
-const ZapIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" />
-  </svg>
-);
-
-const MusicIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M9 18V5l12-2v13" />
-    <circle cx="6" cy="18" r="3" />
-    <circle cx="18" cy="16" r="3" />
-  </svg>
-);
-
-const CameraIcon = ({ className = "w-5 h-5" }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-    <circle cx="12" cy="13" r="3" />
-  </svg>
-);
-
-interface Tab {
-  id: string;
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  description: string;
+export interface GradientTab {
+  value: string;
+  label: string;
+  icon: React.ReactNode;
+  /** Tailwind gradient classes, such as `from-pink-400 to-red-500`. */
   gradient: string;
+  title?: string;
+  description: React.ReactNode;
+  disabled?: boolean;
 }
 
-interface GradientTabsProps {
-  tabs: Tab[];
-  className?: string;
+export interface GradientTabsProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  tabs: GradientTab[];
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** Move to the next tab on its own after this many milliseconds. It pauses on hover and focus. */
+  autoPlay?: number;
 }
 
-export default function GradientTabs({ tabs, className }: GradientTabsProps) {
-  const [activeTab, setActiveTab] = useState(tabs[0].id);
+function GradientTabs({
+  tabs,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  autoPlay,
+  className,
+  ...props
+}: GradientTabsProps) {
+  const [inner, setInner] = React.useState(defaultValue ?? tabs[0]?.value);
+  const selected = valueProp !== undefined ? valueProp : inner;
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const id = React.useId();
+  const [paused, setPaused] = React.useState(false);
+  const [running, setRunning] = React.useState(false);
+
+  const tabsRef = React.useRef(tabs);
+  tabsRef.current = tabs;
+
+  const select = React.useCallback(
+    (next: string) => {
+      if (valueProp === undefined) setInner(next);
+      onValueChange?.(next);
+    },
+    [valueProp, onValueChange]
+  );
+
+  const index = tabs.findIndex((t) => t.value === selected);
+  const play = !!autoPlay && !paused && tabs.length > 1;
+
+  React.useEffect(() => {
+    if (!play) {
+      setRunning(false);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The progress bar starts empty, then fills for the length of the interval.
+    setRunning(false);
+    const start = requestAnimationFrame(() => requestAnimationFrame(() => setRunning(true)));
+    const timer = setTimeout(() => {
+      const enabled = tabsRef.current.filter((t) => !t.disabled);
+      const at = enabled.findIndex((t) => t.value === selected);
+      if (enabled.length) select(enabled[(at + 1) % enabled.length].value);
+    }, autoPlay);
+    return () => {
+      cancelAnimationFrame(start);
+      clearTimeout(timer);
+    };
+  }, [play, autoPlay, selected, select]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const buttons = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)') ?? []
+    );
+    if (!buttons.length) return;
+    e.preventDefault();
+    const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    let next = current;
+    if (e.key === "ArrowRight") next = (current + 1) % buttons.length;
+    if (e.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = buttons.length - 1;
+    buttons[next].focus();
+    buttons[next].click();
+  };
+
+  const active = tabs[index];
 
   return (
-    <div className={`w-full max-w-4xl mx-auto ${className || ""}`}>
-      {/* Tab Navigation */}
-      <div className="flex justify-center mb-8">
-        <div className="flex rounded-2xl bg-slate-100/50 p-1 backdrop-blur-sm dark:bg-slate-800/50">
+    <div
+      data-slot="gradient-tabs"
+      className={cn("w-full max-w-3xl", className)}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      {...props}
+    >
+      <div className="mb-6 flex justify-center">
+        <div
+          ref={listRef}
+          role="tablist"
+          onKeyDown={onKeyDown}
+          className="flex max-w-full flex-wrap justify-center gap-1 rounded-full border border-border bg-muted/60 p-1 shadow-inner"
+        >
           {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-
+            const isActive = tab.value === selected;
             return (
               <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
-                  isActive
-                    ? "text-white shadow-lg"
-                    : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="gradientTab"
-                    className={`absolute inset-0 rounded-xl ${tab.gradient}`}
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  />
+                key={tab.value}
+                type="button"
+                role="tab"
+                id={`${id}-tab-${tab.value}`}
+                aria-selected={isActive}
+                aria-controls={`${id}-panel-${tab.value}`}
+                tabIndex={isActive ? 0 : -1}
+                disabled={tab.disabled}
+                onClick={() => select(tab.value)}
+                className={cn(
+                  "relative flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm font-medium outline-none transition-colors duration-300",
+                  "focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                  isActive ? "text-white" : "text-muted-foreground hover:text-foreground"
                 )}
-
-                <div className="relative z-10 flex items-center gap-2">
-                  <Icon className="h-4 w-4" />
-                  <span>{tab.title}</span>
-                </div>
+              >
+                {/* Each tab has its own gradient, which fades in and grows slightly. */}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-0 rounded-full bg-linear-to-r shadow-lg transition-[opacity,transform,translate,scale,rotate] duration-300 motion-reduce:transition-none",
+                    tab.gradient,
+                    isActive ? "scale-100 opacity-100" : "scale-75 opacity-0"
+                  )}
+                />
+                <span className="relative flex size-4 items-center justify-center [&_svg]:size-4">{tab.icon}</span>
+                <span className="relative">{tab.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Content Area */}
-      <div className="relative">
-        <AnimatePresence mode="wait">
-          {tabs.map((tab) => {
-            if (activeTab !== tab.id) return null;
-
-            return (
-              <motion.div
-                key={tab.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className="relative"
+      {active && (
+        <div
+          key={active.value}
+          role="tabpanel"
+          id={`${id}-panel-${active.value}`}
+          aria-labelledby={`${id}-tab-${active.value}`}
+          tabIndex={0}
+          className="relative animate-tab-panel-in rounded-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:animate-none"
+        >
+          {/* A thin gradient border: the gradient shows through 1px around the card. */}
+          <div className={cn("rounded-3xl bg-linear-to-br p-px", active.gradient)}>
+            <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-card p-8 text-card-foreground">
+              <div
+                aria-hidden="true"
+                className={cn("absolute -left-12 -top-12 size-44 rounded-full bg-linear-to-br opacity-25 blur-3xl", active.gradient)}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-8 -right-6 size-40 -rotate-12 opacity-[0.06] [&_svg]:size-full"
               >
-                {/* Background gradient */}
+                {active.icon}
+              </div>
+
+              <div className="relative flex items-start gap-5">
                 <div
-                  className={`absolute inset-0 rounded-3xl ${tab.gradient} opacity-10 blur-3xl`}
-                />
-
-                {/* Content card */}
-                <div className="relative rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-xl backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/80">
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`rounded-2xl p-3 ${tab.gradient} bg-opacity-20`}
-                    >
-                      <tab.icon className="h-8 w-8 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <h2 className="mb-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
-                        {tab.title}
-                      </h2>
-                      <p className="text-lg text-slate-600 dark:text-slate-300">
-                        {tab.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Decorative elements */}
-                  <div className="mt-6 flex gap-2">
-                    {[...Array(3)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className={`h-2 w-2 rounded-full ${tab.gradient.replace("bg-gradient-to-r", "bg-gradient-to-br")}`}
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        transition={{ delay: i * 0.1 }}
-                      />
-                    ))}
-                  </div>
+                  className={cn(
+                    "flex size-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br text-white shadow-lg [&_svg]:size-7",
+                    active.gradient
+                  )}
+                >
+                  {active.icon}
                 </div>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
-      </div>
+                <div className="min-w-0 flex-1">
+                  <p className="mb-2 text-2xl font-bold tracking-tight">{active.title ?? active.label}</p>
+                  <p className="text-base text-muted-foreground">{active.description}</p>
+                </div>
+              </div>
+
+              {/* A step indicator. The current step stretches, and fills while auto play runs. */}
+              <div aria-hidden="true" className="relative mt-8 flex items-center gap-1.5">
+                {tabs.map((tab, i) => (
+                  <span
+                    key={tab.value}
+                    className={cn(
+                      "relative h-1.5 overflow-hidden rounded-full bg-foreground/10 transition-[width] duration-300 motion-reduce:transition-none",
+                      i === index ? "w-10" : "w-1.5"
+                    )}
+                  >
+                    {i === index && (
+                      <span
+                        className={cn("absolute inset-0 origin-left rounded-full bg-linear-to-r ease-linear", active.gradient)}
+                        style={{
+                          transform: autoPlay && !running ? "scaleX(0)" : "scaleX(1)",
+                          transitionProperty: "transform",
+                          transitionDuration: autoPlay && running ? `${autoPlay}ms` : "0ms",
+                        }}
+                      />
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
-// Demo component
-export function GradientTabsDemo() {
-  const tabs: Tab[] = [
-    {
-      id: "favorites",
-      title: "Favorites",
-      icon: StarIcon,
-      description:
-        "Your most loved and cherished items, carefully curated just for you. Discover what makes your collection special.",
-      gradient: "bg-gradient-to-r from-yellow-400 to-orange-500",
-    },
-    {
-      id: "love",
-      title: "Love",
-      icon: HeartIcon,
-      description:
-        "Things that bring joy to your heart. A collection of moments and memories that make life beautiful.",
-      gradient: "bg-gradient-to-r from-pink-400 to-red-500",
-    },
-    {
-      id: "energy",
-      title: "Energy",
-      icon: ZapIcon,
-      description:
-        "High-powered content that electrifies and energizes. Get ready for an explosive experience.",
-      gradient: "bg-gradient-to-r from-blue-400 to-purple-500",
-    },
-    {
-      id: "music",
-      title: "Music",
-      icon: MusicIcon,
-      description:
-        "Harmonious melodies and rhythmic beats that move your soul. Let the music take you away.",
-      gradient: "bg-gradient-to-r from-green-400 to-teal-500",
-    },
-    {
-      id: "photos",
-      title: "Photos",
-      icon: CameraIcon,
-      description:
-        "Captured moments frozen in time. Every picture tells a story worth remembering forever.",
-      gradient: "bg-gradient-to-r from-indigo-400 to-blue-500",
-    },
-  ];
-
-  return <GradientTabs tabs={tabs} />;
-}
+export { GradientTabs };
+export default GradientTabs;

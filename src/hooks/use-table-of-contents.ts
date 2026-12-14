@@ -8,15 +8,27 @@ export interface TOCItem {
   level: number;
 }
 
+function getHeadingText(heading: Element): string {
+  if (!heading.querySelector("[data-toc-ignore]")) {
+    return heading.textContent?.trim() ?? "";
+  }
+  const clone = heading.cloneNode(true) as Element;
+  clone.querySelectorAll("[data-toc-ignore]").forEach((el) => el.remove());
+  return clone.textContent?.trim() ?? "";
+}
+
 export function useTableOfContents() {
   const [toc, setToc] = useState<TOCItem[]>([]);
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
     // Function to extract headings from the page
     const extractHeadings = () => {
+      clearTimeout(timeoutId);
       // Wait a bit for MDX content to render
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         // Get h1, h2, and h3 headings from the main content area
         const mainContent = document.querySelector("main");
         if (!mainContent) return;
@@ -28,7 +40,7 @@ export function useTableOfContents() {
 
         headings.forEach((heading, index) => {
           // Skip if heading is empty or just whitespace
-          const text = heading.textContent?.trim();
+          const text = getHeadingText(heading);
           if (!text) return;
 
           let id = heading.id;
@@ -72,8 +84,13 @@ export function useTableOfContents() {
     extractHeadings();
 
     // Set up a MutationObserver to watch for content changes
-    const observer = new MutationObserver(() => {
-      extractHeadings();
+    const observer = new MutationObserver((mutations) => {
+      const hasRelevantMutation = mutations.some(
+        (m) => !(m.target instanceof Element && m.target.closest("[data-toc-ignore]"))
+      );
+      if (hasRelevantMutation) {
+        extractHeadings();
+      }
     });
 
     // Observe changes to the main content area
@@ -86,6 +103,7 @@ export function useTableOfContents() {
     }
 
     return () => {
+      clearTimeout(timeoutId);
       observer.disconnect();
     };
   }, []);

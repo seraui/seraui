@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Modal Component | Sera UI',
-    description: 'Versatile modal and dialog components with animations, different sizes, and customizable content. Perfect for confirmations, forms, and content overlays.',
+    description: 'Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.',
     keywords: [
         'React modal component',
         'dialog component',
@@ -47,8 +47,6 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import { Table, StatusBadge } from "@/components/ui/table";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 import BasicModal from "./basic-modal";
@@ -56,14 +54,14 @@ import SizeVariants from "./size-variants";
 import FormModal from "./form-modal";
 import ConfirmationModal from "./confirmation-modal";
 import SuccessModal from "./success-modal";
+import PositionModal from "./position-modal";
+import VariantModal from "./variant-modal";
+import IconModal from "./icon-modal";
 import AnimationModal from "./animation-modal";
 
+# Modal Dialog <AI dir="left" />
 
-# Modal <AI dir="left"/>
-
-A flexible and accessible modal dialog component that displays content in a layer above the page.
-
-## Basic Usage
+A dialog that opens above the page. It traps focus, closes with Esc or a click outside, locks page scroll, and gives focus back to the button that opened it. It uses plain React and CSS, so it needs no extra package.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -78,16 +76,55 @@ A flexible and accessible modal dialog component that displays content in a laye
   </TabsContent>
 </Tabs>
 
-## Features
+## Installation
 
-- ✅ **Portal Rendering** - Renders at document body level to avoid z-index conflicts
-- ✅ **Theme Support** - Automatic dark/light mode support
-- ✅ **Multiple Sizes** - sm, md, lg, xl options for different content needs
-- ✅ **Accessible** - ARIA attributes, keyboard navigation, focus management
-- ✅ **Easy Close** - ESC key, click outside, or close button
-- ✅ **Scroll Lock** - Prevents background scrolling when open
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add modal.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/modal/modal.tsx" />
+  </TabsContent>
+</Tabs>
 
-## Animation Types
+## Usage
+
+```tsx
+import { useState } from "react";
+import { Modal } from "@/components/ui/modal";
+import { Button } from "@/components/ui/button";
+
+export function Example() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open</Button>
+      <Modal
+        open={open}
+        onOpenChange={setOpen}
+        title="My modal"
+        description="Short description."
+        footer={<Button onClick={() => setOpen(false)}>Done</Button>}
+      >
+        <p>Content goes here.</p>
+      </Modal>
+    </>
+  );
+}
+```
+
+The older `isOpen` and `onClose` props still work.
+
+## Examples
+
+### Animations
+
+Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -102,11 +139,7 @@ A flexible and accessible modal dialog component that displays content in a laye
   </TabsContent>
 </Tabs>
 
-## Installation
-
-<Cli command={`add modal.json`} />
-
-## Size Variants
+### Sizes
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -121,7 +154,60 @@ A flexible and accessible modal dialog component that displays content in a laye
   </TabsContent>
 </Tabs>
 
-## Form Modals
+### Position
+
+`position` puts the panel in the middle (`center`), near the top (`top`) or at the bottom (`bottom`). At the bottom it works like a sheet on phones. Pair it with `animation="slide-up"`.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PositionModal />} componentName="modal-position" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/position-modal.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Looks
+
+`variant` is `default`, `centered` or `glass`. `centered` stacks and centers the header and buttons, and `glass` is a frosted panel.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<VariantModal />} componentName="modal-variants" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/variant-modal.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Icons
+
+With `variant="centered"`, pass an `icon` and a `tone` (`neutral`, `success`, `info`, `warning` or `danger`) to get a status message.
+
+<Tabs defaultValue="preview" className="">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<IconModal />} componentName="modal-icons" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/modal/icon-modal.tsx" />
+  </TabsContent>
+</Tabs>
+
+### Form
+
+A form inside a modal. Focus starts on the first field.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -136,7 +222,9 @@ A flexible and accessible modal dialog component that displays content in a laye
   </TabsContent>
 </Tabs>
 
-## Confirmation Modals
+### Confirmation
+
+Mark the safe button with `data-autofocus` so focus starts there instead of on the destructive one.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -144,17 +232,16 @@ A flexible and accessible modal dialog component that displays content in a laye
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer
-      component={<ConfirmationModal />}
-      componentName="confirmation-modals"
-    />
+    <ComponentRenderer component={<ConfirmationModal />} componentName="confirmation-modals" />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/modal/confirmation-modal.tsx" />
   </TabsContent>
 </Tabs>
 
-## Success & No Title Modals
+### Success Without A Header
+
+With no `title`, pass `label` so the dialog still has a name.
 
 <Tabs defaultValue="preview" className="">
   <TabsList>
@@ -169,42 +256,36 @@ A flexible and accessible modal dialog component that displays content in a laye
   </TabsContent>
 </Tabs>
 
-## Props
+## API Reference
+
+### Modal
 
 <MdxTable>
-  | **Prop** | **Type** | **Default** | **Description** |
-  |----------|----------|-------------|-----------------|
-  | `isOpen` | `boolean` | — | Controls modal visibility |
-  | `onClose` | `() => void` | — | Called when modal should close |
-  | `children` | `ReactNode` | — | Content inside the modal |
-  | `title` | `string` | `undefined` | Optional header title |
-  | `size` | `'sm'  'md' 'lg' 'xl'` | `'md'` | Modal size |
-  | `animation` | `'scale'  'slide' 'fade' 'bounce'` | `'scale'` | Animation type |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | `false` | Whether the modal is open. `isOpen` is the older name |
+| `onOpenChange` | `(open: boolean) => void` | - | Called with `false` when the modal asks to close |
+| `onClose` | `() => void` | - | Called when the modal asks to close |
+| `title` | `ReactNode` | - | Heading in the header. Also the dialog's name |
+| `description` | `ReactNode` | - | Text under the title. Read out with the dialog |
+| `footer` | `ReactNode` | - | Buttons in a bar below the content |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Maximum width. `full` fills the screen |
+| `animation` | `'scale' \| 'slide' \| 'slide-up' \| 'fade' \| 'bounce' \| 'flip'` | `'scale'` | Entrance style |
+| `position` | `'center' \| 'top' \| 'bottom'` | `'center'` | Where the panel sits. `bottom` is a sheet on phones |
+| `variant` | `'default' \| 'centered' \| 'glass'` | `'default'` | The look of the panel |
+| `icon` | `ReactNode` | - | Icon in a colored circle, above the title when `centered` |
+| `tone` | `'neutral' \| 'success' \| 'info' \| 'warning' \| 'danger'` | `'neutral'` | Color of the icon circle |
+| `dismissible` | `boolean` | `true` | Close with Esc and a click outside |
+| `hideClose` | `boolean` | `false` | Hide the X button |
+| `label` | `string` | - | Accessible name when there is no `title` |
+| `bodyClassName` | `string` | - | Classes for the content area, such as `p-8` |
+| `className` | `string` | - | Classes for the panel |
 </MdxTable>
 
-## Usage
+## Accessibility
 
-```tsx
-import React, { useState } from "react";
-import Modal from "./modal";
-
-function App() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button onClick={() => setIsOpen(true)}>Open Modal</button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        title="My Modal"
-        size="md"
-        animation="bounce"
-      >
-        <p>Modal content goes here...</p>
-      </Modal>
-    </>
-  );
-}
-```
+- The panel is a `dialog` with `aria-modal`, named by its title (or `label`) and described by its description.
+- Focus moves into the modal when it opens, stays inside while Tab cycles, and returns to the trigger when it closes. Add `data-autofocus` to choose the first focused element.
+- Esc and a click outside close it, unless `dismissible` is `false`. Keep a visible way to close it in that case.
+- The page behind does not scroll, and the scrollbar gap is kept so the layout does not jump.
+- Animations stop for people who prefer reduced motion.

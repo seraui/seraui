@@ -1,161 +1,176 @@
-'use client';
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+"use client";
 
-// Icon components
-const DashboardIcon = ({ className = "w-5 h-5" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="7" height="9" x="3" y="3" rx="1"/>
-    <rect width="7" height="5" x="14" y="3" rx="1"/>
-    <rect width="7" height="9" x="14" y="12" rx="1"/>
-    <rect width="7" height="5" x="3" y="16" rx="1"/>
-  </svg>
-);
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
-const AnalyticsIcon = ({ className = "w-5 h-5" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M3 3v18h18"/>
-    <path d="m19 9-5 5-4-4-3 3"/>
-  </svg>
-);
-
-const UsersIcon = ({ className = "w-5 h-5" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-    <circle cx="9" cy="7" r="4"/>
-    <path d="m22 21-2-2"/>
-    <path d="M16 16.28A13.84 13.84 0 0 1 22 21"/>
-  </svg>
-);
-
-const FileIcon = ({ className = "w-5 h-5" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-    <polyline points="14,2 14,8 20,8"/>
-  </svg>
-);
-
-interface Tab {
-  id: string;
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  content: string;
+export interface VerticalTab {
+  value: string;
+  label: string;
+  icon: React.ReactNode;
+  /** A count shown at the end of the tab. */
   badge?: number;
+  content: React.ReactNode;
+  disabled?: boolean;
 }
 
-interface VerticalTabsProps {
-  tabs: Tab[];
-  className?: string;
+export interface VerticalTabsProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  tabs: VerticalTab[];
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
 }
 
-export default function VerticalTabs({ tabs, className }: VerticalTabsProps) {
-  const [activeTab, setActiveTab] = useState(tabs[0].id);
+function VerticalTabs({
+  tabs,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  className,
+  ...props
+}: VerticalTabsProps) {
+  const [inner, setInner] = React.useState(defaultValue ?? tabs[0]?.value);
+  const selected = valueProp !== undefined ? valueProp : inner;
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const id = React.useId();
+  const [marker, setMarker] = React.useState<{ top: number; height: number } | null>(null);
+  const [ready, setReady] = React.useState(false);
+
+  const select = (next: string) => {
+    if (valueProp === undefined) setInner(next);
+    onValueChange?.(next);
+  };
+
+  // The highlight glides between tabs. It reads the active tab's position.
+  const measure = React.useCallback(() => {
+    const el = listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (el) setMarker({ top: el.offsetTop, height: el.offsetHeight });
+  }, []);
+
+  React.useLayoutEffect(() => {
+    measure();
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [measure, selected, tabs.length]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+    const buttons = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)') ?? []
+    );
+    if (!buttons.length) return;
+    e.preventDefault();
+    const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    let next = current;
+    if (e.key === "ArrowDown") next = (current + 1) % buttons.length;
+    if (e.key === "ArrowUp") next = (current - 1 + buttons.length) % buttons.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = buttons.length - 1;
+    buttons[next].focus();
+    buttons[next].click();
+  };
+
+  const active = tabs.find((t) => t.value === selected);
 
   return (
-    <div className={`flex h-80 w-full max-w-4xl rounded-lg border border-slate-200/20 bg-white/80 shadow-lg backdrop-blur-md dark:border-slate-700/30 dark:bg-black/40 ${className || ''}`}>
-      {/* Sidebar */}
-      <div className="w-64 border-r border-slate-200/20 bg-slate-50/50 p-4 backdrop-blur-sm dark:border-slate-700/30 dark:bg-black/20">
-        <div className="space-y-2">
-          {tabs.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`group relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-all duration-200 ${
+    <div
+      data-slot="vertical-tabs"
+      className={cn(
+        "relative flex min-h-72 w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm",
+        className
+      )}
+      {...props}
+    >
+      {/* A soft glow in the corner of the panel, tinted by the theme. */}
+
+      <div
+        ref={listRef}
+        role="tablist"
+        aria-orientation="vertical"
+        onKeyDown={onKeyDown}
+        className="relative flex w-56 shrink-0 flex-col gap-1 border-r border-border bg-muted/30 p-3 sm:w-64"
+      >
+        {marker && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute inset-x-3 top-0 rounded-xl bg-background shadow-sm ring-1 ring-border motion-reduce:transition-none",
+              ready && "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            )}
+            style={{ transform: `translateY(${marker.top}px)`, height: marker.height }}
+          >
+            <span className="absolute inset-y-2.5 -left-1.5 w-1 rounded-full bg-primary" />
+          </span>
+        )}
+        {tabs.map((tab) => {
+          const isActive = tab.value === selected;
+          return (
+            <button
+              key={tab.value}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${tab.value}`}
+              aria-selected={isActive}
+              aria-controls={`${id}-panel-${tab.value}`}
+              tabIndex={isActive ? 0 : -1}
+              disabled={tab.disabled}
+              onClick={() => select(tab.value)}
+              className={cn(
+                "group relative z-10 flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm font-medium outline-none transition-colors duration-200",
+                "focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+                isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 [&_svg]:size-4",
                   isActive
-                    ? "bg-white/80 text-blue-600 shadow-sm backdrop-blur-sm dark:bg-black/60 dark:text-blue-400 dark:shadow-blue-500/10"
-                    : "text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-black/40 dark:hover:text-slate-100"
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 rounded-lg bg-blue-50/80 backdrop-blur-sm dark:bg-blue-500/10 dark:backdrop-blur-md"
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  />
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground group-hover:bg-accent group-hover:text-foreground"
                 )}
-                
-                <div className="relative z-10 flex items-center gap-3">
-                  <Icon className={`h-5 w-5 transition-colors ${
-                    isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200"
-                  }`} />
-                  <span className="font-medium">{tab.title}</span>
-                  {tab.badge && (
-                    <span className="ml-auto rounded-full bg-blue-100/80 px-2 py-0.5 text-xs font-medium text-blue-600 backdrop-blur-sm dark:bg-blue-500/20 dark:text-blue-400 dark:backdrop-blur-md">
-                      {tab.badge}
-                    </span>
+              >
+                {tab.icon}
+              </span>
+              <span className="truncate">{tab.label}</span>
+              {tab.badge !== undefined && (
+                <span
+                  className={cn(
+                    "ml-auto min-w-6 rounded-full px-1.5 py-0.5 text-center text-xs font-semibold tabular-nums transition-colors duration-200",
+                    isActive ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"
                   )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                >
+                  {tab.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Content */}
-      <div className="flex-1 p-6">
-        <AnimatePresence mode="wait">
-          {tabs.map((tab) => {
-            if (activeTab !== tab.id) return null;
-            
-            return (
-              <motion.div
-                key={tab.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className="h-full"
-              >
-                <h2 className="mb-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
-                  {tab.title}
-                </h2>
-                <p className="text-slate-600 dark:text-slate-300">
-                  {tab.content}
-                </p>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
+      <div className="relative min-w-0 flex-1 p-6">
+        {active && (
+          <div
+            key={active.value}
+            role="tabpanel"
+            id={`${id}-panel-${active.value}`}
+            aria-labelledby={`${id}-tab-${active.value}`}
+            tabIndex={0}
+            className="animate-tab-panel-in rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:animate-none"
+          >
+            {active.content}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-// Demo component
-export function VerticalTabsDemo() {
-  const tabs: Tab[] = [
-    {
-      id: "dashboard",
-      title: "Dashboard",
-      icon: DashboardIcon,
-      content: "Welcome to your dashboard! Here you can view an overview of all your important metrics and recent activity. The dashboard provides a comprehensive view of your data and performance indicators.",
-      badge: 3
-    },
-    {
-      id: "analytics",
-      title: "Analytics",
-      icon: AnalyticsIcon,
-      content: "Dive deep into your analytics data. View detailed reports, trends, and insights about your performance. Track key metrics and identify opportunities for growth and optimization.",
-      badge: 12
-    },
-    {
-      id: "users",
-      title: "Users",
-      icon: UsersIcon,
-      content: "Manage your user base effectively. View user profiles, activity logs, and engagement metrics. Monitor user behavior and implement strategies to improve user experience.",
-    },
-    {
-      id: "files",
-      title: "Files",
-      icon: FileIcon,
-      content: "Organize and manage your files efficiently. Upload, download, and share documents with your team. Keep everything organized with our intuitive file management system.",
-      badge: 5
-    }
-  ];
-
-  return <VerticalTabs tabs={tabs} />;
-} 
+export { VerticalTabs };
+export default VerticalTabs;

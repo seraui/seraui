@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Text Animation Components | Sera UI',
-    description: 'A comprehensive collection of animated text components including typewriter, gradient, glitch, morphing, and particle effects. Perfect for dynamic text displays.',
+    description: 'Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text.',
     keywords: [
         'React text animation',
         'animated text components',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Text Animation Components - Sera UI',
-        description: 'Comprehensive collection of React animated text components with typewriter, gradient, glitch, and particle effects.',
+        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects.',
         type: 'article',
         url: '/docs/text',
         images: [
@@ -30,7 +30,7 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Text Animation Components - Sera UI',
-        description: 'Comprehensive collection of React animated text components with typewriter, gradient, glitch, and particle effects.',
+        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -47,250 +47,316 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import SlideInView from "./slideIn.tsx"
-import ScaleInView from "./scalein.tsx"
-import BouncyView from "./bouncy.tsx"
-import BlurInView from "./blurin.tsx"
-import WavyView from "./wavy.tsx"
-import TexturedMaskView from "./texturedmask.tsx"
-import StaggeredPopInView from "./staggeredpopin.tsx"
-import ShinyView from "./shiny.tsx"
-import GradientView from "./gradient.tsx"
-import GlitchView from "./glitch.tsx"
-import MorphingView from "./morphing.tsx"
-import TypewriterView from "./typewriter.tsx"
-import ParticleView from "./particle.tsx"
-
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TextView from "./text-view";
+import ByWordExample from "./examples/by-word";
+import AllEffectsExample from "./examples/all-effects";
+import TypewriterExample from "./examples/typewriter";
+import MorphingExample from "./examples/morphing";
+import ShinyExample from "./examples/shiny";
+import GradientExample from "./examples/gradient";
+import GlitchExample from "./examples/glitch";
+import ParticleExample from "./examples/particle";
+import MaskedExample from "./examples/masked";
 
 # Text Animation Components <AI dir="left"/>
 
-A collection of beautiful text animation components built with Framer Motion and React. These components provide various entrance effects, continuous animations, and interactive text displays perfect for modern web applications.
+Dependency-free animated text for React and Tailwind CSS. Everything runs on CSS keyframes, follows your theme, keeps the text readable for screen readers, and stops moving when the user prefers reduced motion.
 
-## Slide In Text
-
-A smooth character-by-character slide-in animation that reveals text from left to right with a subtle staggered delay. Perfect for hero sections and attention-grabbing headlines.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<SlideInView />} reTrigger={true} />
+    <ComponentRenderer component={<TextView />} reTrigger={true} componentName="text" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/slideIn.tsx" />
+    <CodeBlock filePath="src/app/docs/text/text-view.tsx" />
   </TabsContent>
 </Tabs>
 
+## Installation
 
-
-## Scale In Text
-
-An elegant scaling animation that grows each character from zero to full size with a smooth easing effect. Creates a dynamic entrance that draws attention to important text content.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="cli">
   <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
   </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<ScaleInView />} reTrigger={true} />
+  <TabsContent value="cli">
+    <Cli command={`add text.json`} />
   </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/scalein.tsx" />
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/text/text.tsx" />
   </TabsContent>
 </Tabs>
 
-## Bouncy Text
+The CLI also adds the other text components (`typewriter-text.tsx`, `morphing-text.tsx`, `shiny-text.tsx`, `gradient-text.tsx`, `glitch-text.tsx`, `particle-text.tsx`, `masked-text.tsx`) and the keyframes they use. Each file works on its own, so delete the ones you don't need.
 
-A playful bouncing animation that adds personality to your text with spring physics. Each character bounces into view with a natural, elastic motion that's perfect for fun and engaging interfaces.
+## Usage
 
-<Tabs defaultValue="preview" className="">
+```tsx
+import { TextAnimation } from "@/components/ui/text";
+
+export function Hero() {
+  return (
+    <TextAnimation
+      as="h1"
+      effect="blur-in"
+      by="word"
+      text="Design that feels effortless"
+      className="text-5xl font-bold"
+    />
+  );
+}
+```
+
+The animation starts when the text scrolls into view. Set `once={false}` to replay it each time.
+
+## Entrance Effects
+
+`TextAnimation` has six effects: `slide-in`, `scale-in`, `blur-in`, `bounce`, `pop-in` and a looping `wave`.
+
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<BouncyView />} reTrigger={true} />
+    <ComponentRenderer component={<AllEffectsExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/bouncy.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/all-effects.tsx" />
   </TabsContent>
 </Tabs>
 
+## Word By Word
 
-## Blur In Text
+Set `by="word"` to animate whole words. A larger `stagger` slows the reveal down.
 
-A sophisticated blur-to-focus animation that gradually sharpens each character as it appears. Creates a cinematic effect that's perfect for premium and professional interfaces.
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<BlurInView />} reTrigger={true} />
+    <ComponentRenderer component={<ByWordExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/blurin.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/by-word.tsx" />
   </TabsContent>
 </Tabs>
 
-## Wavy Text
+## Typewriter
 
-A continuous wave animation that creates a flowing, rhythmic motion across the text. Uses smooth spring physics to create an organic, mesmerizing effect that's perfect for creative and artistic applications.
+Types a word, pauses, deletes it, and moves to the next one. With reduced motion it shows the first word.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<WavyView />} reTrigger={true} />
+    <ComponentRenderer component={<TypewriterExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/wavy.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-## Textured Mask Text
-
-An advanced masking animation that reveals text through dynamic texture patterns. Creates a unique visual effect that combines typography with artistic masking techniques for standout presentations.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<TexturedMaskView />} reTrigger={true} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/texturedmask.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Staggered Pop In Text
-
-A dynamic pop-in animation with staggered timing that creates a cascading reveal effect. Each character pops into view with a slight delay, building momentum and creating visual rhythm.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<StaggeredPopInView />} reTrigger={true} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/staggeredpopin.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-## Shiny Text
-
-A lustrous shimmer effect that sweeps across the text, creating a metallic or glossy appearance. Perfect for premium branding and luxury interfaces that need to convey elegance and sophistication.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<ShinyView />} reTrigger={true} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/shiny.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Gradient Text
-
-A vibrant animated gradient that flows through the text, creating dynamic color transitions. Ideal for modern interfaces that want to showcase creativity and energy with smooth color animations.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<GradientView />} reTrigger={true} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/gradient.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Glitch Text
-
-A cyberpunk-inspired glitch effect with customizable speed, shadows, and hover interactions. Features RGB color separation and digital distortion effects perfect for gaming, tech, and futuristic interfaces.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<GlitchView />} reTrigger={true} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/glitch.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/typewriter.tsx" />
   </TabsContent>
 </Tabs>
 
 ## Morphing Text
 
-An advanced 3D morphing animation that seamlessly transitions between different words with blur, scale, and rotation effects. Perfect for showcasing multiple concepts or creating dynamic hero sections with rotating messages.
+Cross-fades between words with a blur. All words share one grid cell, so the layout never jumps.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<MorphingView />} reTrigger={true} />
+    <ComponentRenderer component={<MorphingExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/morphing.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/morphing.tsx" />
   </TabsContent>
 </Tabs>
 
-## Typewriter Text
+## Shiny Text
 
-A classic typewriter effect with realistic typing speed, character-by-character reveal, and optional delete/rewrite functionality. Features a blinking cursor and customizable typing speeds for authentic retro computing aesthetics.
+A soft highlight sweeps across the text. It fades your foreground color to a dimmer shade and sweeps the full color across, so it shows in both light and dark mode.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TypewriterView />} reTrigger={true} />
+    <ComponentRenderer component={<ShinyExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/typewriter.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/shiny.tsx" />
   </TabsContent>
 </Tabs>
 
+## Gradient Text
+
+A moving gradient inside the letters. Pass your own `colors` and `speed`.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientExample />} reTrigger={true} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text/examples/gradient.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Glitch Text
+
+Sliced, color-split copies of the text flicker over the original. Use `onHover` to glitch only on hover or focus.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GlitchExample />} reTrigger={true} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text/examples/glitch.tsx" />
+  </TabsContent>
+</Tabs>
 
 ## Particle Text
 
-An interactive particle system that surrounds text with floating, animated particles. Features customizable particle count, colors, and physics-based movement patterns that create an immersive, magical atmosphere around your typography.
+Small dots float around the text. They use the theme primary color unless you pass `color`.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ParticleView />} reTrigger={true} />
+    <ComponentRenderer component={<ParticleExample />} reTrigger={true} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/text/particle.tsx" />
+    <CodeBlock filePath="src/app/docs/text/examples/particle.tsx" />
   </TabsContent>
 </Tabs>
+
+## Masked Text
+
+Shows an image through the letters and pans slowly across it. Use a bold, large font so the image is visible.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<MaskedExample />} reTrigger={true} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/text/examples/masked.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- `TextAnimation` and `TypewriterText` keep the full text in a screen-reader-only element and hide the animated letters with `aria-hidden`.
+- `MorphingText` announces the current word with `aria-live="polite"`.
+- Animations are turned off under `prefers-reduced-motion`.
+- `GlitchText` with `onHover` can be focused with the keyboard.
+
+## API Reference
+
+### TextAnimation
+
+<MdxTable>
+| Prop       | Type                                                                        | Default      | Description                                         |
+| ---------- | --------------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
+| `text`     | `string`                                                                    | —            | The text to animate                                 |
+| `effect`   | `'slide-in' \| 'scale-in' \| 'blur-in' \| 'bounce' \| 'pop-in' \| 'wave'`    | `'slide-in'` | Animation style                                     |
+| `by`       | `'character' \| 'word'`                                                     | `'character'`| What to animate one at a time                       |
+| `stagger`  | `number`                                                                    | `40` / `120` | Milliseconds between units (characters / words)     |
+| `duration` | `number`                                                                    | per effect   | Seconds for one unit                                |
+| `delay`    | `number`                                                                    | `0`          | Milliseconds before the first unit                  |
+| `once`     | `boolean`                                                                   | `true`       | Play once, or replay every time it enters the view  |
+| `as`       | `'h1' \| 'h2' \| 'h3' \| 'p' \| 'span' \| 'div'`                          | `'p'`        | Element to render                                   |
+</MdxTable>
+
+### TypewriterText
+
+<MdxTable>
+| Prop          | Type       | Default | Description                              |
+| ------------- | ---------- | ------- | ---------------------------------------- |
+| `words`       | `string[]` | —       | Words to type, in order                  |
+| `typeSpeed`   | `number`   | `70`    | Milliseconds per typed character         |
+| `deleteSpeed` | `number`   | `40`    | Milliseconds per deleted character       |
+| `pause`       | `number`   | `1600`  | Milliseconds to wait after a full word   |
+| `loop`        | `boolean`  | `true`  | Keep cycling. When false, the last word stays |
+| `cursor`      | `boolean`  | `true`  | Show the blinking cursor                 |
+</MdxTable>
+
+### MorphingText
+
+<MdxTable>
+| Prop       | Type       | Default | Description                       |
+| ---------- | ---------- | ------- | --------------------------------- |
+| `words`    | `string[]` | —       | Words to cycle through            |
+| `interval` | `number`   | `2400`  | Milliseconds each word stays      |
+</MdxTable>
+
+### ShinyText
+
+<MdxTable>
+| Prop       | Type      | Default | Description                  |
+| ---------- | --------- | ------- | ---------------------------- |
+| `speed`    | `number`  | `3`     | Seconds for one sweep        |
+| `disabled` | `boolean` | `false` | Turn the animation off       |
+</MdxTable>
+
+### GradientText
+
+<MdxTable>
+| Prop      | Type       | Default                          | Description                       |
+| --------- | ---------- | -------------------------------- | --------------------------------- |
+| `colors`  | `string[]` | `['#6366f1','#ec4899','#f59e0b']`| Two or more CSS colors            |
+| `speed`   | `number`   | `6`                              | Seconds for one full cycle        |
+| `animate` | `boolean`  | `true`                           | Turn the movement off             |
+</MdxTable>
+
+### GlitchText
+
+<MdxTable>
+| Prop       | Type      | Default | Description                              |
+| ---------- | --------- | ------- | ---------------------------------------- |
+| `children` | `string`  | —       | The text to glitch                       |
+| `speed`    | `number`  | `1`     | Higher is faster                         |
+| `shadows`  | `boolean` | `true`  | Red and cyan color split                 |
+| `onHover`  | `boolean` | `false` | Only glitch on hover or focus            |
+</MdxTable>
+
+### ParticleText
+
+<MdxTable>
+| Prop    | Type     | Default                  | Description            |
+| ------- | -------- | ------------------------ | ---------------------- |
+| `count` | `number` | `28`                     | Number of particles    |
+| `color` | `string` | `var(--color-primary)`   | Particle color         |
+</MdxTable>
+
+### MaskedText
+
+<MdxTable>
+| Prop    | Type     | Default | Description                        |
+| ------- | -------- | ------- | ---------------------------------- |
+| `image` | `string` | —       | Image URL shown through the letters|
+| `speed` | `number` | `12`    | Seconds for the slow pan           |
+</MdxTable>

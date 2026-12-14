@@ -9,8 +9,9 @@ import { TypeScriptIcon } from "@/assets/icons/typescript";
 import { JSXIcon } from "@/assets/icons/jsx";
 import { JavaScriptIcon } from "@/assets/icons/javascript";
 import type { ReactElement } from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { transformTsxToJsx } from "@/lib/tsx-to-jsx-transformer";
+import { useAnimateHeightOnUpdate } from "@/hooks/use-animate-height";
 
 type LanguageType = 'tsx' | 'jsx';
 
@@ -52,6 +53,14 @@ export const CodeBlockClient = ({
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageType>('tsx');
   const [transformedCode, setTransformedCode] = useState<string>(code);
   const [displayLang, setDisplayLang] = useState<BuiltinLanguage>(lang);
+  const [renderedHtml, setRenderedHtml] = useState<string>("");
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const handleRendered = useCallback((html: string) => {
+    setRenderedHtml(html);
+  }, []);
+
+  useAnimateHeightOnUpdate(scrollContainerRef, renderedHtml);
 
   // Transform code when language selection changes
   useEffect(() => {
@@ -92,6 +101,7 @@ export const CodeBlockClient = ({
       </div>
 
       <div
+        ref={scrollContainerRef}
         className={cn(
           "not-prose relative max-h-[400px] overflow-auto w-full rounded-b-lg border border-border",
           "scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border",
@@ -101,7 +111,7 @@ export const CodeBlockClient = ({
           "[&_code]:!bg-transparent [&_code]:!p-0"
         )}
       >
-        <CodeRenderer code={transformedCode} lang={displayLang} />
+        <CodeRenderer code={transformedCode} lang={displayLang} onRendered={handleRendered} />
       </div>
     </div>
   );

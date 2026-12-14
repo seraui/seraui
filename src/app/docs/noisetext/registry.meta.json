@@ -1,0 +1,18 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-noise-text-shift": "noise-text-shift var(--noise-duration,0.8s) steps(1) infinite"
+    }
+  },
+  "css": {
+    "@keyframes noise-text-shift": {
+      "0%": { "transform": "translate3d(0, 0, 0)" },
+      "20%": { "transform": "translate3d(-40px, 24px, 0)" },
+      "40%": { "transform": "translate3d(32px, -16px, 0)" },
+      "60%": { "transform": "translate3d(-24px, -40px, 0)" },
+      "80%": { "transform": "translate3d(48px, 32px, 0)" },
+      "100%": { "transform": "translate3d(0, 0, 0)" }
+    }
+  }
+}

@@ -87,6 +87,10 @@ interface GlowButtonProps {
 }
 ```
 
+### Props
+
+`GlowButton` extends `React.ButtonHTMLAttributes`: `onClick`, `disabled`, `className`, `ref` and the rest are forwarded to the ``. `type` defaults to `"button"`. The travelling glow is hidden when the user prefers reduced motion.
+
 ---
 
 **Component Path:** `glow-button/page.mdx`

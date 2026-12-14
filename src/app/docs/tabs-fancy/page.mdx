@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Fancy Tabs Component | Sera UI',
-    description: 'Modern fancy tabs component with advanced styling, animations, and interactive effects. Perfect for premium interfaces and sophisticated content organization.',
+    description: 'Side tabs with a sliding gradient highlight, icons and animated content. Stacks into a row on small screens. Keyboard accessible, no dependencies.',
     keywords: [
         'React fancy tabs',
         'modern tabs',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'React Fancy Tabs Component | Sera UI',
-        description: 'Modern React fancy tabs component with advanced styling, animations, and interactive effects for premium interfaces.',
+        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies.',
         type: 'article',
         url: '/docs/tabs-fancy',
         images: [
@@ -30,13 +30,14 @@ export const metadata = {
     twitter: {
         card: 'summary_large_image',
         title: 'Fancy Tabs Component | Sera UI',
-        description: 'Modern React fancy tabs component with advanced styling, animations, and interactive effects for premium interfaces.',
+        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/tabs-fancy',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,20 +48,25 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import TabsViewFancy from "./tabs-view-fancy.tsx"
-
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import TabsViewFancy from "./tabs-view-fancy";
+import GradientExample from "./examples/gradient";
+import DetailsExample from "./examples/details";
+import HorizontalExample from "./examples/horizontal";
+import ControlledExample from "./examples/controlled";
 
 # Tabs View: Fancy <AI dir="left"/>
 
-This **Fancy Tabs** component offers a vibrant and animated design perfect for modern user interfaces. It leverages smooth transitions and a sleek aesthetic to create an engaging user experience. Ideal for dashboards, portfolios, or any application where a touch of style can elevate the content.
+Tabs down the side, with a gradient highlight and soft glow that glide between them. The content slides in from the direction you moved. On small screens the tabs sit in a row above the content. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<TabsViewFancy />} />
+    <ComponentRenderer component={<TabsViewFancy />} componentName="tabs-fancy" />
   </TabsContent>
   <TabsContent value="code">
     <CodeBlock filePath="src/app/docs/tabs-fancy/tabs-view-fancy.tsx" />
@@ -68,9 +74,8 @@ This **Fancy Tabs** component offers a vibrant and animated design perfect for m
 </Tabs>
 
 ## Installation
-You can add this component to your project using the CLI or by manually copying the code.
 
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -78,27 +83,134 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add tabs-fancy.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
-    <CodeBlock filePath="src/app/docs/tabs-fancy/tabs-view-fancy.tsx" />
+    <CodeBlock filePath="src/app/docs/tabs-fancy/tabs-fancy.tsx" />
   </TabsContent>
 </Tabs>
 
-
-
 ## Usage
 
-After installation, you can import and use the `TabsViewFancy` component in your application.
-
 ```tsx
-import { TabsViewFancy } from "@/components/ui/tabs-view-fancy"; // Adjust the import path as needed
+import { FancyTabs } from "@/components/ui/tabs-fancy";
 
-export default function MyPage() {
-  return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold mb-4">My Awesome Feature</h1>
-      <TabsViewFancy />
-    </div>
-  );
+const items = [
+  { id: 1, name: "Photos", icon: "📸", content: "Your photo gallery." },
+  { id: 2, name: "Music", icon: "🎵", content: "Your audio tracks." },
+];
+
+export function Example() {
+  return <FancyTabs items={items} />;
 }
 ```
+
+The `icon` can be an emoji or an `svg`. The `content` can be text or any React element. The demo above also uses `loadingDelay` to show a short spinner on each change, and `contentHeight` for a fixed height.
+
+## Custom Gradient And Icons
+
+Pass Tailwind gradient classes in `gradient`, and use `svg` icons.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-fancy/examples/gradient.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Descriptions And Badges
+
+Each tab can have a `description` line and a `badge` count. Here `orientation="vertical"` keeps the tabs on the side at every width. A disabled tab is skipped by the keys.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<DetailsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-fancy/examples/details.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Horizontal
+
+`orientation="horizontal"` always puts the tabs in a row above the content. `glow={false}` turns off the soft glow behind the selected tab.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<HorizontalExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-fancy/examples/horizontal.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Controlled
+
+Use `value` and `onValueChange` to control the selected tab from your own state.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ControlledExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/tabs-fancy/examples/controlled.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- On a touch screen, swiping the content left or right changes tab. Turn it off with `swipe={false}`.
+- It uses the `tablist`, `tab` and `tabpanel` roles, linked with `aria-controls` and `aria-labelledby`.
+- Arrow keys, Home and End move between tabs. Up and Down work in the side layout, Left and Right in the row layout, and both work in either.
+- The loading spinner is announced as "Loading".
+- Under `prefers-reduced-motion`, the highlight, fade and spinner don't animate.
+- Emoji icons are decorative. The tab name is its label.
+
+## Props
+
+### FancyTabs
+
+<MdxTable>
+| Prop            | Type                                | Default                          | Description                                         |
+| --------------- | ----------------------------------- | -------------------------------- | --------------------------------------------------- |
+| `items`         | `FancyTabItem[]`                    | —                                | The tabs                                            |
+| `value`         | `string \| number`                  | —                                | Selected tab id, for controlled use                 |
+| `defaultValue`  | `string \| number`                  | first tab                        | First selected tab id                               |
+| `onValueChange` | `(id: string \| number) => void`    | —                                | Called when the selection changes                   |
+| `orientation`   | `'auto' \\| 'vertical' \\| 'horizontal'` | `'auto'`                | Side layout, row layout, or by screen width         |
+| `glow`          | `boolean`                           | `true`                           | Soft glow behind the selected tab                   |
+| `swipe`         | `boolean`                           | `true`                           | Swipe the content to change tab on touch            |
+| `gradient`      | `string`                            | `'from-indigo-600 to-purple-600'` | Tailwind gradient classes for the selected tab      |
+| `loadingDelay`  | `number`                            | `0`                              | Milliseconds of spinner after each change           |
+| `contentHeight` | `number`                            | fits content                     | Fixed height of the content area, in pixels         |
+</MdxTable>
+
+### FancyTabItem
+
+<MdxTable>
+| Prop       | Type              | Description                         |
+| ---------- | ----------------- | ----------------------------------- |
+| `id`       | `string \| number` | Unique id                           |
+| `name`     | `string`          | Label of the tab                    |
+| `icon`     | `ReactNode`       | Emoji or icon before the name       |
+| `description` | `string`       | Small line under the name, side layout only |
+| `badge`    | `number`          | Count shown at the end of the tab   |
+| `content`  | `ReactNode`       | Content of the panel                |
+| `disabled` | `boolean`         | Disable the tab                     |
+</MdxTable>

@@ -47,39 +47,36 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import { PropsTable } from "@/components/site/props-table.tsx";
-import Login from "./login.tsx"
-import Login2 from "./login2.tsx"
-import Login3 from "./login3.tsx"
-import Login4 from "./login4.tsx"
-import Login5 from "./login5.tsx"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import LoginView from "./login-view";
+import EmailExample from "./examples/email";
+import GradientExample from "./examples/gradient";
+import SplitExample from "./examples/split";
+import PlainExample from "./examples/plain";
 
+# Login Form <AI dir="left"/>
 
-# Login <AI dir="left"/>
+A sign-in form that checks its fields, shows a spinner while it signs in, and reports an error. It has social buttons in three layouts, a show-password button, an optional remember-me box and forgot-password link, and three looks: card, gradient header and plain. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
-A modern, responsive login component with social authentication options, password visibility toggle, and elegant shadcn-inspired design. Perfect for authentication flows with a professional, polished appearance.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<Login />} />
+    <ComponentRenderer component={<LoginView />} componentName="login" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/login/login.tsx" />
+    <CodeBlock filePath="src/app/docs/login/login-view.tsx" />
   </TabsContent>
 </Tabs>
 
+Try it: leave the fields empty and press Sign in, then use any email with the password `password` to see the spinner, and any other password to see the error.
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
-
-<Tabs defaultValue="cli" className="">
+<Tabs defaultValue="cli">
   <TabsList>
     <TabsTrigger value="cli">CLI</TabsTrigger>
     <TabsTrigger value="manual">Manual</TabsTrigger>
@@ -87,89 +84,144 @@ You can add this component to your project using the CLI or by manually copying 
   <TabsContent value="cli">
     <Cli command={`add login.json`} />
   </TabsContent>
-
   <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/login/login.tsx" />
   </TabsContent>
 </Tabs>
 
-## Login 2
-A login form with a modern, clean design and social authentication options. Features a centered layout with a subtle gradient background, dark mode compatibility, and smooth animations. Perfect for authentication flows with a professional, polished appearance.
+The install adds `login.tsx` and `login-icons.tsx`. The icons file holds the icons for the buttons and fields.
 
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Login2 />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/login/login2.tsx" />
-  </TabsContent>
-</Tabs>
-## Login 3
-A modern login form with gradient header design and enhanced visual appeal. Features a beautiful gradient background, rounded corners, and smooth transitions. Perfect for applications requiring an elegant and professional authentication interface.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Login3 />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/login/login3.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Login 4
-A split-screen login design with branding section and form. Features a beautiful gradient left panel with branding elements and a clean, focused login form on the right. Ideal for enterprise applications and professional platforms.
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Login4 />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/login/login4.tsx" />
-  </TabsContent>
-</Tabs>
-
-## login 5
-
-<Tabs defaultValue="preview" className="">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <ComponentRenderer component={<Login5 />} />
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/login/login5.tsx" />
-  </TabsContent>
-</Tabs>
-
-
-
-
-## Basic Usage
-
-After installation, import and use the component in your React application:
+## Usage
 
 ```tsx
-import Login from './login';
+import { LoginForm } from "@/components/ui/login";
 
-function App() {
+export function Example() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Login />
-    </div>
+    <LoginForm
+      onSubmit={async ({ email, password, remember }) => {
+        await signIn(email, password, remember);
+      }}
+      onProviderClick={(id) => signInWithProvider(id)}
+    />
   );
 }
 ```
+
+The form checks the email and password when each field loses focus and again on submit, and only calls `onSubmit` when both are fine. While an async `onSubmit` runs, the form shows a spinner and disables itself. To show a failed sign-in, set `error` to a message. You can also set `loading` yourself.
+
+## Without Social Buttons
+
+Pass `providers={[]}` to hide the social buttons and their divider. `fieldIcons` adds a mail and a lock icon in the inputs, and `showRemember` adds the remember-me box.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<EmailExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/login/examples/email.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Gradient Header
+
+`variant="gradient"` puts the title on a gradient. Here the social buttons are two labelled columns after the form.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<GradientExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/login/examples/gradient.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Split Screen
+
+`variant="plain"` has no card around it, so it fits inside your own layout, such as a page with a branding panel next to the form. The panel hides below the `lg` breakpoint.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<SplitExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/login/examples/split.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Plain
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PlainExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/login/examples/plain.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- Every input has a label. A wrong field gets `aria-invalid`, and its message is linked with `aria-describedby`.
+- The failed sign-in message uses `role="alert"`, so screen readers read it out.
+- The show-password button has a label and `aria-pressed`. Icon-only social buttons have a label such as "Continue with Google".
+- Inputs use `autocomplete` values, so password managers and browsers can fill them in.
+- Under `prefers-reduced-motion`, the spinner pulses instead of spinning.
+
+## Props
+
+### LoginForm
+
+<MdxTable>
+| Prop              | Type                                         | Default                          | Description                                                      |
+| ----------------- | -------------------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
+| `onSubmit`        | `(values: LoginValues) => void \| Promise`   | —                                | Called with `email`, `password` and `remember` when both fields pass the checks |
+| `onProviderClick` | `(id: string) => void`                       | —                                | Called when a social button is clicked                           |
+| `variant`         | `"card" \| "gradient" \| "plain"`           | `"card"`                         | Look of the form                                                 |
+| `title`           | `ReactNode`                                  | `"Welcome back"`                 | Heading                                                          |
+| `description`     | `ReactNode`                                  | `"Enter your credentials..."`    | Text under the heading                                           |
+| `icon`            | `ReactNode`                                  | user icon                        | Icon in the header. `null` hides it                              |
+| `providers`       | `LoginProvider[]`                            | Apple, Google, X                 | Social buttons. `[]` hides them                                  |
+| `providerLayout`  | `"icons" \| "grid" \| "stack"`              | `"icons"`                        | A row of icons, two labelled columns, or full-width rows         |
+| `providersPosition` | `"top" \| "bottom"`                        | `"top"`                          | Social buttons before or after the form                          |
+| `dividerText`     | `string`                                     | `"Or continue with"`             | Text on the divider                                              |
+| `fieldIcons`      | `boolean`                                    | `false`                          | Icons inside the inputs                                          |
+| `showRemember`    | `boolean`                                    | `false`                          | Remember-me checkbox                                             |
+| `forgotHref`      | `string`                                     | `"#"`                            | Link of "Forgot password?". Empty hides it                       |
+| `signupHref`      | `string`                                     | `"#"`                            | Link of "Sign up". Empty hides the line                          |
+| `signupText`      | `ReactNode`                                  | `"Sign up"`                      | Text of that link                                                |
+| `submitLabel`     | `string`                                     | `"Sign in"`                      | Text of the main button                                          |
+| `loading`         | `boolean`                                    | automatic                        | Spinner and disabled form                                        |
+| `error`           | `ReactNode`                                  | —                                | Message for a failed sign-in                                     |
+| `className`       | `string`                                     | —                                | Classes for the outer element                                    |
+</MdxTable>
+
+### LoginProvider
+
+<MdxTable>
+| Prop    | Type        | Description                         |
+| ------- | ----------- | ----------------------------------- |
+| `id`    | `string`    | Passed to `onProviderClick`         |
+| `label` | `string`    | Button text, and its accessible name |
+| `icon`  | `ReactNode` | Icon on the button                  |
+</MdxTable>
+
+## Upgrading
+
+The old demos `Login2` to `Login5` are now examples of this one component, so a single `LoginForm` covers all five looks. The old default export `Login` is still the default export, now the same `LoginForm`. Inputs use theme colors instead of fixed grays, so they follow your light and dark theme.

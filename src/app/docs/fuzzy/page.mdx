@@ -1,21 +1,18 @@
 export const metadata = {
-    title: 'React Fuzzy Search Component | Sera UI',
-    description: 'Advanced fuzzy search component with intelligent matching, highlighting, and real-time filtering. Perfect for search interfaces and data exploration.',
+    title: 'React Fuzzy Text Effect | Sera UI',
+    description: 'A canvas text effect that shakes text with a fuzzy, glitchy distortion that grows on hover. No dependencies, theme-aware and accessible.',
     keywords: [
-        'React fuzzy search',
-        'fuzzy matching',
-        'intelligent search',
-        'search with highlighting',
-        'advanced search component',
-        'search filtering',
-        'Tailwind CSS search',
-        'UI search library',
-        'fuzzy finder',
+        'React fuzzy text',
+        'glitch text effect',
+        'canvas text effect',
+        'hover text distortion',
+        'Tailwind CSS text effect',
+        'animated heading',
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Fuzzy Search Component | Sera UI',
-        description: 'Advanced React fuzzy search component with intelligent matching, highlighting, and real-time filtering.',
+        title: 'React Fuzzy Text Effect | Sera UI',
+        description: 'A canvas text effect with a fuzzy, glitchy shake that grows on hover. No dependencies.',
         type: 'article',
         url: '/docs/fuzzy',
         images: [
@@ -29,14 +26,15 @@ export const metadata = {
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Fuzzy Search Component | Sera UI',
-        description: 'Advanced React fuzzy search component with intelligent matching, highlighting, and real-time filtering.',
+        title: 'Fuzzy Text Effect | Sera UI',
+        description: 'A canvas text effect with a fuzzy, glitchy shake that grows on hover. No dependencies.',
         images: ["/og-image.png"]
     },
     alternates: {
         canonical: '/docs/fuzzy',
     },
 };
+
 
 import { CodeBlock } from "@/components/site/code-block";
 import { ComponentRenderer } from "@/components/site/component-renderer";
@@ -47,25 +45,109 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import FuzzyText from "./fuzzy"
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import FuzzyView from "./fuzzy-view";
+import ThemeColorExample from "./examples/theme-color";
+import AlwaysFuzzyExample from "./examples/always-fuzzy";
 
+# Fuzzy Text Effect <AI dir="left"/>
 
+Text drawn on a canvas and shaken sideways, row by row, for a fuzzy, glitchy look. The shake grows when you hover or focus it. It follows your theme color, has no dependencies, and stays still for people who prefer reduced motion.
 
-# Fuzzy Text <AI dir="left"/>
-
-A dynamic text component that creates an animated fuzzy/glitch effect using HTML5 Canvas. Perfect for creating eye-catching headings, hero text, and interactive typography with customizable intensity and hover effects.
-
-## Preview
-
-<Tabs defaultValue="preview" className="">
+<Tabs defaultValue="preview">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<FuzzyText />} />
+    <ComponentRenderer component={<FuzzyView />} componentName="fuzzy" />
   </TabsContent>
   <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/fuzzy/fuzzy-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add fuzzy.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
     <CodeBlock filePath="src/app/docs/fuzzy/fuzzy.tsx" />
   </TabsContent>
 </Tabs>
+
+## Usage
+
+```tsx
+import { FuzzyText } from "@/components/ui/fuzzy";
+
+export function Hero() {
+  return <FuzzyText text="HOVER" fontSize={120} className="text-primary" />;
+}
+```
+
+The text uses the current text color and the font of its parent. Set the color with a Tailwind class such as `text-primary`, or pass `color`.
+
+## Theme Color
+
+By default the text follows `text-foreground`, so it changes with light and dark mode. Pass `color` to use a fixed color.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ThemeColorExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/fuzzy/examples/theme-color.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Always Fuzzy
+
+Set `interactive={false}` for a constant shake that ignores hover and focus. It works well for error pages.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<AlwaysFuzzyExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/fuzzy/examples/always-fuzzy.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Accessibility
+
+- The canvas has `role="img"` and the text as its `aria-label`.
+- With `interactive`, the canvas can be focused with the keyboard and shakes on focus.
+- Under `prefers-reduced-motion` the text is drawn once and does not move.
+- Drawing pauses while the text is off screen.
+
+## Props
+
+<MdxTable>
+| Prop             | Type               | Default          | Description                                           |
+| ---------------- | ------------------ | ---------------- | ----------------------------------------------------- |
+| `text`           | `string`           | —                | The text to draw                                      |
+| `fontSize`       | `number`           | `96`             | Font size in pixels. Shrinks to fit narrow containers |
+| `fontWeight`     | `number \| string` | `800`            | Font weight                                           |
+| `fontFamily`     | `string`           | parent font      | Any CSS font family                                   |
+| `color`          | `string`           | current color    | Any CSS color                                         |
+| `baseIntensity`  | `number`           | `4`              | Shake in pixels while idle                            |
+| `hoverIntensity` | `number`           | `18`             | Shake in pixels on hover or focus                     |
+| `fps`            | `number`           | `30`             | Maximum redraws per second                            |
+| `interactive`    | `boolean`          | `true`           | Raise the shake on hover and focus                    |
+</MdxTable>

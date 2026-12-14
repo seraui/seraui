@@ -1,152 +1,222 @@
-'use client'
-import React from 'react';
+"use client";
 
-// Add custom CSS for animations
-const styles = `
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-  .animate-fade-in-up {
-    animation: fade-in-up 0.6s ease-out forwards;
-    opacity: 0;
-  }
-`;
+/* ---------------------------------- Team ----------------------------------- */
 
-// Inject styles
-if (typeof document !== 'undefined') {
-  const styleSheet = document.createElement('style');
-  styleSheet.textContent = styles;
-  document.head.appendChild(styleSheet);
+/** The section. It measures its own width, so the grid also fits a narrow column. */
+export const Team = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(({ className, children, ...props }, ref) => (
+  <section ref={ref} data-slot="team" className={cn("@container/team w-full bg-background text-foreground", className)} {...props}>
+    <div className="mx-auto w-full max-w-6xl px-4 py-12 @2xl/team:px-6 @2xl/team:py-16">{children}</div>
+  </section>
+));
+Team.displayName = "Team";
+
+export interface TeamHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** The element for the title. Use `div` when the page already has the headings it needs. */
+  as?: "h1" | "h2" | "h3" | "div";
 }
 
-// Define the type for a single team member
-type TeamMember = {
-  name: string;
-  role: string;
-  imageUrl: string;
-};
-
-// Data for the team members using the new images
-const teamMembers: TeamMember[] = [
-    { name: 'Zane Whitaker', role: 'Founder & CEO', imageUrl: 'https://i.postimg.cc/W1rCvYnT/nazmul-hossain.jpg' },
-    { name: 'Emily Jonson', role: 'CEO', imageUrl: 'https://i.pinimg.com/736x/8c/6d/db/8c6ddb5fe6600fcc4b183cb2ee228eb7.jpg' },
-    { name: 'Harshita Patel', role: 'HR', imageUrl: 'https://i.pinimg.com/736x/6f/a3/6a/6fa36aa2c367da06b2a4c8ae1cf9ee02.jpg' },
-    { name: 'Eleanor Morales', role: 'HR', imageUrl: 'https://i.pinimg.com/1200x/c2/4e/27/c24e271f2f992fd7e62e8c1e8d9b3e2f.jpg' },
-    { name: 'Sophia Monic', role: 'Product Manager', imageUrl: 'https://i.pinimg.com/736x/81/d6/b1/81d6b158728f5fc97ca6e0a025fefee0.jpg' },
-    { name: 'James Miller', role: 'Marketing Lead', imageUrl: 'https://i.pinimg.com/736x/9f/46/74/9f4674ca9c17330ab419c1b2f5951d9a.jpg' },
-    { name: 'Olivia Chen', role: 'Lead Developer', imageUrl: 'https://i.pinimg.com/736x/57/3c/80/573c80967c9429d0ed0ce32701f85b70.jpg' },
-    { name: 'Benjamin Carter', role: 'UX Designer', imageUrl: 'https://i.pinimg.com/736x/b0/c4/21/b0c421e77cf563962026ade82c90dd5b.jpg' },
-    { name: 'Ava Rodriguez', role: 'Data Scientist', imageUrl: 'https://i.pinimg.com/736x/ce/31/42/ce3142d7a968fff3aecd0100572a5e8b.jpg' },
-    { name: 'Lucas Garcia', role: 'Backend Engineer', imageUrl: 'https://i.pinimg.com/736x/79/63/a5/7963a5246188d408b8f28961a0cf2b90.jpg' },
-    { name: 'Mia Martinez', role: 'Frontend Developer', imageUrl: 'https://i.pinimg.com/736x/8e/c1/f8/8ec1f80db272047cedf4c20263114387.jpg' },
-    { name: 'Henry Wilson', role: 'DevOps Engineer', imageUrl: 'https://i.pinimg.com/1200x/08/a2/41/08a2413b771b729a9f9df20fa97be52a.jpg' },
-];
-
-// SVG Icon Components
-const XIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-        <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.31l5.74-6.57L0 .75h5.063l3.495 4.633L12.6.75ZM11.47 13.5h1.146L4.74 2.15H3.522l7.95 11.35Z"/>
-    </svg>
-);
-
-const InstagramIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-        <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003Zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.282.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.231 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.843-.038 1.096-.047 3.232-.047h.001Zm4.905 1.882a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM8 4.465a3.535 3.535 0 1 0 0 7.07 3.535 3.535 0 0 0 0-7.07ZM8 5.535a2.465 2.465 0 1 1 0 4.93 2.465 2.465 0 0 1 0-4.93Z"/>
-    </svg>
-);
-
-const FacebookIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-        <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0 0 3.603 0 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H11.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
-    </svg>
-);
-
-// Reusable Team Member Card Component
-interface TeamMemberCardProps {
-  member: TeamMember;
-}
-
-const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
+export function TeamHeader({ title, description, as: Tag = "h2", className, children, ...props }: TeamHeaderProps) {
   return (
-    <div className="group flex flex-col items-center text-center p-6 bg-white dark:bg-gray-900 rounded-2xl shadow-sm hover:shadow-xl dark:shadow-gray-900/20 dark:hover:shadow-gray-900/40 transition-all duration-300 border border-gray-100 dark:border-gray-800 hover:border-gray-200 dark:hover:border-gray-700 hover:-translate-y-1">
-      <div className="relative w-32 h-32 md:w-40 md:h-40 mb-4">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 rounded-full opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-        <img
-          className="relative w-full h-full rounded-full object-cover ring-4 ring-white dark:ring-gray-800 group-hover:ring-gray-100 dark:group-hover:ring-gray-700 transition-all duration-300"
-          src={member.imageUrl}
-          alt={`Portrait of ${member.name}`}
-          // Basic fallback in case image fails to load
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.onerror = null;
-            target.src = `https://placehold.co/200x200/E2E8F0/4A5568?text=${member.name.split(' ').map(n => n[0]).join('')}`;
-          }}
-        />
-      </div>
-      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">{member.name}</h3>
-      <p className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-4 px-3 py-1 bg-gray-50 dark:bg-gray-800 rounded-full">{member.role}</p>
-      <div className="flex space-x-3">
-        <a href="#" className="p-2 text-gray-400 hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-blue-500 dark:hover:bg-blue-600 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg" aria-label={`${member.name}'s Twitter profile`}>
-          <XIcon />
-        </a>
-        <a href="#" className="p-2 text-gray-400 hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg" aria-label={`${member.name}'s Instagram profile`}>
-          <InstagramIcon />
-        </a>
-        <a href="#" className="p-2 text-gray-400 hover:text-white bg-gray-100 dark:bg-gray-800 hover:bg-blue-600 dark:hover:bg-blue-700 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg" aria-label={`${member.name}'s Facebook profile`}>
-          <FacebookIcon />
-        </a>
-      </div>
+    <div data-slot="team-header" className={cn("mx-auto mb-10 flex max-w-2xl flex-col items-center gap-4 text-center", className)} {...props}>
+      <Tag className="text-balance text-3xl font-bold tracking-tight @2xl/team:text-4xl" {...(Tag === "div" ? { role: "heading", "aria-level": 2 } : {})}>
+        {title}
+      </Tag>
+      {description && <p className="text-pretty text-base text-muted-foreground @2xl/team:text-lg">{description}</p>}
+      {children}
     </div>
   );
+}
+
+/* -------------------------------- TeamGrid --------------------------------- */
+
+const gridVariants = cva("grid gap-4 @4xl/team:gap-6", {
+  variants: {
+    columns: {
+      2: "@xl/team:grid-cols-2",
+      3: "@xl/team:grid-cols-2 @4xl/team:grid-cols-3",
+      4: "grid-cols-2 @3xl/team:grid-cols-3 @5xl/team:grid-cols-4",
+    },
+  },
+  defaultVariants: { columns: 3 },
+});
+
+export interface TeamGridProps extends React.HTMLAttributes<HTMLUListElement>, VariantProps<typeof gridVariants> {}
+
+/** A list of members laid out by the width of the section. Put `TeamMember` inside. */
+export function TeamGrid({ columns, className, ...props }: TeamGridProps) {
+  return <ul data-slot="team-grid" role="list" className={cn("m-0 list-none p-0", gridVariants({ columns }), className)} {...props} />;
+}
+
+/* ------------------------------- TeamMember -------------------------------- */
+
+const icons = {
+  github: "M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z",
+  x: "M18.9 2h3.4l-7.4 8.5L23.6 22h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2h7l4.8 6.4L18.9 2zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20z",
+  linkedin: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.8v1.54h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75z",
+  instagram: "M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z",
+  website: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 0c2.800 2.600 4.300 6.200 4.300 10S14.800 19.400 12 22M12 2C9.200 4.600 7.700 8.200 7.700 12s1.500 7.400 4.300 10M2.500 9h19M2.500 15h19",
 };
 
-// Main Component
-const TeamMemberSection: React.FC = () => {
-  return (
-    <section className="relative bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-black dark:via-gray-900 dark:to-black font-sans transition-colors overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.05)_1px,transparent_0)] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] bg-[size:20px_20px]"></div>
+export type TeamSocialNetwork = keyof typeof icons;
+const networkNames: Record<TeamSocialNetwork, string> = { github: "GitHub", x: "X", linkedin: "LinkedIn", instagram: "Instagram", website: "Website" };
 
-      <div className="relative w-full px-4 py-20 sm:px-6 lg:px-8 lg:py-32">
-        {/* Header Section */}
-        <div className="w-full text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full text-sm font-medium mb-6">
-            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-            </svg>
-            Meet Our Team
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent mb-6">
-            Our Exceptional Team
-          </h2>
-          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
-            Meet our outstanding team - a synergy of talent, creativity, and dedication, crafting success together with passion and innovation.
-          </p>
-        </div>
+export interface TeamSocialLink {
+  network: TeamSocialNetwork;
+  href: string;
+  /** Overrides the default name, such as "Ada on GitHub". */
+  label?: string;
+}
 
-        {/* Team Grid - Full width responsive layout */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-4 w-full">
-          {teamMembers.map((member, index) => (
-            <div
-              key={member.name}
-              className="animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <TeamMemberCard member={member} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+const initialsOf = (name: string) => {
+  const p = name.trim().split(/\s+/).filter(Boolean);
+  return ((p[0]?.[0] ?? "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+};
+const tints = ["bg-sky-500", "bg-fuchsia-500", "bg-amber-500", "bg-emerald-500", "bg-rose-500", "bg-violet-500", "bg-teal-500", "bg-orange-500"];
+const tintOf = (name: string) => {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return tints[h % tints.length];
+};
+
+const memberVariants = cva("group/member relative", {
+  variants: {
+    variant: {
+      /** A card with a square photo on top, then name, role, text and links. */
+      card: "flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-shadow duration-200 ease-out [@media(hover:hover)]:hover:shadow-lg motion-reduce:transition-none",
+      /** A round photo with the text under it. No box. */
+      centered: "flex flex-col items-center gap-3 p-2 text-center",
+      /** A full photo with the text on top of a dark gradient. */
+      overlay: "overflow-hidden rounded-2xl bg-muted text-white",
+      /** A small photo beside the text, in a bordered row. */
+      horizontal: "flex items-start gap-4 rounded-2xl border bg-card p-4 text-card-foreground transition-shadow duration-200 ease-out [@media(hover:hover)]:hover:shadow-md motion-reduce:transition-none",
+    },
+  },
+  defaultVariants: { variant: "card" },
+});
+
+export interface TeamMemberProps extends Omit<React.HTMLAttributes<HTMLLIElement>, "children">, VariantProps<typeof memberVariants> {
+  name: string;
+  role?: string;
+  /** A short text about the person. */
+  bio?: string;
+  /** A photo. When it is missing or fails to load, coloured initials are shown. */
+  image?: string;
+  links?: TeamSocialLink[];
+  /** The element for the name. Use `div` when the page already has the headings it needs. */
+  as?: "h2" | "h3" | "h4" | "div";
+}
+
+/** One person, as a list item. The photo is decoration: the name is always written as text. */
+export function TeamMember({ name, role, bio, image, links, variant = "card", as: Tag = "h3", className, ...props }: TeamMemberProps) {
+  const [failed, setFailed] = React.useState(false);
+  const [prevImage, setPrevImage] = React.useState(image);
+  if (image !== prevImage) {
+    setPrevImage(image);
+    setFailed(false);
+  }
+  const hasImage = !!image && !failed;
+  const v = variant ?? "card";
+
+  const photo = (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "relative block shrink-0 overflow-hidden bg-muted",
+        v === "card" && "aspect-square w-full",
+        v === "overlay" && "aspect-[4/5] w-full",
+        v === "centered" && "size-28 rounded-full @4xl/team:size-32",
+        v === "horizontal" && "size-16 rounded-full"
+      )}
+    >
+      {hasImage ? (
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="size-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/member:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
+        />
+      ) : (
+        <span className={cn("flex size-full items-center justify-center font-semibold text-white", tintOf(name), v === "card" || v === "overlay" ? "text-5xl" : v === "centered" ? "text-3xl" : "text-lg")}>{initialsOf(name)}</span>
+      )}
+    </span>
   );
-};
 
-export default TeamMemberSection;
+  const socials = links && links.length > 0 && (
+    <ul aria-label={`${name} on the web`} className={cn("m-0 flex list-none flex-wrap gap-1.5 p-0", v === "centered" && "justify-center")}>
+      {links.map((l, i) => (
+        <li key={`${l.network}-${l.href}-${i}`}>
+          <a
+            href={l.href}
+            aria-label={l.label ?? `${name} on ${networkNames[l.network]}`}
+            className={cn(
+              "inline-flex size-8 items-center justify-center rounded-full border outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-colors motion-reduce:active:scale-100",
+              v === "overlay"
+                ? "border-white/30 bg-white/10 text-white backdrop-blur [@media(hover:hover)]:hover:bg-white/25 focus-visible:ring-white/60"
+                : "text-muted-foreground [@media(hover:hover)]:hover:bg-muted [@media(hover:hover)]:hover:text-foreground"
+            )}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className={cn("size-3.5", l.network === "website" ? "fill-none stroke-current stroke-2" : "fill-current")} strokeLinecap="round">
+              <path d={icons[l.network]} />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const text = (
+    <>
+      <Tag className={cn("font-semibold leading-tight", v === "horizontal" ? "text-base" : "text-lg")} {...(Tag === "div" ? { role: "heading", "aria-level": 3 } : {})}>
+        {name}
+      </Tag>
+      {role && <p className={cn("text-sm", v === "overlay" ? "text-white/80" : "text-muted-foreground")}>{role}</p>}
+      {bio && <p className={cn("text-pretty text-sm leading-relaxed", v === "overlay" ? "text-white/80" : "text-muted-foreground")}>{bio}</p>}
+    </>
+  );
+
+  return (
+    <li data-slot="team-member" data-variant={v} className={cn(memberVariants({ variant }), className)} {...props}>
+      {v === "overlay" ? (
+        <>
+          {photo}
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-gradient-to-t from-black/85 via-black/55 to-transparent p-4 pt-16">
+            {text}
+            {socials && <div className="mt-2">{socials}</div>}
+          </div>
+        </>
+      ) : v === "card" ? (
+        <>
+          {photo}
+          <div className="flex flex-1 flex-col gap-1.5 p-4 @4xl/team:p-5">
+            {text}
+            {socials && <div className="mt-auto pt-3">{socials}</div>}
+          </div>
+        </>
+      ) : v === "centered" ? (
+        <>
+          {photo}
+          <div className="flex flex-col items-center gap-1">{text}</div>
+          {socials}
+        </>
+      ) : (
+        <>
+          {photo}
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            {text}
+            {socials && <div className="pt-2">{socials}</div>}
+          </div>
+        </>
+      )}
+    </li>
+  );
+}
+
+export { gridVariants, memberVariants };
+export default Team;

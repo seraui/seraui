@@ -1,12 +1,6 @@
 # Carousel Components 
 
-A collection of beautifully designed carousel components with advanced features and smooth animations. Perfect for showcasing images, portfolios, and interactive content.
-
-## Basic Carousel
-
-A beautifully designed carousel component that displays images in a realistic interface. Features smooth animations, drag interactions, and autoplay functionality.
-
-### Preview
+Three carousels for images and cards. They follow your theme in light and dark mode, work with the keyboard, touch and mouse, and have no dependencies. Each takes an `items` array, so you only pass your own data.
 
 ## Preview
 
@@ -14,21 +8,34 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/carousel/carousel.tsx`
+See implementation in: `src/app/docs/carousel/carousel-view.tsx`
+
+## Installation
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/carousel/carousel-view.tsx`
+
+```tsx
+
+const items = [
+  { src: "/one.jpg", title: "Crimson Forest" },
+  { src: "/two.jpg", title: "Misty Mountains" },
+  { src: "/three.jpg", title: "Floating Islands" },
+];
+
+export function Gallery() {
+  return ;
+}
+```
 
 ## Enhanced Carousel
 
-An advanced carousel component with additional features including:
-
-- **Fullscreen Mode**: Toggle fullscreen viewing experience
-- **Thumbnail Navigation**: Quick access to all slides with thumbnail previews
-- **Keyboard Controls**: Navigate with arrow keys, spacebar for play/pause, F for fullscreen
-- **Speed Control**: Adjustable autoplay speed with a slider
-- **Enhanced Data**: Rich content with descriptions and categories
-- **Improved UI**: Better visual feedback and hover effects
-- **Accessibility**: Better keyboard navigation and screen reader support
-
-### Preview
+A strip of cards you can drag with the mouse, swipe with a finger, or move with the arrow buttons and keys. It snaps to each card and the buttons turn off at the ends. Add `href` to a card to make it a link.
 
 ## Preview
 
@@ -36,10 +43,15 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/carousel/enhanced-carousel.tsx`
+See implementation in: `src/app/docs/carousel/enhanced-carousel-view.tsx`
+
+```tsx
+
+```
 
 ## Image Carousel
-A simple image carousel component that displays images in a clean and modern interface. Features smooth animations, drag interactions, and autoplay functionality.
+
+A row of images where the selected one opens wide and shows its caption. The others stay as grayscale strips. On small screens it stacks vertically. Use `activate="hover"` to open on hover.
 
 ## Preview
 
@@ -47,7 +59,48 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/carousel/imagecarousel.tsx`
+See implementation in: `src/app/docs/carousel/imagecarousel-view.tsx`
+
+```tsx
+
+```
+
+## Accessibility
+
+- Basic Carousel and Enhanced Carousel are regions with the `carousel` role description. Slides are named "1 of 9", and only the current slide is exposed to screen readers.
+- Auto play never runs under `prefers-reduced-motion`. Otherwise it pauses while the pointer is over the carousel or focus is inside it. Set `autoPlay={0}` if you want no automatic movement.
+- Arrow keys work in all three. Dots and arrows have text labels.
+- Image Carousel uses buttons with `aria-current` on the open image. Images are named by the button, so they are not read twice.
+- Give images useful text with `alt`. The title is the default.
+
+## Props
+
+### Carousel
+
+| Prop            | Type                         | Default        | Description                                  |
+| --------------- | ---------------------------- | -------------- | -------------------------------------------- |
+| `items`         | `{ src, title, alt? }[]`     | —              | The slides                                   |
+| `autoPlay`      | `number`                     | `3000`         | Milliseconds per slide. `0` for none         |
+| `initialIndex`  | `number`                     | middle slide   | First slide shown                            |
+| `label`         | `string`                     | `'Carousel'`   | Accessible name                              |
+| `onIndexChange` | `(index: number) => void`    | —              | Called when the slide changes                |
+
+### CardCarousel
+
+| Prop            | Type                                        | Default    | Description                       |
+| --------------- | ------------------------------------------- | ---------- | --------------------------------- |
+| `items`         | `{ src, title, description?, href?, alt? }[]` | —        | The cards                         |
+| `label`         | `string`                                    | `'Cards'`  | Accessible name                   |
+| `cardClassName` | `string`                                    | —          | Classes for each card, such as size |
+
+### ImageCarousel
+
+| Prop            | Type                       | Default       | Description                                |
+| --------------- | -------------------------- | ------------- | ------------------------------------------ |
+| `items`         | `{ src, title, subtitle, alt? }[]` | —     | The images. `subtitle` is the large line   |
+| `initialIndex`  | `number`                   | middle image  | Image open at first                        |
+| `activate`      | `'click' \| 'hover'`        | `'click'`     | What opens an image                        |
+| `onIndexChange` | `(index: number) => void`  | —             | Called when another image opens            |
 
 ---
 

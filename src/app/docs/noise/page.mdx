@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Noise Card Components | Sera UI',
-    description: 'Beautiful noise-textured card components with different color themes and interactive elements. Perfect for modern UI designs with textural effects.',
+    description: 'Noise background wrapper that adds film grain to any color, gradient or card. No canvas loop, optional animation, and theme friendly.',
     keywords: [
         'React noise card',
         'textured card component',
@@ -47,127 +47,134 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
 
-import DeepOceanCard from "./cards/deep-ocean-card";
-import ElectricPurpleCard from "./cards/electric-purple-card";
-import ForestGreenCard from "./cards/forest-green-card";
-import ClassicBlackCard from "./cards/classic-black-card";
-import CrimsonRedCard from "./cards/crimson-red-card";
-import VibrantOrangeCard from "./cards/vibrant-orange-card";
+import NoiseView from "./noise-view";
+import AnimatedHeroExample from "./examples/animated-hero";
+import ThemeCardExample from "./examples/theme-card";
 
+# Noise Background <AI dir="left" />
 
-# Noise Card Components <AI dir="left"/>
-A collection of beautiful noise-textured cards with different color themes and interactive elements.
+A wrapper that adds a fine film grain to any background: a flat color, a gradient or your theme's card. The grain is a small tiling image made by the browser, so it costs almost nothing, and it can optionally shift like film.
 
-### Deep Ocean Blue Card
-
-<Tabs defaultValue="preview" className="mb-6">
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <DeepOceanCard />
-    </div>
+    <ComponentRenderer component={<NoiseView />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/deep-ocean-card.tsx" />
+    <CodeBlock filePath="src/app/docs/noise/noise-view.tsx" />
   </TabsContent>
 </Tabs>
 
-### Electric Purple Card
+## Installation
 
-<Tabs defaultValue="preview" className="mb-6">
+<Tabs defaultValue="cli" className="">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add noise.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+
+Add the animation to your global CSS file, then copy the component. The animation is only needed for `animated`.
+
+```css
+@theme {
+  --animate-noise-shift: noise-shift 0.9s steps(1) infinite;
+
+  @keyframes noise-shift {
+    0% { transform: translate(0, 0); }
+    12.5% { transform: translate(-5%, -10%); }
+    25% { transform: translate(-10%, 5%); }
+    37.5% { transform: translate(5%, -15%); }
+    50% { transform: translate(-5%, 15%); }
+    62.5% { transform: translate(-10%, 5%); }
+    75% { transform: translate(15%, 0); }
+    87.5% { transform: translate(0, 10%); }
+    100% { transform: translate(0, 0); }
+  }
+}
+```
+
+<CodeBlock filePath="src/app/docs/noise/noise.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { Noise } from "@/components/ui/noise";
+
+export function Card() {
+  return (
+    <Noise className="rounded-xl bg-blue-700 p-6 text-white" intensity={0.4}>
+      <h3>Deep Ocean</h3>
+    </Noise>
+  );
+}
+```
+
+Set the color, size, radius and padding with `className`. The grain sits above the background and below your content.
+
+## Examples
+
+### Animated Gradient
+
+Add `animated` for a film-grain shift on a gradient background.
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <ElectricPurpleCard />
-    </div>
+    <ComponentRenderer component={<AnimatedHeroExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/electric-purple-card.tsx" />
+    <CodeBlock filePath="src/app/docs/noise/examples/animated-hero.tsx" />
   </TabsContent>
 </Tabs>
 
-### Forest Green Card
+### Theme Card
 
-<Tabs defaultValue="preview" className="mb-6">
+On light and dark backgrounds, a `soft-light` blend keeps the card readable and follows your theme colors.
+
+<Tabs defaultValue="preview" className="">
   <TabsList>
     <TabsTrigger value="preview">Preview</TabsTrigger>
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <ForestGreenCard />
-    </div>
+    <ComponentRenderer component={<ThemeCardExample />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/forest-green-card.tsx" />
+    <CodeBlock filePath="src/app/docs/noise/examples/theme-card.tsx" />
   </TabsContent>
 </Tabs>
 
-### Classic Black Card
+## API Reference
 
-<Tabs defaultValue="preview" className="mb-6">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <ClassicBlackCard />
-    </div>
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/classic-black-card.tsx" />
-  </TabsContent>
-</Tabs>
+### Noise
 
-### Crimson Red Card
+<MdxTable>
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `intensity` | `number` | `0.35` | Grain strength, from 0 to 1 |
+| `grainSize` | `number` | `1` | Grain size. Larger values are coarser |
+| `animated` | `boolean` | `false` | Shift the grain like film. Stops for reduced motion |
+| `blend` | `'overlay' \| 'soft-light' \| 'multiply' \| 'normal'` | `'overlay'` | How the grain mixes with the background |
+| `as` | `ElementType` | `'div'` | Element to render |
+| `className` | `string` | - | Background, size, radius and padding |
+</MdxTable>
 
-<Tabs defaultValue="preview" className="mb-6">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <CrimsonRedCard />
-    </div>
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/crimson-red-card.tsx" />
-  </TabsContent>
-</Tabs>
+## Accessibility
 
-### Vibrant Orange Card
-
-<Tabs defaultValue="preview" className="mb-6">
-  <TabsList>
-    <TabsTrigger value="preview">Preview</TabsTrigger>
-    <TabsTrigger value="code">Code</TabsTrigger>
-  </TabsList>
-  <TabsContent value="preview">
-    <div className="bg-gray-800 p-8 rounded-lg flex justify-center">
-      <VibrantOrangeCard />
-    </div>
-  </TabsContent>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/cards/vibrant-orange-card.tsx" />
-  </TabsContent>
-</Tabs>
-
-## Base Noise Card Component
-
-<Tabs defaultValue="code">
-  <TabsList>
-    <TabsTrigger value="code">Base Component</TabsTrigger>
-  </TabsList>
-  <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/noise/noise-card.tsx" />
-  </TabsContent>
-</Tabs>
+- The grain is decorative: it is hidden from screen readers and ignores the pointer, so it never blocks clicks.
+- Animation stops for people who prefer reduced motion.
+- Grain changes contrast a little. Keep text strong against the background, and lower `intensity` if text gets hard to read.

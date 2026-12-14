@@ -1,114 +1,168 @@
 "use client";
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 
-// --- TypeScript Interfaces ---
-interface MasonryItem {
-  id: number;
-  imageUrl: string;
-  title: string;
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+export interface MasonryGridProps<T> extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  items: T[];
+  renderItem: (item: T, index: number) => React.ReactNode;
+  /** A key for each item. Defaults to the index. */
+  getKey?: (item: T, index: number) => React.Key;
+  /** Height divided by width of each item. Used to balance the columns. Default 1. */
+  getRatio?: (item: T, index: number) => number;
+  /** Smallest width of a column, in px. The number of columns follows from it. */
+  columnWidth?: number;
+  /** A fixed number of columns. Replaces `columnWidth`. */
+  columns?: number;
+  /** Most columns to ever show. */
+  maxColumns?: number;
+  /** Space between items, in px. */
+  gap?: number;
 }
 
-interface GridItemProps {
-  item: MasonryItem;
-}
+export function MasonryGrid<T>({
+  items,
+  renderItem,
+  getKey,
+  getRatio,
+  columnWidth = 240,
+  columns,
+  maxColumns = 6,
+  gap = 16,
+  className,
+  ...props
+}: MasonryGridProps<T>) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [auto, setAuto] = React.useState(3);
 
-interface MasonryGridProps {
-  items: MasonryItem[];
-}
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || columns) return;
+    const update = () => {
+      const w = el.clientWidth;
+      setAuto(Math.max(1, Math.min(maxColumns, Math.floor((w + gap) / (columnWidth + gap)))));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [columns, columnWidth, gap, maxColumns]);
 
-// --- SVG Icons for the hover effect ---
-const HeartIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-white group-hover:text-pink-500 transition-colors">
-    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-  </svg>
-);
+  const count = Math.max(1, columns ?? auto);
 
-// --- Simplified mock data (no author info) ---
-const initialItems = [
-  { id: 1, imageUrl: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=800&auto=format&fit=crop', title: 'Misty Mountain Valley' },
-  { id: 2, imageUrl: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=800&auto=format&fit=crop', title: 'Lakeside Cabin' },
-  { id: 3, imageUrl: 'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?q=80&w=800&auto=format&fit=crop', title: 'Sunlight Through Forest' },
-  { id: 4, imageUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=800&auto=format&fit=crop', title: 'Dramatic Mountain Peak' },
-  { id: 5, imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop', title: 'Golden Hour on River' },
-  { id: 6, imageUrl: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop', title: 'Green Rolling Hills' },
-  { id: 7, imageUrl: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?q=80&w=800&auto=format&fit=crop', title: 'Waterfall Oasis' },
-  { id: 8, imageUrl: 'https://images.unsplash.com/photo-1439405326854-014607f694d7?q=80&w=800&auto=format&fit=crop', title: 'Crashing Ocean Waves' },
-  { id: 9, imageUrl: 'https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?q=80&w=800&auto=format&fit=crop', title: 'Beach Sunset' },
-  { id: 10, imageUrl: 'https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?q=80&w=800&auto=format&fit=crop', title: 'Path in the Woods' },
-  { id: 11, imageUrl: 'https://images.unsplash.com/photo-1505144808419-1957a94ca61e?q=80&w=800&auto=format&fit=crop', title: 'Colorful Hot Air Balloons' },
-  { id: 12, imageUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop', title: 'Starry Night Sky' },
-];
+  // Put each item in the shortest column, so the columns end at about the same height.
+  const cols = React.useMemo(() => {
+    const out: { item: T; index: number }[][] = Array.from({ length: count }, () => []);
+    const heights = new Array(count).fill(0);
+    items.forEach((item, index) => {
+      const ratio = getRatio?.(item, index) ?? 1;
+      let shortest = 0;
+      for (let c = 1; c < count; c++) if (heights[c] < heights[shortest] - 0.001) shortest = c;
+      out[shortest].push({ item, index });
+      heights[shortest] += ratio;
+    });
+    return out;
+  }, [items, count, getRatio]);
 
-// --- GridItem Component ---
-const GridItem: React.FC<GridItemProps> = ({ item }) => {
-  const [isHovered, setIsHovered] = useState(false);
-
-  return (
-    <motion.div
-      className="mb-4 break-inside-avoid relative cursor-pointer"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      whileHover={{ y: -5 }}
-      transition={{ type: 'spring', stiffness: 300 }}
-    >
-      <img
-        src={item.imageUrl}
-        alt={item.title}
-        className="w-full h-auto rounded-xl shadow-lg"
-        onError={(e) => {
-          const target = e.target as HTMLImageElement;
-          target.onerror = null;
-          target.src = `https://placehold.co/400x300/fecaca/333333?text=Image+Not+Found`;
-        }}
-      />
-      <AnimatePresence>
-        {isHovered && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-xl"
-          >
-            <div className="p-4 h-full flex flex-col justify-between">
-                <div className="flex justify-start gap-3">
-                    <motion.button whileHover={{ scale: 1.1 }} className="p-2 bg-black/30 rounded-lg backdrop-blur-sm group">
-                      <HeartIcon />
-                    </motion.button>
-                </div>
-                <p className="text-white font-bold text-base truncate">{item.title}</p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
-
-// --- MasonryGrid Component ---
-const MasonryGrid: React.FC<MasonryGridProps> = ({ items }) => {
   return (
     <div
-      className="columns-1 gap-6 sm:columns-2 lg:columns-3 xl:columns-4"
-      style={{ columnWidth: '280px' }}
+      ref={ref}
+      data-slot="masonry-grid"
+      className={cn("flex w-full items-start", className)}
+      style={{ gap }}
+      {...props}
     >
-      {items.map((item) => (
-        <GridItem key={item.id} item={item} />
+      {cols.map((col, c) => (
+        <div key={c} className="flex min-w-0 flex-1 flex-col" style={{ gap }}>
+          {col.map(({ item, index }) => (
+            <React.Fragment key={getKey?.(item, index) ?? index}>{renderItem(item, index)}</React.Fragment>
+          ))}
+        </div>
       ))}
     </div>
   );
-};
+}
 
+/* ---------------- A ready-made image tile ---------------- */
 
-// --- Main App Component ---
-export default function Masonary() {
+export interface MasonryTileProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
+  title: string;
+  /** Image address. Without it, a gradient made from the title is shown. */
+  image?: string;
+  /** Height divided by width. Needed for tiles without an image. */
+  ratio?: number;
+  liked?: boolean;
+  defaultLiked?: boolean;
+  onLikedChange?: (liked: boolean) => void;
+}
+
+function hashHue(s: string) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h % 360;
+}
+
+export function MasonryTile({
+  title,
+  image,
+  ratio = 1,
+  liked,
+  defaultLiked = false,
+  onLikedChange,
+  className,
+  ...props
+}: MasonryTileProps) {
+  const [inner, setInner] = React.useState(defaultLiked);
+  const on = liked ?? inner;
+  const [failed, setFailed] = React.useState(false);
+  const hue = hashHue(title);
+
   return (
-    <div className="font-sans transition-colors">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <main>
-          <MasonryGrid items={initialItems} />
-        </main>
-      </div>
-    </div>
+    <figure
+      data-slot="masonry-tile"
+      className={cn("group/tile relative m-0 overflow-hidden rounded-xl border bg-muted shadow-sm", className)}
+      {...props}
+    >
+      {image && !failed ? (
+        <img
+          src={image}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+          style={{ aspectRatio: `1 / ${ratio}` }}
+          className="block h-auto w-full transform-gpu object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/tile:scale-105"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="w-full transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/tile:scale-105"
+          style={{
+            aspectRatio: `1 / ${ratio}`,
+            background: `radial-gradient(circle at 25% 20%, hsl(${(hue + 120) % 360} 90% 70% / .8), transparent 55%), linear-gradient(145deg, hsl(${hue} 75% 55%), hsl(${(hue + 60) % 360} 75% 42%))`,
+          }}
+        />
+      )}
+      <figcaption className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none">
+        <div className="flex justify-end">
+          <button
+            type="button"
+            aria-pressed={on}
+            aria-label={on ? `Unlike ${title}` : `Like ${title}`}
+            onClick={() => {
+              if (liked === undefined) setInner(!on);
+              onLikedChange?.(!on);
+            }}
+            className="pointer-events-auto flex size-8 items-center justify-center rounded-lg bg-black/45 text-white outline-none transition-colors hover:text-pink-400 focus-visible:ring-[3px] focus-visible:ring-white/70"
+          >
+            <svg viewBox="0 0 24 24" className={cn("size-4", on && "text-pink-500")} fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+        </div>
+        <p className="truncate text-sm font-semibold text-white">{title}</p>
+      </figcaption>
+    </figure>
   );
 }
+
+export default MasonryGrid;

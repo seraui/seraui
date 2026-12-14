@@ -1,10 +1,6 @@
 # Text Animation Components 
 
-A collection of beautiful text animation components built with Framer Motion and React. These components provide various entrance effects, continuous animations, and interactive text displays perfect for modern web applications.
-
-## Slide In Text
-
-A smooth character-by-character slide-in animation that reveals text from left to right with a subtle staggered delay. Perfect for hero sections and attention-grabbing headlines.
+Dependency-free animated text for React and Tailwind CSS. Everything runs on CSS keyframes, follows your theme, keeps the text readable for screen readers, and stops moving when the user prefers reduced motion.
 
 ## Preview
 
@@ -12,11 +8,9 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/slideIn.tsx`
+See implementation in: `src/app/docs/text/text-view.tsx`
 
-## Scale In Text
-
-An elegant scaling animation that grows each character from zero to full size with a smooth easing effect. Creates a dynamic entrance that draws attention to important text content.
+## Installation
 
 ## Preview
 
@@ -24,23 +18,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/scalein.tsx`
+See implementation in: `src/app/docs/text/examples/all-effects.tsx`
 
-## Bouncy Text
+## Word By Word
 
-A playful bouncing animation that adds personality to your text with spring physics. Each character bounces into view with a natural, elastic motion that's perfect for fun and engaging interfaces.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/bouncy.tsx`
-
-## Blur In Text
-
-A sophisticated blur-to-focus animation that gradually sharpens each character as it appears. Creates a cinematic effect that's perfect for premium and professional interfaces.
+Set `by="word"` to animate whole words. A larger `stagger` slows the reveal down.
 
 ## Preview
 
@@ -48,23 +30,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/blurin.tsx`
+See implementation in: `src/app/docs/text/examples/by-word.tsx`
 
-## Wavy Text
+## Typewriter
 
-A continuous wave animation that creates a flowing, rhythmic motion across the text. Uses smooth spring physics to create an organic, mesmerizing effect that's perfect for creative and artistic applications.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/wavy.tsx`
-
-## Textured Mask Text
-
-An advanced masking animation that reveals text through dynamic texture patterns. Creates a unique visual effect that combines typography with artistic masking techniques for standout presentations.
+Types a word, pauses, deletes it, and moves to the next one. With reduced motion it shows the first word.
 
 ## Preview
 
@@ -72,59 +42,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/texturedmask.tsx`
-
-## Staggered Pop In Text
-
-A dynamic pop-in animation with staggered timing that creates a cascading reveal effect. Each character pops into view with a slight delay, building momentum and creating visual rhythm.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/staggeredpopin.tsx`
-
-## Shiny Text
-
-A lustrous shimmer effect that sweeps across the text, creating a metallic or glossy appearance. Perfect for premium branding and luxury interfaces that need to convey elegance and sophistication.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/shiny.tsx`
-
-## Gradient Text
-
-A vibrant animated gradient that flows through the text, creating dynamic color transitions. Ideal for modern interfaces that want to showcase creativity and energy with smooth color animations.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/gradient.tsx`
-
-## Glitch Text
-
-A cyberpunk-inspired glitch effect with customizable speed, shadows, and hover interactions. Features RGB color separation and digital distortion effects perfect for gaming, tech, and futuristic interfaces.
-
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/text/glitch.tsx`
+See implementation in: `src/app/docs/text/examples/typewriter.tsx`
 
 ## Morphing Text
 
-An advanced 3D morphing animation that seamlessly transitions between different words with blur, scale, and rotation effects. Perfect for showcasing multiple concepts or creating dynamic hero sections with rotating messages.
+Cross-fades between words with a blur. All words share one grid cell, so the layout never jumps.
 
 ## Preview
 
@@ -132,11 +54,11 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/morphing.tsx`
+See implementation in: `src/app/docs/text/examples/morphing.tsx`
 
-## Typewriter Text
+## Shiny Text
 
-A classic typewriter effect with realistic typing speed, character-by-character reveal, and optional delete/rewrite functionality. Features a blinking cursor and customizable typing speeds for authentic retro computing aesthetics.
+A soft highlight sweeps across the text. It fades your foreground color to a dimmer shade and sweeps the full color across, so it shows in both light and dark mode.
 
 ## Preview
 
@@ -144,11 +66,35 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/typewriter.tsx`
+See implementation in: `src/app/docs/text/examples/shiny.tsx`
+
+## Gradient Text
+
+A moving gradient inside the letters. Pass your own `colors` and `speed`.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/text/examples/gradient.tsx`
+
+## Glitch Text
+
+Sliced, color-split copies of the text flicker over the original. Use `onHover` to glitch only on hover or focus.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/text/examples/glitch.tsx`
 
 ## Particle Text
 
-An interactive particle system that surrounds text with floating, animated particles. Features customizable particle count, colors, and physics-based movement patterns that create an immersive, magical atmosphere around your typography.
+Small dots float around the text. They use the theme primary color unless you pass `color`.
 
 ## Preview
 
@@ -156,7 +102,97 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/text/particle.tsx`
+See implementation in: `src/app/docs/text/examples/particle.tsx`
+
+## Masked Text
+
+Shows an image through the letters and pans slowly across it. Use a bold, large font so the image is visible.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/text/examples/masked.tsx`
+
+## Accessibility
+
+- `TextAnimation` and `TypewriterText` keep the full text in a screen-reader-only element and hide the animated letters with `aria-hidden`.
+- `MorphingText` announces the current word with `aria-live="polite"`.
+- Animations are turned off under `prefers-reduced-motion`.
+- `GlitchText` with `onHover` can be focused with the keyboard.
+
+## API Reference
+
+### TextAnimation
+
+| Prop       | Type                                                                        | Default      | Description                                         |
+| ---------- | --------------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
+| `text`     | `string`                                                                    | —            | The text to animate                                 |
+| `effect`   | `'slide-in' \| 'scale-in' \| 'blur-in' \| 'bounce' \| 'pop-in' \| 'wave'`    | `'slide-in'` | Animation style                                     |
+| `by`       | `'character' \| 'word'`                                                     | `'character'`| What to animate one at a time                       |
+| `stagger`  | `number`                                                                    | `40` / `120` | Milliseconds between units (characters / words)     |
+| `duration` | `number`                                                                    | per effect   | Seconds for one unit                                |
+| `delay`    | `number`                                                                    | `0`          | Milliseconds before the first unit                  |
+| `once`     | `boolean`                                                                   | `true`       | Play once, or replay every time it enters the view  |
+| `as`       | `'h1' \| 'h2' \| 'h3' \| 'p' \| 'span' \| 'div'`                          | `'p'`        | Element to render                                   |
+
+### TypewriterText
+
+| Prop          | Type       | Default | Description                              |
+| ------------- | ---------- | ------- | ---------------------------------------- |
+| `words`       | `string[]` | —       | Words to type, in order                  |
+| `typeSpeed`   | `number`   | `70`    | Milliseconds per typed character         |
+| `deleteSpeed` | `number`   | `40`    | Milliseconds per deleted character       |
+| `pause`       | `number`   | `1600`  | Milliseconds to wait after a full word   |
+| `loop`        | `boolean`  | `true`  | Keep cycling. When false, the last word stays |
+| `cursor`      | `boolean`  | `true`  | Show the blinking cursor                 |
+
+### MorphingText
+
+| Prop       | Type       | Default | Description                       |
+| ---------- | ---------- | ------- | --------------------------------- |
+| `words`    | `string[]` | —       | Words to cycle through            |
+| `interval` | `number`   | `2400`  | Milliseconds each word stays      |
+
+### ShinyText
+
+| Prop       | Type      | Default | Description                  |
+| ---------- | --------- | ------- | ---------------------------- |
+| `speed`    | `number`  | `3`     | Seconds for one sweep        |
+| `disabled` | `boolean` | `false` | Turn the animation off       |
+
+### GradientText
+
+| Prop      | Type       | Default                          | Description                       |
+| --------- | ---------- | -------------------------------- | --------------------------------- |
+| `colors`  | `string[]` | `['#6366f1','#ec4899','#f59e0b']`| Two or more CSS colors            |
+| `speed`   | `number`   | `6`                              | Seconds for one full cycle        |
+| `animate` | `boolean`  | `true`                           | Turn the movement off             |
+
+### GlitchText
+
+| Prop       | Type      | Default | Description                              |
+| ---------- | --------- | ------- | ---------------------------------------- |
+| `children` | `string`  | —       | The text to glitch                       |
+| `speed`    | `number`  | `1`     | Higher is faster                         |
+| `shadows`  | `boolean` | `true`  | Red and cyan color split                 |
+| `onHover`  | `boolean` | `false` | Only glitch on hover or focus            |
+
+### ParticleText
+
+| Prop    | Type     | Default                  | Description            |
+| ------- | -------- | ------------------------ | ---------------------- |
+| `count` | `number` | `28`                     | Number of particles    |
+| `color` | `string` | `var(--color-primary)`   | Particle color         |
+
+### MaskedText
+
+| Prop    | Type     | Default | Description                        |
+| ------- | -------- | ------- | ---------------------------------- |
+| `image` | `string` | —       | Image URL shown through the letters|
+| `speed` | `number` | `12`    | Seconds for the slow pan           |
 
 ---
 

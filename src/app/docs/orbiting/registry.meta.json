@@ -1,0 +1,14 @@
+{
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "animate-orbit-spin": "orbit-spin 24s linear infinite"
+    }
+  },
+  "css": {
+    "@keyframes orbit-spin": {
+      "from": { "transform": "rotate(0deg)" },
+      "to": { "transform": "rotate(360deg)" }
+    }
+  }
+}

@@ -185,6 +185,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "faq",
+    title: "Faq",
+    description: "A minimalistic faq component designed with React and Tailwind CSS.",
+    path: "../app/docs/faq",
+    dependencies: [],
+  },
+  {
     name: "filetree",
     title: "Filetree",
     description: "A minimalistic filetree component designed with React and Tailwind CSS.",
@@ -290,10 +297,10 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
-    name: "integrations",
-    title: "Integrations",
-    description: "A minimalistic integrations component designed with React and Tailwind CSS.",
-    path: "../app/docs/integrations",
+    name: "interactive-button",
+    title: "Interactive Button",
+    description: "A minimalistic interactive button component designed with React and Tailwind CSS.",
+    path: "../app/docs/interactive-button",
     dependencies: [],
   },
   {
@@ -332,6 +339,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "love-react",
+    title: "Love React",
+    description: "A minimalistic love react component designed with React and Tailwind CSS.",
+    path: "../app/docs/love-react",
+    dependencies: [],
+  },
+  {
     name: "magic",
     title: "Magic",
     description: "A minimalistic magic component designed with React and Tailwind CSS.",
@@ -357,13 +371,6 @@ export const components: ComponentType[] = [
     title: "Modal",
     description: "A minimalistic modal component designed with React and Tailwind CSS.",
     path: "../app/docs/modal",
-    dependencies: [],
-  },
-  {
-    name: "modern-button",
-    title: "Modern Button",
-    description: "A minimalistic modern button component designed with React and Tailwind CSS.",
-    path: "../app/docs/modern-button",
     dependencies: [],
   },
   {
@@ -430,6 +437,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "orbits",
+    title: "Orbits",
+    description: "A minimalistic orbits component designed with React and Tailwind CSS.",
+    path: "../app/docs/orbits",
+    dependencies: [],
+  },
+  {
     name: "password",
     title: "Password",
     description: "A minimalistic password input component designed with React and Tailwind CSS.",
@@ -441,6 +455,13 @@ export const components: ComponentType[] = [
     title: "Pattern",
     description: "A collection of beautiful background patterns designed with React and Tailwind CSS.",
     path: "../app/docs/pattern",
+    dependencies: [],
+  },
+  {
+    name: "pattern-lock",
+    title: "Pattern Lock",
+    description: "A minimalistic pattern lock component designed with React and Tailwind CSS.",
+    path: "../app/docs/pattern-lock",
     dependencies: [],
   },
   {
@@ -458,10 +479,38 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "progress",
+    title: "Progress",
+    description: "A minimalistic progress component designed with React and Tailwind CSS.",
+    path: "../app/docs/progress",
+    dependencies: [],
+  },
+  {
     name: "prompt",
     title: "Prompt",
     description: "A minimalistic prompt component designed with React and Tailwind CSS.",
     path: "../app/docs/prompt",
+    dependencies: [],
+  },
+  {
+    name: "radio-buttons",
+    title: "Radio Buttons",
+    description: "A minimalistic radio buttons component designed with React and Tailwind CSS.",
+    path: "../app/docs/radio-buttons",
+    dependencies: [],
+  },
+  {
+    name: "randomtextreveal",
+    title: "Randomtextreveal",
+    description: "A minimalistic randomtextreveal component designed with React and Tailwind CSS.",
+    path: "../app/docs/randomtextreveal",
+    dependencies: [],
+  },
+  {
+    name: "rating",
+    title: "Rating",
+    description: "A minimalistic rating component designed with React and Tailwind CSS.",
+    path: "../app/docs/rating",
     dependencies: [],
   },
   {
@@ -490,6 +539,13 @@ export const components: ComponentType[] = [
     title: "Retro Style Accordion",
     description: "A minimalistic retro style-accordion component designed with React and Tailwind CSS.",
     path: "../app/docs/retro-style-accordion",
+    dependencies: [],
+  },
+  {
+    name: "retro-style-form",
+    title: "Retro Style Form",
+    description: "A minimalistic retro style-form component designed with React and Tailwind CSS.",
+    path: "../app/docs/retro-style-form",
     dependencies: [],
   },
   {
@@ -626,10 +682,31 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "verify-badge",
+    title: "Verify Badge",
+    description: "A minimalistic verify badge component designed with React and Tailwind CSS.",
+    path: "../app/docs/verify-badge",
+    dependencies: [],
+  },
+  {
+    name: "video-gallery",
+    title: "Video Gallery",
+    description: "A minimalistic video gallery component designed with React and Tailwind CSS.",
+    path: "../app/docs/video-gallery",
+    dependencies: [],
+  },
+  {
     name: "video-text",
     title: "Video Text",
     description: "A minimalistic video text component designed with React and Tailwind CSS.",
     path: "../app/docs/video-text",
+    dependencies: [],
+  },
+  {
+    name: "volume-slider",
+    title: "Volume Slider",
+    description: "A minimalistic volume slider component designed with React and Tailwind CSS.",
+    path: "../app/docs/volume-slider",
     dependencies: [],
   },
   {
