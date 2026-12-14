@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -51,15 +49,16 @@ function Progress({
 }: ProgressProps) {
   const indeterminate = value === null;
   const safeMax = max > 0 ? max : 100;
-  const percentage = indeterminate
-    ? 0
-    : Math.min(Math.max(0, ((value ?? 0) / safeMax) * 100), 100);
+  const numeric = Number.isFinite(value) ? (value as number) : 0;
+  const clamped = Math.min(Math.max(0, numeric), safeMax);
+  const percentage = indeterminate ? 0 : (clamped / safeMax) * 100;
+  const labelId = React.useId();
 
   return (
     <div data-slot="progress" className={cn("w-full space-y-1.5", className)}>
       {(label || (showValue && !indeterminate)) && (
         <div className="flex items-center justify-between gap-2 text-xs font-medium">
-          <span className="text-foreground">{label}</span>
+          <span id={labelId} className="text-foreground">{label}</span>
           {showValue && !indeterminate && (
             <span className="tabular-nums text-muted-foreground">
               {Math.round(percentage)}%
@@ -71,9 +70,10 @@ function Progress({
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={safeMax}
-        aria-valuenow={indeterminate ? undefined : Math.round(value ?? 0)}
+        aria-valuenow={indeterminate ? undefined : Math.round(clamped)}
         aria-valuetext={indeterminate ? "Loading" : undefined}
-        aria-label={typeof label === "string" ? label : props["aria-label"]}
+        aria-label={typeof label === "string" ? label : undefined}
+        aria-labelledby={label && typeof label !== "string" ? labelId : undefined}
         data-slot="progress-track"
         className={cn(
           "relative w-full overflow-hidden rounded-full bg-secondary",
@@ -88,12 +88,17 @@ function Progress({
             variantClasses[variant],
             indeterminate
               ? "w-2/5 animate-progress-indeterminate motion-reduce:animate-none"
-              : animated && "transition-[width] duration-500 ease-out motion-reduce:transition-none",
+              : animated &&
+                  "transition-transform duration-400 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             striped &&
               "bg-[length:1rem_1rem] bg-[linear-gradient(45deg,rgb(255_255_255/0.25)_25%,transparent_25%,transparent_50%,rgb(255_255_255/0.25)_50%,rgb(255_255_255/0.25)_75%,transparent_75%)]",
             striped && animateStripes && "animate-progress-stripes motion-reduce:animate-none"
           )}
-          style={indeterminate ? undefined : { width: `${percentage}%` }}
+          style={
+            indeterminate
+              ? undefined
+              : { transform: `translateX(${percentage - 100}%)` }
+          }
         />
       </div>
     </div>

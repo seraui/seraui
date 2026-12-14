@@ -194,6 +194,15 @@ export function OrbitRing({
 
   const isInteracting = hoveredIndex !== null || focusedIndex !== null;
 
+  const [reduceMotion, setReduceMotion] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   React.useEffect(() => {
     if (!autoCycle || items.length === 0) {
       setCycledIndex(null);
@@ -201,13 +210,7 @@ export function OrbitRing({
     }
     setCycledIndex((prev) => (prev === null ? 0 : prev % items.length));
 
-    if (isInteracting) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
+    if (isInteracting || reduceMotion) return;
 
     const delay = typeof autoCycle === "number" ? autoCycle : 2500;
     if (delay <= 0) return;
@@ -217,7 +220,7 @@ export function OrbitRing({
     }, delay);
 
     return () => window.clearInterval(timer);
-  }, [autoCycle, items.length, isInteracting]);
+  }, [autoCycle, items.length, isInteracting, reduceMotion]);
 
   if (items.length === 0) return null;
 
@@ -274,7 +277,7 @@ export function OrbitRing({
         className={cn(
           "pointer-events-none absolute inset-0",
           isInteracting ? "z-15" : "z-10",
-          motion === "orbit" && "animate-orbit-spin will-change-transform motion-reduce:animate-none",
+          motion === "orbit" && "animate-orbit-spin motion-reduce:animate-none",
           motion === "orbit" && pauseClasses,
           className
         )}
@@ -388,10 +391,14 @@ export function OrbitRing({
             const interactiveProps = {
               "aria-label": item.label,
               className: tileClass,
-              onMouseEnter: () => setHoveredIndex(i),
-              onMouseLeave: () =>
+              onPointerEnter: (e: React.PointerEvent) => {
+                if (e.pointerType === "mouse") setHoveredIndex(i);
+              },
+              onPointerLeave: () =>
                 setHoveredIndex((prev) => (prev === i ? null : prev)),
-              onFocus: () => setFocusedIndex(i),
+              onFocus: (e: React.FocusEvent<HTMLElement>) => {
+                if (e.currentTarget.matches(":focus-visible")) setFocusedIndex(i);
+              },
               onBlur: () =>
                 setFocusedIndex((prev) => (prev === i ? null : prev)),
             };
@@ -408,7 +415,7 @@ export function OrbitRing({
                 <div
                   className={cn(
                     motion === "orbit" &&
-                      "animate-orbit-spin will-change-transform motion-reduce:animate-none",
+                      "animate-orbit-spin motion-reduce:animate-none",
                     motion === "orbit" && pauseClasses,
                     motion === "float" &&
                       "animate-orbit-float motion-reduce:animate-none"

@@ -71,7 +71,7 @@ export function VerifyIcon({ type = "basic", label, className, ...props }: Verif
 }
 
 export const verifyBadgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border font-medium whitespace-nowrap transition-colors",
+  "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border font-medium whitespace-nowrap transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
   {
     variants: {
       type: {
@@ -117,7 +117,7 @@ export function VerifyBadge({
   const classes = cn(
     verifyBadgeVariants({ type, size, iconOnly: !showLabel }),
     onClick &&
-      "cursor-pointer outline-none hover:brightness-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:hover:brightness-110",
+      "cursor-pointer outline-none transition-[color,background-color,border-color,filter,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:brightness-95 dark:[@media(hover:hover)]:hover:brightness-110 active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-colors motion-reduce:active:scale-100",
     className
   );
   const content = (

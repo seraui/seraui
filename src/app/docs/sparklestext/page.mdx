@@ -56,7 +56,7 @@ import InlineExample from "./examples/inline";
 
 # Sparkles Text <AI dir="left"/>
 
-Little four-point stars twinkle on and around your text. Each one fades out and reappears somewhere new, so the glitter never repeats. It uses one CSS animation with no dependencies, keeps the text readable for screen readers, and hides the stars for people who prefer reduced motion.
+Little four-point stars twinkle on and around your text. Each one fades out and reappears somewhere new, so the glitter never repeats. It uses one CSS animation with no dependencies, keeps the text readable for screen readers, and keeps the stars static for people who prefer reduced motion.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -141,7 +141,7 @@ The text color comes from `className`, so it follows light and dark mode. Only t
 ## Accessibility
 
 - The text is rendered normally. The stars are hidden with `aria-hidden` and ignore the pointer.
-- Under `prefers-reduced-motion` the stars are hidden.
+- Under `prefers-reduced-motion` the stars stay static without twinkling.
 
 ## Props
 

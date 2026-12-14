@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Pricing Section Component | Sera UI',
-    description: 'A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
+    description: 'A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and one small animation dependency. Built with React and Tailwind CSS.',
     keywords: [
         'React pricing component',
         'pricing section',
@@ -54,7 +54,7 @@ import PricingSeats from "./examples/seats";
 
 # Pricing Section <AI dir="left"/>
 
-A pricing section built from small parts that you place in any order: a header, a monthly and yearly switch, plan cards, prices, feature lists, buttons and a table that compares plans. One card can be featured with a coloured border and a tag. The prices change with the billing period and fade in when they do. The cards line up by the width of the section, not the screen: three plans are in one column under 576px and in three columns above it, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, has no dependencies, and the movement stops for reduced motion.
+A pricing section built from small parts that you place in any order: a header, a monthly and yearly switch, plan cards, prices, feature lists, buttons and a table that compares plans. One card can be featured with a coloured border and a tag. The prices change with the billing period and fade in when they do. The cards line up by the width of the section, not the screen: three plans are in one column under 576px and in three columns above it, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, uses `motion` for the price fade, and the movement stops for reduced motion.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -253,7 +253,7 @@ It also accepts the normal `section` props.
 
 The file is now `pricing.tsx` and holds one reusable `Pricing` made of parts. Before, the page had four separate pricing pages to copy.
 
-- Removed: `framer-motion` and `lucide-react`. The component has no dependencies and uses only inline SVG.
+- Removed: `framer-motion` and `lucide-react`. The price fade now uses `motion`, and icons are inline SVG.
 - The fixed plan data inside each file is gone. You write the plans as cards, so any number of plans, prices and features is possible.
 - New: the monthly and yearly switch, a featured plan, a comparison table, and layout that follows the width of the section.
 - Colours now come from your theme, so dark mode works without extra classes.

@@ -74,6 +74,8 @@ export function MultiSelect({
 }: MultiSelectProps) {
   const uid = React.useId();
   const listId = `${uid}-list`;
+  // Values may contain spaces or symbols, so encode them for a valid DOM id.
+  const optId = (v: string) => `${uid}-opt-${encodeURIComponent(v).replace(/%/g, "_")}`;
   const rootRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
@@ -171,7 +173,7 @@ export function MultiSelect({
 
   const shown = maxCount !== undefined ? selected.slice(0, maxCount) : selected;
   const extra = selected.length - shown.length;
-  const activeId = open && visible[active] ? `${uid}-opt-${visible[active].value}` : undefined;
+  const activeId = open && visible[active] ? optId(visible[active].value) : undefined;
   let lastGroup: string | undefined;
 
   return (
@@ -185,7 +187,7 @@ export function MultiSelect({
           inputRef.current?.focus();
         }}
         className={cn(
-          "flex min-h-9 w-full cursor-text items-center gap-1.5 rounded-md border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow]",
+          "flex min-h-9 w-full cursor-text items-center gap-1.5 rounded-md border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] motion-reduce:transition-none",
           "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50",
           "data-[invalid]:border-destructive data-[invalid]:ring-destructive/20 dark:data-[invalid]:ring-destructive/40",
           "data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
@@ -205,6 +207,7 @@ export function MultiSelect({
                   onClick={(e) => {
                     e.stopPropagation();
                     remove(v);
+                    inputRef.current?.focus();
                   }}
                   className="rounded-sm p-0.5 text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground"
                 >
@@ -255,11 +258,11 @@ export function MultiSelect({
             <XIcon className="size-4" />
           </button>
         )}
-        <ChevronIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
+        <ChevronIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform duration-150 ease-out motion-reduce:transition-none", open && "rotate-180")} />
       </div>
 
       {open && (
-        <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md animate-in fade-in-0 zoom-in-95">
+        <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow-md origin-top animate-in fade-in-0 zoom-in-95 duration-150 ease-out motion-reduce:animate-none">
           <ul
             ref={listRef}
             id={listId}
@@ -280,7 +283,7 @@ export function MultiSelect({
                     </li>
                   )}
                   <li
-                    id={`${uid}-opt-${o.value}`}
+                    id={optId(o.value)}
                     role="option"
                     data-index={i}
                     aria-selected={on}

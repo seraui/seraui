@@ -33,6 +33,11 @@ function CurvedText({
   separator = "   ",
   onDirectionChange,
   className,
+  style,
+  onPointerDown: onPointerDownProp,
+  onPointerMove: onPointerMoveProp,
+  onPointerUp: onPointerUpProp,
+  onPointerCancel: onPointerCancelProp,
   ...props
 }: CurvedTextProps) {
   const wrapRef = React.useRef<HTMLDivElement>(null);
@@ -49,6 +54,8 @@ function CurvedText({
   const dragging = React.useRef(false);
   const lastX = React.useRef(0);
   const velocity = React.useRef(0);
+  const lastMoveTime = React.useRef(0);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
   const onDirectionChangeRef = React.useRef(onDirectionChange);
   onDirectionChangeRef.current = onDirectionChange;
 
@@ -58,6 +65,21 @@ function CurvedText({
   React.useEffect(() => {
     dir.current = direction;
   }, [direction]);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  React.useEffect(() => {
+    if (!interactive) {
+      dragging.current = false;
+      velocity.current = 0;
+    }
+  }, [interactive]);
 
   React.useEffect(() => {
     const el = wrapRef.current;
@@ -105,7 +127,7 @@ function CurvedText({
 
   React.useEffect(() => {
     apply();
-    if (!tile || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!tile || reducedMotion) return;
     let frame = 0;
     let last = performance.now();
     let visible = true;
@@ -118,7 +140,8 @@ function CurvedText({
       if (visible && !dragging.current) {
         if (Math.abs(velocity.current) > 5) {
           offset.current += velocity.current * dt;
-          velocity.current *= 0.95;
+          // Frame-rate independent decay (~0.95 per frame at 60fps).
+          velocity.current *= Math.exp(-3.1 * dt);
         } else {
           velocity.current = 0;
           offset.current += (dir.current === "right" ? speed : -speed) * dt;
@@ -132,23 +155,28 @@ function CurvedText({
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [apply, tile, speed]);
+  }, [apply, tile, speed, reducedMotion]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    onPointerDownProp?.(e);
     if (!interactive) return;
     dragging.current = true;
     lastX.current = e.clientX;
+    lastMoveTime.current = e.timeStamp;
     velocity.current = 0;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {}
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    onPointerMoveProp?.(e);
     if (!dragging.current) return;
     const dx = e.clientX - lastX.current;
+    const dtMs = Math.max(e.timeStamp - lastMoveTime.current, 1);
     lastX.current = e.clientX;
+    lastMoveTime.current = e.timeStamp;
     offset.current += dx;
-    velocity.current = dx * 30;
+    velocity.current = (dx / dtMs) * 1000;
     if (dx !== 0) {
       const next = dx > 0 ? "right" : "left";
       if (next !== dir.current) {
@@ -158,8 +186,18 @@ function CurvedText({
     }
     apply();
   };
-  const onPointerUp = () => {
+  const release = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Pausing before release should not fling.
+    if (e.timeStamp - lastMoveTime.current > 80) velocity.current = 0;
     dragging.current = false;
+  };
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    onPointerUpProp?.(e);
+    release(e);
+  };
+  const onPointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    onPointerCancelProp?.(e);
+    release(e);
   };
 
   return (
@@ -171,12 +209,12 @@ function CurvedText({
         interactive && "cursor-grab active:cursor-grabbing",
         className
       )}
-      style={{ height, touchAction: interactive ? "pan-y" : undefined }}
+      style={{ height, touchAction: interactive ? "pan-y" : undefined, ...style }}
+      {...props}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      {...props}
+      onPointerCancel={onPointerCancel}
     >
       <span className="sr-only">{text}</span>
       {width > 0 && (

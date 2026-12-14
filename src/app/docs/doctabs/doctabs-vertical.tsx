@@ -30,7 +30,7 @@ function VerticalTabs({
   ...props
 }: VerticalTabsProps) {
   const [inner, setInner] = React.useState(defaultValue ?? tabs[0]?.value);
-  const selected = valueProp ?? inner;
+  const selected = valueProp !== undefined ? valueProp : inner;
   const listRef = React.useRef<HTMLDivElement>(null);
   const id = React.useId();
   const [marker, setMarker] = React.useState<{ top: number; height: number } | null>(null);
@@ -101,10 +101,10 @@ function VerticalTabs({
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-x-3 rounded-xl bg-background shadow-sm ring-1 ring-border motion-reduce:transition-none",
-              ready && "transition-[top,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              "pointer-events-none absolute inset-x-3 top-0 rounded-xl bg-background shadow-sm ring-1 ring-border motion-reduce:transition-none",
+              ready && "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             )}
-            style={{ top: marker.top, height: marker.height }}
+            style={{ transform: `translateY(${marker.top}px)`, height: marker.height }}
           >
             <span className="absolute inset-y-2.5 -left-1.5 w-1 rounded-full bg-primary" />
           </span>

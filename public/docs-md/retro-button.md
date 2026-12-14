@@ -1,256 +1,88 @@
-# Retro Button Components 
+# Retro Button 
 
-A comprehensive collection of retro-styled button components with hard shadows, vibrant colors, and smooth hover animations. Perfect for modern applications with a nostalgic twist.
+A chunky button with a thick border and a hard, offset shadow. On hover, it moves a little towards the shadow, and when pressed, it sinks all the way into it, like a real key. It has five variants, four sizes, a loading state that keeps the button's width, icon support, and an `asChild` option for links. The border and shadow follow your theme (pure black in light mode, white in dark mode), the focus ring is always visible, and the press animation stops for reduced motion.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/retro-button/retro-button-view.tsx`
 
 ## Installation
 
-```bash
-npm install class-variance-authority
-```
+## Preview
 
-    CLI
-    Manual
+Interactive component preview available in the web version.
 
-    ```bash
-npx shadcn@latest add retroButton.json
-```
+## Code
 
-    Code available at: `src/app/docs/retro-button/retro-btn.tsx`
+See implementation in: `src/app/docs/retro-button/examples/icons.tsx`
 
-## Basic Usage
+## Loading
 
-```tsx
+With `loading`, the button shows a spinner and blocks clicks. The label stays in place but is hidden, so the button keeps its width, and screen readers hear "Loading".
 
-export default function MyComponent() {
-  return (
-    
-      Click me!
-    
-  );
-}
-```
+## Preview
 
-## API Reference
+Interactive component preview available in the web version.
 
-### Props
+## Code
 
-### Variants
+See implementation in: `src/app/docs/retro-button/examples/loading.tsx`
 
-- **default**: Primary action button with bright green background and hard shadow
-- **secondary**: Alternative styling with gray background
-- **outline**: Transparent button with colored border that fills on hover
-- **link**: Minimal styling for text-based actions
+## As A Link
 
-### Sizes
+`asChild` renders your single child, such as an `` or a Next.js `Link`, with the button's styles. It keeps the real link behavior.
 
-- **sm**: Small button (px-4 py-2, text-sm)
-- **md**: Medium button (px-6 py-2.5, text-base)
-- **lg**: Large button (px-8 py-4, text-lg)
-- **icon**: Square button for icons (h-12 w-12)
+## Preview
 
-## Examples
+Interactive component preview available in the web version.
 
-### Default Buttons
+## Code
 
-Primary action buttons with the signature retro styling and hard shadow effects.
-
-```tsx
-
-export default function DefaultButtons() {
-  return (
-    
-      Large Button
-      Medium Button
-      Small Button
-      Disabled
-    
-  );
-}
-```
-
-### Secondary Buttons
-
-Alternative styling for secondary actions with gray background.
-
-```tsx
-
-export default function SecondaryButtons() {
-  return (
-    
-      Large Secondary
-      Medium Secondary
-      Small Secondary
-      Disabled
-    
-  );
-}
-```
-
-### Outline Buttons
-
-Transparent buttons with colored borders that fill on hover.
-
-```tsx
-
-export default function OutlineButtons() {
-  return (
-    
-      Large Outline
-      Medium Outline
-      Small Outline
-      Disabled
-    
-  );
-}
-```
-
-### Icon Buttons
-
-Square buttons designed specifically for icons and single actions.
-
-```tsx
-
-const StarIcon = () => (
-
-);
-
-export default function IconButtons() {
-  return (
-
-  );
-}
-```
-
-### Link Buttons
-
-Minimal styling for text-based actions and navigation.
-
-```tsx
-
-export default function LinkButtons() {
-  return (
-    
-      Primary Link
-      Disabled Link
-    
-  );
-}
-```
-
-### Loading States
-
-Interactive buttons with loading spinners and disabled states during async operations.
-
-```tsx
-
-export default function LoadingButtons() {
-  const [isLoading, setIsLoading] = React.useState(false);
-
-  const handleClick = () => {
-    setIsLoading(true);
-    setTimeout(() => setIsLoading(false), 3000);
-  };
-
-  return (
-
-        {isLoading ? "Loading..." : "Click to Load"}
-
-        {isLoading ? "Processing..." : "Process Data"}
-
-  );
-}
-```
-
-### Buttons with Icons
-
-Combining icons with text for enhanced user experience and visual clarity.
-
-```tsx
-
-const DownloadIcon = () => (
-
-);
-
-export default function ButtonsWithIcons() {
-  return (
-
-        Download File
-
-        Add to Favorites
-
-  );
-}
-```
-
-### Form Actions
-
-Common button combinations used in forms and dialogs.
-
-```tsx
-
-export default function FormButtons() {
-  return (
-
-        Submit Form
-
-        Cancel
-
-        Reset Form
-
-  );
-}
-```
-
-### Size Comparison
-
-All available button sizes side by side for easy comparison.
-
-```tsx
-
-export default function SizeComparison() {
-  return (
-    
-      Small
-      Medium
-      Large
-
-  );
-}
-```
-
-### Interactive Demo
-
-Try clicking these buttons to see the retro hover and click animations in action.
-
-## Styling
-
-The retro button uses a hard shadow effect that moves when hovered, creating a distinctive 3D appearance. The color scheme features:
-
-- **Primary Color**: `#00ff84` (bright green)
-- **Text Color**: `#000000` (black on light backgrounds)
-- **Border**: `2px solid #000000` (black border)
-- **Shadow**: `4px 4px 0px 0px #000000` (hard black shadow)
-
-### Dark Mode Support
-
-The component automatically adapts to dark mode with white shadows instead of black ones.
+See implementation in: `src/app/docs/retro-button/examples/link.tsx`
 
 ## Accessibility
 
-- All buttons include proper ARIA labels when used as icon buttons
-- Focus states are clearly visible
-- Disabled states are properly communicated to screen readers
-- Color contrast meets WCAG guidelines
+- It is a real `button`, so Tab, Enter and Space work, and the focus ring is always visible.
+- While loading, the button is disabled and has `aria-busy`, and a hidden "Loading" text is read out.
+- With `asChild`, a disabled or loading link gets `aria-disabled` and no pointer events. Keep in mind that a link cannot be disabled completely, so also guard its action.
+- The hover and press movement stops under `prefers-reduced-motion`.
+- The clickable area is 4px bigger than the button on every side, so the button never slides out from under the pointer while it moves.
+- Text is black on the green and white on the destructive red. Check contrast if you change colours.
 
-## Best Practices
+## Props
 
-1. Use `variant="default"` for primary actions
-2. Use `variant="secondary"` for secondary actions
-3. Use `variant="outline"` for less prominent actions
-4. Use `variant="link"` for navigation or text-based actions
-5. Always provide `aria-label` for icon-only buttons
-6. Use the `loading` prop for async operations
-7. Combine with icons using the `gap-2` className for proper spacing
+### RetroButton
+
+It also accepts every normal `button` prop.
+
+| Prop        | Type                                                                | Default     | Description                                          |
+| ----------- | ------------------------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `variant`   | `"default" \| "secondary" \| "outline" \| "destructive" \| "link"`  | `"default"` | Look of the button                                   |
+| `size`      | `"sm" \| "default" \| "lg" \| "icon"`                              | `"default"` | Size of the button                                   |
+| `loading`   | `boolean`                                                           | `false`     | Show a spinner and block clicks                      |
+| `asChild`   | `boolean`                                                           | `false`     | Render the single child with the button's styles     |
+| `disabled`  | `boolean`                                                           | `false`     | Turn the button off                                  |
+| `type`      | `"button" \| "submit" \| "reset"`                                   | `"button"`  | Type of the button                                   |
+| `className` | `string`                                                            | —           | Extra classes                                        |
+
+`retroButtonVariants` is also exported, so you can give the same look to your own elements.
+
+## Upgrading
+
+The default export is still the button, but its file is now `retro-button.tsx` (was `retro-btn.tsx`), and it is also exported as `RetroButton`.
+
+- The size `md` is now `default`. `md` still works as an alias.
+- A new `destructive` variant was added.
+- Buttons are now `type="button"` unless you say otherwise. Before, they were `type="submit"` inside forms.
+- The border and shadow now follow your theme. In dark mode, the shadow is white and the border is white too. Before, the border stayed black.
+- On hover the button now moves 2px, and sinks 4px when pressed. Before, it jumped the full 4px on hover and had no pressed state.
+- The clickable area is bigger than the button, which fixes a flicker when the pointer was at the edge.
+- The loading spinner no longer changes the width of the button.
+- The page used to include ten example components in one folder. They are replaced by a short demo and three examples.
 
 ---
 

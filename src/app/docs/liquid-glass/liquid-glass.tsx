@@ -133,6 +133,7 @@ function LiquidGlass({
   style,
   children,
   onPointerMove,
+  ref: forwardedRef,
   borderRadius,
   borderWidth,
   brightness,
@@ -178,6 +179,15 @@ function LiquidGlass({
   const blueId = `lg-blue-${id}`;
 
   const ref = React.useRef<HTMLDivElement>(null);
+  // Keep our own ref and still honour a ref passed by the consumer.
+  const setRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      ref.current = node;
+      if (typeof forwardedRef === "function") forwardedRef(node);
+      else if (forwardedRef) forwardedRef.current = node;
+    },
+    [forwardedRef],
+  );
   const [size, setSize] = React.useState({ w: 0, h: 0 });
   const [full, setFull] = React.useState(false);
 
@@ -254,7 +264,7 @@ function LiquidGlass({
 
   return (
     <div
-      ref={ref}
+      ref={setRef}
       data-slot="liquid-glass"
       data-variant={variant}
       className={cn(
@@ -326,7 +336,7 @@ function LiquidGlass({
       {shine && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/glass:opacity-100 motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/glass motion-reduce:transition-none:opacity-100 motion-reduce:hidden"
           style={{
             background:
               "radial-gradient(110px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgb(255 255 255 / 0.32), transparent 70%)",
@@ -340,7 +350,7 @@ function LiquidGlass({
 }
 
 const liquidGlassButtonVariants = cva(
-  "inline-flex cursor-pointer select-none items-center justify-center outline-none transition-transform duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 active:scale-95 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
+  "inline-flex cursor-pointer select-none items-center justify-center outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 active:scale-95 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100",
   {
     variants: {
       size: {
@@ -383,6 +393,7 @@ function LiquidGlassButton({
   className,
   children,
   type = "button",
+  style,
   // surface options go to the glass, everything else to the button
   borderRadius,
   borderWidth,
@@ -408,7 +419,7 @@ function LiquidGlassButton({
       data-slot="liquid-glass-button"
       type={type}
       className={cn(liquidGlassButtonVariants({ size }), className)}
-      style={{ borderRadius: radius }}
+      style={{ borderRadius: radius, ...style }}
       {...props}
     >
       <LiquidGlass

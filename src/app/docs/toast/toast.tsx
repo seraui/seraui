@@ -193,14 +193,26 @@ const hiddenFrom: Record<ToastPosition, string> = {
 function ToastItem({ data, position }: { data: ToastData; position: ToastPosition }) {
   const [shown, setShown] = React.useState(false);
   const [leaving, setLeaving] = React.useState(false);
-  const [paused, setPaused] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const paused = hovered || focused;
   const remaining = React.useRef(data.duration ?? 4000);
+  const closingRef = React.useRef(false);
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const close = React.useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
     setLeaving(true);
     // Matches the exit transition below.
-    setTimeout(() => dismiss(data.id), 250);
+    closeTimerRef.current = setTimeout(() => dismiss(data.id), 200);
   }, [data.id]);
+
+  React.useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   const ref = React.useRef<HTMLLIElement>(null);
 
@@ -220,7 +232,7 @@ function ToastItem({ data, position }: { data: ToastData; position: ToastPositio
   React.useEffect(() => {
     if (paused || leaving || !Number.isFinite(remaining.current)) return;
     const startedAt = Date.now();
-    const timer = setTimeout(close, remaining.current);
+    const timer = setTimeout(close, Math.max(0, remaining.current));
     return () => {
       clearTimeout(timer);
       remaining.current -= Date.now() - startedAt;
@@ -240,16 +252,29 @@ function ToastItem({ data, position }: { data: ToastData; position: ToastPositio
       data-slot="toast"
       data-type={data.type}
       data-state={visible ? "open" : "closed"}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && data.dismissible !== false) {
+          e.stopPropagation();
+          close();
+        }
+      }}
       className={cn(
         "pointer-events-auto grid w-full",
-        "transition-[grid-template-rows,opacity,translate,scale] motion-reduce:transition-none",
+        "transition-[grid-template-rows,opacity,translate,scale] motion-reduce:transition-[opacity] motion-reduce:duration-150 motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100",
         visible
-          ? "grid-rows-[1fr] translate-x-0 translate-y-0 scale-100 opacity-100 duration-300 ease-[cubic-bezier(0.21,1.02,0.73,1)]"
-          : cn("grid-rows-[0fr] scale-95 opacity-0 duration-250 ease-in", hiddenFrom[position])
+          ? "grid-rows-[1fr] translate-x-0 translate-y-0 scale-100 opacity-100 duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+          : cn(
+              "grid-rows-[0fr] scale-95 opacity-0 duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+              hiddenFrom[position]
+            )
       )}
     >
       <div className={cn("min-h-0", visible ? "overflow-visible" : "overflow-hidden")}>
@@ -283,7 +308,7 @@ function ToastItem({ data, position }: { data: ToastData; position: ToastPositio
                             data.action?.onClick();
                             close();
                           }}
-                          className="cursor-pointer rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                          className="cursor-pointer rounded-md bg-primary px-2.5 py-1 text-xs font-medium text-primary-foreground outline-none transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-primary/90 active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
                           {data.action.label}
                         </button>
@@ -295,7 +320,7 @@ function ToastItem({ data, position }: { data: ToastData; position: ToastPositio
                             data.cancel?.onClick?.();
                             close();
                           }}
-                          className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                          className="cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-accent hover:text-accent-foreground active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
                           {data.cancel.label}
                         </button>
@@ -310,7 +335,7 @@ function ToastItem({ data, position }: { data: ToastData; position: ToastPositio
                 type="button"
                 aria-label="Close notification"
                 onClick={close}
-                className="shrink-0 cursor-pointer rounded-md p-1 text-muted-foreground opacity-70 outline-none hover:bg-accent hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="shrink-0 cursor-pointer rounded-md p-1 text-muted-foreground opacity-70 outline-none transition-[background-color,opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-accent hover:opacity-100 active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <svg {...svg} className="size-3.5">
                   <path d="M18 6 6 18M6 6l12 12" />

@@ -76,6 +76,32 @@ const HIDDEN = {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// Open modals, topmost last: only the top one handles Escape.
+const stack: string[] = [];
+// Shared scroll lock so nested modals do not clobber each other's restore.
+let locks = 0;
+let saved = { overflow: "", paddingRight: "" };
+
+function lockScroll() {
+  if (locks++ === 0) {
+    const { overflow, paddingRight } = document.body.style;
+    saved = { overflow, paddingRight };
+    const gap = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+  }
+}
+
+function unlockScroll() {
+  if (--locks === 0) {
+    document.body.style.overflow = saved.overflow;
+    document.body.style.paddingRight = saved.paddingRight;
+  }
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function Modal({
   open: openProp,
   isOpen,
@@ -118,11 +144,17 @@ function Modal({
   React.useEffect(() => {
     if (open) {
       setPresent(true);
-      const t = setTimeout(() => setVisible(true), 20);
-      return () => clearTimeout(t);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setVisible(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
     }
     setVisible(false);
-    const t = setTimeout(() => setPresent(false), DURATION);
+    const t = setTimeout(() => setPresent(false), prefersReducedMotion() ? 0 : DURATION);
     return () => clearTimeout(t);
   }, [open]);
 
@@ -130,10 +162,7 @@ function Modal({
   React.useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    const { overflow, paddingRight } = document.body.style;
-    const gap = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = "hidden";
-    if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+    lockScroll();
 
     const f = setTimeout(() => {
       const panel = panelRef.current;
@@ -144,23 +173,36 @@ function Modal({
           (el) => !el.hasAttribute("data-modal-close")
         ) ??
         panel;
-      first.focus();
+      first.focus({ preventScroll: true });
     }, 30);
 
     return () => {
       clearTimeout(f);
-      document.body.style.overflow = overflow;
-      document.body.style.paddingRight = paddingRight;
+      unlockScroll();
       previous?.focus?.();
     };
   }, [open]);
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape" && dismissible) {
+  // Escape works even when focus has drifted out of the panel; only the top modal reacts.
+  const closeRef = React.useRef(close);
+  closeRef.current = close;
+  React.useEffect(() => {
+    if (!open) return;
+    stack.push(id);
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !dismissible || stack[stack.length - 1] !== id) return;
       e.stopPropagation();
-      close();
-      return;
-    }
+      closeRef.current();
+    };
+    document.addEventListener("keydown", onEsc);
+    return () => {
+      document.removeEventListener("keydown", onEsc);
+      const i = stack.lastIndexOf(id);
+      if (i >= 0) stack.splice(i, 1);
+    };
+  }, [open, dismissible, id]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== "Tab") return;
     const panel = panelRef.current;
     if (!panel) return;
@@ -196,7 +238,7 @@ function Modal({
         data-slot="modal-overlay"
         onClick={() => dismissible && close()}
         className={cn(
-          "absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-200 motion-reduce:transition-none",
+          "absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-[250ms] ease-out motion-reduce:transition-none",
           visible ? "opacity-100" : "opacity-0"
         )}
       />
@@ -215,10 +257,10 @@ function Modal({
             ? "border-white/30 bg-background/60 shadow-2xl backdrop-blur-xl"
             : "bg-background shadow-xl",
           position === "bottom" && "rounded-b-none sm:rounded-b-2xl",
-          "transition-all duration-[250ms] motion-reduce:transition-none",
+          "transition-[transform,opacity] duration-[250ms] motion-reduce:transition-none",
           animation === "bounce"
             ? "ease-[cubic-bezier(0.34,1.56,0.64,1)]"
-            : "ease-out",
+            : "ease-[cubic-bezier(0.23,1,0.32,1)]",
           SIZES[size],
           visible
             ? cn(

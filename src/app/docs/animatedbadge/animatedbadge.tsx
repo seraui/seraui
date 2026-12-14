@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -61,14 +59,7 @@ export function AnimatedBadge({
 }: AnimatedBadgeProps) {
   const glow = glowColors[color as keyof typeof glowColors] ?? color;
 
-  const content = (
-    <>
-      {leadingIcon}
-      {children}
-      {trailingIcon}
-    </>
-  );
-
+  const duration = Number.isFinite(speed) && speed > 0 ? speed : 3;
   const inner = cn(animatedBadgeVariants({ size }));
 
   return (
@@ -85,7 +76,7 @@ export function AnimatedBadge({
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 size-14 animate-badge-orbit bg-[radial-gradient(closest-side,var(--badge-glow),transparent)] [offset-anchor:50%_50%] [offset-path:inset(0_round_9999px)] [offset-rotate:0deg] motion-reduce:hidden"
-        style={{ animationDuration: `${speed}s` }}
+        style={{ animationDuration: `${duration}s` }}
       />
       {asChild && React.isValidElement<{ className?: string; children?: React.ReactNode }>(children) ? (
         React.cloneElement(children, {
@@ -99,7 +90,11 @@ export function AnimatedBadge({
           ),
         })
       ) : (
-        <span className={inner}>{content}</span>
+        <span className={inner}>
+          {leadingIcon}
+          {children}
+          {trailingIcon}
+        </span>
       )}
     </span>
   );

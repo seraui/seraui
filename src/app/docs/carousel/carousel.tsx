@@ -58,18 +58,25 @@ function Carousel({
   ...props
 }: CarouselProps) {
   const count = items.length;
-  const [index, setIndex] = React.useState(initialIndex ?? Math.floor(count / 2));
+  const [rawIndex, setIndex] = React.useState(initialIndex ?? Math.floor(count / 2));
+  // Items can shrink after mount, so keep the index in range.
+  const index = count > 0 ? Math.min(Math.max(rawIndex, 0), count - 1) : 0;
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
   const [reduced, setReduced] = React.useState(false);
   const drag = React.useRef<{ x: number; moved: boolean } | null>(null);
 
   React.useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   const go = React.useCallback(
     (next: number) => {
+      if (count < 1) return;
       const safe = ((next % count) + count) % count;
       setIndex(safe);
       onIndexChange?.(safe);
@@ -146,7 +153,7 @@ function Carousel({
               onClick={() => !current && visible && go(i)}
               className={cn(
                 "absolute h-[92%] w-1/2 overflow-hidden rounded-3xl bg-muted shadow-2xl md:w-1/3",
-                !reduced && "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                "transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 visible ? "opacity-100" : "pointer-events-none opacity-0",
                 !current && visible && "cursor-pointer"
               )}
@@ -175,7 +182,7 @@ function Carousel({
               aria-current={i === index}
               onClick={() => go(i)}
               className={cn(
-                "h-2 cursor-pointer rounded-full outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-ring/50",
+                "h-2 cursor-pointer rounded-full outline-none transition-[width,background-color] duration-300 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring/50",
                 i === index ? "w-6 bg-primary" : "w-2 bg-foreground/20 hover:bg-foreground/40"
               )}
             />

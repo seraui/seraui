@@ -79,7 +79,7 @@ const iconPad = { sm: "pl-10", default: "pl-12", lg: "pl-14" } as const;
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 transition-transform duration-300 ease-out group-aria-expanded:rotate-180">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none group-aria-expanded:rotate-180">
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
@@ -87,7 +87,7 @@ function Chevron() {
 
 function Plus() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 transition-transform duration-300 ease-out group-aria-expanded:rotate-45">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-4 transition-transform duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none group-aria-expanded:rotate-45">
       <path d="M12 5v14M5 12h14" />
     </svg>
   );
@@ -109,7 +109,8 @@ export function Accordion({
 }: AccordionProps) {
   const baseId = React.useId();
   const [inner, setInner] = React.useState<string[]>(defaultValue);
-  const open = value ?? inner;
+  const raw = value ?? inner;
+  const open = type === "single" ? raw.slice(0, 1) : raw;
   const rootRef = React.useRef<HTMLDivElement>(null);
 
   const idOf = (item: AccordionItemData, i: number) => item.id ?? String(i);
@@ -165,12 +166,13 @@ export function Accordion({
                 data-accordion-trigger
                 aria-expanded={isOpen}
                 aria-controls={panelId}
+                aria-disabled={isOpen && type === "single" && !collapsible ? true : undefined}
                 disabled={item.disabled}
                 onClick={() => toggle(id)}
                 className={triggerVariants({ size })}
               >
                 {item.icon && (
-                  <span className="flex shrink-0 items-center text-muted-foreground transition-colors group-aria-expanded:text-primary [&_svg]:size-5" aria-hidden="true">
+                  <span className="flex shrink-0 items-center text-muted-foreground transition-colors motion-reduce:transition-none group-aria-expanded:text-primary [&_svg]:size-5" aria-hidden="true">
                     {item.icon}
                   </span>
                 )}
@@ -185,14 +187,14 @@ export function Accordion({
               role="region"
               aria-labelledby={triggerId}
               className={cn(
-                "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+                "grid transition-[grid-template-rows] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
               )}
             >
               <div className="overflow-hidden" inert={!isOpen}>
                 <div
                   className={cn(
-                    "pt-0 leading-relaxed text-muted-foreground transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none",
+                    "pt-0 leading-relaxed text-muted-foreground transition-[opacity,translate] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                     panelPad[size],
                     item.icon && iconPad[size],
                     isOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"

@@ -166,7 +166,9 @@ export function Icon({ name, size = 24, strokeWidth = 2, title, className, ...pr
 
 /** The `<svg>` markup of an icon, to paste into HTML or a design tool. */
 export function iconToSvg(name: IconName, { size = 24, strokeWidth = 2 }: { size?: number; strokeWidth?: number } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">\n${iconData[name].map((d) => `  <path d="${d}" />`).join("\n")}\n</svg>`;
+  const paths = iconData[name];
+  if (!paths) return "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round">\n${paths.map((d) => `  <path d="${d}" />`).join("\n")}\n</svg>`;
 }
 
 /* -------------------------------- IconLibrary ------------------------------ */
@@ -217,6 +219,13 @@ export function IconLibrary({ names = iconNames, defaultSize = 24, defaultStroke
   const [stroke, setStroke] = React.useState(defaultStrokeWidth);
   const [format, setFormat] = React.useState<CopyFormat>(defaultFormat);
   const [copied, setCopied] = React.useState<string | null>(null);
+  const copyTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const q = query.trim().toLowerCase().replace(/\s+/g, "-");
   const shown = names.filter((n) => !q || n.includes(q));
@@ -225,11 +234,15 @@ export function IconLibrary({ names = iconNames, defaultSize = 24, defaultStroke
 
   const copy = async (n: IconName) => {
     if (!(await copyText(textFor(n)))) return;
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     setCopied(n);
-    setTimeout(() => setCopied((c) => (c === n ? null : c)), 1500);
+    copyTimerRef.current = setTimeout(() => {
+      copyTimerRef.current = null;
+      setCopied((c) => (c === n ? null : c));
+    }, 1500);
   };
 
-  const pill = (on: boolean) => cn("h-8 cursor-pointer rounded-full border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50", on ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground");
+  const pill = (on: boolean) => cn("h-8 cursor-pointer rounded-full border px-3 text-sm outline-none transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50", on ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground [@media(hover:hover)]:hover:bg-muted [@media(hover:hover)]:hover:text-foreground");
 
   return (
     <section data-slot="icon-library" className={cn("@container/icons w-full text-foreground", className)} {...props}>
@@ -277,7 +290,7 @@ export function IconLibrary({ names = iconNames, defaultSize = 24, defaultStroke
                   type="button"
                   onClick={() => copy(n)}
                   aria-label={`Copy ${n}`}
-                  className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground outline-none transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-ring/50 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border bg-card p-2 text-card-foreground outline-none transition-[transform,box-shadow,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-ring/50 [@media(hover:hover)]:hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100 [@media(hover:hover)]:motion-reduce:hover:translate-y-0"
                 >
                   <span className="flex flex-1 items-center justify-center">
                     <Icon name={n} size={size} strokeWidth={stroke} />

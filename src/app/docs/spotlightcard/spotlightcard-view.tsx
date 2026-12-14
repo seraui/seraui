@@ -24,7 +24,7 @@ export default function SpotlightCardView() {
           </div>
           <button
             type="button"
-            className="inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="inline-flex h-9 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background outline-none transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:opacity-90 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             Get started
           </button>

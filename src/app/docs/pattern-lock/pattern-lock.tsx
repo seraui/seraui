@@ -34,7 +34,7 @@ const HIT = 34;
 function PatternLock({
   mode = "unlock",
   pattern: saved = [],
-  size = 3,
+  size: sizeProp = 3,
   minLength = 4,
   onSetPattern,
   onUnlock,
@@ -43,12 +43,17 @@ function PatternLock({
   className,
   ...props
 }: PatternLockProps) {
+  const size = Math.max(2, Math.floor(sizeProp));
   const [path, setPath] = React.useState<number[]>([]);
   const [pointer, setPointer] = React.useState<{ x: number; y: number } | null>(null);
   const [status, setStatus] = React.useState<Status>("idle");
   const [message, setMessage] = React.useState("");
   const svgRef = React.useRef<SVGSVGElement>(null);
   const timer = React.useRef<number | undefined>(undefined);
+  const pointerActive = React.useRef(false);
+  const [cursor, setCursor] = React.useState(0);
+  const [focused, setFocused] = React.useState(false);
+  const messageId = React.useId();
   const view = size * CELL;
 
   const dots = React.useMemo(
@@ -76,6 +81,7 @@ function PatternLock({
 
   const reset = () => {
     window.clearTimeout(timer.current);
+    pointerActive.current = false;
     setPath([]);
     setPointer(null);
     setStatus("idle");
@@ -87,6 +93,7 @@ function PatternLock({
     const dot = hit(p);
     if (!dot) return;
     reset();
+    pointerActive.current = true;
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
@@ -98,7 +105,7 @@ function PatternLock({
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
-    if (status !== "drawing") return;
+    if (status !== "drawing" || !pointerActive.current) return;
     const p = toSvg(e);
     setPointer(p);
     const dot = hit(p);
@@ -107,6 +114,7 @@ function PatternLock({
 
   const finish = () => {
     if (status !== "drawing") return;
+    pointerActive.current = false;
     setPointer(null);
 
     let ok = path.length >= minLength;
@@ -124,6 +132,32 @@ function PatternLock({
     setMessage(text);
     setStatus(ok ? "success" : "error");
     if (!ok) timer.current = window.setTimeout(reset, resetDelay);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    };
+    const move = moves[e.key];
+    if (move) {
+      e.preventDefault();
+      const x = Math.min(size - 1, Math.max(0, (cursor % size) + move[0]));
+      const y = Math.min(size - 1, Math.max(0, Math.floor(cursor / size) + move[1]));
+      setCursor(y * size + x);
+    } else if (e.key === " ") {
+      e.preventDefault();
+      if (status === "success" || status === "error") reset();
+      setStatus("drawing");
+      setPath((prev) => (prev.includes(cursor) ? prev : [...prev, cursor]));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      finish();
+    } else if (e.key === "Escape") {
+      reset();
+    }
   };
 
   const color =
@@ -144,13 +178,19 @@ function PatternLock({
       <svg
         ref={svgRef}
         viewBox={`0 0 ${view} ${view}`}
-        role="img"
+        role="group"
+        tabIndex={0}
         aria-label={label}
+        aria-describedby={messageId}
+        aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Space Enter Escape"
+        onKeyDown={onKeyDown}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={finish}
         onPointerCancel={finish}
-        className="aspect-square w-full touch-none select-none"
+        className="aspect-square w-full touch-none rounded-lg select-none outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]"
       >
         {linePoints && path.length > 0 && (
           <polyline
@@ -159,7 +199,7 @@ function PatternLock({
             strokeWidth="8"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("opacity-70 transition-colors", color)}
+            className={cn("opacity-70 transition-colors duration-150 motion-reduce:transition-none", color)}
           />
         )}
         {dots.map((d) => {
@@ -173,7 +213,8 @@ function PatternLock({
                 r={26}
                 strokeWidth="3"
                 className={cn(
-                  "origin-center [transform-box:fill-box] transition-[transform,fill,stroke] duration-150",
+                  "origin-center [transform-box:fill-box] transition-[transform,fill,stroke] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                  focused && cursor === d.id && "stroke-ring",
                   active ? cn(fill, color, "scale-110") : "fill-muted stroke-border",
                 )}
               />
@@ -194,6 +235,7 @@ function PatternLock({
       </svg>
 
       <p
+        id={messageId}
         role="status"
         className={cn(
           "h-5 text-sm",

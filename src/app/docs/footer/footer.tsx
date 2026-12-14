@@ -93,6 +93,7 @@ export function FooterLink({ badge, asChild, className, children, ...props }: Fo
     return (
       <li data-slot="footer-link">
         {React.cloneElement(children, {
+          ...props,
           className: cn(linkClass, className, children.props.className),
           children: (
             <>
@@ -168,20 +169,29 @@ export interface FooterNewsletterProps extends Omit<React.FormHTMLAttributes<HTM
 export function FooterNewsletter({ title = "Stay in the loop", description = "One short email a month. No spam.", buttonLabel = "Subscribe", onSubscribe, className, ...props }: FooterNewsletterProps) {
   const id = React.useId();
   const [state, setState] = React.useState<"idle" | "busy" | "done" | "error">("idle");
+  const mounted = React.useRef(true);
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
   return (
     <form
       data-slot="footer-newsletter"
       className={cn("flex w-full max-w-sm flex-col gap-3", className)}
       onSubmit={async (e) => {
         e.preventDefault();
-        const email = String(new FormData(e.currentTarget).get("email") ?? "");
+        const form = e.currentTarget;
+        const email = String(new FormData(form).get("email") ?? "");
         setState("busy");
         try {
           await onSubscribe?.(email);
+          if (!mounted.current) return;
           setState("done");
-          (e.target as HTMLFormElement).reset();
+          form.reset();
         } catch {
-          setState("error");
+          if (mounted.current) setState("error");
         }
       }}
       {...props}
@@ -200,12 +210,12 @@ export function FooterNewsletter({ title = "Stay in the loop", description = "On
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="h-9 min-w-0 flex-1 rounded-md border bg-transparent px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="h-9 min-w-0 flex-1 rounded-md border bg-transparent px-3 text-sm outline-none transition-colors motion-reduce:transition-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
         />
         <button
           type="submit"
           disabled={state === "busy"}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none transition-opacity hover:opacity-90 motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {state === "busy" ? "Sending…" : buttonLabel}
         </button>

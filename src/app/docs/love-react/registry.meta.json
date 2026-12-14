@@ -2,9 +2,9 @@
   "dependencies": [],
   "cssVars": {
     "theme": {
-      "animate-heart-pop": "heart-pop 0.5s ease forwards",
-      "animate-heart-unpop": "heart-unpop 0.3s ease forwards",
-      "animate-heart-burst": "heart-burst 0.7s ease-out forwards"
+      "animate-heart-pop": "heart-pop 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards",
+      "animate-heart-unpop": "heart-unpop 0.25s cubic-bezier(0.23, 1, 0.32, 1) forwards",
+      "animate-heart-burst": "heart-burst 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards"
     }
   },
   "css": {

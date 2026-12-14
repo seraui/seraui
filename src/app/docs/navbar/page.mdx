@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Navbar Component | Sera UI',
-    description: 'A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and no dependencies. Built with React and Tailwind CSS.',
+    description: 'A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS.',
     keywords: [
         'React navbar component',
         'navigation bar',
@@ -57,7 +57,7 @@ import NavbarIcons from "./examples/icons";
 
 # Navigation Header <AI dir="left"/>
 
-The bar at the top of a site. It is built from small parts that you place in any order: a brand, links, dropdown lists, a search field, a theme switch, buttons and a menu button. When the bar becomes narrow, the links hide and a menu button opens a panel under the bar. It has four styles (default, glass, floating and transparent), can stay at the top while the page scrolls (and hide when you scroll down), follows your theme, works fully with the keyboard, has no dependencies, and the movement stops for reduced motion.
+The bar at the top of a site. It is built from small parts that you place in any order: a brand, links, dropdown lists, a search field, a theme switch, buttons and a menu button. When the bar becomes narrow, the links hide and a menu button opens a panel under the bar. It has four styles (default, glass, floating and transparent), can stay at the top while the page scrolls (and hide when you scroll down), follows your theme, works fully with the keyboard, needs only class-variance-authority, and the movement stops for reduced motion.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -302,7 +302,7 @@ With `transparent`, the bar has no background at the top of the page, and gets o
 
 The file is now `navbar.tsx` and holds one reusable `Navbar` made of parts. Before, the page had nine separate headers, each a full copy to paste.
 
-- Removed: `framer-motion`, `lucide-react` and `next-themes`. The component has no dependencies and uses only inline SVG.
+- Removed: `framer-motion`, `lucide-react` and `next-themes`. The component only needs class-variance-authority and uses inline SVG.
 - Dark mode now comes from your theme. `NavbarThemeToggle` switches the `dark` class and saves the choice under the key `theme`, so it works with `next-themes` too. Use `onToggle` to tell another theme library.
 - Kept as parts: the theme toggle, search, the avatar and notification menus, the slide-out drawer, the underline links, the centered brand and the icon menu.
 - The nine separate copies are replaced by the parts and the demos above. The old "Premium" and "Advanced" headers are the app bar and the centered demos.

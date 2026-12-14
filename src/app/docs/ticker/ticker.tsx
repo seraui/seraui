@@ -42,6 +42,7 @@ function NumberTicker({
 }: NumberTickerProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const [started, setStarted] = React.useState(trigger === "mount");
+  const isStarted = trigger === "mount" || started;
   const [display, setDisplay] = React.useState(from);
   const current = React.useRef(from);
   const onCompleteRef = React.useRef(onComplete);
@@ -50,7 +51,7 @@ function NumberTicker({
   // trigger="view": start once the number is really on screen.
   React.useEffect(() => {
     const el = ref.current;
-    if (!el || trigger !== "view") return;
+    if (!el || trigger !== "view" || isStarted) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -72,17 +73,23 @@ function NumberTicker({
       clearTimeout(timer);
       observer.disconnect();
     };
-  }, [trigger]);
+  }, [trigger, isStarted]);
 
   // Count from wherever the number is now, so a new `value` continues smoothly.
   React.useEffect(() => {
-    if (!started) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!isStarted) return;
+    const start = current.current;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      duration <= 0 ||
+      !Number.isFinite(duration) ||
+      start === value
+    ) {
       current.current = value;
       setDisplay(value);
+      onCompleteRef.current?.();
       return;
     }
-    const start = current.current;
     let raf = 0;
     const timer = setTimeout(() => {
       const begin = performance.now();
@@ -94,12 +101,12 @@ function NumberTicker({
         else onCompleteRef.current?.();
       };
       raf = requestAnimationFrame(tick);
-    }, delay);
+    }, Math.max(0, delay));
     return () => {
       clearTimeout(timer);
       cancelAnimationFrame(raf);
     };
-  }, [started, value, duration, delay]);
+  }, [isStarted, value, duration, delay]);
 
   const formatter = React.useMemo(
     () =>
@@ -120,12 +127,12 @@ function NumberTicker({
     >
       <span className="sr-only">
         {prefix}
-        {formatter.format(value)}
+        {formatter.format(value === 0 ? 0 : value)}
         {suffix}
       </span>
       <span aria-hidden="true">
         {prefix}
-        {formatter.format(display)}
+        {formatter.format(display === 0 ? 0 : display)}
         {suffix}
       </span>
     </span>

@@ -18,7 +18,7 @@ export default function SignInExample() {
               <button
                 key={p}
                 type="button"
-                className="inline-flex h-10 w-full items-center justify-center rounded-md border bg-background text-sm font-medium outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="inline-flex h-10 w-full items-center justify-center rounded-md border bg-background text-sm font-medium outline-none transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:bg-accent active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 Continue with {p}
               </button>

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------- Context ---------------------------------- */
@@ -46,8 +47,9 @@ export const Pricing = React.forwardRef<HTMLElement, PricingProps>(
       },
       [periodProp, onPeriodChange]
     );
+    const ctx = React.useMemo(() => ({ period, setPeriod }), [period, setPeriod]);
     return (
-      <PricingContext.Provider value={{ period, setPeriod }}>
+      <PricingContext.Provider value={ctx}>
         <section
           ref={ref}
           data-slot="pricing"
@@ -254,26 +256,27 @@ export function PricingPrice({ monthly, yearly, currency = "$", suffix = "/month
   const { period } = usePricing();
   const value = period === "yearly" && yearly !== undefined ? yearly : monthly;
   const isNumber = typeof value === "number";
-  const [shown, setShown] = React.useState(true);
-
+  const reduce = useReducedMotion();
+  const mounted = React.useRef(false);
   React.useEffect(() => {
-    setShown(false);
-    const id = setTimeout(() => setShown(true), 20);
-    return () => clearTimeout(id);
-  }, [period]);
+    mounted.current = true;
+  }, []);
 
   return (
     <div data-slot="pricing-price" className={cn("flex flex-col gap-1", className)} {...props}>
-      <div
-        aria-live={announce ? "polite" : "off"}
-        className={cn(
-          "flex items-baseline gap-1",
-          shown ? "translate-y-0 opacity-100 motion-safe:transition-[opacity,translate] motion-safe:duration-300" : "translate-y-1.5 opacity-0"
-        )}
-      >
-        {isNumber && <span className="text-xl font-semibold text-muted-foreground @4xl/pricing:text-2xl">{currency}</span>}
-        <span className="text-4xl font-bold tracking-tight @4xl/pricing:text-5xl">{value}</span>
-        {isNumber && suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
+      <div aria-live={announce ? "polite" : "off"} aria-atomic="true">
+        <motion.div
+          // remounting on a new value restarts the fade; the first render stays still
+          key={`${period}-${String(value)}`}
+          initial={mounted.current && !reduce ? { opacity: 0, y: 6 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          className="flex items-baseline gap-1"
+        >
+          {isNumber && <span className="text-xl font-semibold text-muted-foreground @4xl/pricing:text-2xl">{currency}</span>}
+          <span className="text-4xl font-bold tracking-tight @4xl/pricing:text-5xl">{value}</span>
+          {isNumber && suffix && <span className="text-sm text-muted-foreground">{suffix}</span>}
+        </motion.div>
       </div>
       <p className="min-h-5 text-xs text-muted-foreground">{period === "yearly" && yearly !== undefined ? yearlyNote : ""}</p>
     </div>

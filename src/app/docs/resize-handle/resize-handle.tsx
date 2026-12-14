@@ -46,6 +46,7 @@ function ResizeHandle({
   showHandles = "always",
   step = 8,
   onResize,
+  onKeyDown: onKeyDownProp,
   className,
   style,
   children,
@@ -63,6 +64,7 @@ function ResizeHandle({
   };
 
   const onPointerDown = (dir: Direction) => (event: React.PointerEvent<HTMLSpanElement>) => {
+    if (event.button !== 0) return;
     event.preventDefault();
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -106,6 +108,8 @@ function ResizeHandle({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDownProp?.(event);
+    if (event.defaultPrevented) return;
     const amount = event.shiftKey ? step * 4 : step;
     let { width, height } = box;
     if (event.key === "ArrowRight") width += amount;
@@ -162,13 +166,14 @@ function ResizeHandle({
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
+            onLostPointerCapture={endDrag}
             className={cn(
-              "absolute size-3 touch-none rounded-[2px] border-2 border-primary bg-background transition-opacity",
+              "absolute size-3 touch-none rounded-[2px] border-2 border-primary bg-background transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100",
               position,
               cursor,
               showHandles === "active" &&
                 !dragging &&
-                "opacity-0 group-hover/resize:opacity-100 group-focus-visible/resize:opacity-100"
+                "[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:scale-90 [@media(hover:hover)]:group-hover/resize:opacity-100 [@media(hover:hover)]:group-hover/resize:scale-100 group-focus-visible/resize:opacity-100 group-focus-visible/resize:scale-100"
             )}
           />
         ))}

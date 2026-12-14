@@ -1,125 +1,97 @@
-# Retro Form
+# Retro Form 
 
-A dynamic, retro-styled form component for React and Next.js, featuring customizable fields, built-in validation, and a nostalgic design with Lucide icons and Tailwind CSS.
+A form with the retro look: a bright frame, thick black borders and a hard shadow. You describe it with a list of fields, and it draws the labels, inputs, validation and the submit button. Fields can be text, email, password (with a show button), phone, date, number, select or text area, and can have icons, hints and section titles. Errors appear when someone leaves a field and when they submit, and the first wrong field gets focus. The submit can be async: the button shows it is busy, then the form shows a success message or the error. It follows your theme, has no dependencies, and no longer needs an icon library.
+
 ## Preview
 
 Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/retro-style-form/RetroForm.tsx`
+See implementation in: `src/app/docs/retro-style-form/retro-style-form-view.tsx`
 
-## Usage
+Try it: leave the fields empty and press the button, or type two different passwords.
 
-The `RetroForm` component is highly customizable and supports various field types (`text`, `email`, `password`, `tel`, `date`, `select`). Below is an example for a registration form:
-```tsx
-"use client";
+## Installation
 
-const fieldConfigs: Record = {
-  register: [
-    { name: 'username', type: 'text', label: 'USERNAME', icon: 'user', required: true, section: 'BASIC INFO' },
-    { name: 'email', type: 'email', label: 'EMAIL', icon: 'mail', required: true },
-    { name: 'phoneNumber', type: 'tel', label: 'PHONE NUMBER', icon: 'phone', section: 'CONTACT INFO' },
-    { name: 'password', type: 'password', label: 'PASSWORD', icon: 'lock', required: true, section: 'SECURITY' },
-    { name: 'confirmPassword', type: 'password', label: 'CONFIRM PASSWORD', icon: 'lock', required: true },
-    {
-      name: 'gender',
-      type: 'select',
-      label: 'GENDER',
-      icon: 'user',
-      options: [
-        { value: 'male', label: 'Male' },
-        { value: 'female', label: 'Female' },
-      ],
-    },
-  ],
-  profile: [
-    { name: 'username', type: 'text', label: 'USERNAME', icon: 'user', required: true, section: 'BASIC INFO' },
-    { name: 'email', type: 'email', label: 'EMAIL', icon: 'mail', required: true },
-    { name: 'phoneNumber', type: 'tel', label: 'PHONE NUMBER', icon: 'phone', section: 'CONTACT INFO' },
-    { name: 'birthDate', type: 'date', label: 'BIRTH DATE', icon: 'calendar' },
-  ],
-  login: [
-    { name: 'email', type: 'email', label: 'EMAIL', icon: 'mail', required: true },
-    { name: 'password', type: 'password', label: 'PASSWORD', icon: 'lock', required: true },
-  ],
-};
+## Preview
 
-interface RetroFormViewProps {
-  formType: FormType;
-}
+Interactive component preview available in the web version.
 
-// Use modal or toast notification for better feedback!
-const RetroFormView: React.FC = ({ formType }) => {
-  // Handle form submission
-  const handleSubmit = useCallback((data: RetroFormData) => {
-    console.log(`${formType.toUpperCase()} FORM DATA:`, data);
-    // Add your submission logic here (e.g., API call)
-  }, [formType]);
+## Code
 
-  return (
+See implementation in: `src/app/docs/retro-style-form/examples/profile.tsx`
 
-  );
-};
+## Async Submit
 
-export default RetroFormExample;
-```
+While `onSubmit` runs, the button is disabled and says "Sending...". When it finishes, the form shows `successMessage`. In this example, any password other than `retro123` makes it throw, so you can see the error.
 
-## Props
+## Preview
 
-) => void",
-    description: "Callback function triggered on form submission with form data.",
-    default: "None (required)"
-  },
-  {
-    name: "title",
-    type: "string",
-    description: "Main title of the form.",
-    default: "Conditional: 'SIGN IN' (login), 'REGISTER' (register), 'UPDATE PROFILE' (profile)"
-  },
-  {
-    name: "subtitle",
-    type: "string",
-    description: "Subtitle text below the form title.",
-    default: "Conditional: 'Welcome Back!' (login), 'Join the Retro Club!' (register), 'Update Your Info!' (profile)"
-  },
-  {
-    name: "buttonText",
-    type: "string",
-    description: "Text for the submit button.",
-    default: "Conditional: 'LOGIN' (login), 'SUBMIT' (register/profile)"
-  },
-  {
-    name: "showOTP",
-    type: "boolean",
-    description: "Enables OTP verification for the phone number field. Note: OTP functionality is a placeholder and requires integration with an external service (e.g., Twilio).",
-    default: "false"
-  }
-]} />
+Interactive component preview available in the web version.
 
-## Field Config
+## Code
+
+See implementation in: `src/app/docs/retro-style-form/examples/login.tsx`
 
 ## Accessibility
 
-- Semantic `input` and `select` elements with `aria-label` and `aria-required` attributes.
-- ARIA live regions (`aria-live="polite"`) for error and success messages to ensure screen reader compatibility.
-- Full keyboard navigation support for inputs, buttons, and select elements (via `Enter` and `Space` keys).
-- Visible asterisks for required fields and high-contrast styling for readability.
-- Error states with subtle shake animations and success states with green borders.
+- Every field has a real `label` linked to it, and required fields are marked with `*` and `required`.
+- Error messages are linked with `aria-describedby` and announced with `role="alert"`, and the field gets `aria-invalid`.
+- After a failed submit, focus moves to the first wrong field and a summary is announced.
+- The success message is a `status`, so screen readers announce it without moving focus.
+- The password button has a label and `aria-pressed`. Icons in the boxes are decoration and are hidden from screen readers.
+- The form uses `noValidate`, so the messages look the same in every browser.
 
-## Styling
+## Props
 
-- Uses Tailwind CSS for responsive grid layouts and retro aesthetics.
-- Dark mode support with gradient backgrounds (purple-blue-indigo).
-- 3D effects with `transform-gpu`, `box-shadow`, and perspective for a nostalgic look.
-- Smooth hover and focus animations using `transition-all` and cubic-bezier curves.
-- Theming support with a `theme` object for primary, success, and error colors.
+### RetroForm
 
-## Notes
+It also accepts the normal `form` props, except `onSubmit`.
 
-- The OTP functionality (`showOTP`) is a placeholder and logs to the console. For production, integrate with an OTP service like Twilio or Firebase.
-- For large forms, consider using `react-hook-form` for optimized state management and validation.
-- Styles are Tailwind-specific but can be extracted to a CSS module for non-Tailwind projects.
+| Prop             | Type                                   | Default    | Description                                      |
+| ---------------- | -------------------------------------- | ---------- | ------------------------------------------------ |
+| `fields`         | `FieldConfig[]`                        | —          | The fields to show                               |
+| `onSubmit`       | `(values) => void \| Promise`    | —          | Called with the values when all fields are valid |
+| `title`          | `ReactNode`                            | —          | Heading of the form                              |
+| `description`    | `ReactNode`                            | —          | Text under the heading                           |
+| `submitLabel`    | `string`                               | `"Submit"` | Text of the button                               |
+| `successMessage` | `string`                               | —          | Message shown after a successful submit          |
+| `defaultValues`  | `Record`               | —          | Starting values by field name                    |
+| `accent`         | `keyof typeof retroFormAccents`        | `"green"`  | Colour of the frame, icon boxes and button       |
+| `className`      | `string`                               | —          | Classes for the frame, such as the width         |
+
+### FieldConfig
+
+| Field            | Type                                 | Description                                           |
+| ---------------- | ------------------------------------ | ----------------------------------------------------- |
+| `name`           | `string`                             | Key of the value                                      |
+| `label`          | `string`                             | Label of the field                                    |
+| `type`           | `FieldType`                          | `text` (default), `email`, `password`, `tel`, `date`, `number`, `select` or `textarea` |
+| `placeholder`    | `string`                             | Placeholder text                                      |
+| `required`       | `boolean`                            | The field must not be empty                           |
+| `hint`           | `string`                             | Small text under the field                            |
+| `options`        | `{ value: string; label: string }[]` | Options of a `select`                                 |
+| `icon`           | `ReactNode`                          | An icon shown in a box before the field               |
+| `section`        | `string`                             | Starts a group with this title                        |
+| `minLength`      | `number`                             | Least number of characters                            |
+| `pattern`        | `RegExp`                             | The value must match it                               |
+| `patternMessage` | `string`                             | Message when `pattern` does not match                 |
+| `matches`        | `string`                             | Name of a field that must have the same value         |
+| `autoComplete`   | `string`                             | The `autocomplete` value, such as `"email"`           |
+
+`retroFormAccents` is also exported, with the colour of each preset.
+
+## Upgrading
+
+The file is now `retro-style-form.tsx` (was `RetroForm.tsx`). `RetroForm` is still the default export.
+
+- `subtitle` is now `description`, and `buttonText` is now `submitLabel`.
+- The `formType` prop (register, profile, login) is gone. The form is built only from your `fields`. The old ready-made field lists now live in the demo and examples.
+- The built-in OTP button (`showOTP`) is gone. Add your own step after `onSubmit`.
+- `icon` now takes an element, such as an SVG, not an icon name. The `lucide-react` import is removed, so the component has no dependencies.
+- Validation rules now live on each field, and `onSubmit` can be async and show its error.
+- The demo no longer uses a full-screen gradient page.
 
 ---
 

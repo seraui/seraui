@@ -2,7 +2,7 @@
   "dependencies": [],
   "cssVars": {
     "theme": {
-      "animate-fade-in-up": "fade-in-up 0.6s ease-out both"
+      "animate-fade-in-up": "fade-in-up 0.5s cubic-bezier(0.23,1,0.32,1) both"
     },
     "light": {
       "title": "oklch(0.21 0.034 263.436)",
@@ -21,7 +21,7 @@
     "@keyframes fade-in-up": {
       "from": {
         "opacity": "0",
-        "transform": "translateY(16px)"
+        "transform": "translateY(12px)"
       },
       "to": {
         "opacity": "1",

@@ -59,9 +59,10 @@ export const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>(functi
 
   const toggle = (v: string) => {
     const open = values.includes(v);
+    if (open && type === "single" && !collapsible) return;
     let next: string[];
     if (type === "multiple") next = open ? values.filter((x) => x !== v) : [...values, v];
-    else next = open ? (collapsible ? [] : values) : [v];
+    else next = open ? [] : [v];
     if (value === undefined) setInner(next);
     (onValueChange as ((x: unknown) => void) | undefined)?.(type === "multiple" ? next : (next[0] ?? null));
   };
@@ -108,7 +109,7 @@ export const AccordionItem = React.forwardRef<HTMLDivElement, React.HTMLAttribut
           data-slot="accordion-item"
           data-state={open ? "open" : "closed"}
           className={cn(
-            "border-2 border-(--retro) bg-white text-black shadow-[4px_4px_0_0_var(--retro)] transition-[box-shadow,translate] duration-200 ease-out dark:bg-neutral-900 dark:text-white motion-reduce:transition-none",
+            "border-2 border-(--retro) bg-white text-black shadow-[4px_4px_0_0_var(--retro)] transition-[box-shadow,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] dark:bg-neutral-900 dark:text-white motion-reduce:transition-none",
             "data-[state=open]:translate-x-0.5 data-[state=open]:translate-y-0.5 data-[state=open]:shadow-[2px_2px_0_0_var(--retro)]",
             disabled && "opacity-60",
             className
@@ -141,8 +142,8 @@ export const AccordionTrigger = React.forwardRef<
         disabled={disabled}
         onClick={() => toggle(value)}
         className={cn(
-          "group/trigger flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left font-mono text-base font-bold outline-none transition-colors",
-          "hover:bg-(--accent)/40 aria-expanded:bg-(--accent) aria-expanded:text-black",
+          "group/trigger flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3.5 text-left font-mono text-base font-bold outline-none transition-colors duration-150",
+          "[@media(hover:hover)]:hover:bg-(--accent)/40 aria-expanded:bg-(--accent) aria-expanded:text-black",
           "focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/70 disabled:cursor-not-allowed",
           className
         )}
@@ -151,11 +152,11 @@ export const AccordionTrigger = React.forwardRef<
         <span className="min-w-0 flex-1">{children}</span>
         <span
           aria-hidden="true"
-          className="relative flex size-7 shrink-0 items-center justify-center border-2 border-(--retro) bg-(--accent) text-black"
+          className="relative flex size-7 shrink-0 items-center justify-center border-2 border-(--retro) bg-(--accent) text-black transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-enabled/trigger:group-active/trigger:scale-95 motion-reduce:transition-none"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="square" className="size-4">
             <path d="M5 12h14" />
-            <path d="M12 5v14" className={cn("origin-center transition-transform duration-200 ease-out motion-reduce:transition-none", open && "scale-y-0")} />
+            <path d="M12 5v14" className={cn("origin-center transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none", open && "rotate-90 opacity-0")} />
           </svg>
         </span>
       </button>
@@ -180,13 +181,21 @@ export const AccordionContent = React.forwardRef<HTMLDivElement, React.HTMLAttri
       data-state={open ? "open" : "closed"}
       inert={!open}
       className={cn(
-        "grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none",
+        "grid transition-[grid-template-rows] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
         open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
       )}
       {...props}
     >
       <div className="overflow-hidden">
-        <div className={cn("border-t-2 border-(--retro) px-4 py-4 text-sm text-neutral-700 dark:text-neutral-300", className)}>{children}</div>
+        <div
+          className={cn(
+            "border-t-2 border-(--retro) px-4 py-4 text-sm text-neutral-700 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] dark:text-neutral-300",
+            open ? "opacity-100" : "opacity-0",
+            className
+          )}
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

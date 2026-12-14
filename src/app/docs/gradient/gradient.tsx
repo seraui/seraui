@@ -30,9 +30,21 @@ export interface GradientProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const css = `
-@keyframes sera-gradient-move{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@media (prefers-reduced-motion:reduce){[data-slot="gradient-card"] [data-gradient-layer]{animation:none!important}}
+@keyframes sera-gradient-move{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){[data-slot="gradient-card"] [data-gradient-mover]{animation:none!important}}
 `;
+
+/** Gradient strip twice the width of its clip box; a transform slides it, so the loop is composite-only. */
+function Mover({ style }: { style: React.CSSProperties }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-gradient-mover=""
+      className="absolute inset-y-0 left-0 w-[200%]"
+      style={style}
+    />
+  );
+}
 
 export function Gradient({
   children,
@@ -48,12 +60,16 @@ export function Gradient({
   style,
   ...props
 }: GradientProps) {
-  const list = typeof colors === "string" ? [...gradientPresets[colors]] : colors;
-  const bg = `linear-gradient(90deg, ${[...list, list[0]].join(", ")})`;
-  const layer: React.CSSProperties = {
-    backgroundImage: bg,
-    backgroundSize: "200% 200%",
-    animation: animated ? `sera-gradient-move ${duration}s ease-in-out infinite` : undefined,
+  const preset = typeof colors === "string" ? gradientPresets[colors] : undefined;
+  const list: readonly string[] =
+    (preset ?? (colors as string[])).length > 0
+      ? (preset ?? (colors as string[]))
+      : gradientPresets.neon;
+  const moverStyle: React.CSSProperties = {
+    backgroundImage: `linear-gradient(90deg, ${[...list, list[0]].join(", ")})`,
+    animation: animated
+      ? `sera-gradient-move ${duration / 2}s ease-in-out infinite alternate`
+      : undefined,
   };
 
   return (
@@ -69,23 +85,25 @@ export function Gradient({
       {glow !== "none" && (
         <div
           aria-hidden="true"
-          data-gradient-layer=""
           className={cn(
             "pointer-events-none absolute -inset-2 rounded-[inherit] blur-2xl transition-opacity duration-500 motion-reduce:transition-none",
             glow === "strong" ? "opacity-100" : "opacity-60",
             hoverGlow &&
               "group-hover/gradient:opacity-100 group-focus-within/gradient:opacity-100"
           )}
-          style={layer}
-        />
+        >
+          <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
+            <Mover style={moverStyle} />
+          </div>
+        </div>
       )}
       <div
-        data-gradient-layer=""
-        className="relative rounded-[inherit]"
-        style={{ ...layer, padding: borderWidth }}
+        className="relative overflow-hidden rounded-[inherit]"
+        style={{ padding: borderWidth }}
       >
+        <Mover style={moverStyle} />
         <div
-          className={cn(surface && "bg-card text-card-foreground")}
+          className={cn("relative", surface && "bg-card text-card-foreground")}
           style={{ borderRadius: Math.max(0, radius - borderWidth) }}
         >
           {children}

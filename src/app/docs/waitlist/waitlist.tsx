@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { ArrowRightIcon, CheckIcon, MailIcon, SpinnerIcon } from "./waitlist-icons";
 
@@ -46,21 +45,16 @@ export interface NewsletterSignupProps
   loading?: boolean;
 }
 
-const rootVariants = cva("w-full text-foreground", {
-  variants: {
-    variant: {
-      card: "max-w-sm rounded-xl border bg-card p-6 shadow-sm",
-      inline: "max-w-lg",
-      hero: "relative max-w-3xl overflow-hidden rounded-3xl border bg-card px-6 py-12 text-center shadow-sm sm:px-12 sm:py-16",
-    },
-  },
-  defaultVariants: { variant: "card" },
-});
+const variantClasses: Record<NonNullable<NewsletterSignupProps["variant"]>, string> = {
+  card: "max-w-sm rounded-xl border bg-card p-6 shadow-sm",
+  inline: "max-w-lg",
+  hero: "relative max-w-3xl overflow-hidden rounded-3xl border bg-card px-6 py-12 text-center shadow-sm sm:px-12 sm:py-16",
+};
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
+  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
 
 const initials = ["A", "M", "J", "S"];
 const gradients = [
@@ -71,17 +65,9 @@ const gradients = [
 ];
 
 function SuccessBadge() {
-  const [shown, setShown] = React.useState(false);
-  React.useEffect(() => {
-    const t = window.setTimeout(() => setShown(true), 20);
-    return () => window.clearTimeout(t);
-  }, []);
   return (
     <div
-      className={cn(
-        "mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 transition-[scale,opacity] duration-500 ease-out motion-reduce:transition-none dark:text-emerald-400",
-        shown ? "scale-100 opacity-100" : "scale-50 opacity-0"
-      )}
+      className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 transition-[scale,opacity] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] starting:scale-[0.92] starting:opacity-0 motion-reduce:starting:scale-100 dark:text-emerald-400"
     >
       <CheckIcon className="size-6" />
     </div>
@@ -116,9 +102,19 @@ export function NewsletterSignup({
   const [busy, setBusy] = React.useState(false);
   const [done, setDone] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
+  const nameRef = React.useRef<HTMLInputElement>(null);
   const emailRef = React.useRef<HTMLInputElement>(null);
+  const consentRef = React.useRef<HTMLInputElement>(null);
+  const justResetRef = React.useRef(false);
   const isLoading = loading ?? busy;
   const compact = variant === "inline" || variant === "hero";
+
+  React.useEffect(() => {
+    if (!done && justResetRef.current) {
+      justResetRef.current = false;
+      (collectName ? nameRef.current : emailRef.current)?.focus();
+    }
+  }, [done, collectName]);
 
   const emailError = !email.trim() ? "Enter your email." : !emailPattern.test(email.trim()) ? "Enter a valid email address." : "";
   const consentError = consent && !agreed ? "Please accept to continue." : "";
@@ -135,8 +131,12 @@ export function NewsletterSignup({
     }
     setTouched(true);
     setFailed(false);
-    if (emailError || consentError) {
+    if (emailError) {
       emailRef.current?.focus();
+      return;
+    }
+    if (consentError) {
+      consentRef.current?.focus();
       return;
     }
     try {
@@ -155,12 +155,14 @@ export function NewsletterSignup({
   };
 
   const reset = () => {
+    justResetRef.current = true;
     setDone(false);
     setEmail("");
     setName("");
     setChosen([]);
     setAgreed(false);
     setTouched(false);
+    setFailed(false);
   };
 
   const toggleTopic = (t: string) => setChosen((c) => (c.includes(t) ? c.filter((x) => x !== t) : [...c, t]));
@@ -168,12 +170,19 @@ export function NewsletterSignup({
   // Success view
   if (done) {
     return (
-      <div data-slot="newsletter-signup" className={cn(rootVariants({ variant }), "text-center", className)} {...props}>
-        <div role="status" className="space-y-3">
+      <div data-slot="newsletter-signup" className={cn("w-full text-foreground", variantClasses[variant], "text-center", className)} {...props}>
+        <div
+          role="status"
+          className="space-y-3 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0"
+        >
           <SuccessBadge />
           <div role="heading" aria-level={2} className="text-lg font-semibold tracking-tight">{successTitle}</div>
           <p className="text-sm text-muted-foreground">{successMessage}</p>
-          <button type="button" onClick={reset} className="text-sm font-medium text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+          <button
+            type="button"
+            onClick={reset}
+            className="text-sm font-medium text-muted-foreground underline-offset-4 outline-none transition-colors duration-150 hover:text-foreground hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
             Use another email
           </button>
         </div>
@@ -186,7 +195,7 @@ export function NewsletterSignup({
       type="submit"
       disabled={isLoading}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center justify-center gap-2 bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70",
+        "inline-flex h-10 shrink-0 items-center justify-center gap-2 bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-70 disabled:active:scale-100 motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50",
         compact ? "rounded-full" : "w-full rounded-md"
       )}
     >
@@ -211,7 +220,7 @@ export function NewsletterSignup({
         value={email}
         disabled={isLoading}
         aria-invalid={showError && emailError ? true : undefined}
-        aria-describedby={showError ? `${id}-error` : undefined}
+        aria-describedby={showError && emailError ? `${id}-error` : undefined}
         onChange={(e) => {
           setEmail(e.target.value);
           setFailed(false);
@@ -223,7 +232,7 @@ export function NewsletterSignup({
   );
 
   return (
-    <div data-slot="newsletter-signup" className={cn(rootVariants({ variant }), className)} {...props}>
+    <div data-slot="newsletter-signup" className={cn("w-full text-foreground", variantClasses[variant], className)} {...props}>
       <div className="relative">
         {variant === "card" && (
           <div className="mb-4 flex size-10 items-center justify-center rounded-lg border bg-muted text-foreground">
@@ -251,6 +260,7 @@ export function NewsletterSignup({
 
           {collectName && (
             <input
+              ref={nameRef}
               name="name"
               type="text"
               autoComplete="name"
@@ -286,8 +296,10 @@ export function NewsletterSignup({
                       disabled={isLoading}
                       onClick={() => toggleTopic(t.id)}
                       className={cn(
-                        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60",
-                        on ? "border-primary bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                        "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium outline-none transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-60 disabled:active:scale-100 motion-reduce:active:scale-100",
+                        on
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "bg-background text-muted-foreground [@media(hover:hover)]:hover:bg-accent [@media(hover:hover)]:hover:text-accent-foreground"
                       )}
                     >
                       {on && <CheckIcon className="size-3" />}
@@ -302,9 +314,12 @@ export function NewsletterSignup({
           {consent && (
             <label className="flex cursor-pointer items-start gap-2 text-xs text-muted-foreground">
               <input
+                ref={consentRef}
                 type="checkbox"
                 checked={agreed}
                 disabled={isLoading}
+                aria-invalid={showError && !emailError && consentError ? true : undefined}
+                aria-describedby={showError && !emailError && consentError ? `${id}-error` : undefined}
                 onChange={(e) => setAgreed(e.target.checked)}
                 className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
               />

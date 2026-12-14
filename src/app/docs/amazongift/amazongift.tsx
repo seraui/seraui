@@ -95,6 +95,15 @@ export function GiftCard({
   const [message, setMessage] = React.useState("");
   const [revealed, setRevealed] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const copyTimer = React.useRef<number | undefined>(undefined);
+  const copyButtonRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+
+  // The cover leaves the page when revealed: hand focus to the copy button so keyboard users keep their place.
+  React.useEffect(() => {
+    if (revealed && document.activeElement === document.body) copyButtonRef.current?.focus();
+  }, [revealed]);
 
   const money = React.useMemo(() => {
     try {
@@ -135,7 +144,8 @@ export function GiftCard({
   const handleCopy = async () => {
     if (await copyText(codeText)) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -145,7 +155,7 @@ export function GiftCard({
   };
 
   const button =
-    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--gc) px-4 text-sm font-semibold text-white outline-none transition-[filter] hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-(--gc)/40 disabled:pointer-events-none disabled:opacity-70";
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-(--gc) px-4 text-sm font-semibold text-white outline-none transition-[filter,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:brightness-110 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-(--gc)/40 disabled:pointer-events-none disabled:opacity-70";
 
   return (
     <div
@@ -216,7 +226,7 @@ export function GiftCard({
                   <div
                     aria-live="polite"
                     className={cn(
-                      "flex h-12 items-center justify-center font-mono text-lg tracking-[0.2em] transition-[filter] duration-500 sm:text-xl",
+                      "flex h-12 items-center justify-center font-mono text-lg tracking-[0.2em] transition-[filter] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none sm:text-xl",
                       revealed ? "blur-0 select-all" : "select-none blur-sm"
                     )}
                   >
@@ -227,9 +237,9 @@ export function GiftCard({
                     type="button"
                     onClick={reveal}
                     tabIndex={revealed ? -1 : 0}
-                    aria-hidden={revealed}
+                    disabled={revealed}
                     className={cn(
-                      "absolute inset-0 flex items-center justify-center gap-2 bg-(--gc) text-sm font-semibold text-white outline-none transition-[translate,opacity] duration-500 ease-out focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white/70 motion-reduce:transition-none",
+                      "absolute inset-0 flex items-center justify-center gap-2 bg-(--gc) text-sm font-semibold text-white outline-none transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-white/70 motion-reduce:transition-none",
                       "[background-image:repeating-linear-gradient(135deg,rgb(255_255_255/0.14)_0_10px,transparent_10px_20px)]",
                       revealed ? "pointer-events-none translate-x-full opacity-0" : "translate-x-0 opacity-100"
                     )}
@@ -250,7 +260,7 @@ export function GiftCard({
                 {status === "loading" ? "Redeeming..." : buttonLabel}
               </button>
             ) : (
-              <button type="button" disabled={!revealed} onClick={handleCopy} className={button}>
+              <button ref={copyButtonRef} type="button" disabled={!revealed} onClick={handleCopy} className={button}>
                 {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
                 {copied ? "Copied" : "Copy code"}
               </button>

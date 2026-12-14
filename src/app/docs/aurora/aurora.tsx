@@ -13,9 +13,11 @@ export interface AuroraTextProps extends React.HTMLAttributes<HTMLSpanElement> {
   animate?: boolean;
 }
 
+const DEFAULT_COLORS = ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"];
+
 function AuroraText({
   children,
-  colors = ["#FF0080", "#7928CA", "#0070F3", "#38bdf8"],
+  colors = DEFAULT_COLORS,
   speed = 1,
   glow = false,
   animate = true,
@@ -23,9 +25,11 @@ function AuroraText({
   style,
   ...props
 }: AuroraTextProps) {
+  const palette = colors.length > 0 ? colors : DEFAULT_COLORS;
+  const safeSpeed = Number.isFinite(speed) ? Math.max(speed, 0.1) : 1;
   const gradient: React.CSSProperties = {
-    backgroundImage: `linear-gradient(100deg, ${[...colors, colors[0]].join(", ")})`,
-    ["--aurora-duration" as string]: `${10 / Math.max(speed, 0.1)}s`,
+    backgroundImage: `linear-gradient(100deg, ${[...palette, palette[0]].join(", ")})`,
+    ["--aurora-duration" as string]: `${10 / safeSpeed}s`,
   };
   const layer =
     "bg-[length:200%_auto] bg-clip-text text-transparent" +

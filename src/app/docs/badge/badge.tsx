@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -111,7 +109,7 @@ export function Badge({
       data-slot="badge-remove"
       aria-label={removeLabel}
       onClick={onRemove}
-      className="-my-0.5 -mr-0.5 inline-flex cursor-pointer items-center justify-center rounded-full p-0.5 opacity-70 outline-none transition-opacity hover:bg-current/10 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+      className="-my-0.5 -mr-0.5 inline-flex cursor-pointer items-center justify-center rounded-full p-0.5 opacity-70 outline-none transition-[opacity,transform,background-color] duration-150 ease-out before:absolute before:-inset-1.5 before:content-[''] relative hover:bg-current/10 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
     >
       <XIcon />
     </button>

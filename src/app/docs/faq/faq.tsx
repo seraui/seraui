@@ -79,6 +79,10 @@ export interface FaqListProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   type?: "single" | "multiple";
   /** Ids of the answers that start open. A position works as an id when an item has none. */
   defaultValue?: string[];
+  /** Ids of the open answers, for controlled use. Pair with `onValueChange`. */
+  value?: string[];
+  /** Called with the new list of open ids. */
+  onValueChange?: (value: string[]) => void;
   /** Show a search field. */
   searchable?: boolean;
   /** Show buttons to filter by `category`. */
@@ -89,13 +93,18 @@ export interface FaqListProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   emptyText?: string;
 }
 
-const plusPath = "M6 9l6 6 6-6";
+const chevronPath = "M6 9l6 6 6-6";
+
+/** Strong ease-out: responds at once, settles gently. */
+const ease = "ease-[cubic-bezier(0.23,1,0.32,1)]";
 
 /** The questions and answers. Each question is a button that opens its answer; arrow keys, Home and End move between them. */
 export function FaqList({
   items,
   type = "single",
-  defaultValue = [],
+  defaultValue,
+  value,
+  onValueChange,
   variant,
   searchable = false,
   categories = false,
@@ -106,7 +115,8 @@ export function FaqList({
   ...props
 }: FaqListProps) {
   const base = React.useId();
-  const [open, setOpen] = React.useState<string[]>(defaultValue);
+  const [inner, setInner] = React.useState<string[]>(defaultValue ?? []);
+  const open = value ?? inner;
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string | null>(null);
   const root = React.useRef<HTMLDivElement>(null);
@@ -121,8 +131,11 @@ export function FaqList({
     return hay.includes(q);
   });
 
-  const toggle = (key: string) =>
-    setOpen((cur) => (cur.includes(key) ? cur.filter((k) => k !== key) : type === "single" ? [key] : [...cur, key]));
+  const toggle = (key: string) => {
+    const next = open.includes(key) ? open.filter((k) => k !== key) : type === "single" ? [key] : [...open, key];
+    if (value === undefined) setInner(next);
+    onValueChange?.(next);
+  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const keys = ["ArrowDown", "ArrowUp", "Home", "End"];
@@ -196,7 +209,7 @@ export function FaqList({
                 key={it.key}
                 data-slot="faq-item"
                 data-state={isOpen ? "open" : "closed"}
-                className={cn(v === "cards" && "rounded-xl border bg-card text-card-foreground transition-[box-shadow,border-color] duration-300 data-[state=open]:border-ring/40 data-[state=open]:shadow-md motion-reduce:transition-none")}
+                className={cn(v === "cards" && "rounded-xl border bg-card text-card-foreground transition-[box-shadow,border-color] duration-200 data-[state=open]:border-ring/40 data-[state=open]:shadow-md motion-reduce:transition-none")}
               >
                 <Tag className="m-0" {...(Tag === "div" ? { role: "heading", "aria-level": 3 } : {})}>
                   <button
@@ -221,9 +234,9 @@ export function FaqList({
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={cn("size-5 shrink-0 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none", isOpen && "rotate-180")}
+                      className={cn("size-5 shrink-0 text-muted-foreground transition-transform duration-200", ease, "motion-reduce:transition-none", isOpen && "rotate-180")}
                     >
-                      <path d={plusPath} />
+                      <path d={chevronPath} />
                     </svg>
                   </button>
                 </Tag>
@@ -232,7 +245,7 @@ export function FaqList({
                   role="region"
                   aria-labelledby={tid}
                   inert={!isOpen}
-                  className={cn("grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
+                  className={cn("grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none", ease, isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}
                 >
                   <div className="overflow-hidden">
                     <div className={cn("text-pretty text-sm leading-relaxed text-muted-foreground @2xl/faq:text-base", v === "cards" ? "px-5 pb-5" : "px-1 pb-5 @2xl/faq:px-2", v === "numbered" && "pl-13 @2xl/faq:pl-15")}>{it.answer}</div>

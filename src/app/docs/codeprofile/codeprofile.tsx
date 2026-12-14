@@ -126,6 +126,7 @@ export function CodeProfileCard({
   }, [copied]);
 
   const copy = async () => {
+    if (!navigator.clipboard) return;
     const text = lines.map(lineToText).join("\n");
     try {
       await navigator.clipboard.writeText(text);
@@ -165,11 +166,11 @@ export function CodeProfileCard({
           <button
             type="button"
             onClick={copy}
-            aria-label={copied ? "Copied" : "Copy code"}
-            className="flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+            aria-label="Copy code"
+            className="flex h-7 min-w-[4.25rem] justify-center active:scale-[0.97] motion-reduce:transition-none cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             {copied ? (
-              <span className="text-success">Copied</span>
+              <span className="text-success" aria-hidden>Copied</span>
             ) : (
               <>
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-3.5">
@@ -181,10 +182,18 @@ export function CodeProfileCard({
             )}
           </button>
         )}
+        <span role="status" aria-live="polite" className="sr-only">
+          {copied ? "Copied to clipboard" : ""}
+        </span>
       </div>
 
       {/* Code */}
-      <div className="relative overflow-x-auto px-4 py-5 sm:px-6">
+      <div
+        role="region"
+        aria-label={`${fileName} source`}
+        tabIndex={0}
+        className="relative overflow-x-auto px-4 py-5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset sm:px-6"
+      >
         <pre className="relative flex font-mono text-xs leading-6 sm:text-sm">
           {lineNumbers && (
             <span aria-hidden className="mr-4 flex shrink-0 select-none flex-col items-end text-muted-foreground/60">

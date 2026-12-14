@@ -109,14 +109,14 @@ export function GradientAccordion({
             key={id}
             data-slot="gradient-accordion-item"
             data-open={isOpen}
-            className={cn("group/item relative rounded-xl p-px", item.disabled && "opacity-60")}
+            className={cn("group/item relative isolate rounded-xl p-px", item.disabled && "opacity-60")}
           >
             {/* soft glow behind the card */}
             {glow && (
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 -z-10 rounded-xl bg-(image:--g) bg-size-[300%_100%] blur-xl transition-opacity duration-500 motion-reduce:transition-none",
+                  "pointer-events-none absolute inset-0 -z-10 rounded-xl bg-(image:--g) bg-size-[300%_100%] blur-xl transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]",
                   isOpen ? "opacity-25" : "opacity-0"
                 )}
               />
@@ -125,7 +125,7 @@ export function GradientAccordion({
             <span
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute inset-0 rounded-xl bg-(image:--g) bg-size-[300%_100%] transition-[opacity,background-position] duration-700 ease-out group-hover/item:opacity-80 motion-reduce:transition-none",
+                "pointer-events-none absolute inset-0 rounded-xl bg-(image:--g) bg-size-[300%_100%] transition-[opacity,background-position] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover/item:opacity-80 motion-reduce:transition-[opacity]",
                 isOpen ? "bg-position-[100%_0] opacity-100" : "bg-position-[0_0] opacity-45"
               )}
             />
@@ -151,12 +151,12 @@ export function GradientAccordion({
                       {item.title}
                     </span>
                   </span>
-                  <span className="relative flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[rotate,color] duration-300 group-aria-expanded:rotate-180 group-aria-expanded:text-white">
+                  <span className="relative flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-300 group-aria-expanded:text-white">
                     <span
                       aria-hidden="true"
                       className="absolute inset-0 rounded-full bg-(image:--g) opacity-0 transition-opacity duration-300 group-aria-expanded:opacity-100"
                     />
-                    <span className="relative"><Chevron /></span>
+                    <span className="relative transition-[rotate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-aria-expanded:rotate-180 motion-reduce:transition-none"><Chevron /></span>
                   </span>
                 </button>
               </div>
@@ -165,14 +165,14 @@ export function GradientAccordion({
                 role="region"
                 aria-labelledby={triggerId}
                 className={cn(
-                  "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+                  "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                   isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 )}
               >
                 <div className="overflow-hidden" inert={!isOpen}>
                   <div
                     className={cn(
-                      "px-5 pb-5 leading-relaxed text-muted-foreground transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none",
+                      "px-5 pb-5 leading-relaxed text-muted-foreground transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-y-0 motion-reduce:transition-[opacity]",
                       isOpen ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
                     )}
                   >

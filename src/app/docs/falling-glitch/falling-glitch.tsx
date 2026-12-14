@@ -49,6 +49,7 @@ export function FallingGlitch({
   const cfg = React.useRef({ colors, characters, fontSize, background, fallSpeed, glitchSpeed, glitchIntensity, paused });
   cfg.current = { colors, characters, fontSize, background, fallSpeed, glitchSpeed, glitchIntensity, paused };
   // Only things that change the grid or the look rebuild it. Speeds are read live.
+  const kickRef = React.useRef<() => void>(() => {});
   const key = `${colors.join()}|${characters}|${fontSize}|${background}`;
 
   React.useEffect(() => {
@@ -115,14 +116,22 @@ export function FallingGlitch({
       draw();
     };
 
+    const active = () => !cfg.current.paused && visible && !reduced.matches;
+
+    // The loop only runs while something is moving; it stops when paused, offscreen or reduced-motion.
+    const start = () => {
+      if (raf || !active()) return;
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    };
+    kickRef.current = start;
+
     const frame = (t: number) => {
+      raf = 0;
+      if (!active()) return;
       raf = requestAnimationFrame(frame);
       const c = cfg.current;
-      if (c.paused || !visible || reduced.matches) {
-        last = t;
-        return;
-      }
-      const dt = Math.min(3, (t - last) / 16.667 || 1); // keeps the speed the same on any screen
+      const dt = last ? Math.min(3, (t - last) / 16.667) : 1; // keeps the speed the same on any screen
       last = t;
       if (t - lastGlitch > c.glitchSpeed) {
         lastGlitch = t;
@@ -144,24 +153,35 @@ export function FallingGlitch({
     };
 
     build();
-    raf = requestAnimationFrame(frame);
+    start();
 
     const ro = new ResizeObserver(build);
     ro.observe(box);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      start();
     });
     io.observe(box);
-    const onMotion = () => draw();
+    const onMotion = () => {
+      draw();
+      start();
+    };
     reduced.addEventListener("change", onMotion);
 
     return () => {
       cancelAnimationFrame(raf);
+      raf = 0;
+      kickRef.current = () => {};
       ro.disconnect();
       io.disconnect();
       reduced.removeEventListener("change", onMotion);
     };
   }, [key]);
+
+  // Resume the loop when `paused` flips back to false.
+  React.useEffect(() => {
+    kickRef.current();
+  }, [paused]);
 
   return (
     <div

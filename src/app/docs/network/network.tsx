@@ -130,7 +130,7 @@ function Avatar({ node }: { node: NetworkNode }) {
   return (
     <img
       src={node.image}
-      alt="avatar"
+      alt=""
       draggable={false}
       loading="lazy"
       onError={() => setFailed(true)}

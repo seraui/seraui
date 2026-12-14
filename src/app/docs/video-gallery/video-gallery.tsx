@@ -124,6 +124,7 @@ export function VideoGalleryHeader({ title, description, as: Tag = "h2", classNa
 
 function Thumbnail({ item, className }: { item: VideoItem; className?: string }) {
   const [failed, setFailed] = React.useState(false);
+  React.useEffect(() => setFailed(false), [item.thumbnail]);
   return (
     <span aria-hidden="true" className={cn("relative block overflow-hidden bg-muted", className)} style={{ aspectRatio: item.aspectRatio ?? "16/9" }}>
       {item.thumbnail && !failed ? (
@@ -133,7 +134,7 @@ function Thumbnail({ item, className }: { item: VideoItem; className?: string })
           alt=""
           loading="lazy"
           onError={() => setFailed(true)}
-          className="size-full object-cover transition-transform duration-500 group-hover/card:scale-105 motion-reduce:transition-none"
+          className="size-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/card:scale-105 motion-reduce:transition-none"
         />
       ) : (
         <span className={cn("block size-full bg-gradient-to-br", tintOf(item.title))} />
@@ -144,7 +145,7 @@ function Thumbnail({ item, className }: { item: VideoItem; className?: string })
 
 function PlayBadge({ className }: { className?: string }) {
   return (
-    <span aria-hidden="true" className={cn("inline-flex size-12 items-center justify-center rounded-full bg-white/90 text-black shadow-lg backdrop-blur transition-transform duration-300 group-hover/card:scale-110 motion-reduce:transition-none", className)}>
+    <span aria-hidden="true" className={cn("inline-flex size-12 items-center justify-center rounded-full bg-white/90 text-black shadow-lg backdrop-blur transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/card:scale-110 group-active/card:scale-95 motion-reduce:transition-none motion-reduce:group-active/card:scale-100", className)}>
       <PlayIcon className="size-5" />
     </span>
   );
@@ -152,15 +153,15 @@ function PlayBadge({ className }: { className?: string }) {
 
 /* --------------------------------- VideoCard ------------------------------- */
 
-const cardVariants = cva("group/card relative block w-full cursor-pointer text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50", {
+const cardVariants = cva("group/card relative block w-full cursor-pointer text-left outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50", {
   variants: {
     variant: {
       /** Picture on top, text under it, in a bordered card. */
-      cards: "flex flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none",
+      cards: "flex flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:shadow-lg",
       /** Picture fills the card, text sits on a dark gradient. */
       overlay: "overflow-hidden rounded-2xl bg-muted text-white",
       /** A small picture beside the text, in a row. */
-      list: "flex items-start gap-4 rounded-2xl border bg-card p-3 text-card-foreground transition-shadow duration-300 hover:shadow-md motion-reduce:transition-none",
+      list: "flex items-start gap-4 rounded-2xl border bg-card p-3 text-card-foreground transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:shadow-md",
     },
   },
   defaultVariants: { variant: "cards" },
@@ -211,7 +212,7 @@ export function VideoCard({ item, variant = "cards", className, ...props }: Vide
         <>
           <span className="relative block">
             <Thumbnail item={item} className="w-full" />
-            <span className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors group-hover/card:bg-black/25 motion-reduce:transition-none">
+            <span className="absolute inset-0 flex items-center justify-center bg-black/10 transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/card:bg-black/25">
               <PlayBadge />
             </span>
             {duration && <span className="absolute bottom-2 right-2">{duration}</span>}
@@ -291,27 +292,30 @@ export interface VideoDialogProps {
 export function VideoDialog({ item, onClose, onPrevious, onNext, position }: VideoDialogProps) {
   const ref = React.useRef<HTMLDialogElement>(null);
   const titleId = React.useId();
-  const last = React.useRef<VideoItem | null>(null);
-  if (item) last.current = item;
-  const shown = item ?? last.current;
+  const isOpen = Boolean(item);
 
   React.useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (item && !d.open) {
+    if (isOpen && !d.open) {
       d.showModal();
-      document.documentElement.style.overflow = "hidden";
-    } else if (!item && d.open) {
+    } else if (!isOpen && d.open) {
       d.close();
     }
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [item]);
+  }, [isOpen]);
 
-  if (!shown) return null;
-  const nav = "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4";
-  const entries = shown.details ? Object.entries(shown.details) : [];
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = prev;
+    };
+  }, [isOpen]);
+
+  if (!item) return null;
+  const nav = "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:bg-muted active:scale-[0.96] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4";
+  const entries = item.details ? Object.entries(item.details) : [];
 
   return (
     <dialog
@@ -323,10 +327,12 @@ export function VideoDialog({ item, onClose, onPrevious, onNext, position }: Vid
         if (e.target === ref.current) onClose();
       }}
       onKeyDown={(e) => {
-        if (e.key === "ArrowLeft" && onPrevious && (e.target as HTMLElement).tagName !== "IFRAME") onPrevious();
-        if (e.key === "ArrowRight" && onNext && (e.target as HTMLElement).tagName !== "IFRAME") onNext();
+        const tag = (e.target as HTMLElement).tagName;
+        if (tag === "IFRAME" || tag === "VIDEO" || tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowLeft" && onPrevious) onPrevious();
+        if (e.key === "ArrowRight" && onNext) onNext();
       }}
-      className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92vh] w-[min(64rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border bg-background p-0 text-foreground shadow-2xl transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:scale-[0.96] motion-reduce:starting:scale-100 backdrop:bg-black/70 backdrop:backdrop-blur-sm backdrop:transition-opacity backdrop:duration-200 backdrop:ease-[cubic-bezier(0.23,1,0.32,1)] starting:backdrop:opacity-0"
     >
       <div className="flex max-h-[92vh] flex-col overflow-y-auto">
         <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
@@ -349,14 +355,14 @@ export function VideoDialog({ item, onClose, onPrevious, onNext, position }: Vid
             </button>
           </div>
         </div>
-        <VideoPlayer item={shown} className="max-h-[60vh] w-full" />
+        <VideoPlayer item={item} className="max-h-[60vh] w-full" />
         <div className="grid gap-6 p-5 @container @xl:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
           <div>
-            {shown.category && <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{shown.category}</p>}
+            {item.category && <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{item.category}</p>}
             <h2 id={titleId} className="mt-1 text-xl font-semibold tracking-tight">
-              {shown.title}
+              {item.title}
             </h2>
-            {shown.description && <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{shown.description}</p>}
+            {item.description && <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
           </div>
           {entries.length > 0 && (
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 self-start text-sm">
@@ -417,25 +423,29 @@ export function VideoGalleryGrid({ items, variant = "cards", columns, searchable
   const index = shown.findIndex((i) => i.id === openId);
   const current = index >= 0 ? shown[index] : null;
 
-  // When the category or the search changes, the cards fade and rise in one after another.
-  // It uses the Web Animations API, so it needs no CSS file, and it is skipped for reduced motion.
-  const filterKey = `${category ?? ""}|${q}`;
+  // When the category changes, the cards fade and rise in one after another (never on search typing).
+  // Uses the Web Animations API with cleanup on re-run, and drops movement for reduced motion.
   React.useEffect(() => {
     if (firstRun.current) {
       firstRun.current = false;
       return;
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    Array.from(listRef.current?.children ?? []).forEach((el, i) => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animations = Array.from(listRef.current?.children ?? []).map((el, i) =>
       el.animate(
-        [
-          { opacity: 0, transform: "translateY(16px) scale(0.97)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 400, delay: Math.min(i, 8) * 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }
-      );
-    });
-  }, [filterKey]);
+        reduced
+          ? [{ opacity: 0 }, { opacity: 1 }]
+          : [
+              { opacity: 0, transform: "translateY(8px) scale(0.98)" },
+              { opacity: 1, transform: "none" },
+            ],
+        reduced
+          ? { duration: 150, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+          : { duration: 220, delay: Math.min(i, 6) * 30, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }
+      )
+    );
+    return () => animations.forEach((a) => a.cancel());
+  }, [category]);
 
   const open = (item: VideoItem, el: HTMLElement) => {
     lastTrigger.current = el;
@@ -446,9 +456,12 @@ export function VideoGalleryGrid({ items, variant = "cards", columns, searchable
     setOpenId(null);
     lastTrigger.current?.focus();
   };
-  const go = (d: number) => setOpenId(shown[(index + d + shown.length) % shown.length].id);
+  const go = (d: number) => {
+    if (index < 0 || shown.length === 0) return;
+    setOpenId(shown[(index + d + shown.length) % shown.length].id);
+  };
 
-  const pill = "inline-flex h-8 cursor-pointer whitespace-nowrap items-center rounded-full border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none";
+  const pill = "inline-flex h-8 cursor-pointer whitespace-nowrap items-center rounded-full border px-3 text-sm outline-none transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50";
   const cols = variant === "list" ? undefined : columns ?? 3;
 
   return (
@@ -458,7 +471,7 @@ export function VideoGalleryGrid({ items, variant = "cards", columns, searchable
           {categories && cats.length > 0 && (
             <div role="group" aria-label="Filter by category" className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1 [scrollbar-width:none] @4xl/vg:flex-wrap @4xl/vg:overflow-visible [&::-webkit-scrollbar]:hidden [&>button]:shrink-0">
               {[null, ...cats].map((c) => (
-                <button key={c ?? "all"} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={cn(pill, category === c ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>
+                <button key={c ?? "all"} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={cn(pill, category === c ? "border-primary bg-primary text-primary-foreground" : "text-muted-foreground [@media(hover:hover)]:hover:bg-muted [@media(hover:hover)]:hover:text-foreground")}>
                   {c ?? "All"}
                 </button>
               ))}
@@ -539,7 +552,7 @@ export function VideoPlaylist({ items, defaultId, label = "Playlist", className,
               aria-current={item.id === current.id}
               onClick={() => setId(item.id)}
               className={cn(
-                "group/card flex w-full cursor-pointer items-center gap-3 rounded-xl border p-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
+                "group/card flex w-full cursor-pointer items-center gap-3 rounded-xl border p-2 text-left outline-none transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:bg-muted active:scale-[0.99] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 item.id === current.id && "border-primary bg-muted"
               )}
             >

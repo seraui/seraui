@@ -1,6 +1,6 @@
 # Divider 
 
-A versatile divider component for creating visual separation between content sections with customizable styles and orientations.
+A line that separates content, with an optional label in the middle. It follows your theme's border color and has no built-in margin, so you decide the spacing.
 
 ## Preview
 
@@ -8,192 +8,52 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/divider/divider.tsx`
+See implementation in: `src/app/docs/divider/divider-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add divider.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/divider/divider.tsx`
+## Code
 
-## Features
+See implementation in: `src/app/docs/divider/examples/variants.tsx`
 
-- 🎨 **Multiple Variants**: Solid, dashed, dotted, and gradient styles
-- 📐 **Flexible Orientation**: Horizontal and vertical dividers
-- 🎯 **Customizable**: Adjustable thickness, color, and spacing
-- ♿ **Accessible**: Proper ARIA attributes for screen readers
-- 📱 **Responsive**: Works seamlessly across all device sizes
+### Vertical
 
-## Usage
+Use a vertical divider between links, or with a label between two blocks.
 
-### Basic Divider
+## Preview
 
-```tsx
+Interactive component preview available in the web version.
 
-```
+## Code
 
-### With Custom Styling
-
-```tsx
-
-```
-
-## Use Cases
-
-### 1. Content Sections
-
-Perfect for separating different content sections in articles or blog posts:
-
-```tsx
-
-    Introduction
-    Welcome to our comprehensive guide...
-
-    Getting Started
-    Let's begin with the basics...
-
-```
-
-### 2. Navigation Menus
-
-Separate navigation items or menu sections:
-
-```tsx
-
-  Home
-  
-  About
-  
-  Contact
-
-```
-
-### 3. Card Components
-
-Create visual separation within cards:
-
-```tsx
-
-  User Profile
-  john.doe@example.com
-
-    Last Login
-    2 hours ago
-
-```
-
-### 4. Form Sections
-
-Organize form fields into logical groups:
-
-```tsx
-
-    Personal Information
-
-    Address Details
-
-```
-
-### 5. Dashboard Widgets
-
-Separate different metrics or widgets:
-
-```tsx
-
-    Total Users
-    1,234
-
-    Revenue
-    $45,678
-
-```
-
-### 6. Comment Threads
-
-Separate individual comments or replies:
-
-```tsx
-
-    John Doe
-    Great article! Very informative.
-
-    Jane Smith
-    Thanks for sharing this resource.
-
-```
-
-### 7. Pricing Tables
-
-Create clear separation between pricing tiers:
-
-```tsx
-
-    Basic
-    $9/mo
-    ...
-
-    Pro
-    $29/mo
-    ...
-
-```
+See implementation in: `src/app/docs/divider/examples/vertical.tsx`
 
 ## API Reference
 
+### Divider
+
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'gradient'` | `'solid'` | Visual style of the divider |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the divider |
-| `thickness` | `number` | `1` | Thickness in pixels |
-| `color` | `string` | `'gray'` | Color of the divider |
-| `opacity` | `number` | `1` | Opacity level (0-1) |
-| `height` | `number` | - | Height for vertical dividers |
-| `className` | `string` | - | Additional CSS classes |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the line |
+| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'gradient'` | `'solid'` | Line style. `gradient` fades out at both ends |
+| `thickness` | `number` | `1` | Line thickness in px |
+| `color` | `string` | theme border | Any CSS color, for example `var(--primary)` |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | Where the label sits, when there are children |
+| `decorative` | `boolean` | `true` | Hide from screen readers. Set `false` for a real separator |
+| `children` | `ReactNode` | - | Optional label shown in the line |
+| `className` | `string` | - | Classes for the root, for example `my-6` |
 
-## Best Practices
+`dividerVariants` is also exported if you want the line styles on your own element.
 
-1. **Consistent Spacing**: Use consistent margins around dividers
-2. **Semantic Usage**: Use dividers to enhance content hierarchy
-3. **Accessibility**: Ensure sufficient color contrast
-4. **Responsive Design**: Consider how dividers appear on mobile
-5. **Visual Balance**: Don't overuse dividers - they should enhance, not clutter
+## Accessibility
 
-## Examples in Real Applications
-
-### E-commerce Product Page
-
-```tsx
-
-  Product Name
-  $99.99
-
-    Description
-    Product description here...
-
-    Customer Reviews
-    {/* Reviews content */}
-
-```
-
-### Settings Panel
-
-```tsx
-
-    Account Settings
-    {/* Account settings */}
-
-    Privacy Settings
-    {/* Privacy settings */}
-
-    Notification Settings
-    {/* Notification settings */}
-
-```
+- By default the divider is decorative and ignored by screen readers. Pass `decorative={false}` when it marks a real change of topic, and it becomes a `separator` with its orientation.
+- The lines are hidden from assistive technology. A label stays readable text.
+- Label and lines use theme colors, so contrast follows your light and dark themes.
 
 ---
 

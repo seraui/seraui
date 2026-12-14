@@ -126,23 +126,23 @@ export function MasonryTile({
       {image && !failed ? (
         <img
           src={image}
-          alt="image"
+          alt=""
           loading="lazy"
           onError={() => setFailed(true)}
           style={{ aspectRatio: `1 / ${ratio}` }}
-          className="block h-auto w-full transform-gpu object-cover transition-transform duration-500 ease-out motion-safe:group-hover/tile:scale-105"
+          className="block h-auto w-full transform-gpu object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/tile:scale-105"
         />
       ) : (
         <div
           aria-hidden="true"
-          className="w-full transform-gpu transition-transform duration-500 ease-out motion-safe:group-hover/tile:scale-105"
+          className="w-full transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/tile:scale-105"
           style={{
             aspectRatio: `1 / ${ratio}`,
             background: `radial-gradient(circle at 25% 20%, hsl(${(hue + 120) % 360} 90% 70% / .8), transparent 55%), linear-gradient(145deg, hsl(${hue} 75% 55%), hsl(${(hue + 60) % 360} 75% 42%))`,
           }}
         />
       )}
-      <figcaption className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 motion-reduce:transition-none">
+      <figcaption className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/70 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 [@media(hover:none)]:opacity-100 motion-reduce:transition-none">
         <div className="flex justify-end">
           <button
             type="button"
@@ -161,7 +161,6 @@ export function MasonryTile({
         </div>
         <p className="truncate text-sm font-semibold text-white">{title}</p>
       </figcaption>
-      <span className="sr-only">{title}</span>
     </figure>
   );
 }

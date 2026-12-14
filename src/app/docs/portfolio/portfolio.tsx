@@ -81,11 +81,13 @@ export type PortfolioHeroProps = {
 };
 
 function Avatar({ avatar, name, className }: { avatar?: PortfolioAvatar; name: string; className?: string }) {
-  const [failed, setFailed] = React.useState(false);
+  const [failedSrc, setFailedSrc] = React.useState<string>();
+  const failed = failedSrc === avatar?.src;
   const initials =
     avatar?.initials ??
     name
-      .split(" ")
+      .split(/\s+/)
+      .filter(Boolean)
       .map((w) => w[0])
       .slice(0, 2)
       .join("")
@@ -102,7 +104,7 @@ function Avatar({ avatar, name, className }: { avatar?: PortfolioAvatar; name: s
         <img
           src={avatar.src}
           alt={avatar.alt ?? name}
-          onError={() => setFailed(true)}
+          onError={() => setFailedSrc(avatar.src)}
           className="size-full object-cover"
         />
       ) : (
@@ -134,7 +136,7 @@ export function PortfolioHero({
   let step = 0;
   const reveal = (extra?: string) => ({
     className: cn(extra, animate && "animate-fade-in-up motion-reduce:animate-none"),
-    style: animate ? { animationDelay: `${step++ * 90}ms` } : undefined,
+    style: animate ? { animationDelay: `${Math.min(step++, 6) * 80}ms` } : undefined,
   });
 
   const text = (
@@ -181,7 +183,7 @@ export function PortfolioHero({
           {primaryAction && (
             <a
               href={primaryAction.href}
-              className="inline-flex h-10 items-center rounded-[10px] bg-linear-to-b from-brand-400 to-brand-500 px-5 text-sm font-medium text-white shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] outline-none hover:brightness-105 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="inline-flex h-10 items-center rounded-[10px] bg-linear-to-b from-brand-400 to-brand-500 px-5 text-sm font-medium text-white shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] outline-none transition-[filter,transform] duration-150 ease-out hover:brightness-105 active:scale-[0.97] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               {primaryAction.label}
             </a>
@@ -189,7 +191,7 @@ export function PortfolioHero({
           {secondaryAction && (
             <a
               href={secondaryAction.href}
-              className="inline-flex h-10 items-center rounded-[10px] border bg-background px-5 text-sm font-medium text-title shadow-xs outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="inline-flex h-10 items-center rounded-[10px] border bg-background px-5 text-sm font-medium text-title shadow-xs outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-accent active:scale-[0.97] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               {secondaryAction.label}
             </a>

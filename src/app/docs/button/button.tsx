@@ -72,6 +72,7 @@ function Button({
   ...props
 }: ButtonProps) {
   const [ripples, setRipples] = React.useState<Ripple[]>([]);
+  const rippleId = React.useRef(0);
 
   // Icon-only buttons become square in the matching size.
   const iconOnly = !children && Boolean(iconLeft || iconRight);
@@ -101,10 +102,9 @@ function Button({
       x: event.clientX - rect.left - rippleSize / 2,
       y: event.clientY - rect.top - rippleSize / 2,
       size: rippleSize,
-      id: Date.now(),
+      id: rippleId.current++,
     };
     setRipples((current) => [...current, ripple]);
-    setTimeout(() => setRipples((current) => current.slice(1)), 700);
     onClick?.(event);
   };
 
@@ -133,7 +133,10 @@ function Button({
         <span className="relative z-10 inline-flex">{iconRight}</span>
       )}
 
-      <span aria-hidden className="pointer-events-none absolute inset-0">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 motion-reduce:hidden"
+      >
         {ripples.map((ripple) => (
           <span
             key={ripple.id}
@@ -141,6 +144,9 @@ function Button({
               "absolute animate-ripple rounded-full",
               rippleColor[variant ?? "default"] ?? "bg-foreground/10"
             )}
+            onAnimationEnd={() =>
+              setRipples((current) => current.filter((r) => r.id !== ripple.id))
+            }
             style={{
               left: ripple.x,
               top: ripple.y,

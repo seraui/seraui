@@ -1,8 +1,6 @@
 # Amazon Gift Card 
 
-A beautifully designed gift card component with realistic scratch-off effect, frosted glass styling, and interactive elements. Perfect for promotional campaigns, reward systems, and e-commerce applications.
-
-## Preview
+A gift card with two jobs. In `redeem` mode, the person types a code, which formats itself into groups of four, and the card checks it, shows a spinner, and then shows an error or a "added to your balance" message. In `reveal` mode, you give the code, and the person uncovers it by clicking the striped cover and copies it with one button. It works for any shop and any currency, has five accent colours, follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
 ## Preview
 
@@ -10,160 +8,67 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/amazongift/amazongift.tsx`
+See implementation in: `src/app/docs/amazongift/amazongift-view.tsx`
+
+Try it: type `AS25NJZ1KLO9` to see it accepted. Any other full code shows the error, and a short one asks for the missing characters.
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
+## Preview
 
-    CLI
-    Manual
+Interactive component preview available in the web version.
 
-    ```bash
-npx shadcn@latest add amazongift.json
-```
+## Code
 
-    Code available at: `src/app/docs/amazongift/amazongift.tsx`
+See implementation in: `src/app/docs/amazongift/examples/reveal.tsx`
 
-## Basic Usage
+The code is in the page from the start, only blurred and hidden behind the cover. Do not use `reveal` for a code that must stay secret from someone who can inspect the page.
 
-After installation, import and use the component in your React application:
+## Other Shops And Currencies
 
-```tsx
+Change `brand`, `amount`, `currency` and `accent`. The amount is formatted for the visitor's language, so `EUR` and `GBP` show their own symbols. Set `title`, `description`, `buttonLabel` and `note` for your own text, and `note={null}` to hide the small print.
 
-function App() {
-  return (
+## Preview
 
-  );
-}
-```
+Interactive component preview available in the web version.
 
-## Component Structure
+## Code
 
-The Amazon Gift Card component consists of several key visual elements:
+See implementation in: `src/app/docs/amazongift/examples/brands.tsx`
 
-### 1. Card Container
-- Rounded card with shadow and border
-- Responsive padding and max-width constraints
-- Dark mode compatible background colors
+## Accessibility
 
-### 2. Decorative Punch Hole
-- Top-centered punch hole detail for authenticity
-- Custom clip-path for realistic shape
-- Subtle border and background styling
+- The code field has a label for screen readers, `aria-invalid` when the code is wrong, and its message is linked with `aria-describedby`.
+- The error uses `role="alert"`, and the success message uses `role="status"`.
+- The cover in `reveal` mode is a real button, so it works with Tab, Enter and Space. When the code is uncovered, the cover leaves the Tab order.
+- The code is announced when it is uncovered. Before that, only dots are shown.
+- White text sits on the accent colour. Choose accents with enough contrast, or use the five built in.
+- Under `prefers-reduced-motion`, the cover, blur and spinner do not animate.
 
-### 3. Header Section
-- Gift card title and description
-- Centered layout with proper typography
-- Responsive text sizing
+## Props
 
-### 4. Frosted Glass Section
-- Backdrop-blur effect for modern appearance
-- Contains gift card value and code input
-- Subtle border and shadow effects
+### GiftCard
 
-### 5. Scratch-Off Effect
-- Interactive peeling sticker illusion
-- Chevron pattern background
-- 3D shadow effects for depth
-- Angled clip-path for realistic peel
+| Prop          | Type                                           | Default                          | Description                                                       |
+| ------------- | ---------------------------------------------- | -------------------------------- | ----------------------------------------------------------------- |
+| `mode`        | `"redeem" \| "reveal"`                         | `"redeem"`                       | Type a code, or uncover and copy a code you give                  |
+| `brand`       | `string`                                       | `"Amazon.com"`                   | Name of the shop or service                                       |
+| `amount`      | `number`                                       | `100`                            | Value of the card                                                 |
+| `currency`    | `string`                                       | `"USD"`                          | ISO currency code                                                 |
+| `title`       | `ReactNode`                                    | brand, amount and "Gift Card"    | Heading                                                           |
+| `description` | `ReactNode`                                    | depends on `mode`                | Text under the heading                                            |
+| `code`        | `string`                                       | `"AS25-NJZ1-KLO9"`               | The code to uncover, in `reveal` mode                             |
+| `codeLength`  | `number`                                       | `12`                             | Characters in a code, shown in groups of 4                        |
+| `onRedeem`    | `(code: string) => void \| Promise`            | —                                | Called with the code. Throw an `Error` to show its message        |
+| `onReveal`    | `() => void`                                   | —                                | Called when the code is uncovered                                 |
+| `buttonLabel` | `string`                                       | `"Redeem gift card"`             | Text of the main button in `redeem` mode                          |
+| `note`        | `ReactNode`                                    | "Use your code within 30 days..." | Small print. `null` hides it                                     |
+| `accent`      | `"violet" \| "amber" \| "emerald" \| "rose" \| "sky"` | `"violet"`            | Colour of the button, glow and highlights                         |
+| `className`   | `string`                                       | —                                | Classes for the outer element                                     |
 
-### 6. CTA Button
-- Purple gradient with glow effect
-- Hover state transitions
-- Full-width responsive design
+## Upgrading
 
-## Customization
-
-### Gift Card Value
-
-Modify the gift card amount and currency:
-
-```tsx
-
-  Amazon.com
-  $50 {/* Change amount */}
-
-```
-
-### Brand Customization
-
-Update the brand name and styling:
-
-```tsx
-
-  Your Brand $100 Gift Card
-
-  YourBrand.com
-  $100
-
-```
-
-### Color Scheme
-
-Customize the purple theme colors:
-
-```tsx
-// Button styling
-
-// Glow effect
-style={{
-  boxShadow: '0 0 25px rgba(59, 130, 246, 0.5), 0 5px 15px -5px rgba(59, 130, 246, 0.4)',
-}}
-
-// Focus ring
-className="focus-within:ring-blue-500/50 dark:focus-within:ring-blue-400/50"
-```
-
-### Coupon Code Placeholder
-
-Update the default coupon code format:
-
-```tsx
-
-```
-
-## Advanced Features
-
-### Dynamic Gift Card Values
-
-Create dynamic gift cards with different values:
-
-```tsx
-const GiftCardWithValue = ({ amount, currency = '$' }) => {
-  return (
-    
-      Amazon.com
-      {currency}{amount}
-    
-  );
-};
-```
-
-### Code Generation
-
-Implement automatic coupon code generation:
-
-```tsx
-const generateCouponCode = () => {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const segments = [];
-
-  for (let i = 0; i  {
-  if (!couponCode.trim()) {
-    alert('Please enter a valid coupon code');
-    return;
-  }
-
-  // Static version - no server API needed
-  // You can integrate with external services like Stripe, PayPal, etc.
-  if (couponCode === 'SERA2025') {
-    alert('Demo coupon accepted! In production, integrate with your payment provider.');
-  } else {
-    alert('Invalid coupon code. Try: SERA2025');
-  }
-};
-```
+The old card had a decorative "peel" that did nothing, a fixed Amazon title and a button that did not do anything. It is now `GiftCard`, which is also the default export, and the peel is a working cover in `reveal` mode. The code field now formats what is typed and checks it. The fixed dark purple colours are replaced by your theme and the `accent` prop. The punch hole at the top is now a slot, drawn with plain borders instead of a clip path.
 
 ---
 

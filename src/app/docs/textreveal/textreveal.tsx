@@ -42,12 +42,24 @@ function TextReveal({
   const [active, setActive] = React.useState(0);
   const [reduced, setReduced] = React.useState(false);
 
-  const words = text.split(/\s+/).filter(Boolean);
-  const units = by === "word" ? words : words.flatMap((w) => Array.from(w));
-  const total = units.length;
+  const words = React.useMemo(
+    () => text.split(/\s+/).filter(Boolean),
+    [text]
+  );
+  const total = React.useMemo(
+    () =>
+      by === "word"
+        ? words.length
+        : words.reduce((sum, w) => sum + Array.from(w).length, 0),
+    [words, by]
+  );
 
   React.useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   // blur: start when the text enters the screen.
@@ -72,7 +84,7 @@ function TextReveal({
           setVisible(false);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
     observer.observe(el);
     return () => {
@@ -84,7 +96,7 @@ function TextReveal({
   // scroll: reveal units in step with scroll position.
   React.useEffect(() => {
     const el = ref.current;
-    if (!el || variant !== "scroll") return;
+    if (!el || variant !== "scroll" || reduced) return;
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -98,32 +110,43 @@ function TextReveal({
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [variant, total]);
+  }, [variant, total, reduced]);
 
   const step = stagger ?? (by === "word" ? 80 : 25);
+  const clampedDim = Math.min(1, Math.max(0, dim));
   let index = 0;
-  const unitProps = (i: number): { className: string; style: React.CSSProperties } =>
+  const unitProps = (i: number): { className: string; style?: React.CSSProperties } =>
     variant === "blur"
-      ? {
-          className: cn(
-            "inline-block",
-            visible ? "animate-reveal-word" : "opacity-0",
-            "motion-reduce:animate-none motion-reduce:opacity-100"
-          ),
-          style: {
-            animationDelay: `${i * step}ms`,
-            ...(duration ? ({ "--reveal-duration": `${duration}s` } as React.CSSProperties) : null),
-          },
-        }
+      ? reduced
+        ? {
+            className: cn(
+              "inline-block transition-opacity duration-200 ease-out",
+              visible ? "opacity-100" : "opacity-0"
+            ),
+          }
+        : {
+            className: cn(
+              "inline-block motion-reduce:animate-none",
+              visible ? "animate-reveal-word" : "opacity-0"
+            ),
+            style: {
+              animationDelay: `${i * step}ms`,
+              animationTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
+              ...(duration !== undefined
+                ? ({ "--reveal-duration": `${duration}s` } as React.CSSProperties)
+                : null),
+            },
+          }
       : {
-          className: "inline-block transition-opacity duration-300 motion-reduce:transition-none",
-          style: { opacity: reduced || i < active ? 1 : dim },
+          className:
+            "inline-block transition-opacity duration-200 ease-out motion-reduce:transition-none",
+          style: { opacity: reduced || i < active ? 1 : clampedDim },
         };
 
   return (

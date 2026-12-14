@@ -107,7 +107,10 @@ function Chevron({ open }: { open: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={cn("text-muted-foreground size-5 shrink-0 transition-transform duration-200", open && "rotate-180")}
+      className={cn(
+        "text-muted-foreground size-5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+        open && "rotate-180",
+      )}
     >
       <path d="m6 9 6 6 6-6" />
     </svg>
@@ -126,9 +129,18 @@ function Timeline({
 }: TimelineProps) {
   const uid = React.useId();
   const keyOf = (item: TimelineItem) => item.id ?? item.title;
-  const [open, setOpen] = React.useState<Set<string>>(
-    () => new Set(defaultExpanded === "all" ? items.map(keyOf) : defaultExpanded),
-  );
+  const [open, setOpen] = React.useState<Set<string>>(() => {
+    if (expandMode === "single") {
+      if (defaultExpanded === "all") {
+        const firstCollapsible = items.find((item) =>
+          Boolean(item.details?.length || item.tags?.length || item.content),
+        );
+        return firstCollapsible ? new Set([keyOf(firstCollapsible)]) : new Set();
+      }
+      return new Set(defaultExpanded.slice(0, 1));
+    }
+    return new Set(defaultExpanded === "all" ? items.map(keyOf) : defaultExpanded);
+  });
 
   const toggle = (key: string) =>
     setOpen((prev) => {
@@ -151,6 +163,7 @@ function Timeline({
         const collapsible = expandable && hasBody;
         const isOpen = !collapsible || open.has(key);
         const panelId = `${uid}-${i}-panel`;
+        const triggerId = `${uid}-${i}-trigger`;
         const right = alternate && i % 2 === 1;
 
         const header = (
@@ -172,7 +185,7 @@ function Timeline({
 
         return (
           <li
-            key={key}
+            key={`${key}-${i}`}
             data-slot="timeline-item"
             data-status={item.status}
             className={cn(
@@ -210,18 +223,19 @@ function Timeline({
                 className={cn(
                   "text-card-foreground transition-colors",
                   !minimal && "bg-card border-border/60 rounded-2xl border p-4 shadow-xs",
-                  !minimal && collapsible && "hover:bg-accent/40",
+                  !minimal && collapsible && "[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/40",
                   !minimal && item.status === "current" && "border-primary/30",
                   item.status === "upcoming" && "opacity-70",
                 )}
               >
                 {collapsible ? (
                   <button
+                    id={triggerId}
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(key)}
-                    className="focus-visible:ring-ring/50 -m-1 w-[calc(100%+0.5rem)] cursor-pointer rounded-lg p-1 text-left outline-none focus-visible:ring-[3px]"
+                    className="focus-visible:ring-ring/50 -m-1 w-[calc(100%+0.5rem)] cursor-pointer rounded-lg p-1 text-left outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] focus-visible:ring-[3px] motion-reduce:transition-none motion-reduce:active:scale-100"
                   >
                     {header}
                   </button>
@@ -238,14 +252,20 @@ function Timeline({
                 {hasBody && (
                   <div
                     id={panelId}
-                    role="region"
+                    role={collapsible ? "region" : undefined}
+                    aria-labelledby={collapsible ? triggerId : undefined}
                     inert={!isOpen}
                     className={cn(
-                      "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
+                      "grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                       isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                     )}
                   >
-                    <div className="overflow-hidden">
+                    <div
+                      className={cn(
+                        "overflow-hidden transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                        isOpen ? "opacity-100" : "opacity-0",
+                      )}
+                    >
                       <div className="space-y-3 pt-3">
                         {item.details && (
                           <ul className="space-y-2">

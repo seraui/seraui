@@ -65,6 +65,8 @@ function FlipWords({
   pauseOnHover = true,
   className,
   style: rootStyle,
+  onPointerEnter,
+  onPointerLeave,
   ...props
 }: FlipWordsProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
@@ -76,6 +78,9 @@ function FlipWords({
   const [inView, setInView] = React.useState(true);
   const count = words.length;
   const wordsKey = words.join("\u0000");
+  // Read the latest words inside the timer without restarting it when the parent passes a new array each render.
+  const wordsRef = React.useRef(words);
+  wordsRef.current = words;
   const paused = (pauseOnHover && hovered) || !inView;
   const style = effects[effect];
 
@@ -91,11 +96,11 @@ function FlipWords({
   React.useEffect(() => {
     if (count < 2 || paused) return;
     const timer = setTimeout(() => {
-      setLeaving({ id: index, word: words[index % count] });
+      setLeaving({ id: index, word: wordsRef.current[index % count] });
       setIndex((i) => (i + 1) % count);
     }, duration);
     return () => clearTimeout(timer);
-  }, [index, count, duration, paused, words]);
+  }, [index, count, duration, paused]);
 
   // Follow the width of the word on screen (unless the longest word is reserved).
   React.useLayoutEffect(() => {
@@ -122,9 +127,15 @@ function FlipWords({
         width !== null && !reserveSpace && "transition-[width] duration-300 ease-out motion-reduce:transition-none"
       )}
       style={width !== null && !reserveSpace ? { ...rootStyle, width: width + 8 } : rootStyle}
-      onPointerEnter={pauseOnHover ? () => setHovered(true) : undefined}
-      onPointerLeave={pauseOnHover ? () => setHovered(false) : undefined}
       {...props}
+      onPointerEnter={(e) => {
+        onPointerEnter?.(e);
+        if (pauseOnHover && e.pointerType !== "touch") setHovered(true);
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeave?.(e);
+        if (pauseOnHover) setHovered(false);
+      }}
     >
       <span className="sr-only">{words.join(", ")}</span>
       {reserveSpace &&

@@ -34,11 +34,25 @@ function FuzzyText({
   fps = 30,
   interactive = true,
   className,
+  onPointerEnter,
+  onPointerLeave,
+  onFocus,
+  onBlur,
   ...props
 }: FuzzyTextProps) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const target = React.useRef(baseIntensity);
   const [themeKey, setThemeKey] = React.useState(0);
+  const [reduced, setReduced] = React.useState(false);
+
+  // Follow live changes to the reduced-motion preference.
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   // Redraw when the theme class on <html> changes, so the color stays in sync.
   React.useEffect(() => {
@@ -59,7 +73,6 @@ function FuzzyText({
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const computed = getComputedStyle(canvas);
     const family = fontFamily ?? computed.fontFamily;
@@ -142,10 +155,14 @@ function FuzzyText({
       cancelAnimationFrame(raf);
       observer?.disconnect();
     };
-  }, [text, fontSize, fontWeight, fontFamily, color, baseIntensity, hoverIntensity, fps, themeKey]);
+  }, [text, fontSize, fontWeight, fontFamily, color, baseIntensity, hoverIntensity, fps, themeKey, reduced]);
 
-  const raise = () => interactive && (target.current = hoverIntensity);
-  const settle = () => (target.current = baseIntensity);
+  const raise = () => {
+    if (interactive) target.current = hoverIntensity;
+  };
+  const settle = () => {
+    target.current = baseIntensity;
+  };
 
   return (
     <canvas
@@ -158,11 +175,23 @@ function FuzzyText({
         "block h-auto max-w-full text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         className
       )}
-      onPointerEnter={raise}
-      onPointerLeave={settle}
-      onFocus={raise}
-      onBlur={settle}
       {...props}
+      onPointerEnter={(e) => {
+        raise();
+        onPointerEnter?.(e);
+      }}
+      onPointerLeave={(e) => {
+        settle();
+        onPointerLeave?.(e);
+      }}
+      onFocus={(e) => {
+        raise();
+        onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        settle();
+        onBlur?.(e);
+      }}
     />
   );
 }

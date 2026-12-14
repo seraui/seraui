@@ -116,6 +116,9 @@ function HtmlCodeTabs({
   const [loading, setLoading] = React.useState(true);
   const [reloadKey, setReloadKey] = React.useState(0);
   const [copied, setCopied] = React.useState(false);
+  const copyTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  React.useEffect(() => () => clearTimeout(copyTimer.current), []);
 
   // Follow the site's light / dark class so the preview matches.
   React.useEffect(() => {
@@ -179,18 +182,21 @@ ${source}
     }
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 1800);
     }
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      setTab((t) => (t === "preview" ? "code" : "preview"));
-      requestAnimationFrame(() =>
-        document.getElementById(`${id}-tab-${tab === "preview" ? "code" : "preview"}`)?.focus()
-      );
-    }
+    const order: Tab[] = ["preview", "code"];
+    let next: Tab | undefined;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") next = tab === "preview" ? "code" : "preview";
+    else if (e.key === "Home") next = order[0];
+    else if (e.key === "End") next = order[order.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    setTab(next);
+    document.getElementById(`${id}-tab-${next}`)?.focus();
   };
 
   const tabBtn = (t: Tab, label: string) => (
@@ -204,7 +210,7 @@ ${source}
       tabIndex={tab === t ? 0 : -1}
       onClick={() => setTab(t)}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
         tab === t
           ? "bg-background text-foreground shadow-xs"
           : "text-muted-foreground hover:text-foreground"
@@ -253,7 +259,7 @@ ${source}
         >
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center gap-2 bg-background text-sm text-muted-foreground">
-              <span className="size-4 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-primary" aria-hidden="true" />
+              <span className="size-4 animate-spin motion-reduce:animate-none rounded-full border-2 border-muted-foreground/30 border-t-primary" aria-hidden="true" />
               Loading preview…
             </div>
           )}

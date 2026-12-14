@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -385,7 +383,7 @@ function Shape({ variant }: { variant: SpinnerName }) {
   }
 }
 
-export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof spinnerVariants> {
+export interface SpinnerProps extends React.ComponentProps<"span">, VariantProps<typeof spinnerVariants> {
   variant?: SpinnerName;
   /** What is loading, read by screen readers. Use `""` when a nearby text already says it. */
   label?: string;
@@ -408,7 +406,7 @@ export function Spinner({ variant = "spin", size, label = "Loading", className, 
 
 /* ----------------------------- LoadingOverlay ------------------------------ */
 
-export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface LoadingOverlayProps extends React.ComponentProps<"div"> {
   /** Show the overlay. The content under it can no longer be used, by mouse or keyboard. */
   loading: boolean;
   variant?: SpinnerName;

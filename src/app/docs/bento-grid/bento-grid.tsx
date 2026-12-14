@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -96,13 +94,17 @@ export function BentoCard({
       </div>
 
       {href && (
-        <div className="absolute bottom-0 z-10 flex w-full translate-y-1.5 items-center p-6 pt-0 opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/bento:translate-y-0 group-focus-within/bento:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+        // Static (not absolute) so the link's ::after stretches over the whole card, not just this strip.
+        // Only opacity is animated here: a transform would make this wrapper the containing block.
+        <div className="pointer-events-none z-10 -mt-14 flex h-14 items-end p-6 pt-0 opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/bento:opacity-100 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:opacity-100 [@media(hover:none)]:opacity-100">
           <a
             href={href}
-            className="inline-flex items-center text-sm font-medium text-(--title,var(--card-foreground)) outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+            className="group/cta pointer-events-auto inline-flex items-center text-sm font-medium text-(--title,var(--card-foreground)) outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
           >
-            {cta}
-            <ArrowRight className="ml-1.5 size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-x-1" />
+            <span className="inline-flex translate-y-1.5 items-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within/bento:translate-y-0 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-y-0 [@media(hover:none)]:translate-y-0">
+              {cta}
+              <ArrowRight className="ml-1.5 size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/bento:translate-x-1" />
+            </span>
           </a>
         </div>
       )}

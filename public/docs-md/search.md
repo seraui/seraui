@@ -1,19 +1,6 @@
-# Search Component 
+# Search Input 
 
-A beautiful and interactive search component with gradient borders, keyboard shortcuts, and recent search functionality. Perfect for command palettes, global search interfaces, and application navigation.
-
-## Features
-
-- **Keyboard Shortcuts**: Built-in Ctrl+K (Cmd+K on Mac) support for quick access
-- **Recent Searches**: Displays and manages recent search history with clear functionality
-- **Gradient Border**: Eye-catching gradient border with glow effects
-- **Dark Mode**: Full support for light and dark themes
-- **Responsive Design**: Adapts to different screen sizes and layouts
-- **Real-time Filtering**: Instant search results as you type
-- **Accessible**: Proper focus management and keyboard navigation
-- **Customizable Icons**: Includes custom SVG icons for popular services
-
-## Basic Example
+A search field with a clear button, an optional keyboard shortcut, a loading state and a debounced `onSearch` callback. Build search panels on top of it, like the results list below, which works with the arrow keys.
 
 ## Preview
 
@@ -21,125 +8,87 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/search/search.tsx`
-
-## Usage
-
-After installing the component, you can use it in your React application:
-
-```tsx
-
-function App() {
-  return (
-
-  );
-}
-```
-
-## Keyboard Shortcuts
-
-The search component includes built-in keyboard shortcuts for enhanced user experience:
-
-| Shortcut | Action |
-|----------|--------|
-| `Ctrl+K` / `Cmd+K` | Focus the search input |
-| `Escape` | Clear search input (when focused) |
-| `Enter` | Select highlighted search result |
-
-## Customization
-
-### Search Data Structure
-
-The component uses a predefined data structure for search items:
-
-```tsx
-interface SearchItemType {
-  id: number;
-  name: string;
-  icon: React.ReactNode;
-  notification: string;
-  color: string;
-}
-```
-
-### Custom Search Items
-
-You can customize the search items by modifying the `recentSearches` array:
-
-```tsx
-const customSearches: SearchItemType[] = [
-  {
-    id: 1,
-    name: 'Custom App',
-    icon: ,
-    notification: '5 Updates',
-    color: '#FF6B6B'
-  },
-  // Add more items...
-];
-```
+See implementation in: `src/app/docs/search/search-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add search.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/search/search.tsx`
+## Code
 
-### Dependencies
+See implementation in: `src/app/docs/search/examples/basic.tsx`
 
-This component requires the following dependencies:
+### Sizes
 
-```bash
-npm install lucide-react
-```
+`sm`, `default` and `lg`.
 
-## Component Props
+## Preview
 
- void",
-      default: "undefined",
-      description: "Callback function called when search term changes",
-      required: false,
-    },
-    {
-      name: "onItemSelect",
-      type: "(item: SearchItemType) => void",
-      default: "undefined",
-      description: "Callback function called when a search item is selected",
-      required: false,
-    },
-  ]}
-/>
+Interactive component preview available in the web version.
 
-## Styling
+## Code
 
-The component uses Tailwind CSS classes and includes:
+See implementation in: `src/app/docs/search/examples/sizes.tsx`
 
-- **Gradient borders** with purple, orange, and pink colors
-- **Backdrop blur** effects for a modern glass-morphism look
-- **Hover animations** with scale transforms
-- **Shadow effects** that respond to theme changes
-- **Responsive spacing** that adapts to screen sizes
+### Debounced Search and Loading
 
-## Browser Support
+`onSearch` runs when typing pauses for `debounce` milliseconds, and right away on Enter. Set `loading` while results load to show a spinner.
 
-- ✅ Chrome (latest)
-- ✅ Firefox (latest)
-- ✅ Safari (latest)
-- ✅ Edge (latest)
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/search/examples/debounced.tsx`
+
+### Label, Error and Disabled
+
+Pair it with a `label`, set `aria-invalid` for an error border, and use `disabled` to turn it off.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/search/examples/field.tsx`
+
+## API Reference
+
+### SearchInput
+
+Extends the `input` element props.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | - | Controlled value |
+| `defaultValue` | `string` | `''` | Initial value when uncontrolled |
+| `onValueChange` | `(value: string) => void` | - | Called on every change |
+| `onSearch` | `(value: string) => void` | - | Called after typing pauses, on Enter and on clear |
+| `debounce` | `number` | `300` | Delay in ms before `onSearch` while typing |
+| `shortcut` | `string` | - | Letter that focuses the field with ⌘ or Ctrl |
+| `loading` | `boolean` | `false` | Shows a spinner |
+| `clearable` | `boolean` | `true` | Shows the clear button when there is text |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Field size |
+| `endContent` | `React.ReactNode` | - | Extra content at the end, e.g. a filter button |
+| `wrapperClassName` | `string` | - | Classes for the outer box |
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| ⌘ / Ctrl + `shortcut` | Focus the field and select its text |
+| `Enter` | Run `onSearch` now |
+| `Esc` | Clear the text |
 
 ## Accessibility
 
-The search component follows accessibility best practices:
-
-- **Keyboard Navigation**: Full keyboard support with proper focus management
-- **ARIA Labels**: Appropriate ARIA attributes for screen readers
-- **Focus Indicators**: Clear visual focus indicators
-- **Semantic HTML**: Uses proper HTML elements for better accessibility
+- The field is a `searchbox`; give it a visible label or an `aria-label`.
+- Pick a shortcut that does not clash with your app or the browser (for example, this site already uses ⌘K).
+- The results list in the preview uses the combobox pattern: arrow keys move the highlight, Enter chooses, and screen readers announce the active option.
 
 ---
 

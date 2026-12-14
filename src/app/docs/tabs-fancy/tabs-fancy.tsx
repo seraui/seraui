@@ -50,15 +50,15 @@ function Panel({
   // Starts a little way off, in the direction of the tab order, then settles.
   const [shown, setShown] = React.useState(false);
   React.useEffect(() => {
-    const timer = setTimeout(() => setShown(true), 20);
-    return () => clearTimeout(timer);
+    const frame = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
   const from = vertical ? (direction === 1 ? "translate-y-3" : "-translate-y-3") : direction === 1 ? "translate-x-3" : "-translate-x-3";
   return (
     <div
       {...props}
       className={cn(
-        "transition-[opacity,transform,translate,scale,rotate] duration-300 ease-out motion-reduce:transition-none",
+        "transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-x-0 motion-reduce:translate-y-0",
         shown ? "translate-x-0 translate-y-0 opacity-100" : cn(from, "opacity-0"),
         className
       )}
@@ -89,11 +89,11 @@ function FancyTabs({
   const index = items.findIndex((t) => t.id === selected);
   const listRef = React.useRef<HTMLDivElement>(null);
   const baseId = React.useId();
-  const [box, setBox] = React.useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  const [box, setBox] = React.useState<{ x: number; y: number; width: number; height: number } | null>(null);
   const [ready, setReady] = React.useState(false);
   const [wide, setWide] = React.useState(true);
   const [loading, setLoading] = React.useState(false);
-  const first = React.useRef(true);
+  const prevSelected = React.useRef(selected);
   const touch = React.useRef<{ x: number; y: number } | null>(null);
 
   // Which way did the selection move? The content slides in from that side.
@@ -119,7 +119,16 @@ function FancyTabs({
 
   const measure = React.useCallback(() => {
     const el = listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
-    if (el) setBox({ top: el.offsetTop, left: el.offsetLeft, width: el.offsetWidth, height: el.offsetHeight });
+    if (el) {
+      setBox({ x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
+    } else {
+      setBox(null);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   React.useLayoutEffect(() => {
@@ -128,19 +137,19 @@ function FancyTabs({
     if (!list) return;
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
+    return () => observer.disconnect();
   }, [measure, selected, items.length, vertical]);
 
   React.useEffect(() => {
-    if (first.current) {
-      first.current = false;
+    if (prevSelected.current === selected) {
+      if (loadingDelay <= 0) setLoading(false);
       return;
     }
-    if (loadingDelay <= 0) return;
+    prevSelected.current = selected;
+    if (loadingDelay <= 0) {
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const done = setTimeout(() => setLoading(false), loadingDelay);
     return () => clearTimeout(done);
@@ -157,7 +166,7 @@ function FancyTabs({
     const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
     let next = current;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (current + 1) % buttons.length;
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = current <= 0 ? buttons.length - 1 : current - 1;
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = buttons.length - 1;
     buttons[next].focus();
@@ -211,21 +220,29 @@ function FancyTabs({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute rounded-lg bg-linear-to-r opacity-40 blur-md motion-reduce:transition-none",
+                  "pointer-events-none absolute top-0 left-0 rounded-lg bg-linear-to-r opacity-40 blur-md motion-reduce:transition-none",
                   gradient,
-                  ready && "transition-[top,left,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  ready && "transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)]"
                 )}
-                style={box}
+                style={{
+                  width: box.width,
+                  height: box.height,
+                  transform: `translate3d(${box.x}px, ${box.y}px, 0)`,
+                }}
               />
             )}
             <span
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute rounded-lg bg-linear-to-r shadow-md motion-reduce:transition-none",
+                "pointer-events-none absolute top-0 left-0 rounded-lg bg-linear-to-r shadow-md motion-reduce:transition-none",
                 gradient,
-                ready && "transition-[top,left,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                ready && "transition-[transform,width,height] duration-200 ease-[cubic-bezier(0.77,0,0.175,1)]"
               )}
-              style={box}
+              style={{
+                width: box.width,
+                height: box.height,
+                transform: `translate3d(${box.x}px, ${box.y}px, 0)`,
+              }}
             />
           </>
         )}
@@ -243,10 +260,10 @@ function FancyTabs({
               disabled={tab.disabled}
               onClick={() => select(tab.id)}
               className={cn(
-                "group relative z-10 flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-lg px-4 py-3 text-left text-sm font-medium outline-none transition-colors duration-200",
+                "group relative z-10 flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-lg px-4 py-3 text-left text-sm font-medium outline-none transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] motion-reduce:transition-colors motion-reduce:active:scale-100",
                 "focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
                 pick(orientation, "flex-1 sm:flex-none sm:py-3.5", "py-3.5", "flex-1"),
-                isActive ? "text-white" : "text-muted-foreground hover:text-foreground"
+                isActive ? "text-white" : "text-muted-foreground [@media(hover:hover)]:hover:text-foreground"
               )}
             >
               {tab.icon && (
@@ -283,9 +300,9 @@ function FancyTabs({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "ml-auto size-2 rounded-full transition-all duration-300",
+                    "ml-auto size-2 rounded-full transition-[scale,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100 motion-reduce:transition-colors",
                     pick(orientation, "hidden sm:block", "block", "hidden"),
-                    isActive ? "scale-100 bg-white" : "scale-75 bg-foreground/0 group-hover:bg-foreground/25"
+                    isActive ? "scale-100 bg-white" : "scale-75 bg-foreground/0 [@media(hover:hover)]:group-hover:bg-foreground/25"
                   )}
                 />
               )}

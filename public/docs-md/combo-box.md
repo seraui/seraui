@@ -1,8 +1,6 @@
-# ComboBox Component 
+# Combo Box 
 
-A powerful and accessible combobox component that combines an input field with a dropdown list. Features include real-time filtering, keyboard navigation, and customizable options. Perfect for searchable select inputs and autocomplete functionality.
-
-## Preview
+A select you can type into. Typing filters the list and highlights the match; pick with the mouse or the keyboard. It handles one or many values, groups, descriptions, icons and disabled options, and follows your theme in light and dark mode.
 
 ## Preview
 
@@ -14,335 +12,92 @@ See implementation in: `src/app/docs/combo-box/combo-box-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add combo-box.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/combo-box/combo-box.tsx`
+## Code
 
-## Basic Usage
+See implementation in: `src/app/docs/combo-box/examples/multiple.tsx`
 
-After installation, import and use the ComboBox component in your React application:
+### Groups, Descriptions and Icons
 
-```tsx
+Pass objects instead of strings. `group` adds a heading, `description` a second line, `icon` an icon, and `disabled` makes an option unselectable.
 
-function App() {
-  const options = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+## Preview
 
-  const handleSelect = (option: string | null) => {
-    console.log("Selected:", option);
-  };
+Interactive component preview available in the web version.
 
-  return (
+## Code
 
-  );
-}
-```
+See implementation in: `src/app/docs/combo-box/examples/rich.tsx`
+
+### Sizes
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/combo-box/examples/sizes.tsx`
+
+### Error and Disabled
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/combo-box/examples/states.tsx`
 
 ## API Reference
 
-### Props
-
-| Prop          | Type                               | Default                 | Description                                         |
-| ------------- | ---------------------------------- | ----------------------- | --------------------------------------------------- |
-| `options`     | `string[]`                         | `[]`                    | Array of options to display in the dropdown         |
-| `placeholder` | `string`                           | `"Select an option..."` | Placeholder text for the input field                |
-| `onSelect`    | `(option: string \| null) => void` | `undefined`             | Callback function called when an option is selected |
-
-### ComboBoxProps Interface
-
-```tsx
-interface ComboBoxProps {
-  options: string[];
-  placeholder?: string;
-  onSelect?: (option: string | null) => void;
-}
-```
-
-## Features
-
-### 🔍 Real-time Filtering
-
-The component automatically filters options based on user input, providing instant search results.
-
-### 🎯 Click Outside to Close
-
-Dropdown automatically closes when clicking outside the component area.
-
-### 🎨 Modern Design
-
-Clean, modern interface with smooth transitions and hover effects.
-
-### 📱 Responsive
-
-Fully responsive design that works across all device sizes.
-
-### ⌨️ Keyboard Accessible
-
-Full keyboard navigation support with focus management.
-
-## Component Structure
-
-The ComboBox component consists of several key elements:
-
-### 1. Input Field
-
-- Text input with real-time filtering
-- Customizable placeholder text
-- Focus management and styling
-- Clear visual feedback
-
-### 2. Dropdown Toggle
-
-- Chevron icon that rotates based on state
-- Click to toggle dropdown visibility
-- Smooth animation transitions
-
-### 3. Options Dropdown
-
-- Filtered list of selectable options
-- Hover and focus states for better UX
-- Scrollable when content exceeds max height
-- "No options found" message when filter returns empty
-
-### 4. State Management
-
-- Input value tracking
-- Dropdown open/close state
-- Selected option state
-- Filtered options based on input
-
-## Customization
-
-### Styling
-
-The component uses Tailwind CSS classes. Customize the appearance by modifying the classes:
-
-```tsx
-// Custom input styling
-
-// Custom dropdown styling
-
-  {/* Options */}
-
-```
-
-### Custom Option Rendering
-
-Extend the component to support custom option objects:
-
-```tsx
-interface CustomOption {
-  id: string;
-  label: string;
-  value: string;
-  icon?: string;
-}
-
-// Modified component to handle object options
-const options: CustomOption[] = [
-  { id: "1", label: "React.js", value: "react", icon: "⚛️" },
-  { id: "2", label: "Vue.js", value: "vue", icon: "💚" },
-  // ... more options
-];
-```
-
-### Color Themes
-
-Customize colors to match your brand:
-
-```tsx
-// Dark theme variant
-
-// Success theme
-
-// Error theme
-
-```
-
-## Advanced Examples
-
-### With Form Integration
-
-Integrate with form libraries like React Hook Form:
-
-```tsx
-
-function FormExample() {
-  const { control, handleSubmit } = useForm();
-  const options = ["Option 1", "Option 2", "Option 3"];
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
-
-  return (
-    
-       (
-          
-        )}
-      />
-      Submit
-    
-  );
-}
-```
-
-### Async Data Loading
-
-Handle asynchronous option loading:
-
-```tsx
-
-function AsyncComboBox() {
-  const [options, setOptions] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchOptions = async () => {
-      setLoading(true);
-      try {
-        const response = await fetch("/api/options");
-        const data = await response.json();
-        setOptions(data);
-      } catch (error) {
-        console.error("Failed to fetch options:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchOptions();
-  }, []);
-
-  if (loading) {
-    return Loading options...;
-  }
-
-  return (
-     console.log("Selected:", option)}
-    />
-  );
-}
-```
-
-### Multi-Select Variant
-
-Extend for multi-select functionality:
-
-```tsx
-
-function MultiSelectComboBox({ options }: { options: string[] }) {
-  const [selectedOptions, setSelectedOptions] = useState([]);
-
-  const handleSelect = (option: string) => {
-    setSelectedOptions((prev) =>
-      prev.includes(option)
-        ? prev.filter((item) => item !== option)
-        : [...prev, option]
-    );
-  };
-
-  return (
-    
-       !selectedOptions.includes(opt))}
-        onSelect={handleSelect}
-        placeholder="Add more options..."
-      />
-
-      {/* Selected options display */}
-      
-        {selectedOptions.map((option) => (
-          
-            {option}
-             handleSelect(option)}
-              className="ml-1 text-blue-600 hover:text-blue-800"
-            >
-              ×
-
-        ))}
-
-  );
-}
-```
+### ComboBox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `(string \| ComboBoxOption)[]` | - | The choices |
+| `multiple` | `boolean` | `false` | Allow several values |
+| `value` | `string \| null` or `string[]` | - | Controlled value(s) |
+| `defaultValue` | `string \| null` or `string[]` | - | Initial value(s) |
+| `onValueChange` | `(value) => void` | - | Called when the selection changes |
+| `placeholder` | `string` | `'Select an option...'` | Placeholder text |
+| `emptyMessage` | `React.ReactNode` | `'No results found'` | Shown when nothing matches |
+| `clearable` | `boolean` | `true` | Show the clear button |
+| `maxChips` | `number` | `3` | Chips shown before "+N more" (multiple) |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Field size |
+| `invalid` | `boolean` | `false` | Red error border |
+| `disabled` | `boolean` | `false` | Turns the field off |
+| `onSelect` | `(option: string \| null) => void` | - | Older callback, still supported (single) |
+
+### ComboBoxOption
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `value` | `string` | Unique value |
+| `label` | `string` | Text shown and searched |
+| `description` | `string` | Second line, also searched |
+| `group` | `string` | Group heading |
+| `icon` | `React.ReactNode` | Icon before the label |
+| `disabled` | `boolean` | Can't be selected |
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| `↓` / `↑` | Open the list, then move through options |
+| `Home` / `End` | First / last option |
+| `Enter` | Choose the highlighted option |
+| `Esc` | Close the list |
+| `Backspace` | Remove the last chip (multiple, empty field) |
 
 ## Accessibility
 
-The ComboBox component follows accessibility best practices:
-
-- **ARIA Labels**: Proper labeling for screen readers
-- **Keyboard Navigation**: Full keyboard support for all interactions
-- **Focus Management**: Clear focus indicators and logical tab order
-- **Role Attributes**: Semantic roles for better screen reader support
-- **High Contrast**: WCAG compliant color combinations
-
-### Keyboard Shortcuts
-
-| Key             | Action                         |
-| --------------- | ------------------------------ |
-| `Tab`           | Navigate to/from the component |
-| `Enter`         | Select highlighted option      |
-| `Escape`        | Close dropdown                 |
-| `Arrow Up/Down` | Navigate through options       |
-| `Type`          | Filter options in real-time    |
-
-## Browser Support
-
-The ComboBox component is compatible with all modern browsers:
-
-- ✅ Chrome 70+
-- ✅ Firefox 65+
-- ✅ Safari 12+
-- ✅ Edge 79+
-
-## Performance Considerations
-
-### Optimization Tips
-
-1. **Large Option Lists**: Consider virtualization for 100+ options
-2. **Debounced Filtering**: Add debouncing for API-based filtering
-3. **Memoization**: Use `React.memo` for expensive option rendering
-4. **Lazy Loading**: Load options on-demand when possible
-
-```tsx
-// Example with debounced filtering
-
-const debouncedFilter = useMemo(
-  () =>
-    debounce((value: string) => {
-      // Perform expensive filtering operation
-    }, 300),
-  []
-);
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Dropdown not closing on outside click**
-
-- Ensure the component is properly mounted
-- Check for event listener conflicts
-
-**Options not filtering correctly**
-
-- Verify the `options` prop is passed correctly
-- Check the filtering logic in `useEffect`
-
-**Styling issues**
-
-- Ensure Tailwind CSS is properly configured
-- Check for CSS conflicts with existing styles
-
-**Performance issues with large lists**
-
-- Consider implementing virtual scrolling
-- Add debouncing to the filter function
-- Use `React.memo` for option items
+- Follows the combobox pattern: the highlighted option is announced, and selected options are marked as selected.
+- Each field gets its own ids, so several combo boxes can share a page.
+- Pair it with a visible `label` (via `id`) or an `aria-label`.
 
 ---
 

@@ -103,7 +103,8 @@ function GlitchVault({
           if (cur < 0.01 && target > 0) glyphs[i] = pick();
           const next = cur + (target - cur) * Math.min(0.15 * (dt / 16), 1);
           opacity[i] = next < 0.01 && target === 0 ? 0 : next;
-          if (opacity[i] > 0) busy = true;
+          // Still moving toward its target (a settled cell needs no more frames).
+          if (opacity[i] > 0 && Math.abs(target - opacity[i]) > 0.005) busy = true;
         }
       }
       return busy;
@@ -128,7 +129,7 @@ function GlitchVault({
       last = t;
       const busy = step(dt);
       draw();
-      if (busy || pointer) raf = requestAnimationFrame(frame);
+      if (busy) raf = requestAnimationFrame(frame);
       else raf = 0;
     };
     const wake = () => {
@@ -155,11 +156,13 @@ function GlitchVault({
     ro.observe(root);
     root.addEventListener("pointermove", onMove, { passive: true });
     root.addEventListener("pointerleave", onLeave, { passive: true });
+    root.addEventListener("pointercancel", onLeave, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
+      root.removeEventListener("pointercancel", onLeave);
     };
   }, [disabled, reduced, glitchRadius, characters, glitchColor]);
 

@@ -80,7 +80,7 @@ export const TestimonialCard = React.forwardRef<HTMLElement, TestimonialCardProp
     data-slot="testimonial-card"
     className={cn(
       "m-0 flex h-full flex-col gap-5 rounded-2xl border bg-card p-5 text-card-foreground @4xl/testimonial:p-6",
-      "transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none",
+      "transition-shadow duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:shadow-lg motion-reduce:transition-none",
       tone === "inverted" &&
         "border-(--inv-bg) bg-(--inv-bg) text-(--inv-fg) [--inv-bg:#0a0a0a] [--inv-fg:#ffffff] dark:[--inv-bg:#ffffff] dark:[--inv-fg:#0a0a0a] [--muted-foreground:color-mix(in_oklab,var(--inv-fg)_68%,transparent)]",
       className
@@ -164,6 +164,11 @@ const sizes = { sm: "size-8 text-xs", md: "size-10 text-sm", lg: "size-12 text-b
 /** A round photo with a fallback. It is decoration: the name is always written next to it. */
 export function TestimonialAvatar({ name, src, size = "md", className, ...props }: TestimonialAvatarProps) {
   const [failed, setFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   return (
     <span
       aria-hidden="true"
@@ -172,7 +177,7 @@ export function TestimonialAvatar({ name, src, size = "md", className, ...props 
       {...props}
     >
       {src && !failed ? (
-        <img src={src} alt="avatar" loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
+        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
       ) : (
         initials(name)
       )}
@@ -203,6 +208,22 @@ export function TestimonialAuthor({ name, role, src, size = "md", className, ...
   );
 }
 
+/* ---------------------------- Shared Motion Hook ---------------------------- */
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = React.useState(false);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const read = () => setReduced(mq.matches);
+    read();
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
+
+  return reduced;
+}
+
 /* ---------------------------- TestimonialCarousel --------------------------- */
 
 export interface TestimonialCarouselProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -220,15 +241,7 @@ export function TestimonialCarousel({ label = "Customer reviews", autoPlay, clas
   const track = React.useRef<HTMLDivElement>(null);
   const [index, setIndex] = React.useState(0);
   const [hold, setHold] = React.useState(false);
-  const [reduced, setReduced] = React.useState(false);
-
-  React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const read = () => setReduced(mq.matches);
-    read();
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
-  }, []);
+  const reduced = usePrefersReducedMotion();
 
   const go = React.useCallback(
     (i: number) => {
@@ -249,12 +262,13 @@ export function TestimonialCarousel({ label = "Customer reviews", autoPlay, clas
 
   const onScroll = () => {
     const el = track.current;
-    if (!el) return;
-    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (!el || el.clientWidth === 0 || n === 0) return;
+    const i = Math.max(0, Math.min(n - 1, Math.round(el.scrollLeft / el.clientWidth)));
     if (i !== index) setIndex(i);
   };
 
-  const iconBtn = "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4";
+  const iconBtn =
+    "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background outline-none transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:bg-muted active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-colors motion-reduce:active:scale-100 [&_svg]:size-4";
   const arrow = (d: string) => (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} />
@@ -271,7 +285,9 @@ export function TestimonialCarousel({ label = "Customer reviews", autoPlay, clas
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHold(false);
+      }}
       {...props}
     >
       <div
@@ -310,8 +326,8 @@ export function TestimonialCarousel({ label = "Customer reviews", autoPlay, clas
               aria-current={i === index}
               onClick={() => go(i)}
               className={cn(
-                "h-2 cursor-pointer rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
-                i === index ? "w-6 bg-primary" : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                "h-2 cursor-pointer rounded-full outline-none transition-[width,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-colors motion-reduce:active:scale-100",
+                i === index ? "w-6 bg-primary" : "w-2 bg-muted-foreground/30 [@media(hover:hover)]:hover:bg-muted-foreground/60"
               )}
             />
           ))}
@@ -343,30 +359,26 @@ export interface TestimonialMarqueeProps extends React.HTMLAttributes<HTMLDivEle
 export function TestimonialMarquee({ speed = 40, direction = "left", pauseOnHover = true, label = "Customer reviews", className, children, ...props }: TestimonialMarqueeProps) {
   const track = React.useRef<HTMLDivElement>(null);
   const anim = React.useRef<Animation | null>(null);
-  const [reduced, setReduced] = React.useState(false);
-
-  React.useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const read = () => setReduced(mq.matches);
-    read();
-    mq.addEventListener("change", read);
-    return () => mq.removeEventListener("change", read);
-  }, []);
+  const pausedRef = React.useRef(false);
+  const reduced = usePrefersReducedMotion();
 
   React.useEffect(() => {
     const el = track.current;
     if (!el || reduced) return;
+    const safeSpeed = Math.max(1, speed);
     const start = () => {
       anim.current?.cancel();
       const half = el.scrollWidth / 2;
       if (!half) return;
       const from = direction === "left" ? 0 : -half;
       const to = direction === "left" ? -half : 0;
-      anim.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], {
-        duration: (half / speed) * 1000,
+      const instance = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], {
+        duration: (half / safeSpeed) * 1000,
         iterations: Infinity,
         easing: "linear",
       });
+      if (pausedRef.current) instance.pause();
+      anim.current = instance;
     };
     start();
     const ro = new ResizeObserver(start);
@@ -375,10 +387,18 @@ export function TestimonialMarquee({ speed = 40, direction = "left", pauseOnHove
       ro.disconnect();
       anim.current?.cancel();
     };
-  }, [speed, direction, reduced, children]);
+  }, [speed, direction, reduced]);
 
-  const pause = () => pauseOnHover && anim.current?.pause();
-  const play = () => pauseOnHover && anim.current?.play();
+  const pause = () => {
+    if (!pauseOnHover) return;
+    pausedRef.current = true;
+    anim.current?.pause();
+  };
+  const play = () => {
+    if (!pauseOnHover) return;
+    pausedRef.current = false;
+    anim.current?.play();
+  };
 
   return (
     <div
@@ -386,10 +406,16 @@ export function TestimonialMarquee({ speed = 40, direction = "left", pauseOnHove
       aria-label={label}
       data-slot="testimonial-marquee"
       tabIndex={reduced ? 0 : undefined}
-      onPointerEnter={pause}
-      onPointerLeave={play}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") pause();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") play();
+      }}
       onFocus={pause}
-      onBlur={play}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) play();
+      }}
       className={cn(
         "relative w-full",
         reduced ? "overflow-x-auto" : "overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]",

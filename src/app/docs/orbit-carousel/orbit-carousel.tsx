@@ -63,7 +63,11 @@ function initials(name: string) {
 
 function Avatar({ item, className }: { item: OrbitCarouselItem; className?: string }) {
   const [failed, setFailed] = React.useState(false);
-  React.useEffect(() => setFailed(false), [item.image]);
+  const [prevImage, setPrevImage] = React.useState(item.image);
+  if (prevImage !== item.image) {
+    setPrevImage(item.image);
+    setFailed(false);
+  }
   return (
     <span
       className={cn(
@@ -76,7 +80,7 @@ function Avatar({ item, className }: { item: OrbitCarouselItem; className?: stri
       ) : item.image && !failed ? (
         <img
           src={item.image}
-          alt="avatar"
+          alt=""
           draggable={false}
           onError={() => setFailed(true)}
           className="size-full object-cover object-top"
@@ -111,51 +115,56 @@ function OrbitCarousel({
 }: OrbitCarouselProps) {
   const count = items.length;
   const step = count ? 360 / count : 0;
+  const isControlled = controlledIndex !== undefined;
   // `turn` is unbounded so wrapping from last to first keeps rotating forward.
-  const [turn, setTurn] = React.useState(defaultIndex);
+  const [turn, setTurn] = React.useState(controlledIndex ?? defaultIndex);
+  const turnRef = React.useRef(turn);
   const [paused, setPaused] = React.useState(false);
   const mod = (n: number) => (count ? ((n % count) + count) % count : 0);
-  const active = mod(controlledIndex ?? turn);
+  const active = mod(isControlled ? controlledIndex : turn);
 
+  // Follow the controlled index by the shortest path around the ring.
   React.useEffect(() => {
-    if (controlledIndex === undefined) return;
-    setTurn((t) => {
-      const delta = mod(controlledIndex) - mod(t);
-      if (delta === 0) return t;
-      const half = count / 2;
-      return t + (delta > half ? delta - count : delta < -half ? delta + count : delta);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (controlledIndex === undefined || !count) return;
+    const m = (n: number) => ((n % count) + count) % count;
+    const delta = m(controlledIndex) - m(turnRef.current);
+    if (delta === 0) return;
+    const half = count / 2;
+    turnRef.current += delta > half ? delta - count : delta < -half ? delta + count : delta;
+    setTurn(turnRef.current);
   }, [controlledIndex, count]);
 
-  const goBy = React.useCallback(
-    (delta: number) => {
-      setTurn((t) => {
-        const nextTurn = t + delta;
-        onIndexChange?.(mod(nextTurn));
-        return nextTurn;
-      });
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [count, onIndexChange],
-  );
-  const next = React.useCallback(() => goBy(1), [goBy]);
-  const prev = React.useCallback(() => goBy(-1), [goBy]);
+  const goBy = (delta: number) => {
+    if (!count || !delta) return;
+    const nextTurn = turnRef.current + delta;
+    // Controlled: the parent decides, the effect above moves the ring.
+    if (controlledIndex === undefined) {
+      turnRef.current = nextTurn;
+      setTurn(nextTurn);
+    }
+    onIndexChange?.(mod(nextTurn));
+  };
+  const next = () => goBy(1);
+  const prev = () => goBy(-1);
 
   const goTo = (i: number) => {
     let delta = i - active;
     if (delta > count / 2) delta -= count;
     else if (delta < -count / 2) delta += count;
-    if (delta !== 0) goBy(delta);
+    goBy(delta);
   };
 
   const interval = autoplay === true ? 4000 : autoplay || 0;
+  const nextRef = React.useRef(next);
+  React.useEffect(() => {
+    nextRef.current = next;
+  });
   React.useEffect(() => {
     if (!interval || paused || count < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(next, interval);
+    const id = window.setInterval(() => nextRef.current(), interval);
     return () => window.clearInterval(id);
-  }, [interval, paused, next, count]);
+  }, [interval, paused, count]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === "ArrowRight") {
@@ -190,11 +199,11 @@ function OrbitCarousel({
       />
 
       <div
-        key={active}
-        aria-live="polite"
+        aria-live={interval && !paused ? "off" : "polite"}
         data-slot="orbit-carousel-card"
-        className="animate-fade-in-up motion-reduce:animate-none absolute top-1/2 left-1/2 z-10 w-[min(44cqw,15rem)] -translate-x-1/2 -translate-y-1/2"
+        className="absolute top-1/2 left-1/2 z-10 w-[min(44cqw,15rem)] -translate-x-1/2 -translate-y-1/2"
       >
+        <div key={active} className="animate-fade-in-up motion-reduce:animate-none">
         {renderCard ? (
           renderCard({ item, index: active, next, prev })
         ) : (
@@ -228,6 +237,7 @@ function OrbitCarousel({
             )}
           </div>
         )}
+        </div>
       </div>
 
       {items.map((it, i) => {
@@ -236,11 +246,11 @@ function OrbitCarousel({
         return (
           <div
             key={it.id ?? it.title}
-            className="absolute top-1/2 left-1/2 size-0 transition-transform duration-700 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none"
+            className="absolute top-1/2 left-1/2 size-0 transition-transform duration-[600ms] ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none"
             style={{ transform: `rotate(${angle}deg) translateY(-42cqw)` }}
           >
             <div
-              className="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-700 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none"
+              className="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-[600ms] ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none"
               style={{ transform: `rotate(${-angle}deg)` }}
             >
               <button
@@ -255,7 +265,7 @@ function OrbitCarousel({
               >
                 <Avatar
                   item={it}
-                  className="size-full text-[max(0.7rem,3.2cqw)] transition-transform duration-500 ease-out will-change-transform group-hover:scale-110 group-active:scale-95"
+                  className="size-full text-[max(0.7rem,3.2cqw)] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none"
                 />
               </button>
             </div>

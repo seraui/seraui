@@ -184,8 +184,11 @@ function DrawerOverlay({ className, ...props }: React.ComponentProps<"div">) {
         "fixed inset-0 z-[9999] bg-black/50 transition-opacity duration-300 motion-reduce:transition-none",
         className
       )}
-      onClick={() => dismissible && setOpen(false)}
       {...props}
+      onClick={(event) => {
+        props.onClick?.(event);
+        if (!event.defaultPrevented && dismissible) setOpen(false);
+      }}
     />
   );
 }
@@ -214,6 +217,14 @@ function DrawerContent({
     useDrawer();
   const { present, visible } = usePresence(open);
   const contentRef = React.useRef<HTMLDivElement>(null);
+  // Latest values in refs so an inline `onOpenChange` does not re-run the
+  // effect below (which would restore/steal focus on every parent render).
+  const setOpenRef = React.useRef(setOpen);
+  const dismissibleRef = React.useRef(dismissible);
+  React.useEffect(() => {
+    setOpenRef.current = setOpen;
+    dismissibleRef.current = dismissible;
+  });
 
   // ESC to close, focus trap, focus restore, scroll lock.
   React.useEffect(() => {
@@ -229,16 +240,19 @@ function DrawerContent({
     });
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && dismissible) {
+      if (event.key === "Escape" && dismissibleRef.current) {
         event.stopPropagation();
-        setOpen(false);
+        setOpenRef.current(false);
       }
       if (event.key === "Tab" && contentRef.current) {
         const items = [...contentRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
         if (items.length === 0) return event.preventDefault();
         const first = items[0];
         const last = items[items.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        if (
+          event.shiftKey &&
+          (document.activeElement === first || document.activeElement === contentRef.current)
+        ) {
           event.preventDefault();
           last.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
@@ -255,7 +269,7 @@ function DrawerContent({
       document.body.style.overflow = overflow;
       previouslyFocused?.focus?.();
     };
-  }, [open, dismissible, setOpen]);
+  }, [open]);
 
   if (!present) return null;
 

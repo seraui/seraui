@@ -1,8 +1,6 @@
-# Developer profile 
+# Code Profile Card 
 
-A beautifully designed code window component that displays developer profile information in a realistic code editor interface. Features syntax highlighting, line numbers, window controls, and a dark theme with gradient effects perfect for portfolios and developer showcases.
-
-## Preview
+A developer profile shown as code in an editor window. Give it your data and it builds the syntax colors, line numbers, a copy button and the status bar. It follows your theme in light and dark mode.
 
 ## Preview
 
@@ -10,121 +8,66 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/codeprofile/codeprofile.tsx`
+See implementation in: `src/app/docs/codeprofile/codeprofile-view.tsx`
 
-## Basic Usage
+## Installation
 
-After installation, import and use the component in your React application:
+## Preview
 
-```tsx
+Interactive component preview available in the web version.
 
-function App() {
-  return (
+## Code
 
-  );
-}
-```
+See implementation in: `src/app/docs/codeprofile/examples/custom.tsx`
 
-## Customization
+### Minimal
 
-### Modifying Developer Data
+Turn off the window dots, line numbers and status bar.
 
-You can easily customize the developer information by modifying the `coderData` object in the component:
+## Preview
 
-```tsx
-const coderData = {
-  name: 'Your Name',
-  role: 'Your Role',
-  seniority: 'Your Level',
-  location: 'Your Location',
-  skills: [
-    'React', 'Next.js', 'TypeScript', 'Node.js',
-    // Add your skills here
-  ],
-};
-```
+Interactive component preview available in the web version.
 
-### Styling Customization
+## Code
 
-The component uses Tailwind CSS classes for styling. You can customize:
+See implementation in: `src/app/docs/codeprofile/examples/minimal.tsx`
 
-#### Window Header Colors
-```tsx
-// Modify the window control buttons
+### Team
 
-```
+Cards are responsive, so you can put them in a grid.
 
-#### Background Gradients
-```tsx
-// Customize the main gradient
+## Preview
 
-// Modify the top border gradient
+Interactive component preview available in the web version.
 
-```
+## Code
 
-#### Syntax Highlighting Colors
-```tsx
-// Keywords (const, let, var)
-const
+See implementation in: `src/app/docs/codeprofile/examples/team.tsx`
 
-// Variables and properties
-coder
+## API Reference
 
-// Strings
-{coderData.name}
+### CodeProfileCard
 
-// Arrays and skills
-{skill}
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `Record` | - | The fields to show, in order |
+| `variableName` | `string` | `'coder'` | Name of the constant on the first line |
+| `fileName` | `string` | `'coder.js'` | File name in the title bar |
+| `language` | `string` | `'JavaScript'` | Language in the status bar |
+| `itemsPerLine` | `number` | `4` | Array items per line |
+| `windowControls` | `boolean` | `true` | Show the window dots |
+| `lineNumbers` | `boolean` | `true` | Show line numbers |
+| `copyable` | `boolean` | `true` | Show the Copy button |
+| `statusBar` | `boolean` | `true` | Show the status bar |
+| `className` | `string` | - | Additional CSS classes |
 
-## Component Structure
+Also exported: `buildProfileLines(data, variableName, itemsPerLine)`, which returns the colored lines if you want to render them yourself.
 
-The CodeProfile component consists of several key parts:
+## Accessibility
 
-1. **Window Header**: Contains the traffic light buttons and file name
-2. **Code Content**: The main area with syntax-highlighted code
-3. **Line Numbers**: Optional numbered lines for authenticity
-4. **Background Effects**: Subtle blur effects for visual appeal
-5. **Window Footer**: Status bar with file information
-
-## Advanced Customization
-
-### Adding Animation
-
-You can enhance the component with animations:
-
-```tsx
-// Add fade-in animation
-
-// Add typing animation for skills
-{coderData.skills.map((skill, index) => (
-  
-    {skill}
-  
-))}
-```
-
-### Multiple Profiles
-
-Create multiple profile variants:
-
-```tsx
-const profiles = [
-  {
-    name: 'Frontend Developer',
-    skills: ['React', 'Vue', 'Angular'],
-  },
-  {
-    name: 'Backend Developer',
-    skills: ['Node.js', 'Python', 'Go'],
-  },
-];
-
-// Render different profiles
-{profiles.map((profile, index) => (
-  
-))}
-```
+- The card is a labeled figure, and the code is real text that screen readers and search can read.
+- Line numbers and the decorative dots are hidden from screen readers and can't be selected, so copying gives only the code.
+- The Copy button has a name and a focus ring.
 
 ---
 

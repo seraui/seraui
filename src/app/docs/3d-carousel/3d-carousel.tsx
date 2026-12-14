@@ -54,7 +54,7 @@ function Card({ item, width, height, angle, radius }: { item: ThreeDCarouselItem
       }}
     >
       <div
-        className="relative size-full overflow-hidden rounded-2xl border border-border bg-muted shadow-lg transition-transform duration-300 hover:scale-105"
+        className="relative size-full overflow-hidden rounded-2xl border border-border bg-muted shadow-lg transition-transform duration-300 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
         style={{ backfaceVisibility: "hidden" }}
       >
         {!failed && (
@@ -89,10 +89,20 @@ function ThreeDCarousel({
   showControls = false,
   label = "3D carousel",
   className,
+  style,
+  onKeyDown: onKeyDownProp,
+  onPointerDown: onPointerDownProp,
+  onPointerMove: onPointerMoveProp,
+  onPointerUp: onPointerUpProp,
+  onPointerCancel: onPointerCancelProp,
+  onPointerLeave: onPointerLeaveProp,
+  onPointerEnter: onPointerEnterProp,
+  onFocus: onFocusProp,
+  onBlur: onBlurProp,
   ...props
 }: ThreeDCarouselProps) {
   const list = React.useMemo(() => items.map((i) => (typeof i === "string" ? { src: i } : i)), [items]);
-  const step = 360 / list.length;
+  const step = 360 / Math.max(list.length, 1);
 
   const rootRef = React.useRef<HTMLElement>(null);
   const wheelRef = React.useRef<HTMLDivElement>(null);
@@ -106,6 +116,9 @@ function ThreeDCarousel({
   const drag = React.useRef<{ x: number; rotation: number; moved: boolean } | null>(null);
   const lastTouch = React.useRef(0);
   const visible = React.useRef(true);
+  const paused = React.useRef(false);
+  const reducedRef = React.useRef(false);
+  const lastWritten = React.useRef("");
 
   const stage = Math.max(cardWidth * 1.5, radius * 2.2);
   const stageH = Math.max(cardHeight * 1.8, radius * 1.5);
@@ -134,13 +147,17 @@ function ThreeDCarousel({
   }, []);
 
   React.useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedRef.current = mq.matches;
+    const onMq = (e: MediaQueryListEvent) => (reducedRef.current = e.matches);
+    mq.addEventListener("change", onMq);
     let frame = 0;
     let last = performance.now();
     const loop = (now: number) => {
       const dt = Math.min(now - last, 50) / 1000;
       last = now;
       if (visible.current) {
+        const reduced = reducedRef.current;
         if (target.current !== null) {
           // Moving to a chosen card.
           const diff = target.current - rotation.current;
@@ -152,21 +169,29 @@ function ThreeDCarousel({
           }
         } else if (!drag.current) {
           if (Math.abs(velocity.current) > 0.01) {
-            rotation.current += velocity.current;
-            velocity.current *= FRICTION;
-          } else if (autoRotate && !reduced && performance.now() - lastTouch.current > IDLE_MS) {
+            // Velocity is degrees per 60fps frame; scale by dt so it is frame-rate independent.
+            rotation.current += velocity.current * dt * 60;
+            velocity.current *= Math.pow(FRICTION, dt * 60);
+          } else if (autoRotate && !reduced && !paused.current && performance.now() - lastTouch.current > IDLE_MS) {
             rotation.current += speed * dt;
           }
         }
         if (!reduced) tilt.current += (tiltTarget.current - tilt.current) * 0.1;
         if (wheelRef.current) {
-          wheelRef.current.style.transform = `rotateX(${tilt.current}deg) rotateY(${rotation.current}deg)`;
+          const t = `rotateX(${tilt.current}deg) rotateY(${rotation.current}deg)`;
+          if (t !== lastWritten.current) {
+            lastWritten.current = t;
+            wheelRef.current.style.transform = t;
+          }
         }
       }
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      mq.removeEventListener("change", onMq);
+    };
   }, [autoRotate, speed]);
 
   const turn = (dir: 1 | -1) => {
@@ -177,7 +202,8 @@ function ThreeDCarousel({
     target.current = (Math.round(base / step) + dir) * step;
   };
 
-  const onPointerDown = (e: React.PointerEvent) => {
+  const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    onPointerDownProp?.(e);
     lastTouch.current = performance.now();
     target.current = null;
     velocity.current = 0;
@@ -186,7 +212,8 @@ function ThreeDCarousel({
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {}
   };
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    onPointerMoveProp?.(e);
     lastTouch.current = performance.now();
     const d = drag.current;
     if (d) {
@@ -199,12 +226,15 @@ function ThreeDCarousel({
       tiltTarget.current = -((e.clientY - rect.top) / rect.height - 0.5) * 2 * TILT;
     }
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent<HTMLElement>) => {
+    onPointerUpProp?.(e);
     drag.current = null;
     lastTouch.current = performance.now();
   };
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    onKeyDownProp?.(e);
+    if (e.defaultPrevented) return;
     if (e.key === "ArrowLeft") turn(1);
     else if (e.key === "ArrowRight") turn(-1);
     else return;
@@ -226,13 +256,32 @@ function ThreeDCarousel({
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onPointerLeave={() => (tiltTarget.current = 0)}
+      onPointerCancel={(e) => {
+        onPointerCancelProp?.(e);
+        onPointerUp(e);
+      }}
+      onPointerEnter={(e) => {
+        onPointerEnterProp?.(e);
+        if (e.pointerType === "mouse") paused.current = true;
+      }}
+      onPointerLeave={(e) => {
+        onPointerLeaveProp?.(e);
+        tiltTarget.current = 0;
+        paused.current = false;
+      }}
+      onFocus={(e) => {
+        onFocusProp?.(e);
+        if (e.target.matches(":focus-visible")) paused.current = true;
+      }}
+      onBlur={(e) => {
+        onBlurProp?.(e);
+        if (!e.currentTarget.contains(e.relatedTarget)) paused.current = false;
+      }}
       className={cn(
         "relative flex w-full cursor-grab touch-pan-y select-none items-center justify-center overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:cursor-grabbing",
         className
       )}
-      style={{ height: stageH }}
+      style={{ height: stageH, ...style }}
       {...props}
     >
       <div ref={scaleRef} className="shrink-0" style={{ width: stage, height: stageH }}>

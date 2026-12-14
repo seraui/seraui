@@ -59,6 +59,8 @@ const CodeIcon = (p: IconProps) => (
 
 function useCopy() {
   const [copiedId, setCopiedId] = React.useState<string | null>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
   const copy = React.useCallback(async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -79,7 +81,8 @@ function useCopy() {
       }
     }
     setCopiedId(id);
-    setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1800);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopiedId((c) => (c === id ? null : c)), 1800);
   }, []);
   return { copiedId, copy };
 }
@@ -153,16 +156,15 @@ export function PatternGallery({ patterns, columns, searchable = true, categorie
     }
   }, [favorites, storageKey]);
 
-  const toggleFav = (pid: string) =>
-    setFavs((cur) => {
-      const next = cur.includes(pid) ? cur.filter((x) => x !== pid) : [...cur, pid];
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        /* Not saved, but it still works for this visit. */
-      }
-      return next;
-    });
+  const toggleFav = (pid: string) => {
+    const next = favs.includes(pid) ? favs.filter((x) => x !== pid) : [...favs, pid];
+    setFavs(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      /* Not saved, but it still works for this visit. */
+    }
+  };
 
   const cats = Array.from(new Set(patterns.map((p) => p.category)));
   const q = query.trim().toLowerCase();
@@ -243,7 +245,7 @@ export function PatternGallery({ patterns, columns, searchable = true, categorie
                   }}
                   className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50"
                 >
-                  <span aria-hidden="true" className="block size-full transition-transform duration-500 group-hover/card:scale-105 motion-reduce:transition-none" style={p.style} />
+                  <span aria-hidden="true" className="block size-full transition-transform duration-300 ease-out [@media(hover:hover)]:group-hover/card:scale-105 motion-reduce:transition-none" style={p.style} />
                   {p.badge === "New" && <span className="absolute left-3 top-3 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground shadow">New</span>}
                 </button>
                 <div className="flex items-center justify-between gap-3 p-3">
@@ -326,16 +328,21 @@ export function PatternDialog({ pattern, onClose, onPrevious, onNext, onCopy, co
   React.useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (pattern && !d.open) {
-      d.showModal();
-      document.documentElement.style.overflow = "hidden";
-    } else if (!pattern && d.open) {
-      d.close();
-    }
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
+    if (pattern && !d.open) d.showModal();
+    else if (!pattern && d.open) d.close();
   }, [pattern]);
+
+  // Lock page scroll only while the dialog is open (not on every pattern change).
+  const isOpen = !!pattern;
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const el = document.documentElement;
+    const prev = el.style.overflow;
+    el.style.overflow = "hidden";
+    return () => {
+      el.style.overflow = prev;
+    };
+  }, [isOpen]);
 
   if (!shown) return null;
   const nav = "inline-flex size-9 cursor-pointer items-center justify-center rounded-full border bg-background outline-none transition-colors hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4";
@@ -354,7 +361,7 @@ export function PatternDialog({ pattern, onClose, onPrevious, onNext, onCopy, co
         if (e.key === "ArrowLeft" && onPrevious && !typing) onPrevious();
         if (e.key === "ArrowRight" && onNext && !typing) onNext();
       }}
-      className="m-auto max-h-[94vh] w-[min(72rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[94vh] transition-[opacity,scale] duration-200 ease-out starting:open:scale-95 starting:open:opacity-0 motion-reduce:transition-none w-[min(72rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <div className="flex max-h-[94vh] flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">

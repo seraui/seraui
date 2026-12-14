@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'React Hero Section Component | Sera UI',
-    description: 'A hero section built from small parts: badge, title with gradient text, description, buttons, stats and a framed preview. Centered, left or split layouts, grid, dots, glow and aurora backgrounds, optional entrance animation and no dependencies. Built with React and Tailwind CSS.',
+    description: 'A hero section built from small parts: badge, title with gradient text, description, buttons, stats and a framed preview. Centered, left or split layouts, grid, dots, glow and aurora backgrounds, optional entrance animation and one small dependency (`class-variance-authority`). Built with React and Tailwind CSS.',
     keywords: [
         'React hero component',
         'hero section',
@@ -55,7 +55,7 @@ import HeroTrusted from "./examples/trusted";
 
 # Hero Section <AI dir="left"/>
 
-The first thing people see on a page. This hero is built from small parts that you place in any order: a badge, a title with gradient text, a description, buttons, a row of numbers, an email form, user avatars, a logo strip and a framed area for a preview. It can be centered, left aligned, or split in two columns, and it has six backgrounds (grid, dots, glow, aurora, spotlight and rings). It follows your theme in light and dark mode, is fully responsive, has no dependencies, and the optional entrance animation stops for reduced motion.
+The first thing people see on a page. This hero is built from small parts that you place in any order: a badge, a title with gradient text, a description, buttons, a row of numbers, an email form, user avatars, a logo strip and a framed area for a preview. It can be centered, left aligned, or split in two columns, and it has six backgrounds (grid, dots, glow, aurora, spotlight and rings). It follows your theme in light and dark mode, is fully responsive, needs only `class-variance-authority`, and the optional entrance animation stops for reduced motion.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -257,5 +257,5 @@ The file is now `hero.tsx` and holds one reusable `Hero` made of parts. Before, 
 - The fake "stacker" brand, the page header with its mobile menu and the background images are gone. Use the Navigation Header section for the menu.
 - Every colour now comes from your theme, so dark mode works without extra classes.
 - The heading is a real `h1` by default.
-- The language-logo demo is removed. The component has no dependencies and uses only inline SVG.
+- The language-logo demo is removed. The component needs only `class-variance-authority` and uses only inline SVG.
 - The registry name `hero` is unchanged, so `add hero.json` still works, but the installed file is different.

@@ -36,7 +36,7 @@ function Star({ filled, className }: { filled: boolean; className?: string }) {
       strokeWidth="1.5"
       strokeLinejoin="round"
       className={cn(
-        "transition-colors duration-150",
+        "transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
         filled ? "fill-amber-400 stroke-amber-500" : "fill-transparent stroke-muted-foreground/60",
         className,
       )}
@@ -96,7 +96,9 @@ function Rating({
           key={n}
           onMouseEnter={() => !disabled && setHover(n)}
           className={cn(
-            "has-[:focus-visible]:ring-ring/50 cursor-pointer rounded-md transition-transform duration-150 has-[:focus-visible]:ring-[3px] hover:scale-110 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+            "has-[:focus-visible]:ring-ring/50 rounded-md motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] has-[:focus-visible]:ring-[3px] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50",
+            !disabled &&
+              "cursor-pointer motion-safe:active:scale-95 motion-safe:[@media(hover:hover)]:[&:hover:not(:active)]:scale-110",
           )}
         >
           <input
@@ -108,7 +110,7 @@ function Rating({
             checked={current === n}
             disabled={disabled}
             onChange={() => {
-              setInternal(n);
+              if (value === undefined) setInternal(n);
               onValueChange?.(n);
             }}
           />

@@ -26,7 +26,7 @@ export default function FormExample() {
           <RetroCardFooter>
             <button
               type="submit"
-              className="h-9 border-2 border-black bg-black px-4 font-mono text-sm font-bold text-white outline-none transition-opacity hover:opacity-90 focus-visible:ring-[3px] focus-visible:ring-black/40 dark:border-white dark:bg-white dark:text-black dark:focus-visible:ring-white/50"
+              className="h-9 border-2 border-black bg-black px-4 font-mono text-sm font-bold text-white outline-none transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:opacity-90 active:scale-[0.97] motion-reduce:transition-opacity motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-black/40 dark:border-white dark:bg-white dark:text-black dark:focus-visible:ring-white/50"
             >
               Sign in
             </button>

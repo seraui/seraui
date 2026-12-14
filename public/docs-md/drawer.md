@@ -1,6 +1,6 @@
 # Drawer 
 
-A flexible, animated drawer component that slides in from any side of the screen. Built with Framer Motion for smooth animations and supports keyboard navigation.
+A drawer that slides in from any side of the screen. It has the same API as the shadcn/ui Drawer but needs no extra packages: plain React and Tailwind CSS, with focus trapping and keyboard navigation built in.
 
 ## Preview
 
@@ -10,110 +10,93 @@ Interactive component preview available in the web version.
 
 See implementation in: `src/app/docs/drawer/drawer.tsx`
 
-## Description
+## Installation
 
-The Drawer component provides a modal-like interface that slides in from the top, bottom, left, or right side of the screen. It features a semi-transparent overlay, smooth animations, and accessibility features like keyboard navigation (ESC to close).
+Copy `drawer.tsx` into your project. It has no dependencies beyond React and the `cn` helper.
 
 ## Features
 
-- **Multi-directional**: Slides from top, bottom, left, or right
-- **Smooth animations**: Powered by Framer Motion
-- **Keyboard accessible**: ESC key to close
-- **Click outside to close**: Overlay interaction
-- **Responsive design**: Adapts to different screen sizes
-- **Dark mode support**: Built-in dark theme compatibility
+- **Any side**: opens from the top, bottom, left or right with `direction`
+- **Accessible**: focus is trapped inside and returns to the trigger on close, ESC and the overlay close it, the page behind stops scrolling, and the title and description are announced to screen readers
+- **Above the page**: renders in a portal on top of sticky headers
+- **Theme aware**: uses your theme tokens in light and dark mode
+- **Reduced motion**: the slide turns off for users who prefer less motion
 
 ## Usage
 
-### Basic Example
-
 ```tsx
 
-function MyComponent() {
-  const [isOpen, setIsOpen] = useState(false);
-
+export function DrawerDemo() {
   return (
-    <>
-       setIsOpen(true)}>
+
         Open Drawer
 
-            Drawer Title
-            
-              This is a description of what this drawer contains.
+          Are you absolutely sure?
+          This action cannot be undone.
 
-            {/* Your content here */}
-
-             setIsOpen(false)}>
-              Cancel
-            
-             setIsOpen(false)}>
-              Save
+          Submit
+          
+            Cancel
 
   );
 }
 ```
 
-### Different Sides
+### Sides
+
+Use the `direction` prop. The older Sera UI `side` prop still works as an alias.
 
 ```tsx
-// Right side (default)
-
-// Left side
-
-// Top
-
-// Bottom
-
+...
+...
+...
+...
 ```
 
-### Form Example
+### Controlled
 
 ```tsx
+const [open, setOpen] = React.useState(false);
 
-      Edit Profile
-      
-        Make changes to your profile here.
-
-          Name
-
-          Email
-
-       setIsOpen(false)}>
-        Cancel
-      
-       setIsOpen(false)}>
-        Save Changes
+  ...
 
 ```
 
 ## API Reference
 
-### Drawer Props
+### Drawer
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `open` | `boolean` | - | Controls whether the drawer is open |
-| `onOpenChange` | `(open: boolean) => void` | - | Callback when drawer open state changes |
-| `side` | `"top" \| "bottom" \| "left" \| "right"` | `"right"` | Which side the drawer slides from |
-| `children` | `ReactNode` | - | Drawer content components |
+| `direction` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Side the drawer opens from |
+| `side` | same as `direction` | - | Alias kept for older Sera UI code |
+| `open` | `boolean` | - | Controlled open state |
+| `onOpenChange` | `(open: boolean) => void` | - | Called when the open state changes |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled |
+| `dismissible` | `boolean` | `true` | Allow closing by overlay click or ESC |
+
+### DrawerContent
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `showCloseButton` | `boolean` | `true` | Shows the X button (hidden on bottom drawers, which show a handle) |
 
 ### Components
 
-- **`DrawerOverlay`**: Semi-transparent background overlay
-- **`DrawerContent`**: Main drawer panel with close button
-- **`DrawerHeader`**: Header section for title and description
-- **`DrawerTitle`**: Drawer title heading
-- **`DrawerDescription`**: Subtitle or description text
-- **`DrawerFooter`**: Footer section for action buttons
+- **`DrawerTrigger`**: opens the drawer; use `asChild` to style your own button
+- **`DrawerContent`**: the panel, with overlay and portal built in
+- **`DrawerHeader`**, **`DrawerTitle`**, **`DrawerDescription`**: heading area
+- **`DrawerFooter`**: action buttons
+- **`DrawerClose`**: closes the drawer; use `asChild` on a button
+- **`DrawerOverlay`**, **`DrawerPortal`**: lower-level parts for custom layouts
 
 ## Use Cases
 
-- **Navigation menus**: Mobile-friendly side navigation
-- **Forms**: Edit profiles, settings, or create new items
-- **Details panels**: Show additional information without leaving the page
-- **Filters**: Search and filter options in a slide-out panel
-- **Shopping cart**: E-commerce cart sidebar
-- **Notifications**: Slide-in notification panels
+- **Navigation menus**: mobile-friendly side navigation
+- **Forms**: edit profiles, settings, or create new items
+- **Details panels**: show more information without leaving the page
+- **Filters**: search and filter options in a slide-out panel
+- **Shopping cart**: e-commerce cart sidebar
 
 ---
 

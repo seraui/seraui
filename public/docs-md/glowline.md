@@ -1,8 +1,6 @@
-# GlowLine 
+# Glow Line Effect 
 
-A customizable glowing line component that creates beautiful neon-like effects. Perfect for adding visual flair to your UI with horizontal or vertical glowing lines in various colors.
-
-## Demo
+A thin neon line with a soft glow, horizontal or vertical, in any color. It can pulse or send a bright spot along the line, and it works as an absolute decoration or as a normal line in your layout.
 
 ## Preview
 
@@ -10,28 +8,50 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/glowline/glowline.tsx`
+See implementation in: `src/app/docs/glowline/glowline-view.tsx`
 
-## Props
+## Installation
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/glowline/examples/vertical.tsx`
+
+### Card Edge
+
+Leave out `position` and the line takes its place in the layout, here as the top edge of a card, in your theme color.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/glowline/examples/card-edge.tsx`
+
+## API Reference
+
+### GlowLine
 
 | Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `orientation` | `'vertical' \| 'horizontal'` | - | Sets the direction of the glow line |
-| `position` | `string` | - | CSS position value (e.g., '50%', '100px') |
-| `color` | `'purple' \| 'blue' \| 'green' \| 'red'` | - | Color scheme for the glow effect |
-| `className` | `string` | `''` | Additional CSS classes for custom styling |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the line |
+| `position` | `string` | - | CSS offset such as `'50%'`. Makes the line absolute inside a `relative` parent. Without it the line sits in the flow |
+| `color` | `string` | `'var(--primary)'` | Any CSS color, including variables |
+| `thickness` | `number` | `1` | Core line thickness in px |
+| `glow` | `number` | `0.8` | Glow strength from 0 to 1 |
+| `animation` | `'none' \| 'pulse' \| 'sweep'` | `'none'` | `pulse` breathes, `sweep` sends a bright spot along the line |
+| `fade` | `boolean` | `true` | Fade both ends to transparent |
+| `className` | `string` | - | Additional classes |
 
-## Usage Examples
+## Accessibility
 
-### Basic Usage
-
-```tsx
-
-export default function Example() {
-  return (
-
-  );
-}
+- The line is purely decorative: it is hidden from screen readers and ignores the pointer.
+- Animations stop for people who prefer reduced motion.
+- Do not use the line to carry meaning, such as a status. Pair it with text.
 
 ---
 

@@ -18,6 +18,8 @@ function GradientText({
   children,
   ...props
 }: GradientTextProps) {
+  const palette = colors.length > 0 ? colors : ["#6366f1", "#ec4899", "#f59e0b"];
+
   return (
     <span
       data-slot="gradient-text"
@@ -27,7 +29,7 @@ function GradientText({
         className
       )}
       style={{
-        backgroundImage: `linear-gradient(90deg, ${[...colors, colors[0]].join(", ")})`,
+        backgroundImage: `linear-gradient(90deg, ${[...palette, palette[0]].join(", ")})`,
         "--gradient-duration": `${speed}s`,
         ...style,
       } as React.CSSProperties}

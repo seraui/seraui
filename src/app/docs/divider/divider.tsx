@@ -8,25 +8,31 @@ const lineVariants = cva("border-border", {
       solid: "border-solid",
       dashed: "border-dashed",
       dotted: "border-dotted",
-      gradient: "border-0 bg-border",
+      gradient: "border-0",
     },
     orientation: {
-      horizontal: "border-t",
-      vertical: "border-l",
+      horizontal: "",
+      vertical: "",
     },
   },
   compoundVariants: [
+    // Border-drawn variants: one edge only. Gradient uses a background instead,
+    // so it must not receive an edge border (it would draw an extra 1px line).
+    ...(["solid", "dashed", "dotted"] as const).flatMap((variant) => [
+      { variant, orientation: "horizontal" as const, className: "border-t" },
+      { variant, orientation: "vertical" as const, className: "border-l" },
+    ]),
     {
       variant: "gradient",
       orientation: "horizontal",
       className:
-        "bg-transparent bg-linear-to-r from-transparent via-border to-transparent",
+        "bg-linear-to-r from-transparent via-border to-transparent",
     },
     {
       variant: "gradient",
       orientation: "vertical",
       className:
-        "bg-transparent bg-linear-to-b from-transparent via-border to-transparent",
+        "bg-linear-to-b from-transparent via-border to-transparent",
     },
   ],
   defaultVariants: { variant: "solid", orientation: "horizontal" },

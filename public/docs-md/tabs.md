@@ -1,8 +1,6 @@
 # Tabs Component 
 
-A minimalistic and animated tab component built with **React**, **Tailwind CSS**, and powered by **Framer Motion** for smooth transitions.
-
-## Introduction
+A simple tab bar with a card for its content. A line or pill slides to the selected tab, and the content fades in. It follows your theme in light and dark mode, works with the keyboard, scrolls sideways when there are many tabs, and has no dependencies.
 
 ## Preview
 
@@ -14,68 +12,67 @@ See implementation in: `src/app/docs/tabs/tabs-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add tabs.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/components/core/tabs.tsx`
+## Code
 
-## Usage
+See implementation in: `src/app/docs/tabs/examples/pill.tsx`
 
-Here's how to use the `Tabs` component in your project:
+## Icons, Badges And Disabled
 
-## Installation
+Each tab can have an `icon`, a `badge` count, and be `disabled`. Disabled tabs are skipped by the arrow keys.
 
-You can manually copy the component into your project, **or** use the top-side CLI to install it automatically.
+## Preview
 
-```bash
-npx shadcn@latest add "https://seraui.com/registry/tabs.json"
-```
+Interactive component preview available in the web version.
 
-> Once installed, you can use it anywhere in your app like this:
+## Code
 
-## Example Use Case
+See implementation in: `src/app/docs/tabs/examples/icons.tsx`
 
-Use the `Tabs` component to organize different sections of content into a clean, navigable interface.
+## Controlled
 
-### Code Example
+Use `value` and `onValueChange` to control the selected tab from your own state.
 
-```tsx
+## Preview
 
-export default function TabsView() {
-  const tabData = [
-    {
-      id: 1,
-      name: 'Photos',
-      content:
-        'This is the PHOTOS tab content. Here you would display your photo gallery or image collection.',
-    },
-    {
-      id: 2,
-      name: 'Music',
-      content:
-        'This is the MUSIC tab content. Here you would display your music player or audio tracks.',
-    },
-    {
-      id: 3,
-      name: 'Videos',
-      content:
-        'This is the VIDEOS tab content. Here you would display your video player or video collection.',
-    },
-  ];
+Interactive component preview available in the web version.
 
-  return ;
-}
-```
+## Code
 
----
+See implementation in: `src/app/docs/tabs/examples/controlled.tsx`
 
-✅ Just import the component and pass your desired tab data — the rest is handled with smooth transitions and a beautiful UI.
+## Accessibility
 
-Need more examples or want to add custom icons or components inside tabs? Let me know!
+- It uses the `tablist`, `tab` and `tabpanel` roles. Each tab is linked to its panel with `aria-controls` and `aria-labelledby`.
+- Arrow Left, Arrow Right, Home and End move between tabs. Only the selected tab is in the Tab order.
+- The panel can be focused, so keyboard users can reach scrollable content.
+- Under `prefers-reduced-motion`, the indicator and content change at once.
+
+## Props
+
+| Prop            | Type                                 | Default       | Description                                    |
+| --------------- | ------------------------------------ | ------------- | ---------------------------------------------- |
+| `items`         | `TabItem[]`                          | `[]`          | The tabs                                       |
+| `value`         | `string \| number`                   | —             | Selected tab id, for controlled use            |
+| `defaultValue`  | `string \| number`                   | first tab     | First selected tab id                          |
+| `onValueChange` | `(id: string \| number) => void`     | —             | Called when the selection changes              |
+| `variant`       | `'underline' \| 'pill'`              | `'underline'` | Style of the indicator                         |
+| `fullWidth`     | `boolean`                            | `false`       | Tabs share the full width                      |
+| `className`     | `string`                             | —             | Extra classes for the card                     |
+
+### TabItem
+
+| Prop       | Type              | Description                          |
+| ---------- | ----------------- | ------------------------------------ |
+| `id`       | `string \| number` | Unique id                            |
+| `name`     | `string`          | Label of the tab                     |
+| `content`  | `ReactNode`       | Content of the panel                 |
+| `icon`     | `ReactNode`       | Shown before the name                |
+| `badge`    | `number`          | Count shown after the name           |
+| `disabled` | `boolean`         | Disable the tab                      |
 
 ---
 

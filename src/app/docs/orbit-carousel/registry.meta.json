@@ -1,4 +1,5 @@
 {
+  "registryDependencies": ["button"],
   "dependencies": [],
   "cssVars": {
     "theme": {

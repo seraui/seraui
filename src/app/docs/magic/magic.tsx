@@ -64,7 +64,8 @@ export function MagicCard({
     if (!ref.current?.contains(e.relatedTarget as Node | null)) setActive(false);
   };
 
-  const stops = colors.join(", ");
+  const palette = colors.length ? colors : magicColors;
+  const stops = palette.join(", ");
 
   return (
     <div
@@ -102,7 +103,7 @@ export function MagicCard({
             className="pointer-events-none absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none"
             style={{
               opacity: on ? 1 : 0,
-              background: `radial-gradient(${gradientSize}px circle at var(--mx) var(--my), color-mix(in oklab, ${colors[0]} ${Math.round(spotlightOpacity * 100)}%, transparent), transparent 70%)`,
+              background: `radial-gradient(${gradientSize}px circle at var(--mx) var(--my), color-mix(in oklab, ${palette[0]} ${Math.round(Math.min(1, Math.max(0, spotlightOpacity)) * 100)}%, transparent), transparent 70%)`,
             }}
           />
         )}

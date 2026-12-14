@@ -6,11 +6,19 @@ import RetroButton from "../retro-button";
 export default function LoadingExample() {
   const [saving, setSaving] = React.useState(false);
   const [done, setDone] = React.useState(false);
+  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const save = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
     setDone(false);
     setSaving(true);
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setSaving(false);
       setDone(true);
     }, 1500);

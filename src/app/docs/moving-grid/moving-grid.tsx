@@ -53,12 +53,12 @@ export function MovingGrid({
   ...props
 }: MovingGridProps) {
   const boxRef = React.useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = React.useState(true);
 
   React.useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+    // Toggle the attribute directly: no React re-render each time the grid enters or leaves the viewport.
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-paused", !e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -88,7 +88,6 @@ export function MovingGrid({
     <div
       ref={boxRef}
       data-slot="moving-grid"
-      data-paused={!visible || undefined}
       className={cn("relative isolate size-full overflow-hidden bg-background text-foreground", className)}
       style={{ "--px": "0px", "--py": "0px", ...style } as React.CSSProperties}
       {...props}

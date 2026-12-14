@@ -51,6 +51,11 @@ function InfiniteGrid({
   onSelect,
   label = "Draggable image gallery",
   className,
+  onPointerDown: userPointerDown,
+  onPointerMove: userPointerMove,
+  onPointerUp: userPointerUp,
+  onPointerCancel: userPointerCancel,
+  onKeyDown: userKeyDown,
   ...props
 }: InfiniteGridProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -70,7 +75,12 @@ function InfiniteGrid({
   const sh = cardHeight + gap;
 
   React.useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduced.current = mq.matches;
+    const onMq = (e: MediaQueryListEvent) => {
+      reduced.current = e.matches;
+    };
+    mq.addEventListener("change", onMq);
     const el = rootRef.current;
     if (!el) return;
     const read = () => setSize({ w: el.clientWidth, h: el.clientHeight });
@@ -78,6 +88,7 @@ function InfiniteGrid({
     const ro = new ResizeObserver(read);
     ro.observe(el);
     return () => {
+      mq.removeEventListener("change", onMq);
       ro.disconnect();
       cancelAnimationFrame(raf.current);
     };
@@ -110,7 +121,9 @@ function InfiniteGrid({
     }
   };
 
-  const onPointerDown = (e: React.PointerEvent) => {
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    userPointerDown?.(e);
+    if (e.defaultPrevented) return;
     if (e.button !== 0) return;
     cancelAnimationFrame(raf.current);
     raf.current = 0;
@@ -123,7 +136,8 @@ function InfiniteGrid({
     }
   };
 
-  const onPointerMove = (e: React.PointerEvent) => {
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    userPointerMove?.(e);
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     const now = performance.now();
@@ -144,12 +158,14 @@ function InfiniteGrid({
     commit();
   };
 
-  const endDrag = (e: React.PointerEvent) => {
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.type === "pointerup") userPointerUp?.(e);
+    else userPointerCancel?.(e);
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     drag.current = null;
     // Pointer capture sends the click to the grid, so find the card under the pointer here.
-    if (d.dist <= 4 && onSelect) {
+    if (d.dist <= 4 && onSelect && e.type === "pointerup") {
       const hit = document
         .elementFromPoint(e.clientX, e.clientY)
         ?.closest<HTMLElement>("[data-item-index]");
@@ -160,7 +176,19 @@ function InfiniteGrid({
     else vel.current = { x: 0, y: 0 };
   };
 
-  const onKeyDown = (e: React.KeyboardEvent) => {
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    userKeyDown?.(e);
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    // Keyboard users can't click a card, so Enter/Space picks the one nearest the centre.
+    if ((e.key === "Enter" || e.key === " ") && onSelect && items.length) {
+      e.preventDefault();
+      const cx = size.w / 2;
+      const cy = size.h / 2;
+      const col = Math.floor((cx - pos.current.x) / sw);
+      const row = Math.floor((cy - pos.current.y) / sh);
+      onSelect(items[pick(col, row, items.length)]);
+      return;
+    }
     const k = DECAY * 1.0;
     const map: Record<string, [number, number]> = {
       ArrowLeft: [sw * k, 0],
@@ -228,7 +256,7 @@ function InfiniteGrid({
             aria-label={item.title}
             data-item-index={idx}
             className={cn(
-              "absolute left-0 top-0 overflow-hidden rounded-lg bg-card ring-1 ring-border will-change-transform",
+              "absolute left-0 top-0 overflow-hidden rounded-lg bg-card ring-1 ring-border",
               clickable && "cursor-pointer"
             )}
             style={{ width: cardWidth, height: cardHeight, transform: `translate3d(${x}px, ${y}px, 0)` }}
@@ -256,7 +284,7 @@ function InfiniteGrid({
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500",
+            "pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 motion-reduce:transition-none",
             moved ? "opacity-0" : "opacity-100"
           )}
         >

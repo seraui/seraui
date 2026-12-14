@@ -52,7 +52,7 @@ function LoveReact({
         onPressedChange?.(next);
         setAnimating(true);
         window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setAnimating(false), 700);
+        timer.current = window.setTimeout(() => setAnimating(false), 500);
       }}
       style={{ width: size, height: size, "--heart-color": color, ...style } as React.CSSProperties}
       className={cn(
@@ -65,14 +65,20 @@ function LoveReact({
         viewBox="-2 -1 28 26"
         aria-hidden
         className={cn(
-          "size-full overflow-visible transition-transform duration-300 group-hover:scale-110 group-active:scale-90",
+          "size-full overflow-visible transition-transform duration-150 ease-out [@media(hover:hover)]:group-hover:scale-110 group-active:scale-90 motion-reduce:transition-none",
           isOn ? "fill-(--heart-color) stroke-(--heart-color)" : "fill-transparent stroke-(--heart-color)",
           "stroke-2",
-          animating && (isOn ? "animate-heart-pop" : "animate-heart-unpop"),
-          "motion-reduce:animate-none",
         )}
       >
-        <path d={heartPath} />
+        {/* Pop runs on the path so it never fights the svg hover/press transform. */}
+        <path
+          d={heartPath}
+          className={cn(
+            "origin-center [transform-box:fill-box]",
+            animating && (isOn ? "animate-heart-pop" : "animate-heart-unpop"),
+            "motion-reduce:animate-none",
+          )}
+        />
       </svg>
 
       {isOn && animating && (

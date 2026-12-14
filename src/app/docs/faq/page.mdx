@@ -180,6 +180,8 @@ It also accepts the normal `div` props.
 | `items`        | `FaqItem[]`                               | —                      | The questions and answers. Required                  |
 | `type`         | `"single"` or `"multiple"`                | `"single"`             | One open answer at a time, or any number             |
 | `defaultValue` | `string[]`                                | `[]`                   | Ids of the answers that start open                   |
+| `value`        | `string[]`                                | -                      | Open ids, for controlled use                         |
+| `onValueChange`| `(value: string[]) => void`               | -                      | Called when the open ids change                      |
 | `variant`      | `"divided"`, `"cards"` or `"numbered"`    | `"divided"`            | The style of the list                                |
 | `searchable`   | `boolean`                                 | `false`                | Show a search field                                  |
 | `categories`   | `boolean`                                 | `false`                | Show topic buttons made from the `category` values   |

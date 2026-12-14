@@ -86,7 +86,7 @@ function GlowLine({
       </span>
       <span className="absolute inset-0" style={{ background: core }} />
       {animation === "sweep" && (
-        <span className="absolute inset-0 overflow-hidden">
+        <span className="absolute inset-0 overflow-hidden motion-reduce:hidden">
           <span
             className={cn(
               "absolute",

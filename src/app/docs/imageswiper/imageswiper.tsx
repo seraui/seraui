@@ -34,6 +34,20 @@ const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const STEP_Y = 22;
 const STEP_SCALE = 0.05;
 
+const RM_QUERY = "(prefers-reduced-motion: reduce)";
+function subscribeRM(cb: () => void) {
+  const mq = window.matchMedia(RM_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function usePrefersReducedMotion() {
+  return React.useSyncExternalStore(
+    subscribeRM,
+    () => window.matchMedia(RM_QUERY).matches,
+    () => false
+  );
+}
+
 type Leaving = {
   abs: number;
   index: number;
@@ -53,7 +67,7 @@ type CardProps = {
   dx: number;
   dragging: boolean;
   leave?: Leaving;
-  onGone?: () => void;
+  onGone?: (abs: number) => void;
   enter: "back" | "left" | null;
   broken: boolean;
   onBroken: () => void;
@@ -75,6 +89,7 @@ function SwiperCard({
 }: CardProps) {
   // A card that enters or leaves starts in one state and moves to the next on the
   // following frame, so the browser has something to animate between.
+  const reduce = usePrefersReducedMotion();
   const [ready, setReady] = React.useState(!enter && !leave);
 
   React.useEffect(() => {
@@ -91,9 +106,9 @@ function SwiperCard({
 
   React.useEffect(() => {
     if (!leave || !onGone) return;
-    const t = window.setTimeout(onGone, 620);
+    const t = window.setTimeout(() => onGone(leave.abs), reduce ? 60 : 620);
     return () => window.clearTimeout(t);
-  }, [leave, onGone]);
+  }, [leave, onGone, reduce]);
 
   const top = k === 0 && !leave;
   const slot = `translate3d(0, ${k * STEP_Y}px, 0) scale(${1 - k * STEP_SCALE})`;
@@ -132,6 +147,9 @@ function SwiperCard({
     opacity = 1 - Math.min(Math.abs(dx) / 400, 1) * 0.6;
     if (dragging) transition = "none";
   }
+
+  // Inline styles beat the motion-reduce class, so honor the preference here.
+  if (reduce) transition = "none";
 
   return (
     <figure
@@ -192,7 +210,7 @@ function ImageSwiper({
   const start = React.useRef({ x: 0, id: -1 });
   // `pos` counts up and down without wrapping, so each card keeps one identity
   // (its key) while the stack moves. That is what lets the cards glide.
-  const [pos, setPos] = React.useState(defaultIndex);
+  const [pos, setPos] = React.useState(Math.max(0, Math.floor(defaultIndex) || 0));
   const [dx, setDx] = React.useState(0);
   const [dragging, setDragging] = React.useState(false);
   const [paused, setPaused] = React.useState(false);
@@ -200,10 +218,11 @@ function ImageSwiper({
   const [lastMove, setLastMove] = React.useState<"next" | "prev">("next");
   const [broken, setBroken] = React.useState<Record<number, boolean>>({});
   const mounted = React.useRef(false);
+  const reduce = usePrefersReducedMotion();
 
   const mod = React.useCallback((i: number) => ((i % n) + n) % n, [n]);
   const active = n ? mod(pos) : 0;
-  const shown = Math.min(visible, n);
+  const shown = Math.max(1, Math.min(visible, n));
 
   React.useEffect(() => {
     mounted.current = true;
@@ -251,11 +270,11 @@ function ImageSwiper({
   // Auto-play, off for reduced motion.
   React.useEffect(() => {
     if (!autoPlay || paused || dragging || n < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reduce) return;
     const ms = typeof autoPlay === "number" ? autoPlay : 4000;
     const t = window.setTimeout(() => next(1), ms);
     return () => window.clearTimeout(t);
-  }, [autoPlay, paused, dragging, n, next, pos]);
+  }, [autoPlay, paused, dragging, n, next, pos, reduce]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     if (n < 2) return;
@@ -308,7 +327,9 @@ function ImageSwiper({
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+      }}
       className={cn(
         "relative mx-auto w-64 select-none rounded-2xl pb-10 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:w-72",
         className
@@ -334,7 +355,7 @@ function ImageSwiper({
             dx={0}
             dragging={false}
             leave={l}
-            onGone={() => removeLeaving(l.abs)}
+            onGone={removeLeaving}
             enter={null}
             broken={!!broken[l.index]}
             onBroken={() => setBroken((b) => ({ ...b, [l.index]: true }))}
@@ -375,7 +396,7 @@ function ImageSwiper({
           >
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
           </button>
-          <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
+          <span className="text-sm tabular-nums text-muted-foreground" aria-live={autoPlay ? "off" : "polite"}>
             {active + 1} / {n}
           </span>
           <button

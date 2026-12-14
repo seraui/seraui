@@ -115,7 +115,7 @@ export function NftCard({
       className={cn("group/nft relative", className)}
       {...(props as React.HTMLAttributes<HTMLDivElement>)}
     >
-    <div className="h-full transform-gpu transition-transform duration-300 ease-out motion-safe:group-hover/nft:-translate-y-1 motion-reduce:transition-none">
+    <div className="h-full transform-gpu transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/nft:-translate-y-1 motion-reduce:transition-none">
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 rounded-2xl shadow-xl opacity-0 transition-opacity duration-300 group-hover/nft:opacity-100 motion-reduce:transition-none"
@@ -128,14 +128,14 @@ export function NftCard({
           {image ? (
             <img
               src={image}
-              alt="image"
+              alt=""
               loading="lazy"
-              className="size-full object-cover transform-gpu transition-transform duration-500 ease-out will-change-transform motion-safe:group-hover/nft:scale-105"
+              className="size-full object-cover transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/nft:scale-105"
             />
           ) : (
             <div
               aria-hidden="true"
-              className="relative size-full overflow-hidden transform-gpu transition-transform duration-500 ease-out will-change-transform motion-safe:group-hover/nft:scale-105"
+              className="relative size-full overflow-hidden transform-gpu transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:group-hover/nft:scale-105"
               style={{ background: `linear-gradient(135deg, hsl(${hue} 80% 55%), hsl(${(hue + 70) % 360} 80% 45%))` }}
             >
               <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 20% 15%, hsl(${(hue + 140) % 360} 90% 65% / .75), transparent 55%), radial-gradient(circle at 85% 90%, hsl(${(hue + 30) % 360} 90% 70% / .6), transparent 55%)` }} />
@@ -164,7 +164,7 @@ export function NftCard({
               if (liked === undefined) setInnerLiked(next);
               onLikedChange?.(next);
             }}
-            className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white outline-none transition-colors hover:text-red-400 focus-visible:ring-[3px] focus-visible:ring-white/60"
+            className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white outline-none transition-[color,transform] duration-150 ease-out motion-safe:active:scale-[0.92] hover:text-red-400 focus-visible:ring-[3px] focus-visible:ring-white/60"
           >
             <HeartIcon className={cn("size-4", isLiked && "text-red-500")} filled={isLiked} />
           </button>
@@ -211,7 +211,7 @@ export function NftCard({
                 type="button"
                 disabled={ended}
                 onClick={onAction}
-                className="relative z-10 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+                className="relative z-10 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground outline-none transition-[color,background-color,transform] duration-150 ease-out motion-safe:active:scale-[0.97] hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
               >
                 {ended ? "Ended" : actionLabel}
               </button>

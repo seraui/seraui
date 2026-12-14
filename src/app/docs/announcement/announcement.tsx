@@ -46,7 +46,7 @@ const XIcon = () => (
 // ---- Announcement (pill) ----------------------------------------------
 
 export const announcementVariants = cva(
-  "group/announcement inline-flex w-fit max-w-full items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-medium transition-colors outline-none [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "group/announcement inline-flex w-fit max-w-full items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-medium transition-[color,background-color,filter,transform] duration-150 ease-out outline-none [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -59,7 +59,7 @@ export const announcementVariants = cva(
           "border-transparent bg-linear-to-b from-brand-400 to-brand-500 text-white shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)]",
       },
       interactive: {
-        true: "cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        true: "cursor-pointer focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100",
         false: "",
       },
     },
@@ -134,7 +134,7 @@ export function Announcement({
       )}
       <span className="truncate">{children}</span>
       {arrow && (
-        <span className="transition-transform duration-200 group-hover/announcement:translate-x-0.5 motion-reduce:transition-none">
+        <span className="transition-transform duration-200 ease-out group-hover/announcement:translate-x-0.5 motion-reduce:transition-none">
           <ArrowIcon />
         </span>
       )}
@@ -221,14 +221,25 @@ export function AnnouncementBanner({
 
   // Read a remembered close after mount, so server and client render the same.
   React.useEffect(() => {
-    if (storageKey && window.localStorage.getItem(storageKey) === "dismissed") setOpen(false);
+    if (!storageKey) return;
+    try {
+      if (window.localStorage.getItem(storageKey) === "dismissed") setOpen(false);
+    } catch {
+      // Storage can be blocked (private mode, disabled cookies); stay open.
+    }
   }, [storageKey]);
 
   if (!open) return null;
 
   const close = () => {
     setOpen(false);
-    if (storageKey) window.localStorage.setItem(storageKey, "dismissed");
+    if (storageKey) {
+      try {
+        window.localStorage.setItem(storageKey, "dismissed");
+      } catch {
+        // Ignore blocked storage; the banner still closes for this visit.
+      }
+    }
     onDismiss?.();
   };
 
@@ -250,7 +261,7 @@ export function AnnouncementBanner({
             className="group/action inline-flex items-center gap-1 font-semibold underline-offset-4 outline-none hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-current [&_svg]:size-3.5"
           >
             {action.label}
-            <span className="transition-transform group-hover/action:translate-x-0.5 motion-reduce:transition-none">
+            <span className="transition-transform duration-200 ease-out group-hover/action:translate-x-0.5 motion-reduce:transition-none">
               <ArrowIcon />
             </span>
           </a>

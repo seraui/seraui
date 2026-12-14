@@ -1,6 +1,7 @@
 {
   "dependencies": [
-    "class-variance-authority"
+    "class-variance-authority",
+    "motion"
   ],
   "cssVars": {
     "light": {

@@ -193,7 +193,7 @@ function Chevron({ open }: { open: boolean }) {
       viewBox="0 0 20 20"
       aria-hidden="true"
       className={cn(
-        "size-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
+        "size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transition-none",
         open && "rotate-90"
       )}
       fill="none"
@@ -256,7 +256,7 @@ function TreeItem({ item, index, count }: { item: Item; index: number; count: nu
         onClick={() => activate(item)}
         style={{ paddingLeft: item.depth * indent + 6 }}
         className={cn(
-          "relative flex cursor-pointer select-none items-center gap-1.5 rounded-md pr-2 transition-colors duration-150 motion-reduce:transition-none",
+          "relative flex cursor-pointer select-none items-center gap-1.5 rounded-md pr-2 transition-colors duration-150 ease-out active:bg-accent motion-reduce:transition-none",
           size === "sm" ? "py-1 text-[13px]" : "py-1.5 text-sm",
           isSelected
             ? "bg-accent font-medium text-accent-foreground before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"
@@ -292,8 +292,8 @@ function TreeItem({ item, index, count }: { item: Item; index: number; count: nu
   );
 }
 
-function useControllable<T>(value: T | undefined, initial: T, onChange?: (v: T) => void) {
-  const [inner, setInner] = React.useState(initial);
+function useControllable<T>(value: T | undefined, initial: T | (() => T), onChange?: (v: T) => void) {
+  const [inner, setInner] = React.useState<T>(initial);
   const controlled = value !== undefined;
   const current = controlled ? value : inner;
   const set = React.useCallback(
@@ -337,7 +337,7 @@ function FileTree({
   const [selected, setSelected] = useControllable<string | null>(value, defaultValue);
   const [openIds, setOpenIds] = useControllable<string[]>(
     expanded,
-    defaultExpanded === "all" ? getFolderIds(nodes) : defaultExpanded,
+    () => (defaultExpanded === "all" ? getFolderIds(nodes) : defaultExpanded),
     onExpandedChange
   );
   const open = React.useMemo(() => new Set(openIds), [openIds]);
@@ -416,11 +416,11 @@ function FileTree({
         return;
       case "Home":
         e.preventDefault();
-        focusItem(visible[0].id);
+        if (visible[0]) focusItem(visible[0].id);
         return;
       case "End":
         e.preventDefault();
-        focusItem(visible[visible.length - 1].id);
+        if (visible.length) focusItem(visible[visible.length - 1].id);
         return;
       case "ArrowRight":
         e.preventDefault();

@@ -62,7 +62,7 @@ const icon = {
 
 // The three icons sit on top of each other and swap with a small scale and fade.
 function StatusIcon({ status }: { status: CopyStatus }) {
-  const base = "absolute inset-0 size-full transition-[opacity,scale] duration-200 motion-reduce:transition-none";
+  const base = "absolute inset-0 size-full transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";
   const show = "scale-100 opacity-100";
   const hide = "scale-50 opacity-0";
   return (
@@ -71,10 +71,10 @@ function StatusIcon({ status }: { status: CopyStatus }) {
         <rect x="9" y="9" width="12" height="12" rx="2" />
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
       </svg>
-      <svg viewBox="0 0 24 24" className={cn(base, "text-emerald-500", status === "copied" ? show : hide)} {...icon}>
+      <svg viewBox="0 0 24 24" className={cn(base, status === "copied" ? show : hide)} {...icon}>
         <path d="M20 6 9 17l-5-5" />
       </svg>
-      <svg viewBox="0 0 24 24" className={cn(base, "text-destructive", status === "error" ? show : hide)} {...icon}>
+      <svg viewBox="0 0 24 24" className={cn(base, status === "error" ? show : hide)} {...icon}>
         <path d="M18 6 6 18M6 6l12 12" />
       </svg>
     </span>
@@ -129,8 +129,8 @@ function CopyButton({
   const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
     if (e.defaultPrevented) return;
-    const value = typeof text === "function" ? text() : text;
     try {
+      const value = typeof text === "function" ? text() : text;
       await copy(value);
       onCopy?.(value);
     } catch (error) {
@@ -149,7 +149,7 @@ function CopyButton({
       onClick={handleClick}
       aria-label={label ? undefined : (ariaLabel ?? "Copy to clipboard")}
       className={cn(
-        "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center font-medium outline-none transition-colors duration-150 active:scale-95 disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
+        "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center font-medium outline-none transition-[color,background-color,scale] duration-150 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:active:scale-100",
         label ? SIZE[size].text : SIZE[size].icon,
         VARIANT[variant],
         className

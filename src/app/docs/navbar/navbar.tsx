@@ -130,7 +130,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
           className={cn(
             "@container/navbar z-40 w-full text-foreground",
             sticky && "sticky top-0",
-            hideOnScroll && "transition-transform duration-300 motion-reduce:transition-none data-[hidden=true]:-translate-y-full",
+            hideOnScroll && "transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none data-[hidden=true]:-translate-y-full",
             variant === "floating" && "px-3 pt-3",
             className
           )}
@@ -250,7 +250,7 @@ export const NavbarLink = React.forwardRef<HTMLAnchorElement, NavbarLinkProps>(
           cn(
             "rounded-sm px-2 py-2",
             "after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current",
-            "after:transition-transform after:duration-300 motion-reduce:after:transition-none hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+            "after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:after:transition-none hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
           ),
         className
       ),
@@ -354,6 +354,12 @@ export function NavbarDropdown({
         aria-controls={id}
         aria-label={ariaLabel}
         onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowDown") return;
+          e.preventDefault();
+          setOpen(true);
+          requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("#" + CSS.escape(id) + " a[href]")?.focus());
+        }}
         className={cn(
           "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors",
           "hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -371,7 +377,7 @@ export function NavbarDropdown({
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("size-4 transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")}
+            className={cn("size-4 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none", open && "rotate-180")}
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -383,12 +389,15 @@ export function NavbarDropdown({
         className={cn(
           "absolute top-full z-50 mt-2 w-72 rounded-xl border bg-popover p-2 text-popover-foreground shadow-xl",
           align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
-          "transition-[opacity,scale] duration-150 motion-reduce:transition-none",
+          "transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
           open ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0",
           panelClassName
         )}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest("a")) setOpen(false);
+          if ((e.target as HTMLElement).closest("a")) {
+            if (timer.current) clearTimeout(timer.current);
+            setOpen(false);
+          }
         }}
       >
         {children}
@@ -512,7 +521,7 @@ NavbarButton.displayName = "NavbarButton";
 export const NavbarToggle = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
   ({ className, "aria-label": label, ...props }, ref) => {
     const { open, setOpen, menuId, toggleRef } = useNavbar();
-    const bar = "absolute left-0 h-0.5 w-5 rounded bg-current transition-all duration-300 motion-reduce:transition-none";
+    const bar = "absolute left-0 top-0 h-0.5 w-5 rounded bg-current transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";
     return (
       <button
         ref={(node) => {
@@ -533,9 +542,9 @@ export const NavbarToggle = React.forwardRef<HTMLButtonElement, React.ButtonHTML
         {...props}
       >
         <span aria-hidden="true" className="relative block h-4 w-5">
-          <span className={cn(bar, open ? "top-1.5 rotate-45" : "top-0")} />
-          <span className={cn(bar, "top-1.5", open && "opacity-0")} />
-          <span className={cn(bar, open ? "top-1.5 -rotate-45" : "top-3")} />
+          <span className={cn(bar, open ? "translate-y-1.5 rotate-45" : "translate-y-0")} />
+          <span className={cn(bar, "translate-y-1.5", open && "opacity-0")} />
+          <span className={cn(bar, open ? "translate-y-1.5 -rotate-45" : "translate-y-3")} />
         </span>
       </button>
     );
@@ -609,7 +618,7 @@ export function NavbarMobileMenu({ mode = "drop", side = "right", title = "Menu"
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className={cn("absolute inset-0 bg-black/50 transition-opacity duration-300 motion-reduce:transition-none", open ? "opacity-100" : "opacity-0")}
+          className={cn("absolute inset-0 bg-black/50 transition-opacity duration-300 ease-out motion-reduce:transition-none", open ? "opacity-100" : "opacity-0")}
         />
         <div
           ref={panelRef}
@@ -621,7 +630,7 @@ export function NavbarMobileMenu({ mode = "drop", side = "right", title = "Menu"
           onKeyDown={trap}
           className={cn(
             "absolute inset-y-0 flex w-4/5 max-w-sm flex-col bg-background text-foreground shadow-2xl",
-            "transition-transform duration-300 ease-out motion-reduce:transition-none",
+            "transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
             side === "right" ? "right-0 border-l" : "left-0 border-r",
             open ? "translate-x-0" : side === "right" ? "translate-x-full" : "-translate-x-full"
           )}
@@ -659,7 +668,7 @@ export function NavbarMobileMenu({ mode = "drop", side = "right", title = "Menu"
       data-slot="navbar-mobile-menu"
       data-state={open ? "open" : "closed"}
       className={cn(
-        "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none @xl/navbar:hidden",
+        "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none @xl/navbar:hidden",
         open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
       )}
       {...props}

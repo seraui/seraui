@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
@@ -51,13 +53,13 @@ function Noise({
           "pointer-events-none absolute z-0",
           BLEND[blend],
           animated
-            ? "-inset-1/2 animate-noise-shift motion-reduce:animate-none"
+            ? "-inset-1/2 animate-noise-shift will-change-transform motion-reduce:animate-none"
             : "inset-0"
         )}
         style={{
           backgroundImage: tile,
           backgroundSize: `${200 * grainSize}px ${200 * grainSize}px`,
-          opacity: intensity,
+          opacity: Math.min(1, Math.max(0, intensity)),
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

@@ -64,7 +64,7 @@ function OrbitingSkills({
       className={cn(
         "@container relative mx-auto aspect-square w-full max-w-[460px] overflow-hidden",
         pauseOnHover &&
-          "[&:hover_[data-orbit-anim]]:[animation-play-state:paused] [&:focus-within_[data-orbit-anim]]:[animation-play-state:paused]",
+          "[@media(hover:hover)]:[&:hover_[data-orbit-anim]]:[animation-play-state:paused] [&:focus-within_[data-orbit-anim]]:[animation-play-state:paused]",
         "motion-reduce:[&_[data-orbit-anim]]:![animation:none]",
         className,
       )}
@@ -123,7 +123,7 @@ function OrbitingSkills({
                             "--skill-color": skill.color ?? "var(--primary)",
                           } as React.CSSProperties
                         }
-                        className="group bg-card text-foreground border-border focus-visible:ring-ring/50 relative flex size-[max(2rem,11cqw)] cursor-pointer items-center justify-center rounded-full border p-[2.2cqw] shadow-sm transition-[transform,translate,scale,rotate,box-shadow] duration-200 outline-none hover:scale-110 hover:shadow-[0_0_18px_color-mix(in_oklch,var(--skill-color)_45%,transparent)] focus-visible:scale-110 focus-visible:ring-[3px] [&_svg]:size-full"
+                        className="group bg-card text-foreground border-border focus-visible:ring-ring/50 relative flex size-[max(2rem,11cqw)] cursor-pointer items-center justify-center rounded-full border p-[2.2cqw] shadow-sm transition-[scale,box-shadow] duration-200 ease-out outline-none hover:scale-110 active:scale-95 hover:shadow-[0_0_18px_color-mix(in_oklch,var(--skill-color)_45%,transparent)] focus-visible:scale-110 focus-visible:ring-[3px] [&_svg]:size-full"
                       >
                         {skill.icon}
                         {showLabels && (

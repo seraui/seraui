@@ -69,10 +69,10 @@ const rootVariants = cva("w-full max-w-[380px] text-card-foreground", {
 type Variant = "card" | "plain";
 
 const inputClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
+  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] motion-reduce:transition-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
 
 const buttonClass =
-  "inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70";
+  "inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-primary/90 motion-safe:active:scale-[0.98] motion-reduce:transition-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70";
 
 const linkButtonClass =
   "cursor-pointer rounded-sm font-medium text-foreground underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-60 disabled:hover:text-foreground";
@@ -327,6 +327,8 @@ export function ForgotPasswordCode({
   const [note, setNote] = React.useState("");
   const refs = React.useRef<(HTMLInputElement | null)[]>([]);
   const { left, restart } = useCountdown(resendSeconds);
+  const noteTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  React.useEffect(() => () => clearTimeout(noteTimer.current), []);
 
   const refocus = React.useRef(false);
   // The boxes are disabled while the request runs, so focus the first one after they are enabled again.
@@ -447,10 +449,16 @@ export function ForgotPasswordCode({
               type="button"
               disabled={left > 0}
               onClick={async () => {
-                await onResend?.();
+                try {
+                  await onResend?.();
+                } catch (e) {
+                  setError(e instanceof Error && e.message ? e.message : "We could not send a new code. Please try again.");
+                  return;
+                }
                 restart();
                 setNote("A new code is on its way.");
-                setTimeout(() => setNote(""), 4000);
+                clearTimeout(noteTimer.current);
+                noteTimer.current = setTimeout(() => setNote(""), 4000);
               }}
               className={linkButtonClass}
             >

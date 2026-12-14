@@ -59,7 +59,7 @@ export interface DockProps extends React.HTMLAttributes<HTMLElement>, VariantPro
  * A row of items that grows toward the pointer, like the macOS dock. It also grows around the item that has
  * keyboard focus. It does not grow on touch screens, or when the user prefers reduced motion.
  */
-export function Dock({ variant = "glass", size = 48, magnification = 1.6, distance = 130, gap = 8, className, children, "aria-label": label = "Dock", ...props }: DockProps) {
+export function Dock({ variant = "glass", size = 48, magnification = 1.6, distance = 130, gap = 8, className, children, "aria-label": label = "Dock", onPointerEnter, onPointerMove, onPointerLeave, onPointerCancel, onFocus, onBlur, ...props }: DockProps) {
   const list = React.useRef<HTMLUListElement>(null);
   const centers = React.useRef<{ el: HTMLElement; x: number; w: number }[]>([]);
   const grown = React.useRef(0); // extra padding on each side right now, in pixels
@@ -83,7 +83,7 @@ export function Dock({ variant = "glass", size = 48, magnification = 1.6, distan
   }, []);
 
   const apply = (x: number) => {
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const items = centers.current;
     // 1. How strongly each item is pulled by the pointer: 1 right under it, 0 at `distance` or more.
     const growth = items.map((it) => {
@@ -111,19 +111,34 @@ export function Dock({ variant = "glass", size = 48, magnification = 1.6, distan
     return () => window.removeEventListener("resize", measure);
   }, [children, size, gap]);
 
+  const ctx = React.useMemo(() => ({ variant: variant ?? "glass", size }), [variant, size]);
+
   return (
-    <Ctx.Provider value={{ variant: variant ?? "glass", size }}>
+    <Ctx.Provider value={ctx}>
       <nav
         data-slot="dock"
         aria-label={label}
         className={cn(dockVariants({ variant }), className)}
-        onPointerEnter={(e) => e.pointerType !== "touch" && measure()}
+        {...props}
+        onPointerEnter={(e) => {
+          onPointerEnter?.(e);
+          if (e.pointerType !== "touch") measure();
+        }}
         onPointerMove={(e) => {
+          onPointerMove?.(e);
           if (e.pointerType === "touch") return;
           apply(e.clientX - restLeft.current);
         }}
-        onPointerLeave={reset}
+        onPointerLeave={(e) => {
+          onPointerLeave?.(e);
+          reset();
+        }}
+        onPointerCancel={(e) => {
+          onPointerCancel?.(e);
+          reset();
+        }}
         onFocus={(e) => {
+          onFocus?.(e);
           const li = (e.target as HTMLElement).closest<HTMLElement>("[data-dock-item]");
           if (!li || !(e.target as HTMLElement).matches(":focus-visible")) return;
           measure();
@@ -131,9 +146,9 @@ export function Dock({ variant = "glass", size = 48, magnification = 1.6, distan
           if (hit) apply(hit.x);
         }}
         onBlur={(e) => {
+          onBlur?.(e);
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) reset();
         }}
-        {...props}
       >
         <ul ref={list} role="list" className="relative m-0 flex list-none items-end py-2 pl-[calc(0.5rem+var(--dock-grow,0px))] pr-[calc(0.5rem+var(--dock-grow,0px))] transition-[padding] duration-150 ease-out motion-reduce:transition-none" style={{ gap, minHeight: size + 16 }}>
           {children}

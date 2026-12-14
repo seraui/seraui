@@ -1,5 +1,3 @@
-"use client";
-
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -37,6 +35,8 @@ export function Marquee({
   style,
   ...props
 }: MarqueeProps) {
+  // Guard against 0, negative or fractional values.
+  const copies = Math.max(1, Math.floor(repeat) || 1);
   const dir = vertical ? "to bottom" : "to right";
 
   return (
@@ -61,18 +61,20 @@ export function Marquee({
         } as React.CSSProperties
       }
     >
-      {Array.from({ length: repeat }, (_, i) => (
+      {Array.from({ length: copies }, (_, i) => (
         <div
           key={i}
           // Only the first copy is read by screen readers; the rest are repeats.
           aria-hidden={i > 0 || undefined}
+          // inert also removes focusable children (links, buttons) of the repeats from tab order.
+          inert={i > 0 || undefined}
           className={cn(
             "flex shrink-0 justify-around",
             vertical ? "animate-marquee-vertical flex-col" : "animate-marquee flex-row",
             reverse && "[animation-direction:reverse]",
             pauseOnHover &&
               "group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]",
-            "motion-reduce:animate-none"
+            "will-change-transform motion-reduce:animate-none"
           )}
           // Set the duration here: a var() inside the theme value would resolve once at the root.
           style={{ gap, animationDuration: `${duration}s` }}

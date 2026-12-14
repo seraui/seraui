@@ -67,14 +67,14 @@ const inputVariants = cva(
 );
 
 const buttonVariants = cva(
-  "inline-flex h-11 items-center justify-center gap-2 text-sm font-medium outline-none transition-[background-color,box-shadow,translate] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex h-11 items-center justify-center gap-2 text-sm font-medium outline-none transition-[background-color,box-shadow,translate,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-colors motion-reduce:active:scale-100",
   {
     variants: {
       variant: {
-        default: "rounded-lg bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+        default: "rounded-lg bg-primary text-primary-foreground shadow-xs [@media(hover:hover)]:hover:bg-primary/90 active:scale-[0.97]",
         brutalist:
-          "border-2 border-foreground bg-foreground font-bold uppercase tracking-wide text-background shadow-[3px_3px_0_0_var(--muted-foreground)] hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_0_var(--muted-foreground)]",
-        minimal: "rounded-full bg-foreground text-background hover:bg-foreground/90",
+          "border-2 border-foreground bg-foreground font-bold uppercase tracking-wide text-background shadow-[3px_3px_0_0_var(--muted-foreground)] [@media(hover:hover)]:hover:translate-x-px [@media(hover:hover)]:hover:translate-y-px [@media(hover:hover)]:hover:shadow-[2px_2px_0_0_var(--muted-foreground)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_0_var(--muted-foreground)] motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0",
+        minimal: "rounded-full bg-foreground text-background [@media(hover:hover)]:hover:bg-foreground/90 active:scale-[0.97]",
       },
     },
     defaultVariants: { variant: "default" },
@@ -82,7 +82,7 @@ const buttonVariants = cva(
 );
 
 const backClass =
-  "inline-flex h-11 shrink-0 items-center justify-center gap-1 px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex h-11 shrink-0 items-center justify-center gap-1 px-3 text-sm font-medium text-muted-foreground outline-none transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:text-foreground active:scale-[0.97] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-colors motion-reduce:active:scale-100";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Field = "name" | "email" | "password";
@@ -120,7 +120,7 @@ function FloatingInput({
       <label
         htmlFor={props.id}
         className={cn(
-          "pointer-events-none absolute top-1/2 -translate-y-1/2 text-sm text-muted-foreground transition-all duration-150 peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-foreground peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs motion-reduce:transition-none",
+          "pointer-events-none absolute top-2 origin-left translate-y-1.5 scale-100 text-sm text-muted-foreground transition-[translate,scale,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] peer-focus:translate-y-0 peer-focus:scale-[0.857] peer-focus:text-foreground peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:scale-[0.857] motion-reduce:transition-colors",
           flush ? "left-0" : "left-3"
         )}
       >
@@ -177,7 +177,21 @@ export function SignUpForm({
   const set = (f: Field) => (e: React.ChangeEvent<HTMLInputElement>) => setValues((v) => ({ ...v, [f]: e.target.value }));
   const touch = (f: Field) => setTouched((t) => ({ ...t, [f]: true }));
 
-  const focusField = (f: Field, delay = 0) => window.setTimeout(() => refs[f].current?.focus(), delay);
+  const focusTimer = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (focusTimer.current !== null) window.clearTimeout(focusTimer.current);
+    };
+  }, []);
+
+  const focusField = (f: Field, delay = 0) => {
+    if (focusTimer.current !== null) window.clearTimeout(focusTimer.current);
+    focusTimer.current = window.setTimeout(() => {
+      focusTimer.current = null;
+      refs[f].current?.focus();
+    }, delay);
+  };
 
   const goTo = (n: number) => {
     setStep(n);
@@ -215,7 +229,7 @@ export function SignUpForm({
     <div
       key={f}
       className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+        "grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity motion-reduce:duration-150",
         open(i) ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       )}
     >
@@ -245,7 +259,7 @@ export function SignUpForm({
                 {[1, 2, 3, 4].map((n) => (
                   <span
                     key={n}
-                    className={cn("h-1 flex-1 rounded-full bg-muted transition-colors duration-300 motion-reduce:transition-none", n <= score && strengthColors[score])}
+                    className={cn("h-1 flex-1 rounded-full bg-muted transition-colors duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]", n <= score && strengthColors[score])}
                   />
                 ))}
               </div>
@@ -268,7 +282,10 @@ export function SignUpForm({
             <span>{Math.round(((step + 1) / fields.length) * 100)}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${((step + 1) / fields.length) * 100}%` }} />
+            <div
+              className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)] motion-reduce:transition-none"
+              style={{ transform: `scaleX(${(step + 1) / fields.length})` }}
+            />
           </div>
         </div>
       )}
@@ -288,10 +305,11 @@ export function SignUpForm({
           trailing: (
             <button
               type="button"
+              disabled={isLoading}
               aria-label={show ? "Hide password" : "Show password"}
               aria-pressed={show}
               onClick={() => setShow((s) => !s)}
-              className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="absolute right-1.5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:text-foreground active:scale-95 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-colors motion-reduce:active:scale-100"
             >
               {show ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
             </button>

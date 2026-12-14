@@ -21,17 +21,27 @@ export interface RetroCardProps extends React.HTMLAttributes<HTMLDivElement> {
   asChild?: boolean;
 }
 
+function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined>) {
+  return (node: T | null) => {
+    for (const r of refs) {
+      if (typeof r === "function") r(node);
+      else if (r && typeof r === "object") (r as React.MutableRefObject<T | null>).current = node;
+    }
+  };
+}
+
 export const RetroCard = React.forwardRef<HTMLDivElement, RetroCardProps>(
   ({ accent = "green", interactive = false, asChild = false, className, style, children, ...props }, ref) => {
     const color = accent in retroAccents ? retroAccents[accent as keyof typeof retroAccents] : accent;
     const classes = cn(
       "relative block border-2 border-(--retro) bg-(--accent) p-2 text-left text-black [--retro:#000] dark:[--retro:#fff]",
-      "shadow-[4px_4px_0_0_var(--retro)] transition-[translate,box-shadow] duration-200 ease-out motion-reduce:transition-none",
+      "shadow-[4px_4px_0_0_var(--retro)]",
       interactive && [
         "cursor-pointer outline-none",
+        "transition-[translate,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-[box-shadow]",
         // `after` grows the hover area, so the card never moves out from under the pointer
         "after:absolute after:-inset-1.5 after:-z-10 after:content-['']",
-        "motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--retro)]",
+        "motion-safe:[@media(hover:hover)]:hover:-translate-x-0.5 motion-safe:[@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[6px_6px_0_0_var(--retro)]",
         "motion-safe:active:translate-x-0.5 motion-safe:active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--retro)]",
         "focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
       ],
@@ -44,13 +54,16 @@ export const RetroCard = React.forwardRef<HTMLDivElement, RetroCardProps>(
     );
     const common = { "data-slot": "retro-card", style: { "--accent": color, ...style } as React.CSSProperties };
 
-    if (asChild && React.isValidElement<{ className?: string; children?: React.ReactNode }>(children)) {
+    if (asChild && React.isValidElement<{ className?: string; style?: React.CSSProperties; children?: React.ReactNode; ref?: React.Ref<HTMLDivElement> }>(children)) {
+      const childRef = children.props.ref;
       return React.cloneElement(children, {
         ...props,
         ...common,
+        ...(ref || childRef ? { ref: mergeRefs(ref, childRef) } : {}),
+        style: { "--accent": color, ...children.props.style, ...style } as React.CSSProperties,
         className: cn(classes, children.props.className),
         children: inner,
-      } as React.HTMLAttributes<HTMLElement>);
+      } as React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLDivElement> });
     }
     return (
       <div ref={ref} {...common} className={classes} {...props}>

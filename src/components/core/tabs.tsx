@@ -28,20 +28,18 @@ export interface TabsProps
   fullWidth?: boolean;
 }
 
-function Panel({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  // Fades and rises in on mount, with plain CSS transitions.
-  const [shown, setShown] = React.useState(false);
-  React.useEffect(() => {
-    const timer = setTimeout(() => setShown(true), 20);
-    return () => clearTimeout(timer);
-  }, []);
+interface PanelProps extends React.HTMLAttributes<HTMLDivElement> {
+  instant?: boolean;
+}
+
+function Panel({ instant = false, children, className, ...props }: PanelProps) {
   return (
     <div
       {...props}
       className={cn(
-        "transition-[opacity,transform,translate,scale,rotate] duration-300 ease-out motion-reduce:transition-none",
-        shown ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0",
-        props.className
+        !instant &&
+          "transition-[opacity,translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-1.5 starting:opacity-0 motion-reduce:duration-150 motion-reduce:starting:translate-y-0",
+        className
       )}
     >
       {children}
@@ -67,8 +65,11 @@ export default function Tabs({
   const baseId = React.useId();
   const [marker, setMarker] = React.useState<{ left: number; width: number } | null>(null);
   const [ready, setReady] = React.useState(false);
+  const [instant, setInstant] = React.useState(false);
+  const didMountRef = React.useRef(false);
 
   const select = (id: string | number) => {
+    if (id === selected) return;
     if (valueProp === undefined) setInner(id);
     onValueChange?.(id);
   };
@@ -80,20 +81,27 @@ export default function Tabs({
   }, []);
 
   React.useLayoutEffect(() => {
-    measure();
     const list = listRef.current;
-    if (!list) return;
+    if (!list || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, [measure, selected, items.length]);
+    return () => observer.disconnect();
+  }, [measure]);
+
+  React.useLayoutEffect(() => {
+    measure();
+    if (!ready) {
+      const frame = requestAnimationFrame(() => setReady(true));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [measure, ready, selected, variant, fullWidth, items]);
 
   // Keep the selected tab in view when the list scrolls sideways.
   React.useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
     listRef.current
       ?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
       ?.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -109,9 +117,10 @@ export default function Tabs({
     const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
     let next = current;
     if (e.key === "ArrowRight") next = (current + 1) % buttons.length;
-    if (e.key === "ArrowLeft") next = (current - 1 + buttons.length) % buttons.length;
+    if (e.key === "ArrowLeft") next = current <= 0 ? buttons.length - 1 : current - 1;
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = buttons.length - 1;
+    setInstant(true);
     buttons[next].focus();
     buttons[next].click();
   };
@@ -142,13 +151,13 @@ export default function Tabs({
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute motion-reduce:transition-none",
+              "pointer-events-none absolute left-0 motion-reduce:transition-none",
               pill
                 ? "inset-y-1.5 rounded-lg bg-background shadow-sm ring-1 ring-border"
                 : "bottom-0 h-0.5 rounded-full bg-primary",
-              ready && "transition-[left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              ready && !instant && "transition-[transform,width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
             )}
-            style={{ left: marker.left, width: marker.width }}
+            style={{ transform: `translateX(${marker.left}px)`, width: marker.width }}
           />
         )}
         {items.map((tab) => {
@@ -163,13 +172,16 @@ export default function Tabs({
               aria-controls={`${baseId}-panel-${tab.id}`}
               tabIndex={isActive ? 0 : -1}
               disabled={tab.disabled}
+              onPointerDown={() => setInstant(false)}
               onClick={() => select(tab.id)}
               className={cn(
-                "relative z-10 flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap text-sm font-medium outline-none transition-colors duration-200",
+                "relative z-10 flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap text-sm font-medium outline-none transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:active:scale-100 motion-reduce:active:scale-100",
                 "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50",
                 pill ? "rounded-lg px-4 py-2" : "px-5 py-3.5",
                 fullWidth && "flex-1",
-                isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground disabled:hover:text-muted-foreground"
+                isActive
+                  ? "text-foreground"
+                  : "text-muted-foreground [@media(hover:hover)]:hover:text-foreground disabled:hover:text-muted-foreground"
               )}
             >
               {tab.icon && <span className="flex size-4 items-center justify-center [&_svg]:size-4">{tab.icon}</span>}
@@ -177,7 +189,7 @@ export default function Tabs({
               {tab.badge !== undefined && (
                 <span
                   className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums transition-colors",
+                    "rounded-full px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                     isActive ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"
                   )}
                 >
@@ -192,6 +204,7 @@ export default function Tabs({
       {active && (
         <Panel
           key={active.id}
+          instant={instant}
           role="tabpanel"
           id={`${baseId}-panel-${active.id}`}
           aria-labelledby={`${baseId}-tab-${active.id}`}

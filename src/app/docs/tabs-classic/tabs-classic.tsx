@@ -56,8 +56,8 @@ function Panel({
       {...props}
       data-shown={shown || undefined}
       className={cn(
-        "group/panel transition-[opacity,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-        shown ? "translate-y-0 opacity-100" : cn(direction === 1 ? "translate-y-6" : "-translate-y-6", "opacity-0"),
+        "group/panel transition-[opacity,transform,translate,scale,rotate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity motion-reduce:duration-150",
+        shown ? "translate-y-0 opacity-100" : cn(direction === 1 ? "translate-y-2" : "-translate-y-2", "opacity-0 motion-reduce:translate-y-0"),
         className
       )}
     >
@@ -134,7 +134,7 @@ function ClassicTabs({
   const activeColor = index >= 0 ? colorOf(index) : PALETTE[0];
 
   const ctaClass = cn(
-    "inline-flex cursor-pointer items-center justify-center rounded-full bg-linear-to-r px-5 py-2 text-sm font-medium text-white shadow-sm outline-none transition-[transform,translate,scale,rotate,box-shadow] hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-0 motion-reduce:transition-none",
+    "inline-flex cursor-pointer items-center justify-center rounded-full bg-linear-to-r px-5 py-2 text-sm font-medium text-white shadow-sm outline-none transition-[transform,translate,scale,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring/50 active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     activeColor
   );
 
@@ -161,8 +161,8 @@ function ClassicTabs({
               disabled={tab.disabled}
               onClick={() => select(tab.id)}
               className={cn(
-                "group relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border p-4 outline-none transition-[transform,translate,scale,box-shadow,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                "hover:-translate-y-1.5 hover:shadow-xl active:translate-y-0 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                "group relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border p-4 outline-none transition-[transform,translate,scale,box-shadow,border-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                "[@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-xl active:translate-y-0 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-colors motion-reduce:duration-150 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
                 isActive
                   ? "border-transparent text-white shadow-lg"
                   : "border-border bg-card text-card-foreground shadow-sm hover:border-foreground/15"
@@ -173,19 +173,19 @@ function ClassicTabs({
                 {/* The tab's own gradient. It fades and grows in when selected. */}
                 <span
                   className={cn(
-                    "absolute inset-0 bg-linear-to-br transition-[opacity,transform,translate,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                    "absolute inset-0 bg-linear-to-br transition-[opacity,transform,translate,scale] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-opacity motion-reduce:duration-150 motion-reduce:scale-100",
                     colorOf(i),
-                    isActive ? "scale-100 opacity-100" : "scale-110 opacity-0 group-hover:opacity-15"
+                    isActive ? "scale-100 opacity-100" : "scale-105 opacity-0 [@media(hover:hover)]:group-hover:opacity-15 motion-reduce:scale-100"
                   )}
                 />
                 {/* A soft shine that sweeps across on hover. */}
-                <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/30 to-transparent opacity-0 transition-[translate,opacity] duration-700 group-hover:translate-x-[450%] group-hover:opacity-100 motion-reduce:hidden" />
+                <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/30 to-transparent opacity-0 transition-[translate,opacity] duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:translate-x-[450%] [@media(hover:hover)]:group-hover:opacity-100 motion-reduce:hidden" />
               </span>
               {tab.icon && (
                 <span
                   className={cn(
-                    "relative flex size-10 items-center justify-center text-4xl leading-none transition-[transform,translate,scale,rotate] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] [&_svg]:size-9 motion-reduce:transition-none",
-                    isActive ? "scale-125" : "group-hover:-translate-y-0.5 group-hover:rotate-[12deg] group-hover:scale-125"
+                    "relative flex size-10 items-center justify-center text-4xl leading-none transition-[transform,translate,scale,rotate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [&_svg]:size-9 motion-reduce:transition-none motion-reduce:scale-100 motion-reduce:rotate-0 motion-reduce:translate-y-0",
+                    isActive ? "scale-110 motion-reduce:scale-100" : "[@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:rotate-[10deg] [@media(hover:hover)]:group-hover:scale-110"
                   )}
                 >
                   {tab.icon}
@@ -193,7 +193,7 @@ function ClassicTabs({
               )}
               <span className="relative text-center text-sm font-medium tracking-wide">{tab.name}</span>
               {tab.description && (
-                <span className={cn("relative text-center text-xs transition-colors duration-300", isActive ? "text-white/80" : "text-muted-foreground")}>
+                <span className={cn("relative text-center text-xs transition-colors duration-200", isActive ? "text-white/80" : "text-muted-foreground")}>
                   {tab.description}
                 </span>
               )}
@@ -209,10 +209,10 @@ function ClassicTabs({
             <span
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute -top-2.5 z-10 h-2.5 w-5 -translate-x-1/2 bg-linear-to-r transition-[left] duration-300 ease-out [clip-path:polygon(50%_0,0_100%,100%_100%)] motion-reduce:transition-none",
+                "pointer-events-none absolute -top-2.5 left-0 z-10 h-2.5 w-5 bg-linear-to-r transition-transform duration-200 ease-[cubic-bezier(0.77,0,0.175,1)] [clip-path:polygon(50%_0,0_100%,100%_100%)] motion-reduce:transition-none",
                 activeColor
               )}
-              style={{ left: notchX }}
+              style={{ transform: `translateX(calc(${notchX}px - 50%))` }}
             />
           )}
         <Panel
@@ -228,14 +228,14 @@ function ClassicTabs({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r transition-[scale] duration-700 ease-out group-data-[shown]/panel:scale-x-100 motion-reduce:scale-x-100 motion-reduce:transition-none",
+              "absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r transition-transform duration-[250ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[shown]/panel:scale-x-100 motion-reduce:scale-x-100 motion-reduce:transition-none",
               activeColor
             )}
           />
           {active.icon && (
             <span
               aria-hidden="true"
-              className="absolute right-3 top-3 -rotate-45 scale-50 text-2xl leading-none opacity-0 transition-[opacity,scale,rotate] delay-150 duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-data-[shown]/panel:rotate-0 group-data-[shown]/panel:scale-100 group-data-[shown]/panel:opacity-50 motion-reduce:rotate-0 motion-reduce:scale-100 motion-reduce:opacity-50 motion-reduce:transition-none [&_svg]:size-6"
+              className="absolute right-3 top-3 -rotate-12 scale-90 text-2xl leading-none opacity-0 transition-[opacity,transform,scale,rotate] delay-[50ms] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[shown]/panel:rotate-0 group-data-[shown]/panel:scale-100 group-data-[shown]/panel:opacity-50 motion-reduce:rotate-0 motion-reduce:scale-100 motion-reduce:opacity-50 motion-reduce:transition-none [&_svg]:size-6"
             >
               {active.icon}
             </span>
@@ -243,7 +243,7 @@ function ClassicTabs({
           <p className="mb-3 text-xl font-bold">{active.name}</p>
           <div className="text-muted-foreground">{active.content}</div>
           {active.cta !== false && (
-            <div className="mt-6 translate-y-2 text-center opacity-0 transition-[opacity,translate] delay-200 duration-500 group-data-[shown]/panel:translate-y-0 group-data-[shown]/panel:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
+            <div className="mt-6 translate-y-2 text-center opacity-0 transition-[opacity,transform,translate] delay-[75ms] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[shown]/panel:translate-y-0 group-data-[shown]/panel:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-opacity motion-reduce:duration-150 motion-reduce:delay-0">
               {active.href ? (
                 <a href={active.href} className={ctaClass} onClick={active.onCtaClick}>
                   {active.cta ?? `Explore ${active.name}`}

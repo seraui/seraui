@@ -10,15 +10,16 @@ import { cn } from "@/lib/utils";
 // shimmer, shimmer-color-*, shimmer-duration-*, shimmer-spread-*,
 // shimmer-angle-*, shimmer-reverse, shimmer-once, shimmer-none.
 const shimmerButtonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium outline-none transition-[color,background-color,box-shadow] disabled:pointer-events-none disabled:opacity-50 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium outline-none transition-[transform,color,background-color,box-shadow,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-linear-to-b from-brand-400 to-brand-500 text-primary-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] hover:brightness-105",
+          "bg-linear-to-b from-brand-400 to-brand-500 text-primary-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.05),inset_0_1px_0_0_rgb(255_255_255/0.2)] [@media(hover:hover)]:hover:brightness-105",
         outline:
-          "border border-input bg-background text-title shadow-xs hover:bg-accent dark:bg-input/30 dark:hover:bg-input/50",
-        ghost: "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+          "border border-input bg-background text-title shadow-xs [@media(hover:hover)]:hover:bg-accent dark:bg-input/30 [@media(hover:hover)]:dark:hover:bg-input/50",
+        ghost:
+          "text-muted-foreground [@media(hover:hover)]:hover:bg-accent [@media(hover:hover)]:hover:text-accent-foreground",
       },
       size: {
         default: "h-[38px] px-5",

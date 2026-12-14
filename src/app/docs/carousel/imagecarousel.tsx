@@ -70,14 +70,14 @@ function Panel({
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent transition-opacity duration-500",
+            "absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent transition-opacity duration-500 motion-reduce:transition-none",
             active ? "opacity-100" : "opacity-0"
           )}
         />
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-x-0 bottom-0 p-5 text-white transition-[transform,translate,scale,rotate,opacity] duration-500 md:p-8",
+            "absolute inset-x-0 bottom-0 p-5 text-white transition-[transform,translate,scale,rotate,opacity] duration-500 md:p-8 motion-reduce:transition-none",
             active ? "translate-y-0 opacity-100 delay-150" : "translate-y-6 opacity-0"
           )}
         >
@@ -98,7 +98,9 @@ function ImageCarousel({
   onKeyDown,
   ...props
 }: ImageCarouselProps) {
-  const [active, setActive] = React.useState(initialIndex ?? Math.floor(items.length / 2));
+  const [rawActive, setActive] = React.useState(initialIndex ?? Math.floor(items.length / 2));
+  const last = Math.max(items.length - 1, 0);
+  const current = Math.min(Math.max(rawActive, 0), last);
   const listRef = React.useRef<HTMLUListElement>(null);
 
   const select = (i: number) => {
@@ -113,8 +115,8 @@ function ImageCarousel({
     e.preventDefault();
     const next =
       e.key === "ArrowLeft" || e.key === "ArrowUp"
-        ? Math.max(0, active - 1)
-        : Math.min(items.length - 1, active + 1);
+        ? Math.max(0, current - 1)
+        : Math.min(last, current + 1);
     select(next);
     listRef.current?.querySelector<HTMLButtonElement>(`[data-index="${next}"]`)?.focus();
   };
@@ -134,7 +136,7 @@ function ImageCarousel({
           item={item}
           index={i}
           total={items.length}
-          active={i === active}
+          active={i === current}
           activate={activate}
           onSelect={() => select(i)}
         />

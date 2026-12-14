@@ -1,8 +1,6 @@
-# Card Component 
+# Card 
 
-A beautifully designed, responsive card component perfect for login forms, user authentication, and content containers. Features modern styling with dark mode support, form validation, and social authentication options.
-
-## Preview
+A card built from small parts: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` and `CardMedia`. Put together only the parts you need. It has four looks, two sizes, and a clickable mode for cards that are links. It follows your theme in light and dark mode and has no dependencies.
 
 ## Preview
 
@@ -14,157 +12,74 @@ See implementation in: `src/app/docs/card/card-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add card.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/card/card.tsx`
+## Code
 
-## Basic Usage
+See implementation in: `src/app/docs/card/examples/variants.tsx`
 
-After installation, import and use the card component in your React application:
+## Clickable Card With Media
 
-```tsx
+Use `asChild` with `interactive` to make the whole card a link: the card renders your `a` instead of a `div`, and lifts a little on hover, with a focus ring for the keyboard. `CardMedia` puts an image or any other media at the top, edge to edge.
 
-function App() {
-  return (
+## Preview
 
-  );
-}
-```
+Interactive component preview available in the web version.
 
-## Component Structure
+## Code
 
-The card component includes several key elements:
+See implementation in: `src/app/docs/card/examples/media.tsx`
 
-### 1. Card Container
-- Responsive width with maximum constraints
-- Modern styling with borders and shadows
-- Dark mode color adaptation
-- Rounded corners for a polished look
+## Small Cards
 
-### 2. Header Section
-- **Title**: Clear, prominent heading
-- **Sign Up Link**: Secondary action for new users
-- **Description**: Helpful context text for users
+`size="sm"` tightens the spacing, which suits dashboards and grids of figures.
 
-### 3. Form Elements
-- **Email Input**: Properly labeled with placeholder text
-- **Password Input**: Secure input with forgot password link
-- **Form Validation**: Built-in styling for focus and error states
+## Preview
 
-### 4. Action Buttons
-- **Primary Login**: Main call-to-action button
-- **Social Authentication**: Google sign-in with branded icon
-- **Responsive Design**: Full-width buttons on mobile
+Interactive component preview available in the web version.
 
-## Customization
+## Code
 
-### Styling
-
-The card component uses Tailwind CSS classes for styling. You can customize the appearance by modifying the classes:
-
-```tsx
-// Custom card styling
-
-  {/* Card content */}
-
-```
-
-### Colors
-
-Customize the color scheme to match your brand:
-
-```tsx
-// Custom color scheme
-
-  {/* Content with blue theme */}
-
-```
-
-### Form Fields
-
-Add or modify form fields as needed:
-
-```tsx
-// Additional form fields
-
-    Username
-
-```
+See implementation in: `src/app/docs/card/examples/stats.tsx`
 
 ## Accessibility
 
-The card component follows accessibility best practices:
+- A card is a plain container with no role. Put real headings, links and buttons inside it.
+- `CardTitle` is a `div` by default. Use `as="h3"` (or `h1` to `h4`) when the title should be a heading in your page outline.
+- With `asChild` and `interactive`, the link is the card, so give it text that makes sense out of context. Do not put other links or buttons inside it.
+- Interactive cards show a focus ring for keyboard users. Under `prefers-reduced-motion`, they do not lift on hover.
 
-- **Semantic HTML**: Proper form structure with labels and inputs
-- **ARIA Labels**: Screen reader friendly element descriptions
-- **Keyboard Navigation**: Full keyboard support for all interactive elements
-- **Focus Management**: Clear focus indicators and logical tab order
-- **Color Contrast**: WCAG compliant color combinations in both themes
+## Props
 
-## Dark Mode Support
+### Card
 
-The component automatically adapts to your application's theme:
+| Prop          | Type                                              | Default     | Description                                                   |
+| ------------- | ------------------------------------------------- | ----------- | ------------------------------------------------------------- |
+| `variant`     | `"default" \| "outline" \| "muted" \| "elevated"` | `"default"` | Look of the card                                              |
+| `size`        | `"default" \| "sm"`                               | `"default"` | Spacing of the card and its parts                             |
+| `interactive` | `boolean`                                         | `false`     | Hover lift and focus ring, for cards that are links or buttons |
+| `asChild`     | `boolean`                                         | `false`     | Render the single child, such as a link, with the card styles |
+| `className`   | `string`                                          | —           | Extra classes, such as a width                                |
 
-```tsx
-// Dark mode classes are automatically applied
+### Other parts
 
-  {/* Content adapts to theme */}
+| Part              | Description                                                                 |
+| ----------------- | --------------------------------------------------------------------------- |
+| `CardHeader`      | Title area. Becomes two columns when it holds a `CardAction`                 |
+| `CardTitle`       | Heading text. `as` sets the element: `div` (default), `h1`, `h2`, `h3`, `h4` |
+| `CardDescription` | Muted text under the title                                                  |
+| `CardAction`      | Link or button in the top right corner of the header                        |
+| `CardContent`     | Main area of the card                                                       |
+| `CardFooter`      | Row at the bottom, for buttons or small print                               |
+| `CardMedia`       | Image or other media at the top, edge to edge                               |
 
-```
+`cardVariants` is also exported, so you can give another element the card's look.
 
-## Integration Examples
+## Upgrading
 
-### With Form Libraries
-
-Integrate with popular form libraries like React Hook Form:
-
-```tsx
-
-function LoginForm() {
-  const { register, handleSubmit } = useForm();
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
-
-  return (
-    
-      {/* Modified card with form integration */}
-    
-  );
-}
-```
-
-### With Authentication
-
-Connect to authentication providers:
-
-```tsx
-
-function AuthCard() {
-  const handleGoogleSignIn = () => {
-    signIn('google');
-  };
-
-  return (
-    
-  );
-}
-```
-
-## Best Practices
-
-1. **Responsive Design**: Always test the card on different screen sizes
-2. **Form Validation**: Implement proper client and server-side validation
-3. **Loading States**: Add loading indicators for form submissions
-4. **Error Handling**: Display clear error messages for failed attempts
-5. **Security**: Use HTTPS and proper authentication flows
-6. **Performance**: Optimize images and minimize bundle size
+The old Basic Card page was a login form inside a card. It is now the same login form built from the card parts, which is the first example above. The old default export was that login form, and the default export is now `Card`. The card keeps working with the shadcn names, and `@/components/ui/card` now points to this file. The old fixed grays are gone, so the card follows your light and dark theme.
 
 ---
 

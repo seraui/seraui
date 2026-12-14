@@ -37,7 +37,7 @@ function NoiseText({
 }: NoiseTextProps) {
   // Each instance needs its own filter id. Colons from useId are not valid inside url(#...).
   const filterId = `noise-text-${React.useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  const strength = Math.min(1, Math.max(0, intensity));
+  const strength = Math.min(1, Math.max(0, Number.isFinite(intensity) ? intensity : 0.25));
 
   return (
     <Tag
@@ -54,12 +54,18 @@ function NoiseText({
         <span
           aria-hidden="true"
           data-slot="noise-text-grain"
-          className={cn(
-            "pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-overlay",
-            animated && "animate-noise-text-shift motion-reduce:animate-none"
-          )}
-          style={{ backgroundImage: NOISE, backgroundSize: "160px 160px", opacity: strength }}
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] mix-blend-overlay"
+          style={{ opacity: strength }}
+        >
+          {/* Oversized so the animated transform never exposes an edge. */}
+          <span
+            className={cn(
+              "absolute -inset-12",
+              animated && "animate-noise-text-shift motion-reduce:animate-none"
+            )}
+            style={{ backgroundImage: NOISE, backgroundSize: "160px 160px" }}
+          />
+        </span>
       )}
       {grainyText && (
         <svg aria-hidden="true" focusable="false" width="0" height="0" className="absolute">

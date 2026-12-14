@@ -72,7 +72,7 @@ const levels = [
 /** Score 0–4 from how many rules pass. */
 export function getPasswordStrength(value: string, rules: PasswordRule[] = defaultPasswordRules) {
   const passed = rules.filter((r) => r.test(value)).length;
-  const score = value ? Math.round((passed / rules.length) * 4) : 0;
+  const score = value && rules.length ? Math.round((passed / rules.length) * 4) : 0;
   return { score, passed, total: rules.length, ...levels[score] };
 }
 
@@ -99,7 +99,7 @@ export function PasswordStrength({
             <span
               key={step}
               className={cn(
-                "h-1 flex-1 rounded-full transition-colors duration-300",
+                "h-1 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none",
                 value && strength.score >= step ? strength.bar : "bg-muted dark:bg-secondary"
               )}
             />
@@ -120,7 +120,7 @@ export function PasswordStrength({
               <li
                 key={rule.id}
                 className={cn(
-                  "flex items-center gap-2 transition-colors [&_svg]:size-3.5 [&_svg]:shrink-0",
+                  "flex items-center gap-2 transition-colors motion-reduce:transition-none [&_svg]:size-3.5 [&_svg]:shrink-0",
                   ok ? "text-success" : "text-muted-foreground"
                 )}
               >
@@ -139,7 +139,7 @@ export function PasswordStrength({
 // ---- input --------------------------------------------------------------
 
 export const passwordInputVariants = cva(
-  "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-background text-title transition-[color,box-shadow,border-color] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 dark:bg-input/30",
+  "relative flex w-full min-w-0 items-center rounded-lg border border-input bg-background text-title transition-[color,box-shadow,border-color] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 motion-reduce:transition-none dark:bg-input/30",
   {
     variants: {
       size: {
@@ -242,22 +242,24 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           <button
             type="button"
             aria-label={visible ? "Hide password" : "Show password"}
-            aria-pressed={visible}
             aria-controls={id}
             disabled={disabled}
             onClick={() => setVisible((v) => !v)}
-            className="flex h-full shrink-0 cursor-pointer items-center justify-center rounded-r-lg px-3 text-muted-foreground outline-none transition-colors hover:text-title focus-visible:text-title focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none [&_svg]:size-4"
+            className="flex h-full shrink-0 cursor-pointer items-center justify-center rounded-r-lg px-3 text-muted-foreground outline-none transition-colors motion-reduce:transition-none hover:text-title focus-visible:text-title focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none [&_svg]:size-4"
           >
             {visible ? <EyeOffIcon /> : <EyeIcon />}
           </button>
         </div>
 
-        {capsLock && (
-          <p id={capsId} role="status" className="flex items-center gap-1.5 text-xs text-warning [&_svg]:size-3.5">
-            <AlertIcon />
-            Caps Lock is on
-          </p>
-        )}
+        {/* Live region stays mounted so screen readers announce the warning. */}
+        <div role="status" className="empty:hidden">
+          {capsLock && (
+            <p id={capsId} className="flex items-center gap-1.5 text-xs text-warning [&_svg]:size-3.5">
+              <AlertIcon />
+              Caps Lock is on
+            </p>
+          )}
+        </div>
 
         {showStrength && <PasswordStrength id={strengthId} value={value} rules={rules} />}
       </div>

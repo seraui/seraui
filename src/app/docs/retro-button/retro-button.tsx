@@ -8,21 +8,21 @@ export const retroButtonVariants = cva(
   [
     // `after` grows the clickable area by 4px, so the button never slides out from under the pointer
     "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap font-semibold outline-none",
-    "border-2 border-(--retro) [--retro:#000] dark:[--retro:#fff] transition-[translate,box-shadow,background-color,color] duration-150 ease-out",
+    "border-2 border-(--retro) [--retro:#000] dark:[--retro:#fff] transition-[translate,box-shadow,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
     "after:absolute after:-inset-1 after:content-['']",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     "focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-60 aria-disabled:pointer-events-none aria-disabled:opacity-60",
-    "motion-reduce:transition-none",
+    "motion-reduce:transition-[background-color,color,box-shadow]",
   ],
   {
     variants: {
       variant: {
         default: "bg-[#00ff84] text-black",
         secondary: "bg-secondary text-secondary-foreground",
-        outline: "bg-background text-foreground hover:bg-[#00ff84] hover:text-black",
+        outline: "bg-background text-foreground [@media(hover:hover)]:hover:bg-[#00ff84] [@media(hover:hover)]:hover:text-black",
         destructive: "bg-destructive text-white",
-        link: "border-transparent bg-transparent text-foreground underline-offset-4 shadow-none hover:underline after:hidden focus-visible:border-(--retro)",
+        link: "border-transparent bg-transparent text-foreground underline-offset-4 shadow-none [@media(hover:hover)]:hover:underline active:opacity-75 after:hidden focus-visible:border-(--retro)",
       },
       size: {
         sm: "h-9 px-4 text-sm",
@@ -37,9 +37,10 @@ export const retroButtonVariants = cva(
         variant: ["default", "secondary", "outline", "destructive"],
         class: [
           "shadow-[4px_4px_0_0_var(--retro)]",
-          "motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--retro)]",
+          "motion-safe:[@media(hover:hover)]:hover:translate-x-0.5 motion-safe:[@media(hover:hover)]:hover:translate-y-0.5 [@media(hover:hover)]:hover:shadow-[2px_2px_0_0_var(--retro)]",
           "motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 active:shadow-none",
           "disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-[4px_4px_0_0_var(--retro)]",
+          "aria-disabled:translate-x-0 aria-disabled:translate-y-0 aria-disabled:shadow-[4px_4px_0_0_var(--retro)]",
         ],
       },
     ],
@@ -64,16 +65,28 @@ export interface RetroButtonProps
 }
 
 export const RetroButton = React.forwardRef<HTMLButtonElement, RetroButtonProps>(
-  ({ className, variant, size, loading = false, asChild = false, disabled, children, type, ...props }, ref) => {
+  ({ className, variant, size, loading = false, asChild = false, disabled, children, type, onClick, ...props }, ref) => {
     const classes = cn(retroButtonVariants({ variant, size }), className);
+    const isDisabled = Boolean(disabled || loading);
 
-    if (asChild && React.isValidElement<{ className?: string }>(children)) {
+    if (asChild && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)) {
+      const childOnClick = children.props.onClick;
       return React.cloneElement(children, {
         ...props,
+        ...(ref ? { ref } : {}),
         "data-slot": "retro-button",
-        "aria-disabled": disabled || loading || undefined,
+        "aria-disabled": isDisabled || undefined,
+        "aria-busy": loading || undefined,
         className: cn(classes, children.props.className),
-      } as React.HTMLAttributes<HTMLElement>);
+        onClick: (event: React.MouseEvent<HTMLElement>) => {
+          if (isDisabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event as React.MouseEvent<HTMLButtonElement>);
+          childOnClick?.(event);
+        },
+      } as React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLButtonElement> });
     }
 
     return (
@@ -81,9 +94,10 @@ export const RetroButton = React.forwardRef<HTMLButtonElement, RetroButtonProps>
         ref={ref}
         data-slot="retro-button"
         type={type ?? "button"}
-        disabled={disabled || loading}
+        disabled={isDisabled}
         aria-busy={loading || undefined}
         className={classes}
+        onClick={onClick}
         {...props}
       >
         {/* the label stays in place (invisible) while loading, so the width does not jump */}

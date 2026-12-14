@@ -64,29 +64,42 @@ const TextHighlighter = React.forwardRef<TextHighlighterRef, TextHighlighterProp
     const [instant, setInstant] = React.useState(false);
     const directionRef = React.useRef(direction);
     directionRef.current = direction;
-    const replayTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-    React.useEffect(() => () => clearTimeout(replayTimer.current), []);
+    const replayRaf = React.useRef<number | undefined>(undefined);
+    const cancelReplay = React.useCallback(() => {
+      if (replayRaf.current !== undefined) {
+        cancelAnimationFrame(replayRaf.current);
+        replayRaf.current = undefined;
+      }
+    }, []);
+    React.useEffect(() => cancelReplay, [cancelReplay]);
 
     React.useEffect(() => setDir(direction), [direction]);
     React.useEffect(() => {
-      setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      setReduced(mq.matches);
+      const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
     }, []);
 
     React.useImperativeHandle(ref, () => ({
       // Always restarts from empty, so calling it again replays the sweep.
       // Without an argument it uses the `direction` prop, not the last one used.
       animate: (d) => {
-        clearTimeout(replayTimer.current);
+        cancelReplay();
         setInstant(true);
         setActive(false);
         setDir(d ?? directionRef.current);
-        replayTimer.current = setTimeout(() => {
-          setInstant(false);
-          setActive(true);
-        }, 40);
+        replayRaf.current = requestAnimationFrame(() => {
+          replayRaf.current = requestAnimationFrame(() => {
+            replayRaf.current = undefined;
+            setInstant(false);
+            setActive(true);
+          });
+        });
       },
       reset: () => {
-        clearTimeout(replayTimer.current);
+        cancelReplay();
         setInstant(false);
         setActive(false);
         setDir(directionRef.current);
@@ -128,10 +141,9 @@ const TextHighlighter = React.forwardRef<TextHighlighterRef, TextHighlighterProp
 
     const vertical = dir === "ttb" || dir === "btt";
     const thickness = variant === "underline" ? "0.18em" : variant === "marker" ? "55%" : "100%";
-    const full = vertical ? [100, thickness] : [100, thickness];
     const size = vertical
       ? active ? "100% 100%" : "100% 0%"
-      : active ? `100% ${full[1]}` : `0% ${full[1]}`;
+      : active ? `100% ${thickness}` : `0% ${thickness}`;
     const x = dir === "rtl" ? "100%" : "0%";
     const y = vertical ? (dir === "btt" ? "100%" : "0%") : variant === "block" ? "0%" : "100%";
 
@@ -141,7 +153,9 @@ const TextHighlighter = React.forwardRef<TextHighlighterRef, TextHighlighterProp
         data-slot="text-highlighter"
         data-active={active || undefined}
         onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
-          if (trigger === "hover") setActive(true);
+          if (trigger === "hover" && window.matchMedia("(hover: hover)").matches) {
+            setActive(true);
+          }
           onMouseEnter?.(e);
         }}
         onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
@@ -157,10 +171,10 @@ const TextHighlighter = React.forwardRef<TextHighlighterRef, TextHighlighterProp
             backgroundImage: color.includes("gradient") ? color : `linear-gradient(${color}, ${color})`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: `${x} ${y}`,
-            backgroundSize: reduced ? (vertical ? "100% 100%" : `100% ${full[1]}`) : size,
+            backgroundSize: size,
             transition: reduced || instant
               ? "none"
-              : `background-size ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${active ? delay : 0}ms`,
+              : `background-size ${duration}ms cubic-bezier(0.23, 1, 0.32, 1) ${active ? delay : 0}ms`,
           }}
         >
           {children}

@@ -149,10 +149,17 @@ function DropdownMenuTrigger({
   );
 }
 
-const alignClasses: Record<Align, string> = {
-  start: "left-0 origin-top-left",
-  center: "left-1/2 -translate-x-1/2 origin-top",
-  end: "right-0 origin-top-right",
+const alignClasses: Record<Side, Record<Align, string>> = {
+  bottom: {
+    start: "left-0 origin-top-left",
+    center: "left-1/2 -translate-x-1/2 origin-top",
+    end: "right-0 origin-top-right",
+  },
+  top: {
+    start: "left-0 origin-bottom-left",
+    center: "left-1/2 -translate-x-1/2 origin-bottom",
+    end: "right-0 origin-bottom-right",
+  },
 };
 
 function DropdownMenuContent({
@@ -171,13 +178,20 @@ function DropdownMenuContent({
   const { open, setOpen, triggerRef, contentRef, contentId, triggerId, focusOnOpen } =
     useDropdown();
 
+  // Keep the latest setOpen in a ref so an unstable `onOpenChange` from the parent
+  // doesn't re-run the effect below (which would re-focus and steal focus from items).
+  const setOpenRef = React.useRef(setOpen);
+  React.useEffect(() => {
+    setOpenRef.current = setOpen;
+  });
+
   // Close on outside pointer down; focus the first/last item when opened by keyboard.
   React.useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (contentRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
-      setOpen(false);
+      setOpenRef.current(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
 
@@ -193,7 +207,7 @@ function DropdownMenuContent({
       document.removeEventListener("pointerdown", onPointerDown);
       cancelAnimationFrame(frame);
     };
-  }, [open, setOpen, triggerRef, contentRef, focusOnOpen]);
+  }, [open, triggerRef, contentRef, focusOnOpen]);
 
   if (!open) return null;
 
@@ -253,9 +267,11 @@ function DropdownMenuContent({
       data-align={align}
       className={cn(
         "absolute z-50 max-h-96 min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
-        "animate-in fade-in-0 zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
+        "animate-in fade-in-0 zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
+        // Reduced motion: keep the fade, drop scale and slide.
+        "motion-reduce:zoom-in-100 motion-reduce:data-[side=bottom]:slide-in-from-top-0 motion-reduce:data-[side=top]:slide-in-from-bottom-0",
         side === "bottom" ? "top-full" : "bottom-full",
-        alignClasses[align],
+        alignClasses[side][align],
         className
       )}
       style={{

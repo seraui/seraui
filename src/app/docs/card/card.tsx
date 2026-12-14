@@ -13,7 +13,7 @@ export const cardVariants = cva(
         elevated: "border bg-card shadow-lg",
       },
       interactive: {
-        true: "cursor-pointer outline-none hover:-translate-y-0.5 hover:border-ring/40 hover:shadow-md focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        true: "cursor-pointer outline-none hover:-translate-y-0.5 hover:border-ring/40 hover:shadow-md active:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         false: "",
       },
     },

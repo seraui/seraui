@@ -148,6 +148,19 @@ async function copyText(text: string) {
   }
 }
 
+/** A flag that turns itself off after `ms`, and clears its timer on unmount or re-trigger. */
+function useFlash<T>(ms = 1500) {
+  const [value, setValue] = React.useState<T | null>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const flash = React.useCallback((v: T) => {
+    clearTimeout(timer.current);
+    setValue(v);
+    timer.current = setTimeout(() => setValue(null), ms);
+  }, [ms]);
+  return [value, flash] as const;
+}
+
 const field =
   "h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20";
 const btn =
@@ -183,18 +196,18 @@ export interface ColorPaletteProps extends Omit<React.HTMLAttributes<HTMLDivElem
 
 /** Colour swatches. Each swatch is a button that copies its value. */
 export function ColorPalette({ groups, format = "hex", showContrast = true, onCopy, className, ...props }: ColorPaletteProps) {
-  const [copied, setCopied] = React.useState<string | null>(null);
+  const [copied, flash] = useFlash<string>();
 
   const copy = async (s: Swatch) => {
     const value = s[format];
     if (!(await copyText(value))) return;
-    setCopied(s.hex + s.name);
+    flash(s.hex + s.name);
     onCopy?.(value, s);
-    setTimeout(() => setCopied((c) => (c === s.hex + s.name ? null : c)), 1500);
   };
 
   return (
     <div data-slot="color-palette" className={cn("@container/palette w-full space-y-5", className)} {...props}>
+      <span role="status" className="sr-only">{copied ? "Copied" : ""}</span>
       {groups.map((g) => (
         <div key={g.label} role="group" aria-label={g.label} className="space-y-2">
           {groups.length > 1 && <p className="text-sm font-medium text-muted-foreground">{g.label}</p>}
@@ -207,7 +220,7 @@ export function ColorPalette({ groups, format = "hex", showContrast = true, onCo
                     type="button"
                     onClick={() => copy(s)}
                     aria-label={`${s.name}, ${s[format]}. Copy`}
-                    className="group/swatch flex aspect-square min-h-24 w-full cursor-pointer flex-col justify-between rounded-lg border border-black/10 p-2.5 text-left outline-none transition-transform duration-200 hover:scale-[1.04] focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    className="group/swatch flex aspect-square min-h-24 w-full cursor-pointer flex-col justify-between rounded-lg border border-black/10 p-2.5 text-left outline-none transition-transform duration-200 ease-out focus-visible:ring-[3px] focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 [@media(hover:hover)]:hover:scale-[1.04]"
                     style={{ backgroundColor: s.hex, color: s.text }}
                   >
                     <span className="flex items-center justify-between text-xs font-semibold">
@@ -255,7 +268,7 @@ export function ColorPaletteGenerator({ defaultColor = "#8B5CF6", defaultHarmony
   const [harmony, setHarmony] = React.useState<Harmony>(defaultHarmony);
   const [format, setFormat] = React.useState<ColorFormat>(defaultFormat);
   const [exportAs, setExportAs] = React.useState<ExportFormat>("css");
-  const [exportCopied, setExportCopied] = React.useState(false);
+  const [exportCopied, flashExport] = useFlash<boolean>();
   const [status, setStatus] = React.useState("");
 
   const groups = React.useMemo(() => generatePalette(color, harmony), [color, harmony]);
@@ -342,10 +355,7 @@ export function ColorPaletteGenerator({ defaultColor = "#8B5CF6", defaultHarmony
                 type="button"
                 className={cn(btn, "h-8")}
                 onClick={async () => {
-                  if (await copyText(code)) {
-                    setExportCopied(true);
-                    setTimeout(() => setExportCopied(false), 1500);
-                  }
+                  if (await copyText(code)) flashExport(true);
                 }}
               >
                 {exportCopied ? <CheckIcon /> : <CopyIcon />}

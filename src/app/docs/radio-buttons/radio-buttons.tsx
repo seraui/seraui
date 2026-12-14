@@ -135,6 +135,9 @@ const segmentSize: Record<RadioSize, string> = {
   lg: "px-4 py-2 text-base",
 };
 
+// Strong ease-out, with motion removed for reduced-motion users (color changes stay).
+const ease = "ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";
+
 const focusRing = "peer-focus-visible:ring-ring/50 peer-focus-visible:ring-[3px]";
 
 function Dot({ size, className }: { size: RadioSize; className?: string }) {
@@ -143,8 +146,10 @@ function Dot({ size, className }: { size: RadioSize; className?: string }) {
       aria-hidden
       className={cn(
         "border-input bg-background relative shrink-0 rounded-full border transition-colors",
-        "after:bg-primary after:absolute after:scale-0 after:rounded-full after:transition-transform after:duration-200",
-        "peer-checked:border-primary peer-checked:after:scale-100",
+        ease,
+        "after:bg-primary after:absolute after:scale-50 after:rounded-full after:opacity-0 after:transition-[transform,opacity] after:duration-200",
+        "after:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:after:transition-none",
+        "peer-checked:border-primary peer-checked:after:scale-100 peer-checked:after:opacity-100",
         focusRing,
         indicatorSize[size],
         className,
@@ -191,6 +196,7 @@ function RadioGroupItem({
         <span
           className={cn(
             "text-muted-foreground flex items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200 [&_svg]:size-4",
+            ease,
             "peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm hover:text-foreground",
             focusRing,
             segmentSize[ctx.size],
@@ -210,7 +216,8 @@ function RadioGroupItem({
         <span
           className={cn(
             "bg-card text-card-foreground border-border hover:border-primary/50 flex flex-col items-center gap-2 rounded-xl border p-4 text-center transition-[border-color,background-color,transform,translate,scale,rotate] duration-200",
-            "peer-checked:border-primary peer-checked:bg-primary/5 hover:-translate-y-0.5",
+            "peer-checked:border-primary peer-checked:bg-primary/5 active:scale-[0.98] [@media(hover:hover)]:hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
+            ease,
             focusRing,
           )}
         >
@@ -223,7 +230,7 @@ function RadioGroupItem({
         </span>
         <span
           aria-hidden
-          className="bg-primary text-primary-foreground absolute -top-2 -right-2 flex size-5 scale-0 items-center justify-center rounded-full shadow transition-transform duration-200 [label:has(:checked)_&]:scale-100"
+          className="bg-primary text-primary-foreground absolute -top-2 -right-2 flex size-5 scale-50 items-center justify-center rounded-full opacity-0 shadow transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none [label:has(:checked)_&]:scale-100 [label:has(:checked)_&]:opacity-100"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className="size-3">
             <path d="M20 6 9 17l-5-5" />
@@ -238,6 +245,7 @@ function RadioGroupItem({
       <label
         className={cn(
           "bg-card text-card-foreground border-border hover:bg-accent/40 flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-[border-color,background-color] duration-200 select-none",
+          ease,
           "has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:ring-[3px]",
           disabledClass,
           labelClassName,

@@ -217,16 +217,22 @@ export function GradientGenerator({ defaultValue, presets = gradientPresets, sho
   const [output, setOutput] = React.useState<GradientOutput>("css");
   const [seconds, setSeconds] = React.useState(6);
   const [copied, setCopied] = React.useState(false);
-  const first = React.useRef(true);
+  const lastValue = React.useRef(value);
+  const onChangeRef = React.useRef(onChange);
+  const copyTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   React.useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    onChange?.(value, buildGradient(value));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    onChangeRef.current = onChange;
+  });
+
+  // Compare against the last seen value so a StrictMode effect re-run does not fire onChange on mount.
+  React.useEffect(() => {
+    if (lastValue.current === value) return;
+    lastValue.current = value;
+    onChangeRef.current?.(value, buildGradient(value));
   }, [value]);
+
+  React.useEffect(() => () => clearTimeout(copyTimer.current), []);
 
   const patch = (p: Partial<GradientValue>) => setValue((v) => ({ ...v, ...p }));
   const setStop = (sid: string, p: Partial<GradientStop>) => patch({ stops: value.stops.map((s) => (s.id === sid ? { ...s, ...p } : s)) });
@@ -258,7 +264,7 @@ export function GradientGenerator({ defaultValue, presets = gradientPresets, sho
                       title={p.name}
                       aria-label={`Use preset ${p.name}`}
                       onClick={() => patch({ stops: stopsFromColors(p.colors) })}
-                      className="block h-10 w-full cursor-pointer rounded-md border outline-none transition-transform hover:scale-105 focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
+                      className="block h-10 w-full cursor-pointer rounded-md border outline-none transition-transform duration-150 ease-out hover:scale-105 active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:scale-100"
                       style={{ background: `linear-gradient(135deg, ${p.colors.join(", ")})` }}
                     />
                   </li>
@@ -328,11 +334,12 @@ export function GradientGenerator({ defaultValue, presets = gradientPresets, sho
                 </div>
                 <button
                   type="button"
-                  className={cn(btn, "h-8")}
+                  className={cn(btn, "h-8 min-w-24")}
                   onClick={async () => {
                     if (await copyText(code)) {
                       setCopied(true);
-                      setTimeout(() => setCopied(false), 1500);
+                      clearTimeout(copyTimer.current);
+                      copyTimer.current = setTimeout(() => setCopied(false), 1500);
                     }
                   }}
                 >

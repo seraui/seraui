@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -162,6 +163,7 @@ export function ComboBox(props: ComboBoxProps) {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const listRef = React.useRef<HTMLUListElement>(null);
+  const reduceMotion = useReducedMotion();
   const autoId = React.useId();
   const id = props.id ?? autoId;
   const listId = `${id}-listbox`;
@@ -183,11 +185,14 @@ export function ComboBox(props: ComboBoxProps) {
   React.useEffect(() => {
     if (!open) return;
     const onDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) close();
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery("");
+      }
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
-  });
+  }, [open]);
 
   // Keep the active option in view.
   React.useEffect(() => {
@@ -325,9 +330,9 @@ export function ComboBox(props: ComboBoxProps) {
           aria-describedby={props["aria-describedby"]}
           aria-invalid={invalid || undefined}
           aria-expanded={open}
-          aria-controls={listId}
+          aria-controls={open ? listId : undefined}
           aria-autocomplete="list"
-          aria-activedescendant={activeOption ? `${id}-opt-${activeOption.value}` : undefined}
+          aria-activedescendant={activeOption ? `${id}-opt-${options.indexOf(activeOption)}` : undefined}
           autoComplete="off"
           disabled={disabled}
           value={inputText}
@@ -362,7 +367,7 @@ export function ComboBox(props: ComboBoxProps) {
           <span
             aria-hidden
             className={cn(
-              "flex size-6 items-center justify-center text-muted-foreground transition-transform duration-200 [&_svg]:size-4",
+              "flex size-6 items-center justify-center text-muted-foreground transition-transform duration-200 ease-out motion-reduce:transition-none [&_svg]:size-4",
               open && "rotate-180"
             )}
           >
@@ -371,14 +376,19 @@ export function ComboBox(props: ComboBoxProps) {
         </span>
       </div>
 
-      {open && (
-        <ul
+      <AnimatePresence>
+        {open && (
+        <motion.ul
           ref={listRef}
+          initial={{ opacity: 0, ...(reduceMotion ? {} : { y: -4, scale: 0.98 }) }}
+          animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.1, ease: "easeOut" } }}
+          style={{ transformOrigin: "top" }}
           id={listId}
           role="listbox"
           aria-multiselectable={multiple || undefined}
           aria-label={props["aria-label"] ?? "Options"}
-          className="absolute z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95"
+          className="absolute z-50 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg"
         >
           {filtered.length === 0 && (
             <li role="presentation" className="px-2 py-6 text-center text-sm text-muted-foreground">
@@ -398,7 +408,7 @@ export function ComboBox(props: ComboBoxProps) {
                   return (
                     <li
                       key={o.value}
-                      id={`${id}-opt-${o.value}`}
+                      id={`${id}-opt-${options.indexOf(o)}`}
                       role="option"
                       data-index={index}
                       aria-selected={isSelected}
@@ -432,8 +442,9 @@ export function ComboBox(props: ComboBoxProps) {
               </ul>
             </li>
           ))}
-        </ul>
-      )}
+        </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

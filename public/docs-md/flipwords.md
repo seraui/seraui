@@ -1,8 +1,6 @@
-# FlipWords 
+# Flip Words 
 
-A dynamic text animation component that smoothly transitions between different words with elegant spring animations and blur effects. Perfect for creating engaging hero sections and dynamic content displays.
-
-## Preview
+Cycles through a list of words inside a sentence. The old word blurs and floats away while the new one appears letter by letter. It runs on CSS keyframes with no dependencies, follows your theme, and keeps the sentence readable for screen readers.
 
 ## Preview
 
@@ -10,145 +8,59 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/flipwords/flipwords.tsx`
-
-## Features
-
-- **Smooth Animations**: Powered by Framer Motion with spring physics for natural movement
-- **Character-by-Character Animation**: Each letter animates individually for a sophisticated effect
-- **Customizable Timing**: Adjustable duration between word transitions
-- **Blur Effects**: Elegant blur transitions during word changes
-- **TypeScript Support**: Fully typed for better development experience
-- **Responsive Design**: Works seamlessly across all screen sizes
-- **Dark Mode Compatible**: Adapts to light and dark themes
+See implementation in: `src/app/docs/flipwords/flipwords-view.tsx`
 
 ## Installation
 
-    CLI
-    Manual
+## Preview
 
-    ```bash
-npx shadcn@latest add flipwords.json
-```
+Interactive component preview available in the web version.
 
-    Code available at: `src/app/docs/flipwords/flipwords.tsx`
+## Code
 
-## Usage
+See implementation in: `src/app/docs/flipwords/examples/all-effects.tsx`
 
-After installing the component, import it into your page or component file. The `FlipWords` component requires a `words` array and accepts optional `duration` and `className` props.
+## Gradient Words
 
-```tsx
+`className` is applied to the visible words, so a gradient only needs `bg-clip-text text-transparent`.
 
-export default function MyComponent() {
-  return (
-    
-      I love{" "}
-      
-      {" "}amazing experiences
-    
-  );
-}
-```
+## Preview
 
-## Examples
+Interactive component preview available in the web version.
 
-### Basic Usage
+## Code
 
-```tsx
+See implementation in: `src/app/docs/flipwords/examples/gradient.tsx`
 
-```
+## Width
 
-### Custom Duration
+By default the width follows the word on screen: a short word takes little room and a long word takes more, and the text after it slides smoothly. If you would rather the text after it never move, add `reserveSpace`, which keeps the width of the longest word.
 
-```tsx
+## Preview
 
-```
+Interactive component preview available in the web version.
 
-### Styled with Custom Classes
+## Code
 
-```tsx
+See implementation in: `src/app/docs/flipwords/examples/reserve-space.tsx`
 
-```
+## Accessibility
 
-## API Reference
+- Screen readers read all the words once, as a comma-separated list. The animated letters are hidden with `aria-hidden`.
+- With `prefers-reduced-motion`, the letter and exit animations are turned off and the words swap directly.
+- The cycle pauses while the pointer is over the words (`pauseOnHover`, on by default) and while the words are off screen.
 
-## Animation Details
+## Props
 
-The FlipWords component uses sophisticated animation techniques:
-
-### Entry Animation
-- **Opacity**: Fades in from 0 to 1
-- **Y Position**: Slides up from 10px offset
-- **Spring Physics**: Uses stiffness: 150, damping: 15, mass: 0.8
-
-### Exit Animation
-- **Opacity**: Fades out to 0
-- **Position**: Moves up (-40px) and right (40px)
-- **Scale**: Scales up to 2x size
-- **Blur**: Applies 8px blur effect
-- **Spring Physics**: Uses stiffness: 200, damping: 20
-
-### Character Animation
-- **Individual Letters**: Each character animates independently
-- **Staggered Timing**: Letters appear with 0.05s delay between each
-- **Word Staggering**: Multiple words have 0.3s delay between them
-- **Blur to Focus**: Characters start blurred and sharpen on entry
-
-## Customization
-
-### Styling
-
-The component accepts a `className` prop for custom styling:
-
-```tsx
-
-```
-
-### Animation Timing
-
-Adjust the `duration` prop to control how long each word is displayed:
-
-```tsx
-// Fast transitions (1.5 seconds)
-
-// Slow transitions (5 seconds)
-
-```
-
-## Dependencies
-
-This component requires the following dependencies:
-
-- **framer-motion**: For smooth animations and transitions
-- **react**: React 18 or higher
-- **clsx** or **tailwind-merge**: For conditional class names (via utils)
-
-## Best Practices
-
-1. **Word Length**: Keep words relatively similar in length for better visual consistency
-2. **Duration**: Use 2-4 seconds for optimal readability
-3. **Context**: Works best in hero sections, headings, and call-to-action areas
-4. **Accessibility**: Consider users with motion sensitivity - provide reduced motion alternatives
-5. **Performance**: Limit to 3-6 words for optimal performance
-
-## Troubleshooting
-
-### Common Issues
-
-**Animation not working**: Ensure Framer Motion is properly installed and imported.
-
-**Layout shifts**: Use consistent word lengths or set a fixed width container.
-
-**Performance issues**: Reduce the number of words or increase duration for better performance.
-
-## Browser Support
-
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-The component gracefully degrades in older browsers by showing static text without animations.
+| Prop           | Type       | Default | Description                                              |
+| -------------- | ---------- | ------- | -------------------------------------------------------- |
+| `words`        | `string[]` | —       | Words to cycle through                                   |
+| `effect`       | `'blur' \| 'flip' \| 'slide' \| 'fade'` | `'blur'` | How words enter and leave                    |
+| `duration`     | `number`   | `3000`  | Milliseconds each word stays                             |
+| `stagger`      | `number`   | `40`    | Milliseconds between letters (`blur` effect only)           |
+| `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word. Off: the width follows the current word |
+| `pauseOnHover` | `boolean`  | `true`  | Stop cycling while the pointer is over the words         |
+| `className`    | `string`   | —       | Classes for the words, such as color or gradient         |
 
 ---
 

@@ -20,6 +20,8 @@ function GlitchText({
   style,
   ...props
 }: GlitchTextProps) {
+  const safeSpeed = speed > 0 ? speed : 1;
+
   return (
     <span
       data-slot="glitch-text"
@@ -32,12 +34,12 @@ function GlitchText({
         "motion-reduce:before:hidden motion-reduce:after:hidden",
         shadows && "before:[text-shadow:3px_0_#22d3ee] after:[text-shadow:-3px_0_#f43f5e]",
         onHover &&
-          "before:opacity-0 after:opacity-0 hover:before:opacity-100 hover:after:opacity-100 focus-visible:before:opacity-100 focus-visible:after:opacity-100 focus-visible:outline-none",
+          "rounded-sm before:opacity-0 after:opacity-0 before:[animation-play-state:paused] after:[animation-play-state:paused] [@media(hover:hover)]:hover:before:opacity-100 [@media(hover:hover)]:hover:after:opacity-100 [@media(hover:hover)]:hover:before:[animation-play-state:running] [@media(hover:hover)]:hover:after:[animation-play-state:running] focus-visible:before:opacity-100 focus-visible:after:opacity-100 focus-visible:before:[animation-play-state:running] focus-visible:after:[animation-play-state:running] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         className
       )}
       style={{
-        "--glitch-a": `${3 / speed}s`,
-        "--glitch-b": `${2 / speed}s`,
+        "--glitch-a": `${3 / safeSpeed}s`,
+        "--glitch-b": `${2 / safeSpeed}s`,
         ...style,
       } as React.CSSProperties}
       {...props}

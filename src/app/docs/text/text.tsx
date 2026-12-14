@@ -86,7 +86,7 @@ function TextAnimation({
   );
   const unitStyle = (i: number): React.CSSProperties => ({
     animationDelay: `${delay + i * step}ms`,
-    ...(duration ? ({ "--ta-duration": `${duration}s` } as React.CSSProperties) : null),
+    ...(duration !== undefined ? ({ "--ta-duration": `${duration}s` } as React.CSSProperties) : null),
   });
 
   const words = text.split(" ");

@@ -42,6 +42,10 @@ function RandomTextReveal({
   onComplete,
   as: Tag = "span",
   className,
+  tabIndex: tabIndexProp,
+  role: roleProp,
+  onPointerEnter,
+  onFocus,
   onClick,
   onKeyDown,
   ...props
@@ -52,11 +56,21 @@ function RandomTextReveal({
   const onCompleteRef = React.useRef(onComplete);
   onCompleteRef.current = onComplete;
 
-  const stop = React.useCallback(() => clearInterval(timer.current), []);
+  const stop = React.useCallback(() => {
+    clearInterval(timer.current);
+    timer.current = undefined;
+  }, []);
 
   const play = React.useCallback(() => {
     stop();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (
+      duration <= 0 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setCells(null);
+      onCompleteRef.current?.();
+      return;
+    }
     const chars = Array.from(text);
     const start = performance.now();
     const step = () => {
@@ -77,10 +91,15 @@ function RandomTextReveal({
       );
     };
     step();
-    timer.current = setInterval(step, interval);
+    timer.current = setInterval(step, Math.max(1, interval));
   }, [text, duration, interval, characters, stop]);
 
-  React.useEffect(() => stop, [stop]);
+  React.useEffect(() => {
+    return () => {
+      stop();
+      setCells(null);
+    };
+  }, [stop, text, trigger]);
 
   React.useEffect(() => {
     if (trigger === "mount") play();
@@ -114,19 +133,39 @@ function RandomTextReveal({
   }, [trigger, play]);
 
   const interactive = trigger === "hover" || trigger === "click";
+  const resolvedTabIndex = tabIndexProp ?? (interactive ? 0 : undefined);
+  const resolvedRole =
+    roleProp ?? (trigger === "click" && resolvedTabIndex !== -1 ? "button" : undefined);
 
   return (
     <Tag
       ref={ref as React.Ref<never>}
       data-slot="random-text-reveal"
-      tabIndex={interactive ? 0 : undefined}
+      role={resolvedRole}
+      tabIndex={resolvedTabIndex}
       className={cn(
-        "inline-grid outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        "relative inline-grid outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         interactive && "cursor-pointer",
         className
       )}
-      onPointerEnter={trigger === "hover" ? play : undefined}
-      onFocus={trigger === "hover" ? play : undefined}
+      onPointerEnter={(event) => {
+        if (trigger === "hover" && event.pointerType !== "touch") {
+          play();
+        }
+        onPointerEnter?.(event as React.PointerEvent<HTMLElement>);
+      }}
+      onFocus={(event) => {
+        if (trigger === "hover") {
+          let isFocusVisible = true;
+          try {
+            isFocusVisible = event.currentTarget.matches(":focus-visible");
+          } catch {
+            // Fallback for environments without :focus-visible support.
+          }
+          if (isFocusVisible) play();
+        }
+        onFocus?.(event as React.FocusEvent<HTMLElement>);
+      }}
       onClick={(event) => {
         if (trigger === "click") play();
         onClick?.(event as React.MouseEvent<HTMLElement>);
@@ -143,7 +182,10 @@ function RandomTextReveal({
       {/* The real text always sets the width and is what screen readers read. */}
       <span className={cn("col-start-1 row-start-1", cells && "opacity-0")}>{text}</span>
       {cells && (
-        <span aria-hidden="true" className="col-start-1 row-start-1">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+        >
           {cells.map((cell, i) => (
             <span key={i} className={cn(!cell.done && scrambledClassName)}>
               {cell.char}

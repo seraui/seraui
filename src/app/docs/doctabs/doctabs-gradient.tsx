@@ -34,11 +34,14 @@ function GradientTabs({
   ...props
 }: GradientTabsProps) {
   const [inner, setInner] = React.useState(defaultValue ?? tabs[0]?.value);
-  const selected = valueProp ?? inner;
+  const selected = valueProp !== undefined ? valueProp : inner;
   const listRef = React.useRef<HTMLDivElement>(null);
   const id = React.useId();
   const [paused, setPaused] = React.useState(false);
   const [running, setRunning] = React.useState(false);
+
+  const tabsRef = React.useRef(tabs);
+  tabsRef.current = tabs;
 
   const select = React.useCallback(
     (next: string) => {
@@ -61,15 +64,15 @@ function GradientTabs({
     setRunning(false);
     const start = requestAnimationFrame(() => requestAnimationFrame(() => setRunning(true)));
     const timer = setTimeout(() => {
-      const enabled = tabs.filter((t) => !t.disabled);
+      const enabled = tabsRef.current.filter((t) => !t.disabled);
       const at = enabled.findIndex((t) => t.value === selected);
-      select(enabled[(at + 1) % enabled.length].value);
+      if (enabled.length) select(enabled[(at + 1) % enabled.length].value);
     }, autoPlay);
     return () => {
       cancelAnimationFrame(start);
       clearTimeout(timer);
     };
-  }, [play, autoPlay, selected, tabs, select]);
+  }, [play, autoPlay, selected, select]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
@@ -193,10 +196,10 @@ function GradientTabs({
                   >
                     {i === index && (
                       <span
-                        className={cn("absolute inset-y-0 left-0 rounded-full bg-linear-to-r ease-linear", active.gradient)}
+                        className={cn("absolute inset-0 origin-left rounded-full bg-linear-to-r ease-linear", active.gradient)}
                         style={{
-                          width: autoPlay ? (running ? "100%" : "0%") : "100%",
-                          transitionProperty: "width",
+                          transform: autoPlay && !running ? "scaleX(0)" : "scaleX(1)",
+                          transitionProperty: "transform",
                           transitionDuration: autoPlay && running ? `${autoPlay}ms` : "0ms",
                         }}
                       />

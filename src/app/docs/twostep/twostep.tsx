@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { ShieldCheckIcon, ShieldIcon, SpinnerIcon } from "./twostep-icons";
 
@@ -35,19 +34,16 @@ export interface OtpInputProps
   name?: string;
 }
 
-const boxVariants = cva(
-  "rounded-lg border border-input bg-background text-center font-semibold tabular-nums shadow-xs outline-none transition-[color,box-shadow,border-color] caret-transparent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[filled=true]:border-foreground/30",
-  {
-    variants: {
-      size: {
-        sm: "h-10 w-8 text-base",
-        default: "h-12 w-10 text-xl sm:h-14 sm:w-12 sm:text-2xl",
-        lg: "h-14 w-11 text-2xl sm:h-16 sm:w-14 sm:text-3xl",
-      },
-    },
-    defaultVariants: { size: "default" },
-  }
-);
+const easeOut = "ease-[cubic-bezier(0.23,1,0.32,1)]";
+
+const boxBaseClasses =
+  "rounded-lg border border-input bg-background text-center font-semibold tabular-nums shadow-xs outline-none transition-[color,box-shadow,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] caret-transparent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[filled=true]:border-foreground/30 motion-reduce:transition-none";
+
+const boxSizeClasses: Record<NonNullable<OtpInputProps["size"]>, string> = {
+  sm: "h-10 w-8 text-base",
+  default: "h-12 w-10 text-xl sm:h-14 sm:w-12 sm:text-2xl",
+  lg: "h-14 w-11 text-2xl sm:h-16 sm:w-14 sm:text-3xl",
+};
 
 export function OtpInput({
   length = 6,
@@ -70,13 +66,26 @@ export function OtpInput({
   const [inner, setInner] = React.useState(defaultValue);
   const code = (value ?? inner).slice(0, length);
   const refs = React.useRef<(HTMLInputElement | null)[]>([]);
+  const focusTimerRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+    };
+  }, []);
 
   const clean = (s: string) =>
     (type === "numeric" ? s.replace(/\D/g, "") : s.replace(/[^a-zA-Z0-9]/g, "").toUpperCase());
 
   const focusBox = (i: number) => {
     const n = Math.max(0, Math.min(i, length - 1));
-    window.setTimeout(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+    }
+    focusTimerRef.current = window.setTimeout(() => {
+      focusTimerRef.current = null;
       const el = refs.current[n];
       el?.focus();
       el?.select();
@@ -170,7 +179,7 @@ export function OtpInput({
               if (i > code.length) focusBox(code.length);
               else e.target.select();
             }}
-            className={boxVariants({ size })}
+            className={cn(boxBaseClasses, boxSizeClasses[size])}
           />
           {groupSize && (i + 1) % groupSize === 0 && i < length - 1 && (
             <span aria-hidden="true" className="w-2 text-center text-muted-foreground">–</span>
@@ -211,15 +220,12 @@ export interface TwoStepVerificationProps
   variant?: "card" | "plain";
 }
 
-const rootVariants = cva("w-full max-w-sm text-center text-foreground", {
-  variants: {
-    variant: {
-      card: "rounded-2xl border bg-card p-6 shadow-lg sm:p-8",
-      plain: "",
-    },
-  },
-  defaultVariants: { variant: "card" },
-});
+const rootBaseClasses = "w-full max-w-sm text-center text-foreground";
+
+const rootVariantClasses: Record<NonNullable<TwoStepVerificationProps["variant"]>, string> = {
+  card: "rounded-2xl border bg-card p-6 shadow-lg sm:p-8",
+  plain: "",
+};
 
 const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
@@ -276,16 +282,28 @@ export function TwoStepVerification({
     setCooldown(resendSeconds);
     setCode("");
     setReason("");
+    setNotice("");
     setStatus("idle");
     setAttempt((a) => a + 1);
-    await onResend?.();
-    setNotice("We sent you a new code.");
+    try {
+      await onResend?.();
+      setNotice("We sent you a new code.");
+    } catch (err) {
+      setReason(err instanceof Error && err.message ? err.message : "Could not send a new code. Try again.");
+      setStatus("error");
+    }
   };
 
   if (status === "verified") {
     return (
-      <div data-slot="two-step-verification" className={cn(rootVariants({ variant }), className)} {...props}>
-        <div role="status" className="space-y-3">
+      <div data-slot="two-step-verification" className={cn(rootBaseClasses, rootVariantClasses[variant], className)} {...props}>
+        <div
+          role="status"
+          className={cn(
+            "space-y-3 transition-[opacity,transform] duration-200 starting:scale-95 starting:opacity-0 motion-reduce:starting:scale-100",
+            easeOut
+          )}
+        >
           <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
             <ShieldCheckIcon className="size-7" />
           </div>
@@ -299,7 +317,7 @@ export function TwoStepVerification({
   const headerIcon = icon === undefined ? <ShieldIcon className="size-6" /> : icon;
 
   return (
-    <div data-slot="two-step-verification" className={cn(rootVariants({ variant }), className)} {...props}>
+    <div data-slot="two-step-verification" className={cn(rootBaseClasses, rootVariantClasses[variant], className)} {...props}>
       {headerIcon && (
         <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl border bg-muted text-foreground">
           {headerIcon}
@@ -337,10 +355,34 @@ export function TwoStepVerification({
         />
 
         <div id={messageId} className="min-h-5 text-sm" aria-live="polite">
-          {status === "error" && <p role="alert" className="text-destructive">{reason}</p>}
-          {status !== "error" && notice && <p className="text-muted-foreground">{notice}</p>}
+          {status === "error" && (
+            <p
+              role="alert"
+              className={cn(
+                "text-destructive transition-[opacity,transform] duration-150 starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
+                easeOut
+              )}
+            >
+              {reason}
+            </p>
+          )}
+          {status !== "error" && notice && (
+            <p
+              className={cn(
+                "text-muted-foreground transition-[opacity,transform] duration-150 starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
+                easeOut
+              )}
+            >
+              {notice}
+            </p>
+          )}
           {verifying && (
-            <p className="inline-flex items-center gap-2 text-muted-foreground">
+            <p
+              className={cn(
+                "inline-flex items-center gap-2 text-muted-foreground transition-[opacity,transform] duration-150 starting:translate-y-1 starting:opacity-0 motion-reduce:starting:translate-y-0",
+                easeOut
+              )}
+            >
               <SpinnerIcon className="size-4 animate-spin motion-reduce:animate-pulse" /> Checking your code...
             </p>
           )}
@@ -350,7 +392,10 @@ export function TwoStepVerification({
           <button
             type="submit"
             disabled={verifying || code.length !== length}
-            className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60"
+            className={cn(
+              "inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-[color,background-color,transform] duration-150 [@media(hover:hover)]:hover:bg-primary/90 active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none motion-reduce:active:scale-100",
+              easeOut
+            )}
           >
             Verify
           </button>
@@ -363,7 +408,10 @@ export function TwoStepVerification({
           type="button"
           onClick={resend}
           disabled={cooldown > 0 || verifying}
-          className="rounded font-medium text-foreground underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+          className={cn(
+            "cursor-pointer rounded font-medium text-foreground underline underline-offset-4 outline-none transition-[color,transform] duration-150 [@media(hover:hover)]:hover:text-primary active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline motion-reduce:transition-none motion-reduce:active:scale-100",
+            easeOut
+          )}
         >
           {cooldown > 0 ? `Resend in ${formatTime(cooldown)}` : "Resend code"}
         </button>

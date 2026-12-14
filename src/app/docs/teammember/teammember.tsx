@@ -88,13 +88,13 @@ const memberVariants = cva("group/member relative", {
   variants: {
     variant: {
       /** A card with a square photo on top, then name, role, text and links. */
-      card: "flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-shadow duration-300 hover:shadow-lg motion-reduce:transition-none",
+      card: "flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground transition-shadow duration-200 ease-out [@media(hover:hover)]:hover:shadow-lg motion-reduce:transition-none",
       /** A round photo with the text under it. No box. */
       centered: "flex flex-col items-center gap-3 p-2 text-center",
       /** A full photo with the text on top of a dark gradient. */
       overlay: "overflow-hidden rounded-2xl bg-muted text-white",
       /** A small photo beside the text, in a bordered row. */
-      horizontal: "flex items-start gap-4 rounded-2xl border bg-card p-4 text-card-foreground transition-shadow duration-300 hover:shadow-md motion-reduce:transition-none",
+      horizontal: "flex items-start gap-4 rounded-2xl border bg-card p-4 text-card-foreground transition-shadow duration-200 ease-out [@media(hover:hover)]:hover:shadow-md motion-reduce:transition-none",
     },
   },
   defaultVariants: { variant: "card" },
@@ -115,6 +115,11 @@ export interface TeamMemberProps extends Omit<React.HTMLAttributes<HTMLLIElement
 /** One person, as a list item. The photo is decoration: the name is always written as text. */
 export function TeamMember({ name, role, bio, image, links, variant = "card", as: Tag = "h3", className, ...props }: TeamMemberProps) {
   const [failed, setFailed] = React.useState(false);
+  const [prevImage, setPrevImage] = React.useState(image);
+  if (image !== prevImage) {
+    setPrevImage(image);
+    setFailed(false);
+  }
   const hasImage = !!image && !failed;
   const v = variant ?? "card";
 
@@ -135,7 +140,7 @@ export function TeamMember({ name, role, bio, image, links, variant = "card", as
           alt=""
           loading="lazy"
           onError={() => setFailed(true)}
-          className="size-full object-cover transition-transform duration-500 group-hover/member:scale-105 motion-reduce:transition-none"
+          className="size-full object-cover transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover/member:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
         />
       ) : (
         <span className={cn("flex size-full items-center justify-center font-semibold text-white", tintOf(name), v === "card" || v === "overlay" ? "text-5xl" : v === "centered" ? "text-3xl" : "text-lg")}>{initialsOf(name)}</span>
@@ -145,14 +150,16 @@ export function TeamMember({ name, role, bio, image, links, variant = "card", as
 
   const socials = links && links.length > 0 && (
     <ul aria-label={`${name} on the web`} className={cn("m-0 flex list-none flex-wrap gap-1.5 p-0", v === "centered" && "justify-center")}>
-      {links.map((l) => (
-        <li key={l.network + l.href}>
+      {links.map((l, i) => (
+        <li key={`${l.network}-${l.href}-${i}`}>
           <a
             href={l.href}
             aria-label={l.label ?? `${name} on ${networkNames[l.network]}`}
             className={cn(
-              "inline-flex size-8 items-center justify-center rounded-full border outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none",
-              v === "overlay" ? "border-white/30 bg-white/10 text-white backdrop-blur hover:bg-white/25 focus-visible:ring-white/60" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              "inline-flex size-8 items-center justify-center rounded-full border outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95] focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-colors motion-reduce:active:scale-100",
+              v === "overlay"
+                ? "border-white/30 bg-white/10 text-white backdrop-blur [@media(hover:hover)]:hover:bg-white/25 focus-visible:ring-white/60"
+                : "text-muted-foreground [@media(hover:hover)]:hover:bg-muted [@media(hover:hover)]:hover:text-foreground"
             )}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className={cn("size-3.5", l.network === "website" ? "fill-none stroke-current stroke-2" : "fill-current")} strokeLinecap="round">

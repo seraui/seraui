@@ -1,6 +1,6 @@
 # Infinite Grid 
 
-A high-performance infinite scrolling grid component with smooth drag interactions, momentum physics, and optimized rendering. Perfect for creating photo galleries, image browsers, and infinite content displays with buttery-smooth user experience.
+A grid of images that goes on forever in every direction. Drag it with a mouse or finger, or move it with the arrow keys, and it keeps gliding after you let go. It fills the box you give it, draws only the cards on screen, and does no work while it is still.
 
 ## Preview
 
@@ -8,88 +8,49 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/infinite-grid/infinite-grid.tsx`
+See implementation in: `src/app/docs/infinite-grid/infinite-grid-view.tsx`
 
-## Features
+## Installation
 
-- **Infinite Scrolling**: Seamlessly browse through unlimited content
-- **Drag to Scroll**: Intuitive mouse and touch drag interactions
-- **Momentum Physics**: Realistic momentum and damping effects
-- **Performance Optimized**: Virtual rendering for smooth performance
-- **Responsive Design**: Works perfectly on desktop and mobile devices
-- **Smooth Animations**: Hardware-accelerated transforms and transitions
+## Preview
 
-## Usage Examples
+Interactive component preview available in the web version.
 
-### Basic Implementation
+## Code
 
-```tsx
+See implementation in: `src/app/docs/infinite-grid/examples/selectable.tsx`
 
-const galleryData = [
-  { id: 1, thumb_src: '/image1.jpg', title: 'Image 1' },
-  { id: 2, thumb_src: '/image2.jpg', title: 'Image 2' },
-  // ... more images
-];
+## API Reference
 
-export default function Gallery() {
-  return (
+### InfiniteGrid
 
-  );
-}
-```
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `InfiniteGridItem[]` | - | The images. Cards repeat them in a fixed pattern |
+| `cardWidth` | `number` | `256` | Card width in px |
+| `cardHeight` | `number` | `171` | Card height in px |
+| `gap` | `number` | `6` | Space between cards in px |
+| `momentum` | `boolean` | `true` | Keep gliding after you let go. Off for reduced motion |
+| `hint` | `ReactNode` | `'Drag to explore'` | Text shown until the first drag. `null` hides it |
+| `onSelect` | `(item: InfiniteGridItem) => void` | - | Called when a card is clicked |
+| `label` | `string` | `'Draggable image gallery'` | Accessible name |
+| `className` | `string` | - | Classes for the box, for example `h-96` |
 
-### Custom Gallery Data
+### InfiniteGridItem
 
-```tsx
-interface GalleryItem {
-  id?: number;
-  thumb_src: string;
-  title?: string;
-  full_src?: string;
-}
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | - | Image URL |
+| `title` | `string` | - | Name of the card. Shown as text if the image fails |
+| `id` | `string \| number` | - | Optional unique key |
 
-const customGallery: GalleryItem[] = [
-  {
-    id: 1,
-    thumb_src: 'https://example.com/thumb1.jpg',
-    full_src: 'https://example.com/full1.jpg',
-    title: 'Beautiful Landscape'
-  },
-  // Add more items...
-];
-```
+## Accessibility
 
-### Responsive Container
-
-```tsx
-export default function ResponsiveGallery() {
-  return (
-
-  );
-}
-```
-
-## Props
-
-| Prop | Type | Description |
-|------|------|-------------|
-| `gallery` | `GalleryItem[]` | Array of gallery items to display |
-
-### GalleryItem Interface
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `id` | `number` | No | Unique identifier for the item |
-| `thumb_src` | `string` | Yes | URL for the thumbnail image |
-| `title` | `string` | No | Alt text and title for the image |
-| `full_src` | `string` | No | URL for the full-size image |    
-
-## Performance Tips
-
-- **Image Optimization**: Use optimized images with appropriate sizes
-- **Lazy Loading**: Images are automatically lazy-loaded for better performance
-- **Virtual Rendering**: Only visible cards are rendered to maintain smooth performance
-- **Hardware Acceleration**: Uses CSS transforms for smooth animations
+- The grid is a labeled, focusable region. The four arrow keys move it by one card. With `onSelect`, Enter or Space selects the card at the centre.
+- Cards are decorative images with the title as their name. With `onSelect` they are clickable.
+- Gliding after a drag and the arrow-key motion are off for people who prefer reduced motion. The grid then moves in steps.
+- The hint text is decorative and disappears after the first move.
+- On touch screens, dragging the grid does not scroll the page. Leave room above or below it so people can scroll past.
 
 ---
 

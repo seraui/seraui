@@ -13,6 +13,8 @@ interface Sparkle {
   delay: number;
 }
 
+const DEFAULT_COLORS = ["#9E7AFF", "#FE8BBB"];
+
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
 
 export interface SparklesTextProps extends React.HTMLAttributes<HTMLElement> {
@@ -39,7 +41,7 @@ function createSparkle(id: number, colors: string[], size: number): Sparkle {
 
 function SparklesText({
   children,
-  colors = ["#9E7AFF", "#FE8BBB"],
+  colors = DEFAULT_COLORS,
   sparkleCount = 14,
   sparkleSize = 14,
   as: Tag = "span",
@@ -51,25 +53,28 @@ function SparklesText({
 
   // Sparkles are random, so they are created after mount to keep server and client markup equal.
   React.useEffect(() => {
-    const palette = colorKey.split("|");
-    setSparkles(Array.from({ length: sparkleCount }, (_, i) => createSparkle(i, palette, sparkleSize)));
+    const palette = colorKey ? colorKey.split("|").filter(Boolean) : DEFAULT_COLORS;
+    const safePalette = palette.length > 0 ? palette : DEFAULT_COLORS;
+    const count = Math.max(0, Math.floor(sparkleCount));
+    const size = Math.max(1, sparkleSize);
+    setSparkles(Array.from({ length: count }, (_, i) => createSparkle(i, safePalette, size)));
   }, [sparkleCount, sparkleSize, colorKey]);
 
-  // When a sparkle fades out, move it somewhere new so the glitter never repeats.
-  const respawn = (id: number) =>
-    setSparkles((list) =>
-      list.map((s) => (s.id === id ? { ...s, top: random(0, 100), left: random(0, 100) } : s))
-    );
+  // When a sparkle fades out, move it somewhere new without triggering React re-renders.
+  const handleIteration = (e: React.AnimationEvent<HTMLSpanElement>) => {
+    e.currentTarget.style.top = `${random(0, 100)}%`;
+    e.currentTarget.style.left = `${random(0, 100)}%`;
+  };
 
   return (
     <Tag data-slot="sparkles-text" className={cn("relative inline-block", className)} {...props}>
       <span className="relative z-0">{children}</span>
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
         {sparkles.map((s) => (
           <span
             key={s.id}
-            onAnimationIteration={() => respawn(s.id)}
-            className="absolute z-10 animate-sparkle-twinkle"
+            onAnimationIteration={handleIteration}
+            className="absolute z-10 animate-sparkle-twinkle motion-reduce:animate-none motion-reduce:opacity-75"
             style={
               {
                 top: `${s.top}%`,

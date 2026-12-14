@@ -63,6 +63,7 @@ function DecryptingText({
   replayOnHover = false,
   scrambledClassName = "text-primary",
   onComplete,
+  onPointerEnter,
   as: Tag = "p",
   className,
   ...props
@@ -107,6 +108,7 @@ function DecryptingText({
     const finalCells = chars.map((char) => ({ char, done: true }));
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !characters) {
       setCells(finalCells);
+      onCompleteRef.current?.();
       return;
     }
 
@@ -149,8 +151,11 @@ function DecryptingText({
       ref={ref as React.Ref<never>}
       data-slot="decrypting-text"
       className={cn("font-mono", className)}
-      onPointerEnter={replayOnHover ? () => started && setRun((r) => r + 1) : undefined}
       {...props}
+      onPointerEnter={(e) => {
+        onPointerEnter?.(e);
+        if (replayOnHover && started) setRun((r) => r + 1);
+      }}
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className={cn(!cells && "invisible")}>

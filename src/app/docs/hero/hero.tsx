@@ -41,7 +41,7 @@ export const Hero = React.forwardRef<HTMLElement, HeroProps>(
         ref={ref}
         data-slot="hero"
         data-layout={layout}
-        data-mounted={mounted}
+        data-mounted={!animate || mounted}
         className={cn(heroVariants({ size }), className)}
         {...props}
       >
@@ -62,7 +62,7 @@ Hero.displayName = "Hero";
 /* Each text part fades up in turn. Only active when `animate` is set on `Hero`. */
 const reveal = (step: number) => ({ transitionDelay: `${step * 90}ms` });
 const revealClass =
-  "motion-safe:transition-[opacity,translate] motion-safe:duration-700 motion-safe:ease-out group-data-[mounted=false]/hero:opacity-0 motion-safe:group-data-[mounted=false]/hero:translate-y-4";
+  "motion-safe:transition-[opacity,translate] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[mounted=false]/hero:opacity-0 motion-safe:group-data-[mounted=false]/hero:translate-y-3";
 
 /* ------------------------------ HeroBackground ------------------------------ */
 
@@ -301,13 +301,20 @@ export const HeroButton = React.forwardRef<HTMLButtonElement, HeroButtonProps>(
     if (asChild && React.isValidElement<{ className?: string }>(children)) {
       return React.cloneElement(children, {
         ...props,
+        ref,
         "data-slot": "hero-button",
         className: cn(classes, children.props.className),
       } as React.HTMLAttributes<HTMLElement>);
     }
     if (href !== undefined) {
       return (
-        <a data-slot="hero-button" href={href} className={classes} {...(props as React.HTMLAttributes<HTMLAnchorElement>)}>
+        <a
+          ref={ref as unknown as React.Ref<HTMLAnchorElement>}
+          data-slot="hero-button"
+          href={href}
+          className={classes}
+          {...(props as React.HTMLAttributes<HTMLAnchorElement>)}
+        >
           {children}
         </a>
       );
@@ -447,11 +454,11 @@ export function HeroForm({
       className={cn("w-full max-w-md", "group-data-[layout=center]/hero:mx-auto", revealClass, className)}
       style={{ ...reveal(3), ...style }}
     >
-      {done ? (
-        <p role="status" className="rounded-lg border bg-muted/60 px-4 py-3 text-sm font-medium">
-          {successMessage}
-        </p>
-      ) : (
+      {/* Kept mounted so screen readers announce the message when it appears. */}
+      <div role="status" aria-live="polite">
+        {done && <p className="rounded-lg border bg-muted/60 px-4 py-3 text-sm font-medium">{successMessage}</p>}
+      </div>
+      {!done && (
         <form noValidate onSubmit={submit} aria-busy={busy} className="flex flex-col gap-2 sm:flex-row" {...props}>
           <div className="flex-1 text-left">
             <label htmlFor={id} className="sr-only">

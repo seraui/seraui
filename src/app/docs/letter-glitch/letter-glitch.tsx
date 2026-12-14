@@ -70,7 +70,7 @@ function LetterGlitch({
 
     const palette = colorKey.split("|").map(parseColor);
     const pool = Array.from(characters);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const cellW = fontSize * 0.62;
     const cellH = fontSize * 1.25;
     const pick = () => palette[Math.floor(Math.random() * palette.length)];
@@ -82,7 +82,22 @@ function LetterGlitch({
     let height = 0;
     let raf = 0;
     let last = 0;
+    let prev = 0;
     let inView = true;
+    const FADE_MS = 320;
+
+    const running = () => !motionQuery.matches && inView && !document.hidden && cells.length > 0;
+    const sync = () => {
+      if (running()) {
+        if (!raf) {
+          prev = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      } else if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    };
 
     const rgb = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`;
     const mix = (cell: Cell): Rgb => [
@@ -121,7 +136,8 @@ function LetterGlitch({
 
     const frame = (time: number) => {
       raf = requestAnimationFrame(frame);
-      if (!inView || !cells.length) return;
+      const dt = prev ? Math.min(time - prev, 100) : 16;
+      prev = time;
       let changed = false;
       if (time - last > speed) {
         last = time;
@@ -144,7 +160,7 @@ function LetterGlitch({
       if (smooth) {
         for (const cell of cells) {
           if (cell.progress < 1) {
-            cell.progress = Math.min(cell.progress + 0.05, 1);
+            cell.progress = Math.min(cell.progress + dt / FADE_MS, 1);
             changed = true;
           }
         }
@@ -154,20 +170,27 @@ function LetterGlitch({
 
     const resize = new ResizeObserver(([entry]) => {
       const { width: w, height: h } = entry.contentRect;
-      if (w > 0 && h > 0) setup(w, h);
+      if (w > 0 && h > 0) {
+        setup(w, h);
+        sync();
+      }
     });
     resize.observe(wrapper);
 
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      sync();
     });
     visibility.observe(wrapper);
 
-    // Reduced motion: draw one still frame and stop.
-    if (!reduced) raf = requestAnimationFrame(frame);
+    // Reduced motion: one still frame is drawn by setup() and the loop never runs.
+    motionQuery.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
 
     return () => {
       cancelAnimationFrame(raf);
+      motionQuery.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
       resize.disconnect();
       visibility.disconnect();
     };

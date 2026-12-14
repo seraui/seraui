@@ -297,6 +297,13 @@ export const components: ComponentType[] = [
     dependencies: [],
   },
   {
+    name: "interactive-button",
+    title: "Interactive Button",
+    description: "A minimalistic interactive button component designed with React and Tailwind CSS.",
+    path: "../app/docs/interactive-button",
+    dependencies: [],
+  },
+  {
     name: "kbd",
     title: "Kbd",
     description: "A minimalistic kbd component designed with React and Tailwind CSS.",
@@ -364,13 +371,6 @@ export const components: ComponentType[] = [
     title: "Modal",
     description: "A minimalistic modal component designed with React and Tailwind CSS.",
     path: "../app/docs/modal",
-    dependencies: [],
-  },
-  {
-    name: "modern-button",
-    title: "Modern Button",
-    description: "A minimalistic modern button component designed with React and Tailwind CSS.",
-    path: "../app/docs/modern-button",
     dependencies: [],
   },
   {

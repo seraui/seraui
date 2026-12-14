@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2025-09-25T05:17:57.210Z",
-  "totalFiles": 97,
+  "generatedAt": "2026-12-14T03:30:24.718Z",
+  "totalFiles": 103,
   "files": [
     {
       "name": "3d-carousel",
@@ -255,6 +255,12 @@
       "originalMdx": "installation/page.mdx"
     },
     {
+      "name": "interactive-button",
+      "path": "/docs/interactive-button.md",
+      "url": "/docs/interactive-button",
+      "originalMdx": "interactive-button/page.mdx"
+    },
+    {
       "name": "kbd",
       "path": "/docs/kbd.md",
       "url": "/docs/kbd",
@@ -285,6 +291,12 @@
       "originalMdx": "login/page.mdx"
     },
     {
+      "name": "love-react",
+      "path": "/docs/love-react.md",
+      "url": "/docs/love-react",
+      "originalMdx": "love-react/page.mdx"
+    },
+    {
       "name": "magic",
       "path": "/docs/magic.md",
       "url": "/docs/magic",
@@ -307,12 +319,6 @@
       "path": "/docs/modal.md",
       "url": "/docs/modal",
       "originalMdx": "modal/page.mdx"
-    },
-    {
-      "name": "modern-button",
-      "path": "/docs/modern-button.md",
-      "url": "/docs/modern-button",
-      "originalMdx": "modern-button/page.mdx"
     },
     {
       "name": "moving-grid",
@@ -393,6 +399,12 @@
       "originalMdx": "pattern/page.mdx"
     },
     {
+      "name": "pattern-lock",
+      "path": "/docs/pattern-lock.md",
+      "url": "/docs/pattern-lock",
+      "originalMdx": "pattern-lock/page.mdx"
+    },
+    {
       "name": "portfolio",
       "path": "/docs/portfolio.md",
       "url": "/docs/portfolio",
@@ -405,6 +417,12 @@
       "originalMdx": "pricing/page.mdx"
     },
     {
+      "name": "progress",
+      "path": "/docs/progress.md",
+      "url": "/docs/progress",
+      "originalMdx": "progress/page.mdx"
+    },
+    {
       "name": "prompt",
       "path": "/docs/prompt.md",
       "url": "/docs/prompt",
@@ -415,6 +433,18 @@
       "path": "/docs/radio-buttons.md",
       "url": "/docs/radio-buttons",
       "originalMdx": "radio-buttons/page.mdx"
+    },
+    {
+      "name": "randomtextreveal",
+      "path": "/docs/randomtextreveal.md",
+      "url": "/docs/randomtextreveal",
+      "originalMdx": "randomtextreveal/page.mdx"
+    },
+    {
+      "name": "rating",
+      "path": "/docs/rating.md",
+      "url": "/docs/rating",
+      "originalMdx": "rating/page.mdx"
     },
     {
       "name": "resize-handle",
@@ -577,6 +607,12 @@
       "path": "/docs/video-text.md",
       "url": "/docs/video-text",
       "originalMdx": "video-text/page.mdx"
+    },
+    {
+      "name": "volume-slider",
+      "path": "/docs/volume-slider.md",
+      "url": "/docs/volume-slider",
+      "originalMdx": "volume-slider/page.mdx"
     },
     {
       "name": "waitlist",

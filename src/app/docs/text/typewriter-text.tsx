@@ -32,30 +32,36 @@ function TypewriterText({
   const [reduced, setReduced] = React.useState(false);
 
   React.useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
+
+  const safeIndex = words.length > 0 ? index % words.length : 0;
 
   React.useEffect(() => {
     if (reduced || words.length === 0) return;
-    const word = words[index];
+    const word = words[safeIndex] ?? "";
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     if (!deleting) {
       if (length < word.length) {
         timer = setTimeout(() => setLength(length + 1), typeSpeed);
-      } else if (loop || index < words.length - 1) {
+      } else if (loop || safeIndex < words.length - 1) {
         timer = setTimeout(() => setDeleting(true), pause);
       }
     } else if (length > 0) {
       timer = setTimeout(() => setLength(length - 1), deleteSpeed);
     } else {
       setDeleting(false);
-      setIndex((index + 1) % words.length);
+      setIndex((safeIndex + 1) % words.length);
     }
     return () => clearTimeout(timer);
-  }, [index, length, deleting, reduced, words, typeSpeed, deleteSpeed, pause, loop]);
+  }, [safeIndex, length, deleting, reduced, words, typeSpeed, deleteSpeed, pause, loop]);
 
-  const shown = reduced ? words[0] ?? "" : (words[index] ?? "").slice(0, length);
+  const shown = reduced ? words[0] ?? "" : (words[safeIndex] ?? "").slice(0, length);
 
   return (
     <span data-slot="typewriter-text" className={cn("inline-block", className)} {...props}>
@@ -63,7 +69,7 @@ function TypewriterText({
       <span aria-hidden="true">
         {shown}
         {cursor && !reduced && (
-          <span className="ml-0.5 inline-block h-[1em] w-[0.1em] translate-y-[0.15em] animate-text-caret bg-current" />
+          <span className="ml-0.5 inline-block h-[1em] w-[0.1em] translate-y-[0.15em] animate-text-caret bg-current motion-reduce:animate-none" />
         )}
       </span>
     </span>

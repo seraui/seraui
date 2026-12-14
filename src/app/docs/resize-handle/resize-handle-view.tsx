@@ -34,7 +34,7 @@ export default function ResizeHandleView() {
             setSize({ width: 420, height: 160 });
             setRun((r) => r + 1);
           }}
-          className="cursor-pointer rounded-full border border-border bg-card px-3 py-1 font-medium transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="cursor-pointer rounded-full border border-border bg-card px-3 py-1 font-medium transition-[color,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:text-foreground active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           Reset
         </button>

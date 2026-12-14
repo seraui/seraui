@@ -36,7 +36,7 @@ function Card({ item, className }: { item: CardCarouselItem; className?: string 
           draggable={false}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="absolute inset-0 size-full select-none object-cover transition-transform duration-700 group-hover:scale-110"
+          className="absolute inset-0 size-full select-none object-cover transition-transform duration-700 motion-reduce:transition-none [@media(hover:hover)]:group-hover:scale-110"
         />
       )}
       <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
@@ -47,7 +47,7 @@ function Card({ item, className }: { item: CardCarouselItem; className?: string 
     </>
   );
   const base = cn(
-    "group relative block h-96 w-72 shrink-0 snap-start overflow-hidden rounded-xl bg-muted shadow-lg outline-none transition-transform duration-300 hover:-translate-y-2 focus-visible:ring-2 focus-visible:ring-ring/50",
+    "group relative block h-96 w-72 shrink-0 snap-start overflow-hidden rounded-xl bg-muted shadow-lg outline-none transition-transform duration-300 motion-reduce:transition-none [@media(hover:hover)]:hover:-translate-y-2 focus-visible:ring-2 focus-visible:ring-ring/50",
     className
   );
   return item.href ? (

@@ -1,8 +1,6 @@
 # Two-Step Verification 
 
-A secure and user-friendly two-step verification component with a 5-digit code input interface. Features automatic focus management, paste support, and elegant Mac-style design with dark mode compatibility.
-
-## Preview
+A verification card with a row of boxes for the code, and the same row as a separate `OtpInput` you can use anywhere. Typing moves to the next box, Backspace goes back, and pasting or an autofilled text message code fills every box at once. The card verifies the code, shows a spinner and a clear error, counts down before "Resend code" works, and shows a success state. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
 ## Preview
 
@@ -10,131 +8,95 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/twostep/twostep.tsx`
+See implementation in: `src/app/docs/twostep/twostep-view.tsx`
+
+Try it: type `123456` to see it accepted, or any other code to see the error. You can also paste a code. "Resend code" works after the countdown.
 
 ## Installation
 
-You can add this component to your project using the CLI or by manually copying the code.
+## Preview
 
-    CLI
-    Manual
+Interactive component preview available in the web version.
 
-    ```bash
-npx shadcn@latest add twostep.json
-```
+## Code
 
-    Code available at: `src/app/docs/twostep/twostep.tsx`
+See implementation in: `src/app/docs/twostep/examples/inputs.tsx`
 
-## Basic Usage
+## Invalid And Disabled
 
-After installation, import and use the component in your React application:
+`invalid` makes the boxes red and marks them `aria-invalid`. Show your own message next to them. `disabled` turns the boxes off, for example while you check the code.
 
-```tsx
+## Preview
 
-function App() {
-  return (
+Interactive component preview available in the web version.
 
-  );
-}
-```
+## Code
 
-## Component Structure
+See implementation in: `src/app/docs/twostep/examples/states.tsx`
 
-The two-step verification component consists of several key elements:
+## Verify Button, No Card
 
-### 1. Mac-Style Card Design
-- Clean white/dark card with rounded corners and shadow
-- Mac-style window controls (red, yellow, green dots)
-- Responsive padding and layout
+`autoSubmit={false}` shows a Verify button instead of checking the code as soon as it is complete. `variant="plain"` removes the card, `icon={null}` hides the icon, and `resendSeconds={0}` lets people ask for a new code without waiting.
 
-### 2. Logo Display
-- Customizable logo with glow effect
-- Fallback placeholder if image fails to load
-- Responsive sizing for different screen sizes
+## Preview
 
-### 3. Input Fields
-- 5 individual input fields for verification code
-- Auto-focus progression as user types
-- Numeric-only input validation
-- Visual focus states and hover effects
+Interactive component preview available in the web version.
 
-### 4. Smart Interactions
-- **Auto-advance**: Moves to next field when digit is entered
-- **Backspace navigation**: Returns to previous field when backspacing on empty field
-- **Paste handling**: Intelligently distributes pasted codes across fields
-- **Focus management**: Automatically focuses first field on mount
+## Code
 
-## Customization
+See implementation in: `src/app/docs/twostep/examples/manual.tsx`
 
-### Styling
+## Accessibility
 
-The component uses Tailwind CSS classes and can be customized by modifying the className properties:
+- The boxes are a `group` with a label, and each box is labelled "Character 2 of 6" and so on.
+- The first box has `autocomplete="one-time-code"`, so phones can offer the code from a text message. The numeric keypad opens on phones for numeric codes.
+- Arrow keys, Home and End move between the boxes, and Backspace on an empty box deletes the one before it. You cannot click into a box past the first empty one.
+- The error uses `role="alert"`. The "checking" and "new code" messages are announced politely.
+- With `mask`, the characters are hidden, so use it only where that is wanted.
+- The countdown is in the Resend button, which is disabled until it ends.
+- Under `prefers-reduced-motion`, the spinner pulses instead of spinning.
 
-```tsx
-// Custom card styling
+## Props
 
-// Custom input styling
+### TwoStepVerification
 
-```
+| Prop            | Type                                | Default                    | Description                                                         |
+| --------------- | ----------------------------------- | -------------------------- | ------------------------------------------------------------------- |
+| `onVerify`      | `(code: string) => void \| Promise` | —                          | Called with the code. Throw an `Error` to show its message          |
+| `onResend`      | `() => void \| Promise`             | —                          | Called when the person asks for a new code                          |
+| `destination`   | `string`                            | —                          | Where the code was sent, shown in the description                   |
+| `length`        | `number`                            | `6`                        | Number of boxes                                                     |
+| `type`          | `"numeric" \| "alphanumeric"`       | `"numeric"`                | Digits only, or letters and digits                                  |
+| `title`         | `ReactNode`                         | `"Two-step verification"`  | Heading                                                             |
+| `description`   | `ReactNode`                         | built from `destination`   | Text under the heading                                              |
+| `icon`          | `ReactNode`                         | shield                     | Icon in the header. `null` hides it                                 |
+| `resendSeconds` | `number`                            | `30`                       | Wait before "Resend code" works. `0` turns it off                   |
+| `autoSubmit`    | `boolean`                           | `true`                     | Verify when the last box is filled. When off, a Verify button shows |
+| `autoFocus`     | `boolean`                           | `true`                     | Put the cursor in the first box when the card appears               |
+| `successMessage`| `ReactNode`                         | `"Your identity is confirmed."` | Text of the success state                                      |
+| `variant`       | `"card" \| "plain"`                 | `"card"`                   | With or without the card around it                                  |
 
-### Logo Customization
+### OtpInput
 
-Replace the default logo by modifying the image source:
+| Prop           | Type                              | Default     | Description                                              |
+| -------------- | --------------------------------- | ----------- | -------------------------------------------------------- |
+| `length`       | `number`                          | `6`         | Number of boxes                                          |
+| `value`        | `string`                          | —           | The code, for controlled use                             |
+| `defaultValue` | `string`                          | `""`        | The code at first                                        |
+| `onChange`     | `(value: string) => void`         | —           | Called on every change                                   |
+| `onComplete`   | `(value: string) => void`         | —           | Called once when every box is filled                     |
+| `type`         | `"numeric" \| "alphanumeric"`     | `"numeric"` | Digits only, or letters and digits in capitals           |
+| `mask`         | `boolean`                         | `false`     | Hide the characters                                      |
+| `groupSize`    | `number`                          | —           | A dash after every this many boxes                       |
+| `size`         | `"sm" \| "default" \| "lg"`      | `"default"` | Size of the boxes                                        |
+| `invalid`      | `boolean`                         | `false`     | Red boxes and `aria-invalid`                             |
+| `disabled`     | `boolean`                         | `false`     | Turn the boxes off                                       |
+| `autoFocus`    | `boolean`                         | `false`     | Focus the first empty box when it appears                |
+| `name`         | `string`                          | —           | Adds a hidden field with the whole code, for form posts  |
 
-```tsx
+## Upgrading
 
-```
-
-### Phone Number Display
-
-Customize the masked phone number display:
-
-```tsx
-
-  We've sent a 5 digit code to **********{yourPhoneNumber.slice(-3)}
-
-```
-
-## Advanced Features
-
-### Code Validation
-
-Add validation logic to handle the complete verification code:
-
-```tsx
-const handleCodeComplete = (completeCode: string) => {
-  if (completeCode.length === 5) {
-    // Validate the code
-    verifyCode(completeCode);
-  }
-};
-
-// Monitor code state changes
-useEffect(() => {
-  const completeCode = code.join('');
-  if (completeCode.length === 5) {
-    handleCodeComplete(completeCode);
-  }
-}, [code]);
-```
-
-### Resend Functionality
-
-Implement the resend code functionality:
-
-```tsx
-const handleResendCode = async () => {
-  try {
-    await resendVerificationCode();
-    // Reset the input fields
-    setCode(new Array(5).fill(''));
-    // Focus first input
-    inputRefs.current[0]?.focus();
-  } catch (error) {
-    console.error('Failed to resend code:', error);
-  }
-};
-```
+The old component was a fixed 5-digit card with Mac-style window dots and a logo loaded from another site. It is now `TwoStepVerification`, which is also the default export, with 6 digits by default (`length={5}` gives the old size). The window dots and the logo are gone, and the shield icon replaces them; pass your own `icon` if you want a logo. The old "Resent code" button did nothing. It now calls `onResend` after a countdown. The cursor still starts in the first box, and `autoFocus={false}` turns that off. Paste and Backspace behave as before, and typing over a filled box now replaces its character. Colours follow your theme instead of the fixed dark blue.
 
 ---
 

@@ -60,7 +60,7 @@ export interface RetroFormProps extends Omit<React.FormHTMLAttributes<HTMLFormEl
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validate(f: FieldConfig, value: string, values: FormValues): string {
+function validate(f: FieldConfig, value = "", values: FormValues): string {
   const v = value.trim();
   if (f.required && !v) return `${f.label} is required.`;
   if (!v) return "";
@@ -123,20 +123,21 @@ export function RetroForm({
 
   const blur = (f: FieldConfig) => {
     setTouched((t) => ({ ...t, [f.name]: true }));
-    setErrors((e) => ({ ...e, [f.name]: validate(f, values[f.name], values) }));
+    setErrors((e) => ({ ...e, [f.name]: validate(f, values[f.name] ?? "", values) }));
   };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
     const next: Record<string, string> = {};
-    fields.forEach((f) => (next[f.name] = validate(f, values[f.name], values)));
+    fields.forEach((f) => (next[f.name] = validate(f, values[f.name] ?? "", values)));
     setErrors(next);
     setTouched(Object.fromEntries(fields.map((f) => [f.name, true])));
     const bad = fields.filter((f) => next[f.name]);
     if (bad.length) {
       setSummary(`Please fix ${bad.length} ${bad.length === 1 ? "field" : "fields"} and try again.`);
-      formRef.current?.querySelector<HTMLElement>(`[name="${bad[0].name}"]`)?.focus();
+      const firstInvalid = formRef.current?.elements.namedItem(bad[0].name);
+      if (firstInvalid instanceof HTMLElement) firstInvalid.focus();
       return;
     }
     setSummary("");
@@ -189,7 +190,7 @@ export function RetroForm({
             const common = {
               id,
               name: f.name,
-              value: values[f.name],
+              value: values[f.name] ?? "",
               required: f.required,
               "aria-invalid": err ? true : undefined,
               "aria-describedby": err || f.hint ? hintId : undefined,
@@ -230,7 +231,7 @@ export function RetroForm({
                     {f.label}
                     {f.required && <span aria-hidden="true"> *</span>}
                   </label>
-                  <div className="group/field relative flex items-stretch transition-[box-shadow] focus-within:shadow-[3px_3px_0_0_var(--accent)]">
+                  <div className="group/field relative flex items-stretch transition-[box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-within:shadow-[3px_3px_0_0_var(--accent)] motion-reduce:transition-none">
                     {f.icon && (
                       <span aria-hidden="true" className="flex w-11 shrink-0 items-center justify-center border-2 border-r-0 border-(--retro) bg-(--accent) text-black [&_svg]:size-4">
                         {f.icon}
@@ -241,10 +242,11 @@ export function RetroForm({
                       {isPass && (
                         <button
                           type="button"
+                          disabled={busy}
                           onClick={() => setShown((s) => ({ ...s, [f.name]: !s[f.name] }))}
                           aria-label={shown[f.name] ? "Hide password" : "Show password"}
                           aria-pressed={!!shown[f.name]}
-                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-neutral-600 outline-none hover:text-black focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/70 dark:text-neutral-400 dark:hover:text-white"
+                          className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-neutral-600 outline-none transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-black motion-safe:active:scale-95 focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/70 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none dark:text-neutral-400 [@media(hover:hover)_and_(pointer:fine)]:dark:hover:text-white"
                         >
                           <EyeIcon off={shown[f.name]} />
                         </button>
@@ -272,7 +274,7 @@ export function RetroForm({
           <button
             type="submit"
             disabled={busy}
-            className="relative inline-flex h-12 w-full items-center justify-center border-2 border-(--retro) bg-(--accent) px-6 font-mono text-base font-bold uppercase text-black shadow-[4px_4px_0_0_var(--retro)] outline-none transition-[translate,box-shadow] duration-150 ease-out after:absolute after:-inset-1 after:content-[''] motion-safe:hover:translate-x-0.5 motion-safe:hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--retro)] motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-900 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none"
+            className="relative inline-flex h-12 w-full items-center justify-center border-2 border-(--retro) bg-(--accent) px-6 font-mono text-base font-bold uppercase text-black shadow-[4px_4px_0_0_var(--retro)] outline-none transition-[translate,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] after:absolute after:-inset-1 after:content-[''] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:motion-safe:hover:translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[2px_2px_0_0_var(--retro)] motion-safe:active:translate-x-1 motion-safe:active:translate-y-1 active:shadow-none focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-900 disabled:pointer-events-none disabled:opacity-60 motion-reduce:transition-none"
           >
             {busy ? "Sending..." : submitLabel}
           </button>

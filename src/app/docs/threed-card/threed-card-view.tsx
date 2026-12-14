@@ -26,7 +26,7 @@ export default function ThreeDCardView() {
               </p>
             </ThreeDCardLayer>
             <ThreeDCardLayer depth={1.4} className="mt-4">
-              <button type="button" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50">
+              <button type="button" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] [@media(hover:hover)]:hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none">
                 Explore
               </button>
             </ThreeDCardLayer>

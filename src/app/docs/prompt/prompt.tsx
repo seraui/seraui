@@ -127,7 +127,7 @@ function useOutsideClose(open: boolean, close: () => void, ref: React.RefObject<
 }
 
 const menuClass =
-  "absolute bottom-full z-20 mb-2 min-w-56 overflow-hidden rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg";
+  "absolute bottom-full z-20 mb-2 min-w-56 overflow-hidden rounded-lg border bg-popover p-1 text-sm text-popover-foreground shadow-lg transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] starting:scale-95 starting:opacity-0 motion-reduce:starting:scale-100";
 const menuItemClass =
   "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left text-title outline-none hover:bg-accent focus-visible:bg-accent [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground";
 const iconButtonClass =
@@ -261,7 +261,7 @@ export function PromptInput({
             id={`${id}-commands`}
             role="listbox"
             aria-label="Commands"
-            className={cn(menuClass, "right-0 left-0 mb-2")}
+            className={cn(menuClass, "right-0 left-0 mb-2 origin-bottom")}
           >
             {matches.map((c, i) => (
               <li
@@ -334,6 +334,8 @@ export function PromptInput({
             disabled={disabled}
             placeholder={command ? command.description ?? "Add details..." : placeholder}
             aria-label="Message"
+            role={commands.length ? "combobox" : undefined}
+            aria-expanded={commands.length ? commandMenuOpen : undefined}
             aria-autocomplete={commands.length ? "list" : undefined}
             aria-controls={commandMenuOpen ? `${id}-commands` : undefined}
             aria-activedescendant={
@@ -361,7 +363,7 @@ export function PromptInput({
                 <PlusIcon />
               </button>
               {plusOpen && (
-                <div role="menu" className={cn(menuClass, "left-0")}>
+                <div role="menu" className={cn(menuClass, "left-0 origin-bottom-left")}>
                   {allowAttachments && (
                     <button
                       type="button"
@@ -451,7 +453,7 @@ export function PromptInput({
                 <button
                   type="button"
                   aria-label={`Model: ${model}`}
-                  aria-haspopup="listbox"
+                  aria-haspopup="menu"
                   aria-expanded={modelOpen}
                   disabled={disabled}
                   onClick={() => setModelOpen((o) => !o)}
@@ -461,11 +463,13 @@ export function PromptInput({
                   <ChevronIcon />
                 </button>
                 {modelOpen && (
-                  <ul role="listbox" aria-label="Model" className={cn(menuClass, "right-0")}>
+                  <ul role="menu" aria-label="Model" className={cn(menuClass, "right-0 origin-bottom-right")}>
                     {models.map((m) => (
-                      <li key={m} role="option" aria-selected={m === model}>
+                      <li key={m} role="none">
                         <button
                           type="button"
+                          role="menuitemradio"
+                          aria-checked={m === model}
                           className={menuItemClass}
                           onClick={() => {
                             setModel(m);
@@ -503,7 +507,7 @@ export function PromptInput({
                 aria-label="Send message"
                 disabled={!canSend}
                 onClick={submit}
-                className="flex size-9 cursor-pointer items-center justify-center rounded-lg bg-linear-to-b from-brand-400 to-brand-500 text-white outline-none transition-opacity hover:brightness-105 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:from-muted disabled:to-muted disabled:text-muted-foreground [&_svg]:size-[18px]"
+                className="flex size-9 cursor-pointer items-center justify-center rounded-lg bg-linear-to-b from-brand-400 to-brand-500 text-white outline-none transition-[opacity,transform] duration-150 ease-out hover:brightness-105 active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:from-muted disabled:to-muted disabled:text-muted-foreground [&_svg]:size-[18px]"
               >
                 <ArrowUpIcon />
               </button>

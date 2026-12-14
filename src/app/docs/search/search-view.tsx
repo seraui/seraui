@@ -60,9 +60,11 @@ export default function SearchView() {
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
             event.preventDefault();
+            if (results.length === 0) return;
             setActive((i) => Math.min(i + 1, results.length - 1));
           } else if (event.key === "ArrowUp") {
             event.preventDefault();
+            if (results.length === 0) return;
             setActive((i) => Math.max(i - 1, 0));
           } else if (event.key === "Enter" && results[active]) {
             choose(results[active]);
@@ -78,7 +80,7 @@ export default function SearchView() {
           <button
             type="button"
             onClick={() => setItems([])}
-            className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground outline-none transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:transition-colors motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-accent [@media(hover:hover)]:hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             Clear all
           </button>

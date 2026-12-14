@@ -20,7 +20,7 @@ const svg = {
 };
 
 export const searchInputVariants = cva(
-  "group/search relative flex w-full min-w-0 items-center rounded-lg border border-input bg-background text-title transition-[color,box-shadow,border-color] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 dark:bg-input/30",
+  "group/search relative flex w-full min-w-0 items-center rounded-lg border border-input bg-background text-title transition-[color,box-shadow,border-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-within:border-ring/50 focus-within:ring-4 focus-within:ring-ring/20 has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:ring-destructive/20 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 dark:bg-input/30",
   {
     variants: {
       size: {
@@ -89,24 +89,43 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       onValueChange?.(next);
     };
 
+    const onSearchRef = React.useRef(onSearch);
+    onSearchRef.current = onSearch;
+
     // Debounced onSearch while typing.
-    const firstRun = React.useRef(true);
+    const prevValueRef = React.useRef(value);
+    const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const skipDebounceRef = React.useRef(false);
+
+    const clearDebounce = React.useCallback(() => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    }, []);
+
     React.useEffect(() => {
-      if (firstRun.current) {
-        firstRun.current = false;
+      if (prevValueRef.current === value) return;
+      prevValueRef.current = value;
+      if (skipDebounceRef.current) {
+        skipDebounceRef.current = false;
         return;
       }
-      if (!onSearch) return;
-      const timer = setTimeout(() => onSearch(value), debounce);
-      return () => clearTimeout(timer);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [value]);
+      if (!onSearchRef.current) return;
+      clearDebounce();
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null;
+        onSearchRef.current?.(value);
+      }, debounce);
+      return clearDebounce;
+    }, [value, debounce, clearDebounce]);
 
     // Keyboard shortcut to focus the field.
     React.useEffect(() => {
       setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
-      if (!shortcut) return;
+      if (!shortcut || disabled) return;
       const onKey = (event: KeyboardEvent) => {
+        if (event.defaultPrevented || event.altKey) return;
         if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === shortcut.toLowerCase()) {
           event.preventDefault();
           innerRef.current?.focus();
@@ -115,7 +134,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
       };
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
-    }, [shortcut]);
+    }, [shortcut, disabled]);
 
     const showClear = clearable && value.length > 0 && !disabled;
 
@@ -151,11 +170,17 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
           placeholder={placeholder}
           disabled={disabled}
           value={value}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => {
+            skipDebounceRef.current = false;
+            setValue(event.target.value);
+          }}
           onKeyDown={(event) => {
             onKeyDown?.(event);
             if (event.defaultPrevented) return;
-            if (event.key === "Enter") onSearch?.(value);
+            if (event.key === "Enter") {
+              clearDebounce();
+              onSearchRef.current?.(value);
+            }
             if (event.key === "Escape" && value) {
               event.preventDefault();
               setValue("");
@@ -174,11 +199,13 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             type="button"
             aria-label="Clear search"
             onClick={() => {
+              clearDebounce();
+              skipDebounceRef.current = true;
               setValue("");
-              onSearch?.("");
+              onSearchRef.current?.("");
               innerRef.current?.focus();
             }}
-            className="-mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="-mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95 motion-reduce:transition-colors motion-reduce:active:scale-100 [@media(hover:hover)]:hover:bg-accent [@media(hover:hover)]:hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <svg {...svg} className="size-3.5">
               <path d="M18 6 6 18M6 6l12 12" />

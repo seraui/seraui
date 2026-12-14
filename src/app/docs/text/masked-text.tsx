@@ -13,7 +13,7 @@ function MaskedText({ image, speed = 12, className, style, children, ...props }:
     <span
       data-slot="masked-text"
       className={cn(
-        "inline-block bg-primary bg-clip-text font-black uppercase text-transparent animate-text-mask-pan motion-reduce:animate-none",
+        "inline-block bg-primary bg-[length:150%_auto] bg-clip-text font-black uppercase text-transparent animate-text-mask-pan motion-reduce:animate-none",
         className
       )}
       style={{

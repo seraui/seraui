@@ -108,6 +108,13 @@ export function LoginForm({
   const [touched, setTouched] = React.useState({ email: false, password: false });
   const [busy, setBusy] = React.useState(false);
   const isLoading = loading ?? busy;
+  const mounted = React.useRef(true);
+  React.useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   const emailError = !email ? "Enter your email." : !emailPattern.test(email) ? "Enter a valid email address." : "";
   const passwordError = !password ? "Enter your password." : "";
@@ -122,7 +129,7 @@ export function LoginForm({
       setBusy(true);
       await onSubmit?.({ email, password, remember });
     } finally {
-      setBusy(false);
+      if (mounted.current) setBusy(false);
     }
   };
 
@@ -144,7 +151,7 @@ export function LoginForm({
           disabled={isLoading}
           aria-label={providerLayout === "icons" ? `Continue with ${p.label}` : undefined}
           onClick={() => onProviderClick?.(p.id)}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-3 text-sm font-medium shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-accent hover:text-accent-foreground motion-safe:active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50"
         >
           {p.icon}
           {providerLayout === "icons" ? null : providerLayout === "stack" ? `Continue with ${p.label}` : p.label}
@@ -167,7 +174,7 @@ export function LoginForm({
   const fieldIconClass = "pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground peer-focus-visible:text-foreground";
 
   const form = (
-    <form noValidate onSubmit={handleSubmit} className="space-y-4" {...props}>
+    <form noValidate aria-busy={isLoading || undefined} onSubmit={handleSubmit} className="space-y-4" {...props}>
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="text-sm font-medium leading-none">Email</label>
         <div className="relative">
@@ -251,7 +258,7 @@ export function LoginForm({
       <button
         type="submit"
         disabled={isLoading}
-        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-colors hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70"
+        className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none transition-[color,background-color,transform] duration-150 ease-out hover:bg-primary/90 motion-safe:active:scale-[0.98] focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-70"
       >
         {isLoading && <SpinnerIcon className="size-4 animate-spin motion-reduce:animate-pulse" />}
         {isLoading ? "Signing in..." : submitLabel}
