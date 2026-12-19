@@ -18,7 +18,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -165,15 +165,15 @@ It also accepts the normal `form` props, except `onSubmit`.
 <MdxTable>
 | Prop             | Type                                   | Default    | Description                                      |
 | ---------------- | -------------------------------------- | ---------- | ------------------------------------------------ |
-| `fields`         | `FieldConfig[]`                        | —          | The fields to show                               |
-| `onSubmit`       | `(values) => void \| Promise<void>`    | —          | Called with the values when all fields are valid |
-| `title`          | `ReactNode`                            | —          | Heading of the form                              |
-| `description`    | `ReactNode`                            | —          | Text under the heading                           |
+| `fields`         | `FieldConfig[]`                        | None          | The fields to show                               |
+| `onSubmit`       | `(values) => void \| Promise<void>`    | None          | Called with the values when all fields are valid |
+| `title`          | `ReactNode`                            | None          | Heading of the form                              |
+| `description`    | `ReactNode`                            | None          | Text under the heading                           |
 | `submitLabel`    | `string`                               | `"Submit"` | Text of the button                               |
-| `successMessage` | `string`                               | —          | Message shown after a successful submit          |
-| `defaultValues`  | `Record<string, string>`               | —          | Starting values by field name                    |
+| `successMessage` | `string`                               | None          | Message shown after a successful submit          |
+| `defaultValues`  | `Record<string, string>`               | None          | Starting values by field name                    |
 | `accent`         | `keyof typeof retroFormAccents`        | `"green"`  | Colour of the frame, icon boxes and button       |
-| `className`      | `string`                               | —          | Classes for the frame, such as the width         |
+| `className`      | `string`                               | None          | Classes for the frame, such as the width         |
 </MdxTable>
 
 ### FieldConfig

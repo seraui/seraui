@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Gradient Accordion Component | Sera UI',
-    description: 'Modern gradient accordion component with beautiful color transitions, smooth animations, and customizable styling. Perfect for FAQ sections and content organization. Install it with the shadcn CLI.',
+    description: 'An accordion with a gradient border that moves when an item opens. Set the gradient and styling. Works well for FAQ sections. Install it with the shadcn CLI.',
     keywords: [
         'React gradient accordion',
         'accordion with gradients',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Gradient Accordion Component | Sera UI',
-        description: 'Modern React gradient accordion component with beautiful color transitions and smooth animations. Install it with the shadcn CLI.',
+        description: 'A React accordion with a gradient border that moves when an item opens. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/gradient-accordion',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Gradient Accordion Component | Sera UI',
-        description: 'Modern React gradient accordion component with beautiful color transitions and smooth animations. Install it with the shadcn CLI.',
+        description: 'A React accordion with a gradient border that moves when an item opens. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -169,15 +169,15 @@ Use `value` and `onValueChange` to control which items are open. `value` is alwa
 <MdxTable>
 | Prop            | Type                                                          | Default     | Description                                        |
 | --------------- | ------------------------------------------------------------- | ----------- | -------------------------------------------------- |
-| `items`         | `GradientAccordionItem[]`                                     | —           | The items                                          |
+| `items`         | `GradientAccordionItem[]`                                     | None           | The items                                          |
 | `type`          | `"single" \| "multiple"`                                      | `"single"`  | One open item at a time, or several                |
 | `collapsible`   | `boolean`                                                     | `true`      | In `single` mode, allow closing the open item      |
-| `value`         | `string[]`                                                    | —           | Open item ids, for controlled use                  |
+| `value`         | `string[]`                                                    | None           | Open item ids, for controlled use                  |
 | `defaultValue`  | `string[]`                                                    | `[]`        | Item ids open at first                             |
-| `onValueChange` | `(value: string[]) => void`                                   | —           | Called when the open items change                  |
+| `onValueChange` | `(value: string[]) => void`                                   | None           | Called when the open items change                  |
 | `gradient`      | `"aurora" \| "sunset" \| "ocean" \| "forest" \| "candy" \| string` | `"aurora"`  | A preset name, or any CSS gradient                 |
 | `glow`          | `boolean`                                                     | `true`      | Soft glow behind open items                        |
-| `className`     | `string`                                                      | —           | Classes for the root element                       |
+| `className`     | `string`                                                      | None           | Classes for the root element                       |
 </MdxTable>
 
 ### GradientAccordionItem

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Flip Words Component | Sera UI',
-    description: 'Animated flip words component with smooth transitions and customizable word arrays. Perfect for dynamic headings and rotating text displays. Install it with the shadcn CLI.',
+    description: 'A heading that cycles through a list of words with a flip animation. Use it in hero headings where one word changes. Install it with the shadcn CLI.',
     keywords: [
         'React flip words',
         'animated text rotation',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Flip Words Component | Sera UI',
-        description: 'Animated React flip words component with smooth transitions and customizable word arrays for dynamic text displays. Install it with the shadcn CLI.',
+        description: 'A React heading that cycles through a list of words with a flip animation. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/flipwords',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Flip Words Component | Sera UI',
-        description: 'Animated React flip words component with smooth transitions and customizable word arrays for dynamic text displays. Install it with the shadcn CLI.',
+        description: 'A React heading that cycles through a list of words with a flip animation. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -164,11 +164,11 @@ By default the width follows the word on screen: a short word takes little room 
 <MdxTable>
 | Prop           | Type       | Default | Description                                              |
 | -------------- | ---------- | ------- | -------------------------------------------------------- |
-| `words`        | `string[]` | —       | Words to cycle through                                   |
+| `words`        | `string[]` | None       | Words to cycle through                                   |
 | `effect`       | `'blur' \| 'flip' \| 'slide' \| 'fade'` | `'blur'` | How words enter and leave                    |
 | `duration`     | `number`   | `3000`  | Milliseconds each word stays                             |
 | `stagger`      | `number`   | `40`    | Milliseconds between letters (`blur` effect only)           |
 | `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word. Off: the width follows the current word |
 | `pauseOnHover` | `boolean`  | `true`  | Stop cycling while the pointer is over the words         |
-| `className`    | `string`   | —       | Classes for the words, such as color or gradient         |
+| `className`    | `string`   | None       | Classes for the words, such as color or gradient         |
 </MdxTable>

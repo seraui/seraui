@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Shadcn Noise Text Component | Sera UI",
   description:
-    "A React component that displays text with a blurred glassy background and grain overlay, with no image files or dependencies. Perfect for glassmorphism UI designs. Install it with the shadcn CLI.",
+    "A React component that shows text on a blurred, glassy background with a grain overlay, with no image files or dependencies. Install it with the shadcn CLI.",
   keywords: [
     "React noise text",
     "glassmorphism component",
@@ -17,7 +17,7 @@ export const metadata = {
   openGraph: {
     title: "Shadcn Noise Text Component | Sera UI",
     description:
-      "Create elegant noise-text effects with blurred glass backgrounds and subtle static overlays for modern UI designs. Install it with the shadcn CLI.",
+      "Text on a blurred glass background with a subtle grain overlay. Install it with the shadcn CLI.",
     type: "article",
     url: "/docs/noisetext",
     images: [
@@ -25,7 +25,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Sera UI - Modern React Component Library",
+        alt: "Sera UI: Animated shadcn/ui Components and Blocks",
       },
     ],
   },
@@ -33,7 +33,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Shadcn Noise Text Component | Sera UI",
     description:
-      "Create elegant noise-text effects with blurred glass backgrounds and subtle static overlays for modern UI designs. Install it with the shadcn CLI.",
+      "Text on a blurred glass background with a subtle grain overlay. Install it with the shadcn CLI.",
     images: ["/og-image.png"]
   },
   alternates: {
@@ -167,11 +167,11 @@ The plate is translucent and blurs whatever is behind it, so it looks best over 
 <MdxTable>
 | Prop        | Type                                              | Default  | Description                                    |
 | ----------- | ------------------------------------------------- | -------- | ---------------------------------------------- |
-| `children`  | `ReactNode`                                       | —        | The content on the plate                       |
+| `children`  | `ReactNode`                                       | None        | The content on the plate                       |
 | `intensity` | `number`                                          | `0.25`   | Strength of the grain, 0 to 1                  |
 | `glass`     | `boolean`                                         | `true`   | Show the frosted glass plate                   |
 | `grainyText`| `boolean`                                         | `false`  | Roughen the letters with speckled grain        |
 | `animated`  | `boolean`                                         | `false`  | Flicker the plate grain like TV static (needs `glass`) |
 | `as`        | `'span' \| 'div' \| 'p' \| 'h1' \| 'h2' \| 'h3'` | `'span'` | Element to render                              |
-| `className` | `string`                                          | —        | Text style, padding, radius and other classes  |
+| `className` | `string`                                          | None        | Text style, padding, radius and other classes  |
 </MdxTable>

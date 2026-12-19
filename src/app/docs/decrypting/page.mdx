@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Decrypting Text Component | Sera UI',
-    description: 'Animated decrypting text effect component with customizable characters and timing. Perfect for creating cyberpunk and hacker-style text animations. Install it with the shadcn CLI.',
+    description: 'A text effect that scrambles through random characters before settling on the real text. Set the characters and the timing. Install it with the shadcn CLI.',
     keywords: [
         'React decrypting text',
         'text decryption animation',
@@ -23,7 +23,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -161,7 +161,7 @@ Pass your own pool with `characters`, and color the scrambled letters with `scra
 <MdxTable>
 | Prop                 | Type                                         | Default                 | Description                                         |
 | -------------------- | -------------------------------------------- | ----------------------- | --------------------------------------------------- |
-| `text`               | `string`                                     | —                       | The final text                                      |
+| `text`               | `string`                                     | None                       | The final text                                      |
 | `speed`              | `number`                                     | `60`                    | Milliseconds between each character resolving       |
 | `delay`              | `number`                                     | `0`                     | Milliseconds before the first character resolves    |
 | `scrambleInterval`   | `number`                                     | `40`                    | Milliseconds between scramble updates               |
@@ -170,6 +170,6 @@ Pass your own pool with `characters`, and color the scrambled letters with `scra
 | `trigger`            | `'view' \| 'mount'`                          | `'view'`                | Start when scrolled into view, or at once           |
 | `replayOnHover`      | `boolean`                                    | `false`                 | Play again when the pointer enters the text         |
 | `scrambledClassName` | `string`                                     | `'text-primary'`        | Classes for characters that are still scrambled     |
-| `onComplete`         | `() => void`                                 | —                       | Called when the text is fully resolved              |
+| `onComplete`         | `() => void`                                 | None                       | Called when the text is fully resolved              |
 | `as`                 | `'p' \| 'span' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'p'`           | Element to render                                   |
 </MdxTable>

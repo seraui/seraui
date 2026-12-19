@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Text Reveal Component | Sera UI',
-    description: 'Animated text reveal component with smooth transitions and customizable reveal effects. Perfect for creating engaging text animations and content reveals. Install it with the shadcn CLI.',
+    description: 'Text that appears with a reveal animation as it scrolls into view. Choose the reveal effect. Install it with the shadcn CLI.',
     keywords: [
         'React text reveal',
         'text animation',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Text Reveal Component | Sera UI',
-        description: 'Animated React text reveal component with smooth transitions and customizable reveal effects for engaging text animations. Install it with the shadcn CLI.',
+        description: 'React text that appears with a reveal animation, with a choice of reveal effects. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/textreveal',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Text Reveal Component | Sera UI',
-        description: 'Animated React text reveal component with smooth transitions and customizable reveal effects for engaging text animations. Install it with the shadcn CLI.',
+        description: 'React text that appears with a reveal animation, with a choice of reveal effects. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -148,7 +148,7 @@ Set `by="character"` to reveal letter by letter. Words never break across lines.
 <MdxTable>
 | Prop       | Type                         | Default  | Description                                                        |
 | ---------- | ---------------------------- | -------- | ------------------------------------------------------------------ |
-| `text`     | `string`                     | —        | The text to reveal                                                 |
+| `text`     | `string`                     | None        | The text to reveal                                                 |
 | `variant`  | `'blur' \| 'scroll'`         | `'blur'` | Reveal once when visible, or follow the scroll position            |
 | `by`       | `'word' \| 'character'`      | `'word'` | Reveal one word or one character at a time                         |
 | `stagger`  | `number`                     | `80` / `25` | Milliseconds between units (`blur` only)                        |

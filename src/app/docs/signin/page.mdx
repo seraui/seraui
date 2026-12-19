@@ -22,7 +22,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -191,7 +191,7 @@ The form checks that the name has at least 2 characters, that the email is valid
 <MdxTable>
 | Prop                | Type                                       | Default                   | Description                                                      |
 | ------------------- | ------------------------------------------ | ------------------------- | ---------------------------------------------------------------- |
-| `onSubmit`          | `(values: SignUpValues) => void \| Promise` | —                       | Called with `name`, `email` and `password` when all pass the checks |
+| `onSubmit`          | `(values: SignUpValues) => void \| Promise` | None                       | Called with `name`, `email` and `password` when all pass the checks |
 | `flow`              | `"single" \| "steps"`                     | `"single"`                | All fields together, or one at a time                            |
 | `variant`           | `"default" \| "brutalist" \| "minimal"`  | `"default"`               | Look of the form                                                 |
 | `title`             | `ReactNode`                                | `"Create your account"`   | Heading                                                          |
@@ -199,11 +199,11 @@ The form checks that the name has at least 2 characters, that the email is valid
 | `submitLabel`       | `string`                                   | `"Create account"`        | Text of the main button on the last step                         |
 | `minPasswordLength` | `number`                                   | `8`                       | Shortest password allowed                                        |
 | `showStrength`      | `boolean`                                  | `true`                    | Strength bar under the password                                  |
-| `terms`             | `ReactNode`                                | —                         | Small print under the button                                     |
+| `terms`             | `ReactNode`                                | None                         | Small print under the button                                     |
 | `signinHref`        | `string`                                   | `"#"`                     | Link of "Sign in". Empty hides the line                          |
 | `loading`           | `boolean`                                  | automatic                 | Spinner and disabled form                                        |
-| `error`             | `ReactNode`                                | —                         | Message for a failed sign-up                                     |
-| `className`         | `string`                                   | —                         | Classes for the outer element                                    |
+| `error`             | `ReactNode`                                | None                         | Message for a failed sign-up                                     |
+| `className`         | `string`                                   | None                         | Classes for the outer element                                    |
 </MdxTable>
 
 ## Upgrading

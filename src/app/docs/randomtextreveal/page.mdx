@@ -23,7 +23,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -162,12 +162,12 @@ A row of links that scramble on hover.
 <MdxTable>
 | Prop                 | Type                                       | Default                  | Description                                              |
 | -------------------- | ------------------------------------------ | ------------------------ | -------------------------------------------------------- |
-| `text`               | `string`                                   | —                        | The text to reveal                                       |
+| `text`               | `string`                                   | None                        | The text to reveal                                       |
 | `trigger`            | `'hover' \| 'click' \| 'view' \| 'mount'`   | `'hover'`                | What starts the reveal                                   |
 | `duration`           | `number`                                   | `800`                    | Total milliseconds for the reveal                        |
 | `interval`           | `number`                                   | `40`                     | Milliseconds between scramble updates                    |
 | `characters`         | `string`                                   | same kind as each letter | Custom scramble characters                               |
 | `scrambledClassName` | `string`                                   | `'text-primary'`         | Classes for letters that haven't settled                 |
-| `onComplete`         | `() => void`                               | —                        | Called when the reveal finishes                          |
+| `onComplete`         | `() => void`                               | None                        | Called when the reveal finishes                          |
 | `as`                 | `'span' \| 'p' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'span'`        | Element to render                                        |
 </MdxTable>

@@ -18,7 +18,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -172,11 +172,11 @@ It also accepts every normal `div` prop.
 | --------------- | --------------------------------- | ---------- | --------------------------------------------------------------- |
 | `type`          | `"single" \| "multiple"`          | `"single"` | One open item, or several                                       |
 | `collapsible`   | `boolean`                         | `true`     | With `single`, whether the open item can be closed              |
-| `value`         | `string \| null` or `string[]`    | —          | Open item(s), for a controlled accordion                        |
-| `defaultValue`  | `string \| null` or `string[]`    | —          | Starting open item(s)                                           |
-| `onValueChange` | `(value) => void`                 | —          | Called with the new value (a list for `multiple`)               |
+| `value`         | `string \| null` or `string[]`    | None          | Open item(s), for a controlled accordion                        |
+| `defaultValue`  | `string \| null` or `string[]`    | None          | Starting open item(s)                                           |
+| `onValueChange` | `(value) => void`                 | None          | Called with the new value (a list for `multiple`)               |
 | `accent`        | `"green" \| "pink" \| "yellow" \| "blue" \| "purple" \| "orange" \| string` | `"green"` | Colour of the open header and the plus sign |
-| `className`     | `string`                          | —          | Classes, such as the width                                      |
+| `className`     | `string`                          | None          | Classes, such as the width                                      |
 </MdxTable>
 
 ### AccordionItem
@@ -184,9 +184,9 @@ It also accepts every normal `div` prop.
 <MdxTable>
 | Prop        | Type      | Default | Description                         |
 | ----------- | --------- | ------- | ----------------------------------- |
-| `value`     | `string`  | —       | A unique value for this item        |
+| `value`     | `string`  | None       | A unique value for this item        |
 | `disabled`  | `boolean` | `false` | Stop this item from being opened    |
-| `className` | `string`  | —       | Classes for the box                 |
+| `className` | `string`  | None       | Classes for the box                 |
 </MdxTable>
 
 ### AccordionTrigger And AccordionContent

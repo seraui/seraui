@@ -15,7 +15,7 @@ export function StructuredData() {
             "@type": "SoftwareApplication",
             name: "Sera UI",
             description:
-              "Modern React component library with 500+ animated components built with Tailwind CSS and Framer Motion.",
+              "Open-source shadcn/ui registry of animated React components, text effects, backgrounds and landing page sections, built with Tailwind CSS and Motion.",
             url: "https://seraui.com",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Web",
@@ -49,7 +49,7 @@ export function StructuredData() {
             url: "https://seraui.com",
             logo: "https://seraui.com/logo.svg",
             description:
-              "Modern React component library for developers. First UI library from Bangladesh.",
+              "Open-source React and shadcn/ui component registry. First UI library from Bangladesh.",
             foundingDate: "2024",
             sameAs: [
               "https://github.com/seraprogrammer/sera-ui",
@@ -70,7 +70,7 @@ export function StructuredData() {
             name: "Sera UI",
             url: "https://seraui.com",
             description:
-              "Modern React component library with 500+ animated components",
+              "Open-source shadcn/ui registry of animated React components",
             publisher: {
               "@type": "Organization",
               name: "Sera UI",

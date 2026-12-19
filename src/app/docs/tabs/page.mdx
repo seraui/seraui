@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Tabs Component | Sera UI',
-    description: 'Modern and accessible tabs component with smooth animations, keyboard navigation, and customizable styling. Perfect for organizing content in tabbed interfaces. Install it with the shadcn CLI.',
+    description: 'Accessible tabs with an animated indicator, keyboard navigation and styling you can change. Use them to split content into panels. Install it with the shadcn CLI.',
     keywords: [
         'React tabs component',
         'tabbed interface',
@@ -23,7 +23,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -169,12 +169,12 @@ Use `value` and `onValueChange` to control the selected tab from your own state.
 | Prop            | Type                                 | Default       | Description                                    |
 | --------------- | ------------------------------------ | ------------- | ---------------------------------------------- |
 | `items`         | `TabItem[]`                          | `[]`          | The tabs                                       |
-| `value`         | `string \| number`                   | —             | Selected tab id, for controlled use            |
+| `value`         | `string \| number`                   | None             | Selected tab id, for controlled use            |
 | `defaultValue`  | `string \| number`                   | first tab     | First selected tab id                          |
-| `onValueChange` | `(id: string \| number) => void`     | —             | Called when the selection changes              |
+| `onValueChange` | `(id: string \| number) => void`     | None             | Called when the selection changes              |
 | `variant`       | `'underline' \| 'pill'`              | `'underline'` | Style of the indicator                         |
 | `fullWidth`     | `boolean`                            | `false`       | Tabs share the full width                      |
-| `className`     | `string`                             | —             | Extra classes for the card                     |
+| `className`     | `string`                             | None             | Extra classes for the card                     |
 </MdxTable>
 
 ### TabItem

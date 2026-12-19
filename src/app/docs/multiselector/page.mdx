@@ -19,7 +19,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -190,22 +190,22 @@ Set `name`, and each picked value is sent as a hidden input with that name. Use 
 <MdxTable>
 | Prop                | Type                         | Default                | Description                                            |
 | ------------------- | ---------------------------- | ---------------------- | ------------------------------------------------------ |
-| `options`           | `MultiSelectOption[]`        | —                      | The list: `value`, `label`, and optional `description`, `icon`, `group`, `disabled` |
-| `value`             | `string[]`                   | —                      | Picked values, for a controlled field                  |
+| `options`           | `MultiSelectOption[]`        | None                      | The list: `value`, `label`, and optional `description`, `icon`, `group`, `disabled` |
+| `value`             | `string[]`                   | None                      | Picked values, for a controlled field                  |
 | `defaultValue`      | `string[]`                   | `[]`                   | Starting values, for an uncontrolled field             |
-| `onValueChange`     | `(value: string[]) => void`  | —                      | Called when the picks change                           |
+| `onValueChange`     | `(value: string[]) => void`  | None                      | Called when the picks change                           |
 | `placeholder`       | `string`                     | `"Select options..."`  | Text when nothing is picked                            |
 | `searchPlaceholder` | `string`                     | `"Search..."`          | Text of the search once something is picked            |
 | `emptyText`         | `string`                     | `"No options found."`  | Text when the filter finds nothing                     |
-| `maxCount`          | `number`                     | —                      | Show at most this many chips, then "+N more"           |
-| `maxSelected`       | `number`                     | —                      | Most picks allowed                                     |
+| `maxCount`          | `number`                     | None                      | Show at most this many chips, then "+N more"           |
+| `maxSelected`       | `number`                     | None                      | Most picks allowed                                     |
 | `clearable`         | `boolean`                    | `true`                 | Show the clear-all button                              |
 | `disabled`          | `boolean`                    | `false`                | Turn the field off                                     |
 | `invalid`           | `boolean`                    | `false`                | Show the error style and set `aria-invalid`            |
-| `name`              | `string`                     | —                      | Name for hidden form inputs                            |
-| `id`                | `string`                     | —                      | `id` of the input, for a `<label htmlFor>`             |
-| `aria-label`        | `string`                     | —                      | Label for screen readers when you have no visible one  |
-| `className`         | `string`                     | —                      | Classes for the outer element, such as width           |
+| `name`              | `string`                     | None                      | Name for hidden form inputs                            |
+| `id`                | `string`                     | None                      | `id` of the input, for a `<label htmlFor>`             |
+| `aria-label`        | `string`                     | None                      | Label for screen readers when you have no visible one  |
+| `className`         | `string`                     | None                      | Classes for the outer element, such as width           |
 </MdxTable>
 
 ## Upgrading

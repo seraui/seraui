@@ -21,7 +21,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -169,12 +169,12 @@ Change `brand`, `amount`, `currency` and `accent`. The amount is formatted for t
 | `description` | `ReactNode`                                    | depends on `mode`                | Text under the heading                                            |
 | `code`        | `string`                                       | `"AS25-NJZ1-KLO9"`               | The code to uncover, in `reveal` mode                             |
 | `codeLength`  | `number`                                       | `12`                             | Characters in a code, shown in groups of 4                        |
-| `onRedeem`    | `(code: string) => void \| Promise`            | —                                | Called with the code. Throw an `Error` to show its message        |
-| `onReveal`    | `() => void`                                   | —                                | Called when the code is uncovered                                 |
+| `onRedeem`    | `(code: string) => void \| Promise`            | None                                | Called with the code. Throw an `Error` to show its message        |
+| `onReveal`    | `() => void`                                   | None                                | Called when the code is uncovered                                 |
 | `buttonLabel` | `string`                                       | `"Redeem gift card"`             | Text of the main button in `redeem` mode                          |
 | `note`        | `ReactNode`                                    | "Use your code within 30 days..." | Small print. `null` hides it                                     |
 | `accent`      | `"violet" \| "amber" \| "emerald" \| "rose" \| "sky"` | `"violet"`            | Colour of the button, glow and highlights                         |
-| `className`   | `string`                                       | —                                | Classes for the outer element                                     |
+| `className`   | `string`                                       | None                                | Classes for the outer element                                     |
 </MdxTable>
 
 ## Upgrading

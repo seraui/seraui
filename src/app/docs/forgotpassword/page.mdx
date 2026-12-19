@@ -19,7 +19,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -177,7 +177,7 @@ It also accepts the normal `div` props.
 <MdxTable>
 | Prop            | Type                                   | Default                          | Description                                           |
 | --------------- | -------------------------------------- | -------------------------------- | ----------------------------------------------------- |
-| `onSubmit`      | `(email) => void or Promise`           | —                                | Send the email. Throw an error to show a message      |
+| `onSubmit`      | `(email) => void or Promise`           | None                                | Send the email. Throw an error to show a message      |
 | `title`         | `ReactNode`                            | "Forgot your password?"          | Title of the first step                               |
 | `description`   | `ReactNode`                            | A short sentence                 | Text under the title                                  |
 | `icon`          | `ReactNode`, or `null` to hide         | A key                            | Icon above the title                                  |
@@ -193,9 +193,9 @@ It also accepts the normal `div` props.
 <MdxTable>
 | Prop            | Type                           | Default           | Description                                          |
 | --------------- | ------------------------------ | ----------------- | ---------------------------------------------------- |
-| `onVerify`      | `(code) => void or Promise`    | —                 | Check the code. Throw an error to show a message     |
-| `onResend`      | `() => void or Promise`        | —                 | Send a new code                                      |
-| `email`         | `string`                       | —                 | Shown in the text                                    |
+| `onVerify`      | `(code) => void or Promise`    | None                 | Check the code. Throw an error to show a message     |
+| `onResend`      | `() => void or Promise`        | None                 | Send a new code                                      |
+| `email`         | `string`                       | None                 | Shown in the text                                    |
 | `length`        | `number`                       | `6`               | Number of digits                                     |
 | `resendSeconds` | `number`                       | `30`              | Seconds before a new code can be asked for           |
 | `variant`       | `"card"` or `"plain"`          | `"card"`          | With or without the card                             |
@@ -208,7 +208,7 @@ It also takes `title`, `icon`, `submitLabel`, `backHref` and `backLabel`, like t
 <MdxTable>
 | Prop          | Type                           | Default           | Description                                           |
 | ------------- | ------------------------------ | ----------------- | ----------------------------------------------------- |
-| `onSubmit`    | `(password) => void or Promise` | —                | Save the password. Throw an error to show a message   |
+| `onSubmit`    | `(password) => void or Promise` | None                | Save the password. Throw an error to show a message   |
 | `minLength`   | `number`                       | `8`               | Shortest password that can be saved                   |
 | `signInHref`  | `string`                       | `"#"`             | Where the link on the done screen goes                |
 | `variant`     | `"card"` or `"plain"`          | `"card"`          | With or without the card                              |

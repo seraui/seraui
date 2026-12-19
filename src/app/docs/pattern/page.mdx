@@ -18,7 +18,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -145,7 +145,7 @@ Pass only some patterns and turn off what you do not need: `searchable`, `catego
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| patterns | PatternItem[] | — | The patterns to show. |
+| patterns | PatternItem[] | None | The patterns to show. |
 | columns | 2, 3 or 4 | 4 | Most columns, by the width of the gallery. |
 | searchable | boolean | true | Show the search field. |
 | categories | boolean | true | Show the category buttons. |
@@ -159,8 +159,8 @@ Pass only some patterns and turn off what you do not need: `searchable`, `catego
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| pattern | object with a style (CSSProperties) | — | The pattern to draw. |
-| className | string | — | Size and shape of the box. |
+| pattern | object with a style (CSSProperties) | None | The pattern to draw. |
+| className | string | None | Size and shape of the box. |
 </MdxTable>
 
 ### PatternDialog
@@ -168,12 +168,12 @@ Pass only some patterns and turn off what you do not need: `searchable`, `catego
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| pattern | PatternItem or null | — | The pattern to show. null closes it. |
-| onClose | () => void | — | Called when the dialog closes. |
-| onPrevious / onNext | () => void | — | Show the arrow buttons. |
-| onCopy | () => void | — | Called by the Copy code button. |
+| pattern | PatternItem or null | None | The pattern to show. null closes it. |
+| onClose | () => void | None | Called when the dialog closes. |
+| onPrevious / onNext | () => void | None | Show the arrow buttons. |
+| onCopy | () => void | None | Called by the Copy code button. |
 | copied | boolean | false | Shows the Copied text. |
-| position | string | — | Text such as "3 of 40". |
+| position | string | None | Text such as "3 of 40". |
 </MdxTable>
 
 ## Upgrading

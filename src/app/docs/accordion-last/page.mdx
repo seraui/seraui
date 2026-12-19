@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Accordion Last Component | Sera UI',
-    description: 'Advanced accordion component with enhanced styling and last-item specific behaviors. Perfect for FAQ sections and content organization with special last-item handling. Install it with the shadcn CLI.',
+    description: 'An accordion that can style its last item differently from the rest. Useful for FAQ sections and grouped content. Install it with the shadcn CLI.',
     keywords: [
         'React accordion last',
         'advanced accordion',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Accordion Last Component | Sera UI',
-        description: 'Advanced React accordion component with enhanced styling and last-item specific behaviors for better content organization. Install it with the shadcn CLI.',
+        description: 'A React accordion that can style its last item differently from the rest, for FAQs and grouped content. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/accordion-last',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Accordion Last Component | Sera UI',
-        description: 'Advanced React accordion component with enhanced styling and last-item specific behaviors for better content organization. Install it with the shadcn CLI.',
+        description: 'A React accordion that can style its last item differently from the rest, for FAQs and grouped content. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -170,15 +170,15 @@ Use `value` and `onValueChange` to control which items are open. `value` is alwa
 <MdxTable>
 | Prop            | Type                                                                  | Default     | Description                                      |
 | --------------- | --------------------------------------------------------------------- | ----------- | ------------------------------------------------ |
-| `items`         | `FancyAccordionItem[]`                                                | —           | The items                                        |
+| `items`         | `FancyAccordionItem[]`                                                | None           | The items                                        |
 | `type`          | `"single" \| "multiple"`                                              | `"single"`  | One open item at a time, or several              |
 | `collapsible`   | `boolean`                                                             | `true`      | In `single` mode, allow closing the open item    |
-| `value`         | `string[]`                                                            | —           | Open item ids, for controlled use                |
+| `value`         | `string[]`                                                            | None           | Open item ids, for controlled use                |
 | `defaultValue`  | `string[]`                                                            | `[]`        | Item ids open at first                           |
-| `onValueChange` | `(value: string[]) => void`                                           | —           | Called when the open items change                |
+| `onValueChange` | `(value: string[]) => void`                                           | None           | Called when the open items change                |
 | `accent`        | `"primary" \| "blue" \| "violet" \| "emerald" \| "rose" \| "amber"`  | `"primary"` | Color of the badge, bar and glow                 |
 | `numbered`      | `boolean`                                                             | `true`      | Show 01, 02, 03 in the badge                     |
-| `className`     | `string`                                                              | —           | Classes for the root element                     |
+| `className`     | `string`                                                              | None           | Classes for the root element                     |
 </MdxTable>
 
 ### FancyAccordionItem

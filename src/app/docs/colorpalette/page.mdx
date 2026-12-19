@@ -18,7 +18,7 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
@@ -160,7 +160,7 @@ parseHex("0ea5e9"); // "#0EA5E9"
 | defaultFormat | "hex", "rgb" or "hsl" | "hex" | The first value format on the swatches. |
 | showControls | boolean | true | Show the harmony and format menus. |
 | showExport | boolean | true | Show the export box. |
-| onColorChange | (hex: string) => void | — | Called when the base colour changes. |
+| onColorChange | (hex: string) => void | None | Called when the base colour changes. |
 </MdxTable>
 
 ### ColorPalette
@@ -168,10 +168,10 @@ parseHex("0ea5e9"); // "#0EA5E9"
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| groups | PaletteGroup[] | — | The swatches to show, in groups. |
+| groups | PaletteGroup[] | None | The swatches to show, in groups. |
 | format | "hex", "rgb" or "hsl" | "hex" | The value a swatch shows and copies. |
 | showContrast | boolean | true | Show the contrast badge. |
-| onCopy | (value, swatch) => void | — | Called after a swatch is copied. |
+| onCopy | (value, swatch) => void | None | Called after a swatch is copied. |
 </MdxTable>
 
 ## Upgrading

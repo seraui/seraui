@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn 3D Card Component | Sera UI',
-    description: 'Interactive 3D card component with tilt effects, depth perception, and smooth animations. Perfect for showcasing products, profiles, and featured content. Install it with the shadcn CLI.',
+    description: 'A card that tilts in 3D toward the pointer, with depth, a glow and a shadow. Use it for products, profiles and featured content. Install it with the shadcn CLI.',
     keywords: [
         'React 3D card',
         '3D card component',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn 3D Card Component | Sera UI',
-        description: 'Interactive React 3D card component with tilt effects, depth perception, and smooth animations for showcasing content. Install it with the shadcn CLI.',
+        description: 'A React card that tilts in 3D toward the pointer, with depth, for products, profiles and featured content. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/threed-card',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn 3D Card Component | Sera UI',
-        description: 'Interactive React 3D card component with tilt effects, depth perception, and smooth animations for showcasing content. Install it with the shadcn CLI.',
+        description: 'A React card that tilts in 3D toward the pointer, with depth, for products, profiles and featured content. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -188,7 +188,7 @@ Turn off `enableGlow`, `enableShadow` and `enableParallax` for a gentle tilt. Se
 | `enableShadow`       | `boolean`         | `true`      | The shadow that moves with the tilt                      |
 | `enableParallax`     | `boolean`         | `true`      | Let layers float above the card                          |
 | `disabled`           | `boolean`         | `false`     | Turn all motion off                                      |
-| `className`          | `string`          | —           | Classes for the outer element, such as its width         |
+| `className`          | `string`          | None           | Classes for the outer element, such as its width         |
 </MdxTable>
 
 ### ThreeDCardLayer
@@ -197,7 +197,7 @@ Turn off `enableGlow`, `enableShadow` and `enableParallax` for a gentle tilt. Se
 | Prop        | Type      | Default | Description                                                  |
 | ----------- | --------- | ------- | ------------------------------------------------------------ |
 | `depth`     | `number`  | `1`     | Height as a multiple of the card's `parallaxOffset`          |
-| `className` | `string`  | —       | Classes for the layer                                        |
+| `className` | `string`  | None       | Classes for the layer                                        |
 </MdxTable>
 
 ## Upgrading

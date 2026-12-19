@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Carousel Component | Sera UI',
-        description: 'Interactive React carousel components with smooth animations, navigation controls, and responsive design for showcasing content. Install it with the shadcn CLI.',
+        description: 'React carousels with animated slide changes, navigation controls and a responsive layout. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/carousel',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Carousel Component | Sera UI',
-        description: 'Interactive React carousel components with smooth animations, navigation controls, and responsive design for showcasing content. Install it with the shadcn CLI.',
+        description: 'React carousels with animated slide changes, navigation controls and a responsive layout. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -191,11 +191,11 @@ import { ImageCarousel } from "@/components/ui/imagecarousel";
 <MdxTable>
 | Prop            | Type                         | Default        | Description                                  |
 | --------------- | ---------------------------- | -------------- | -------------------------------------------- |
-| `items`         | `{ src, title, alt? }[]`     | —              | The slides                                   |
+| `items`         | `{ src, title, alt? }[]`     | None              | The slides                                   |
 | `autoPlay`      | `number`                     | `3000`         | Milliseconds per slide. `0` for none         |
 | `initialIndex`  | `number`                     | middle slide   | First slide shown                            |
 | `label`         | `string`                     | `'Carousel'`   | Accessible name                              |
-| `onIndexChange` | `(index: number) => void`    | —              | Called when the slide changes                |
+| `onIndexChange` | `(index: number) => void`    | None              | Called when the slide changes                |
 </MdxTable>
 
 ### CardCarousel
@@ -203,9 +203,9 @@ import { ImageCarousel } from "@/components/ui/imagecarousel";
 <MdxTable>
 | Prop            | Type                                        | Default    | Description                       |
 | --------------- | ------------------------------------------- | ---------- | --------------------------------- |
-| `items`         | `{ src, title, description?, href?, alt? }[]` | —        | The cards                         |
+| `items`         | `{ src, title, description?, href?, alt? }[]` | None        | The cards                         |
 | `label`         | `string`                                    | `'Cards'`  | Accessible name                   |
-| `cardClassName` | `string`                                    | —          | Classes for each card, such as size |
+| `cardClassName` | `string`                                    | None          | Classes for each card, such as size |
 </MdxTable>
 
 ### ImageCarousel
@@ -213,8 +213,8 @@ import { ImageCarousel } from "@/components/ui/imagecarousel";
 <MdxTable>
 | Prop            | Type                       | Default       | Description                                |
 | --------------- | -------------------------- | ------------- | ------------------------------------------ |
-| `items`         | `{ src, title, subtitle, alt? }[]` | —     | The images. `subtitle` is the large line   |
+| `items`         | `{ src, title, subtitle, alt? }[]` | None     | The images. `subtitle` is the large line   |
 | `initialIndex`  | `number`                   | middle image  | Image open at first                        |
 | `activate`      | `'click' \| 'hover'`        | `'click'`     | What opens an image                        |
-| `onIndexChange` | `(index: number) => void`  | —             | Called when another image opens            |
+| `onIndexChange` | `(index: number) => void`  | None             | Called when another image opens            |
 </MdxTable>

@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'Shadcn Login Component | Sera UI',
-    description: 'Modern and secure login form components with validation, social authentication options, and responsive design. Perfect for user authentication interfaces. Install it with the shadcn CLI.',
+    description: 'Login form components with validation, buttons for social sign-in, and a layout that fits small screens. Install it with the shadcn CLI.',
     keywords: [
         'React login component',
         'login form',
@@ -15,7 +15,7 @@ export const metadata = {
     ],
     openGraph: {
         title: 'Shadcn Login Component | Sera UI',
-        description: 'Modern React login form components with validation, social authentication options, and responsive design for secure user authentication. Install it with the shadcn CLI.',
+        description: 'React login form components with validation, buttons for social sign-in, and a layout that fits small screens. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/login',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Login Component | Sera UI',
-        description: 'Modern React login form components with validation, social authentication options, and responsive design for secure user authentication. Install it with the shadcn CLI.',
+        description: 'React login form components with validation, buttons for social sign-in, and a layout that fits small screens. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -191,8 +191,8 @@ Pass `providers={[]}` to hide the social buttons and their divider. `fieldIcons`
 <MdxTable>
 | Prop              | Type                                         | Default                          | Description                                                      |
 | ----------------- | -------------------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
-| `onSubmit`        | `(values: LoginValues) => void \| Promise`   | —                                | Called with `email`, `password` and `remember` when both fields pass the checks |
-| `onProviderClick` | `(id: string) => void`                       | —                                | Called when a social button is clicked                           |
+| `onSubmit`        | `(values: LoginValues) => void \| Promise`   | None                                | Called with `email`, `password` and `remember` when both fields pass the checks |
+| `onProviderClick` | `(id: string) => void`                       | None                                | Called when a social button is clicked                           |
 | `variant`         | `"card" \| "gradient" \| "plain"`           | `"card"`                         | Look of the form                                                 |
 | `title`           | `ReactNode`                                  | `"Welcome back"`                 | Heading                                                          |
 | `description`     | `ReactNode`                                  | `"Enter your credentials..."`    | Text under the heading                                           |
@@ -208,8 +208,8 @@ Pass `providers={[]}` to hide the social buttons and their divider. `fieldIcons`
 | `signupText`      | `ReactNode`                                  | `"Sign up"`                      | Text of that link                                                |
 | `submitLabel`     | `string`                                     | `"Sign in"`                      | Text of the main button                                          |
 | `loading`         | `boolean`                                    | automatic                        | Spinner and disabled form                                        |
-| `error`           | `ReactNode`                                  | —                                | Message for a failed sign-in                                     |
-| `className`       | `string`                                     | —                                | Classes for the outer element                                    |
+| `error`           | `ReactNode`                                  | None                                | Message for a failed sign-in                                     |
+| `className`       | `string`                                     | None                                | Classes for the outer element                                    |
 </MdxTable>
 
 ### LoginProvider

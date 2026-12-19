@@ -21,14 +21,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
         title: 'Shadcn Newsletter Signup Component | Sera UI',
-        description: 'Modern React waitlist signup components with email collection, validation, and responsive design for product launches. Install it with the shadcn CLI.',
+        description: 'React waitlist signup components that collect an email, validate it and fit small screens, for product launches. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -177,22 +177,22 @@ export function Example() {
 <MdxTable>
 | Prop             | Type                                       | Default                           | Description                                                      |
 | ---------------- | ------------------------------------------ | --------------------------------- | ---------------------------------------------------------------- |
-| `onSubmit`       | `(values: NewsletterValues) => void \| Promise` | —                          | Called with `email`, and `name` and `topics` when asked for      |
+| `onSubmit`       | `(values: NewsletterValues) => void \| Promise` | None                          | Called with `email`, and `name` and `topics` when asked for      |
 | `variant`        | `"card" \| "inline" \| "hero"`            | `"card"`                          | Layout of the form                                               |
 | `title`          | `ReactNode`                                | `"Subscribe to the newsletter"`   | Heading                                                          |
 | `description`    | `ReactNode`                                | `"Get the latest updates..."`     | Text under the heading. `null` hides it                          |
 | `placeholder`    | `string`                                   | `"you@example.com"`               | Placeholder of the email field                                   |
 | `buttonLabel`    | `string`                                   | `"Subscribe"`                     | Text of the button                                               |
 | `collectName`    | `boolean`                                  | `false`                           | Ask for a name                                                   |
-| `topics`         | `{ id: string; label: string }[]`          | —                                 | Topics to choose from                                            |
-| `consent`        | `ReactNode`                                | —                                 | Checkbox label. When set, the box must be ticked                 |
-| `socialProof`    | `{ count: string; label: string }`         | —                                 | A "joined already" line with avatar initials                     |
-| `note`           | `ReactNode`                                | —                                 | Small print under the form                                       |
+| `topics`         | `{ id: string; label: string }[]`          | None                                 | Topics to choose from                                            |
+| `consent`        | `ReactNode`                                | None                                 | Checkbox label. When set, the box must be ticked                 |
+| `socialProof`    | `{ count: string; label: string }`         | None                                 | A "joined already" line with avatar initials                     |
+| `note`           | `ReactNode`                                | None                                 | Small print under the form                                       |
 | `successTitle`   | `ReactNode`                                | `"You're on the list!"`           | Heading of the success message                                   |
 | `successMessage` | `ReactNode`                                | `"Check your inbox..."`           | Text of the success message                                      |
 | `errorMessage`   | `string`                                   | `"Something went wrong..."`       | Shown when `onSubmit` throws                                     |
 | `loading`        | `boolean`                                  | automatic                         | Spinner and disabled form                                        |
-| `className`      | `string`                                   | —                                 | Classes for the outer element                                    |
+| `className`      | `string`                                   | None                                 | Classes for the outer element                                    |
 </MdxTable>
 
 ## Upgrading
