@@ -126,9 +126,9 @@ export const allKeywords = [
 
 export const metadata: Metadata = {
   title:
-    "Sera UI - Free React and Next.js UI Component Library",
+    "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
   description:
-    "Sera UI is a premium React component library with 500+ animated components. Built with Tailwind CSS, Framer Motion, and TypeScript. Free, open-source, and production-ready for modern web applications.",
+    "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
   keywords: allKeywords,
   authors: [{ name: "Sera UI Team", url: "https://github.com/seraui" }],
   creator: "Sera UI",
@@ -144,9 +144,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "Sera UI - Free React and Next.js UI Component Library",
+      "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
     description:
-      "Free, open-source UI library for React, Next.js & JSX. Styled with Tailwind CSS for fast, beautiful, customizable, animated interfaces.",
+      "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
     url: "https://seraui.com",
     siteName: "Sera UI",
     images: [
@@ -154,7 +154,7 @@ export const metadata: Metadata = {
         url: "https://seraui.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Sera UI - Free React and Next.js UI Component Library",
+        alt: "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
         type: "image/png",
       },
     ],
@@ -163,9 +163,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sera UI - Free React and Next.js UI Component Library",
+    title: "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
     description:
-      "Free, open-source UI library for React, Next.js & JSX. Styled with Tailwind CSS for fast, beautiful, customizable, animated interfaces.",
+      "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
     images: ["https://seraui.com/og-image.png"],
     creator: "@sera_ui",
     site: "@sera_ui",

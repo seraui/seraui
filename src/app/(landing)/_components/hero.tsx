@@ -1,7 +1,8 @@
 import { BorderBeam } from '@/components/ui';
 import Link from 'next/link';
 import Button from '@/app/docs/button/button';
-import { BookOpen, Wrench } from 'lucide-react';
+import { BookOpen, Github, Wrench } from 'lucide-react';
+import { CopyCommand } from './copy-command';
 import Image from 'next/image';
 
 export const Hero = () => {
@@ -27,14 +28,14 @@ export const Hero = () => {
               className="rounded-full"
             />
             <span className="text-xs sm:text-sm font-medium text-muted-foreground tracking-wide">
-              ✨ Now with enhanced performance
+              Free & open source · Works with shadcn CLI
             </span>
           </div>
 
           {/* Main Heading - better mobile scaling */}
           <h1 className="font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[1.1] mb-4 sm:mb-6">
             <span className="block">
-              <span className="mask-l-from-0%">Build</span>{' '}
+              Make your{' '}
               <Image
                 src="/images/rose.webp"
                 alt="Rose"
@@ -44,22 +45,26 @@ export const Hero = () => {
                 unoptimized={true}
                 className="inline mx-1 sm:mx-2 align-middle w-8 h-8 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 xl:w-[70px] xl:h-[70px]"
               />
-              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-                Beautiful
-              </span>
+              shadcn
             </span>
             <span className="block">
-              Website UI with <span className="mask-r-from-0%">Ease</span>
+              site{' '}
+              <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                move.
+              </span>
             </span>
           </h1>
 
           {/* Subtitle - better mobile spacing */}
-          <p className="text-sm sm:text-base md:text-lg font-medium text-zinc-600 dark:text-zinc-400 mb-8 sm:mb-12 max-w-2xl leading-relaxed px-2 sm:px-0">
-            Free and open-source UI component library for React, Next.js, and
-            JSX frameworks. Styled with Tailwind CSS, empowers developers to
-            create fast, beautiful, and customizable user interfaces for modern
-            web projects.
+          <p className="text-sm sm:text-base md:text-lg font-medium text-zinc-600 dark:text-zinc-400 mb-8 max-w-2xl leading-relaxed px-2 sm:px-0">
+            Animated components, text effects and ready-made page sections for
+            shadcn/ui. One command installs the code into your project, styled
+            by your own theme.
           </p>
+
+          <div className="mb-6 sm:mb-8 max-w-full">
+            <CopyCommand command="npx shadcn add @seraui/hero-aurora" />
+          </div>
 
           {/* Action Buttons - better mobile layout */}
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-center justify-center w-full sm:w-auto">
@@ -81,9 +86,24 @@ export const Hero = () => {
                 iconLeft={<Wrench className="h-5 w-5" />}
                 className="w-full sm:w-auto min-w-[180px] shadow-lg hover:shadow-xl transition-shadow duration-300"
               >
-                Explore UI Blocks
+                Explore Sections
               </Button>
             </Link>
+
+            <a
+              href="https://github.com/seraui/seraui"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button
+                size="lg"
+                variant="outline"
+                iconLeft={<Github className="h-5 w-5" />}
+                className="w-full sm:w-auto min-w-[180px] shadow-lg hover:shadow-xl transition-shadow duration-300"
+              >
+                Star on GitHub
+              </Button>
+            </a>
           </div>
         </div>
       </div>
