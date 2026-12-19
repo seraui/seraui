@@ -1,7 +1,7 @@
 "use client";
 
 import { Orbit, OrbitRing, type OrbitItem } from "./orbits";
-import { PimjoLogo } from "./examples/brand-icons";
+import { SeraLogo } from "./examples/brand-icons";
 
 // Brand logos from svgl.app, stored in /public/logos/orbits.
 // Logos with a light and a dark version swap with the theme.
@@ -35,10 +35,10 @@ export default function OrbitsView() {
   return (
     <div className="flex w-full items-center justify-center py-4">
       <Orbit
-        label="Frameworks and tools orbiting Pimjo"
-        centerLabel="Pimjo"
+        label="Frameworks and tools orbiting Sera UI"
+        centerLabel="Sera UI"
         pauseOnHover
-        center={<PimjoLogo />}
+        center={<SeraLogo />}
       >
         <OrbitRing items={innerItems} radius={104} duration={20} nodeSize="sm" />
         <OrbitRing items={outerItems} radius={168} duration={32} reverse track="dashed" />

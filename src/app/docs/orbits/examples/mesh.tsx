@@ -6,7 +6,7 @@ import {
   GrayGridsLogo,
   LineIconsLogo,
   NextJsTemplatesLogo,
-  PimjoLogo,
+  SeraLogo,
   SaasBoldLogo,
   StaticRunLogo,
   TailAdminLogo,
@@ -31,8 +31,8 @@ export default function OrbitMeshExample() {
     <div className="flex w-full items-center justify-center py-4">
       <Orbit
         label="Auto-cycling mesh of interconnected integrations"
-        centerLabel="Pimjo"
-        center={<PimjoLogo />}
+        centerLabel="Sera UI"
+        center={<SeraLogo />}
         items={items}
         connections="mesh"
         motion="float"

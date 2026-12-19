@@ -5,7 +5,7 @@ import {
   GrayGridsLogo,
   LineIconsLogo,
   NextJsTemplatesLogo,
-  PimjoLogo,
+  SeraLogo,
   StaticRunLogo,
   TailAdminLogo,
   TailgridsLogo,
@@ -27,8 +27,8 @@ export default function OrbitSpiderExample() {
     <div className="flex w-full items-center justify-center py-4">
       <Orbit
         label="Orbiting spider web of product integrations"
-        centerLabel="Pimjo"
-        center={<PimjoLogo />}
+        centerLabel="Sera UI"
+        center={<SeraLogo />}
         items={items}
         connections="web"
         motion="orbit"

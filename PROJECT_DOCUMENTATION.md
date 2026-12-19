@@ -12,7 +12,7 @@
   <a href="https://discord.gg/XqQkbTptvJ" target="_blank">
     <img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="join-discord">
   </a>
-  <a href="https://x.com/pimjoHQ" target="_blank">
+  <a href="https://x.com/sera_ui" target="_blank">
     <img src="https://img.shields.io/badge/Ask%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="ask-on-x">
   </a>
 </div>
@@ -484,7 +484,7 @@ For security vulnerabilities, contact: [chello@seraui.com](mailto:chello@seraui.
 
 ### Get Help
 - **Discord**: [Join our Discord server](https://discord.gg/XqQkbTptvJ)
-- **Twitter/X**: [@pimjoHQ](https://x.com/pimjoHQ)
+- **Twitter/X**: [@sera_ui](https://x.com/sera_ui)
 - **GitHub Discussions**: [Community discussions](https://github.com/seraui/seraui/discussions)
 - **Issues**: [Report bugs](https://github.com/seraui/seraui/issues)
 
