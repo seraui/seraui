@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Fancy Tabs Component | Sera UI',
-    description: 'Side tabs with a sliding gradient highlight, icons and animated content. Stacks into a row on small screens. Keyboard accessible, no dependencies.',
+    title: 'Shadcn Fancy Tabs Component | Sera UI',
+    description: 'Side tabs with a sliding gradient highlight, icons and animated content. Stacks into a row on small screens. Keyboard accessible, no dependencies. Install it with the shadcn CLI.',
     keywords: [
         'React fancy tabs',
         'modern tabs',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Fancy Tabs Component | Sera UI',
-        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies.',
+        title: 'Shadcn Fancy Tabs Component | Sera UI',
+        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/tabs-fancy',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Fancy Tabs Component | Sera UI',
-        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies.',
+        title: 'Shadcn Fancy Tabs Component | Sera UI',
+        description: 'Fancy tabs with a sliding gradient highlight, icons and animated content. No dependencies. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -56,7 +56,7 @@ import DetailsExample from "./examples/details";
 import HorizontalExample from "./examples/horizontal";
 import ControlledExample from "./examples/controlled";
 
-# Tabs View: Fancy <AI dir="left"/>
+# Shadcn Tabs View: Fancy <AI dir="left"/>
 
 Tabs down the side, with a gradient highlight and soft glow that glide between them. The content slides in from the direction you moved. On small screens the tabs sit in a row above the content. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -189,10 +189,10 @@ Use `value` and `onValueChange` to control the selected tab from your own state.
 <MdxTable>
 | Prop            | Type                                | Default                          | Description                                         |
 | --------------- | ----------------------------------- | -------------------------------- | --------------------------------------------------- |
-| `items`         | `FancyTabItem[]`                    | —                                | The tabs                                            |
-| `value`         | `string \| number`                  | —                                | Selected tab id, for controlled use                 |
+| `items`         | `FancyTabItem[]`                    | None                                | The tabs                                            |
+| `value`         | `string \| number`                  | None                                | Selected tab id, for controlled use                 |
 | `defaultValue`  | `string \| number`                  | first tab                        | First selected tab id                               |
-| `onValueChange` | `(id: string \| number) => void`    | —                                | Called when the selection changes                   |
+| `onValueChange` | `(id: string \| number) => void`    | None                                | Called when the selection changes                   |
 | `orientation`   | `'auto' \\| 'vertical' \\| 'horizontal'` | `'auto'`                | Side layout, row layout, or by screen width         |
 | `glow`          | `boolean`                           | `true`                           | Soft glow behind the selected tab                   |
 | `swipe`         | `boolean`                           | `true`                           | Swipe the content to change tab on touch            |

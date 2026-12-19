@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Team Member Card Component | Sera UI',
-    description: 'A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn Team Member Card Component | Sera UI',
+    description: 'A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React team member card',
         'team section',
@@ -10,8 +10,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Team Member Card Component | Sera UI',
-        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback.',
+        title: 'Shadcn Team Member Card Component | Sera UI',
+        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/teammember',
         images: [
@@ -19,14 +19,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Team Member Card Component | Sera UI',
-        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback.',
+        title: 'Shadcn Team Member Card Component | Sera UI',
+        description: 'A React team section with a grid and member cards in four styles, with social links and photo fallback. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -50,7 +50,7 @@ import TeamCentered from "./examples/centered";
 import TeamOverlay from "./examples/overlay";
 import TeamHorizontal from "./examples/horizontal";
 
-# Team Member Card <AI dir="left"/>
+# Shadcn Team Member Card <AI dir="left"/>
 
 A team section built from small parts: a header, a grid, and a member card in four styles. Each card shows a photo, name, role, an optional short text, and links to social profiles. The grid follows the width of the section, not the screen: it has two columns when narrow, three from 768px and four from 1024px of section width, and a narrow column gets the same treatment. When a photo is missing or fails to load, coloured initials are shown. It follows your theme, works with the keyboard, and has no dependencies.
 
@@ -178,11 +178,11 @@ It also accepts the normal `li` props.
 <MdxTable>
 | Prop      | Type                                                        | Default  | Description                                           |
 | --------- | ----------------------------------------------------------- | -------- | ----------------------------------------------------- |
-| `name`    | `string`                                                    | —        | The name. Required                                    |
-| `role`    | `string`                                                    | —        | Job title                                             |
-| `bio`     | `string`                                                    | —        | A short text about the person                         |
-| `image`   | `string`                                                    | —        | Photo URL. Initials are shown without it or on error  |
-| `links`   | `{ network, href, label? }[]`                               | —        | Social links. `network` is `github`, `x`, `linkedin`, `instagram` or `website` |
+| `name`    | `string`                                                    | None        | The name. Required                                    |
+| `role`    | `string`                                                    | None        | Job title                                             |
+| `bio`     | `string`                                                    | None        | A short text about the person                         |
+| `image`   | `string`                                                    | None        | Photo URL. Initials are shown without it or on error  |
+| `links`   | `{ network, href, label? }[]`                               | None        | Social links. `network` is `github`, `x`, `linkedin`, `instagram` or `website` |
 | `variant` | `"card"`, `"centered"`, `"overlay"` or `"horizontal"`      | `"card"` | The style of the card                                 |
 | `as`      | `"h2"`, `"h3"`, `"h4"` or `"div"`                          | `"h3"`   | Element for the name                                  |
 </MdxTable>

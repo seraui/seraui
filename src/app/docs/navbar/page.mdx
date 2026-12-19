@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Navbar Component | Sera UI',
-    description: 'A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS.',
+    title: 'Shadcn Navbar Component | Sera UI',
+    description: 'A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React navbar component',
         'navigation bar',
@@ -12,8 +12,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Navbar Component | Sera UI',
-        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu.',
+        title: 'Shadcn Navbar Component | Sera UI',
+        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/navbar',
         images: [
@@ -21,14 +21,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Navbar Component | Sera UI',
-        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu.',
+        title: 'Shadcn Navbar Component | Sera UI',
+        description: 'A React navigation header made from small parts, with a dropdown and a mobile menu. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -55,7 +55,7 @@ import NavbarDrawer from "./examples/drawer";
 import NavbarCentered from "./examples/centered";
 import NavbarIcons from "./examples/icons";
 
-# Navigation Header <AI dir="left"/>
+# Shadcn Navigation Header <AI dir="left"/>
 
 The bar at the top of a site. It is built from small parts that you place in any order: a brand, links, dropdown lists, a search field, a theme switch, buttons and a menu button. When the bar becomes narrow, the links hide and a menu button opens a panel under the bar. It has four styles (default, glass, floating and transparent), can stay at the top while the page scrolls (and hide when you scroll down), follows your theme, works fully with the keyboard, needs only class-variance-authority, and the movement stops for reduced motion.
 
@@ -266,10 +266,10 @@ It also accepts the normal `header` props.
 | `variant`      | `"default" \| "glass" \| "floating" \| "transparent"`   | `"default"` | Look of the bar                                  |
 | `sticky`       | `boolean`                                               | `false`     | Stay at the top while the page scrolls           |
 | `hideOnScroll` | `boolean`                                               | `false`     | With `sticky`: slide away when scrolling down, return when scrolling up |
-| `open`         | `boolean`                                               | —           | Controlled state of the mobile menu              |
-| `onOpenChange` | `(open: boolean) => void`                               | —           | Called when the mobile menu opens or closes      |
-| `className`    | `string`                                                | —           | Classes for the header                           |
-| `barClassName` | `string`                                                | —           | Classes for the bar itself, such as its colour or border |
+| `open`         | `boolean`                                               | None           | Controlled state of the mobile menu              |
+| `onOpenChange` | `(open: boolean) => void`                               | None           | Called when the mobile menu opens or closes      |
+| `className`    | `string`                                                | None           | Classes for the header                           |
+| `barClassName` | `string`                                                | None           | Classes for the bar itself, such as its colour or border |
 </MdxTable>
 
 With `transparent`, the bar has no background at the top of the page, and gets one after the page scrolls.

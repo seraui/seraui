@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React keyboard Component | Sera UI',
-    description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.',
+    title: 'Shadcn keyboard Component | Sera UI',
+    description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies. Install it with the shadcn CLI.',
     keywords: [
         'React keyboard',
         'keyboard shortcut',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React React Keyboard Component | Sera UI',
-        description: 'A minimalistic keyboard key component designed with React and Tailwind CSS',
+        title: 'Shadcn React Keyboard Component | Sera UI',
+        description: 'A minimalistic keyboard key component designed with React and Tailwind CSS. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/kbd',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'React keyboard Component | Sera UI',
-        description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.',
+        title: 'Shadcn keyboard Component | Sera UI',
+        description: 'A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -57,7 +57,7 @@ import SizesExample from "./examples/sizes";
 import MenuExample from "./examples/menu";
 import LiveExample from "./examples/live";
 
-# Kbd <AI dir="left"/>
+# Shadcn Kbd <AI dir="left"/>
 
 A keyboard key for shortcuts and key hints, such as Ctrl + C. It uses the real `<kbd>` element, follows your theme in light and dark mode, and comes with three variants, three sizes, a group for key combinations, and a pressed state. It has no dependencies.
 
@@ -191,7 +191,7 @@ Shortcuts next to menu items. Use `variant="ghost"` and `size="sm"` to keep them
 | `size`      | `'sm' \| 'md' \| 'lg'`              | `'md'`      | Size of the key                          |
 | `variant`   | `'default' \| 'outline' \| 'ghost'` | `'default'` | Look of the key                          |
 | `pressed`   | `boolean`                           | `false`     | Shows the key as pressed                 |
-| `className` | `string`                            | —           | Extra classes                            |
+| `className` | `string`                            | None           | Extra classes                            |
 </MdxTable>
 
 ### KbdGroup
@@ -200,5 +200,5 @@ Shortcuts next to menu items. Use `variant="ghost"` and `size="sm"` to keep them
 | Prop        | Type        | Default | Description                                          |
 | ----------- | ----------- | ------- | ---------------------------------------------------- |
 | `separator` | `ReactNode` | `'+'`   | Shown between the keys. `null` for none              |
-| `className` | `string`    | —       | Extra classes                                        |
+| `className` | `string`    | None       | Extra classes                                        |
 </MdxTable>

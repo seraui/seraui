@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Sparkles Text Component | Sera UI',
-    description: 'Animated sparkles text component with customizable colors, sparkle count, and sizes. Perfect for creating eye-catching headings and titles.',
+    title: 'Shadcn Sparkles Text Component | Sera UI',
+    description: 'Text with small sparkles that twinkle around the letters. Set the colors, the number of sparkles and their size. Use it for headings and titles. Install it with the shadcn CLI.',
     keywords: [
         'React sparkles text',
         'animated text',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Sparkles Text Component | Sera UI',
-        description: 'Animated React sparkles text component with customizable colors and effects for creating magical, eye-catching headings.',
+        title: 'Shadcn Sparkles Text Component | Sera UI',
+        description: 'React text with small sparkles that twinkle around the letters, with colors and effects you can set. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/sparklestext',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Sparkles Text Component | Sera UI',
-        description: 'Animated React sparkles text component with customizable colors and effects for creating magical, eye-catching headings.',
+        title: 'Shadcn Sparkles Text Component | Sera UI',
+        description: 'React text with small sparkles that twinkle around the letters, with colors and effects you can set. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -54,7 +54,7 @@ import SparklesTextView from "./sparklestext-view";
 import PalettesExample from "./examples/palettes";
 import InlineExample from "./examples/inline";
 
-# Sparkles Text <AI dir="left"/>
+# Shadcn Sparkles Text <AI dir="left"/>
 
 Little four-point stars twinkle on and around your text. Each one fades out and reappears somewhere new, so the glitter never repeats. It uses one CSS animation with no dependencies, keeps the text readable for screen readers, and keeps the stars static for people who prefer reduced motion.
 
@@ -148,10 +148,10 @@ The text color comes from `className`, so it follows light and dark mode. Only t
 <MdxTable>
 | Prop           | Type                                              | Default                 | Description                                  |
 | -------------- | ------------------------------------------------- | ----------------------- | -------------------------------------------- |
-| `children`     | `ReactNode`                                       | —                       | The text to sparkle                          |
+| `children`     | `ReactNode`                                       | None                       | The text to sparkle                          |
 | `colors`       | `string[]`                                        | `['#9E7AFF','#FE8BBB']` | Star colors, picked at random                |
 | `sparkleCount` | `number`                                          | `14`                    | Number of stars                              |
 | `sparkleSize`  | `number`                                          | `14`                    | Average star size in pixels                  |
 | `as`           | `'span' \| 'p' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'span'`                | Element to render                            |
-| `className`    | `string`                                          | —                       | Text color, size and other classes           |
+| `className`    | `string`                                          | None                       | Text color, size and other classes           |
 </MdxTable>

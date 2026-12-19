@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Retro Form | Sera UI',
-    description: 'A retro form built from a list of fields, with validation, error messages, password toggle, sections, select and text area, async submit, accent colours, accessible errors and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn Retro Form | Sera UI',
+    description: 'A retro form built from a list of fields, with validation, error messages, password toggle, sections, select and text area, async submit, accent colours, accessible errors and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React retro form',
         'neobrutalism form',
@@ -9,8 +9,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Retro Form | Sera UI',
-        description: 'A React retro form with a hard shadow and accent colours.',
+        title: 'Shadcn Retro Form | Sera UI',
+        description: 'A React retro form with a hard shadow and accent colours. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/retro-style-form',
         images: [
@@ -18,14 +18,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Retro Form | Sera UI',
-        description: 'A React retro form with a hard shadow and accent colours.',
+        title: 'Shadcn Retro Form | Sera UI',
+        description: 'A React retro form with a hard shadow and accent colours. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -48,7 +48,7 @@ import RetroFormView from "./retro-style-form-view";
 import ProfileExample from "./examples/profile";
 import LoginExample from "./examples/login";
 
-# Retro Form <AI dir="left"/>
+# Shadcn Retro Form <AI dir="left"/>
 
 A form with the retro look: a bright frame, thick black borders and a hard shadow. You describe it with a list of fields, and it draws the labels, inputs, validation and the submit button. Fields can be text, email, password (with a show button), phone, date, number, select or text area, and can have icons, hints and section titles. Errors appear when someone leaves a field and when they submit, and the first wrong field gets focus. The submit can be async: the button shows it is busy, then the form shows a success message or the error. It follows your theme, has no dependencies, and no longer needs an icon library.
 
@@ -165,15 +165,15 @@ It also accepts the normal `form` props, except `onSubmit`.
 <MdxTable>
 | Prop             | Type                                   | Default    | Description                                      |
 | ---------------- | -------------------------------------- | ---------- | ------------------------------------------------ |
-| `fields`         | `FieldConfig[]`                        | —          | The fields to show                               |
-| `onSubmit`       | `(values) => void \| Promise<void>`    | —          | Called with the values when all fields are valid |
-| `title`          | `ReactNode`                            | —          | Heading of the form                              |
-| `description`    | `ReactNode`                            | —          | Text under the heading                           |
+| `fields`         | `FieldConfig[]`                        | None          | The fields to show                               |
+| `onSubmit`       | `(values) => void \| Promise<void>`    | None          | Called with the values when all fields are valid |
+| `title`          | `ReactNode`                            | None          | Heading of the form                              |
+| `description`    | `ReactNode`                            | None          | Text under the heading                           |
 | `submitLabel`    | `string`                               | `"Submit"` | Text of the button                               |
-| `successMessage` | `string`                               | —          | Message shown after a successful submit          |
-| `defaultValues`  | `Record<string, string>`               | —          | Starting values by field name                    |
+| `successMessage` | `string`                               | None          | Message shown after a successful submit          |
+| `defaultValues`  | `Record<string, string>`               | None          | Starting values by field name                    |
 | `accent`         | `keyof typeof retroFormAccents`        | `"green"`  | Colour of the frame, icon boxes and button       |
-| `className`      | `string`                               | —          | Classes for the frame, such as the width         |
+| `className`      | `string`                               | None          | Classes for the frame, such as the width         |
 </MdxTable>
 
 ### FieldConfig

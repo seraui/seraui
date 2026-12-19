@@ -12,12 +12,12 @@ export function LazyOpenGraph() {
         {
           property: "og:title",
           content:
-            "Sera UI - Modern React Component Library | 500+ Animated Components",
+            "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
         },
         {
           property: "og:description",
           content:
-            "Build stunning web applications with Sera UI's 500+ animated React components. Free, open-source, and built with Tailwind CSS & Framer Motion.",
+            "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
         },
         { property: "og:url", content: "https://seraui.com" },
         {
@@ -29,7 +29,7 @@ export function LazyOpenGraph() {
         {
           property: "og:image:alt",
           content:
-            "Sera UI - Modern React Component Library with 500+ Animated Components",
+            "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
         },
         { property: "og:image:type", content: "image/png" },
         { property: "og:locale", content: "en_US" },
@@ -40,12 +40,12 @@ export function LazyOpenGraph() {
         { name: "twitter:creator", content: "@sera_ui" },
         {
           name: "twitter:title",
-          content: "Sera UI - Modern React Component Library",
+          content: "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
         },
         {
           name: "twitter:description",
           content:
-            "500+ animated React components built with Tailwind CSS & Framer Motion. Free, open-source, and production-ready.",
+            "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
         },
         {
           name: "twitter:image",
@@ -54,7 +54,7 @@ export function LazyOpenGraph() {
         {
           name: "twitter:image:alt",
           content:
-            "Sera UI - Modern React Component Library with 500+ Animated Components",
+            "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
         },
       ];
 

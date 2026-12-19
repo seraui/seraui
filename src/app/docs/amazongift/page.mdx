@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Amazon Gift Card Component | Sera UI',
-    description: 'A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS.',
+    title: 'Shadcn Amazon Gift Card Component | Sera UI',
+    description: 'A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React gift card',
         'gift card redeem',
@@ -12,8 +12,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Amazon Gift Card Component | Sera UI',
-        description: 'A React gift card to redeem or reveal a code, with validation, copy and accent colours.',
+        title: 'Shadcn Amazon Gift Card Component | Sera UI',
+        description: 'A React gift card to redeem or reveal a code, with validation, copy and accent colours. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/amazongift',
         images: [
@@ -21,14 +21,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Amazon Gift Card Component | Sera UI',
-        description: 'A React gift card to redeem or reveal a code, with validation, copy and accent colours.',
+        title: 'Shadcn Amazon Gift Card Component | Sera UI',
+        description: 'A React gift card to redeem or reveal a code, with validation, copy and accent colours. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -51,7 +51,7 @@ import AmazonGiftView from "./amazongift-view";
 import RevealExample from "./examples/reveal";
 import BrandsExample from "./examples/brands";
 
-# Amazon Gift Card <AI dir="left"/>
+# Shadcn Amazon Gift Card <AI dir="left"/>
 
 A gift card with two jobs. In `redeem` mode, the person types a code, which formats itself into groups of four, and the card checks it, shows a spinner, and then shows an error or a "added to your balance" message. In `reveal` mode, you give the code, and the person uncovers it by clicking the striped cover and copies it with one button. It works for any shop and any currency, has five accent colours, follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -169,12 +169,12 @@ Change `brand`, `amount`, `currency` and `accent`. The amount is formatted for t
 | `description` | `ReactNode`                                    | depends on `mode`                | Text under the heading                                            |
 | `code`        | `string`                                       | `"AS25-NJZ1-KLO9"`               | The code to uncover, in `reveal` mode                             |
 | `codeLength`  | `number`                                       | `12`                             | Characters in a code, shown in groups of 4                        |
-| `onRedeem`    | `(code: string) => void \| Promise`            | —                                | Called with the code. Throw an `Error` to show its message        |
-| `onReveal`    | `() => void`                                   | —                                | Called when the code is uncovered                                 |
+| `onRedeem`    | `(code: string) => void \| Promise`            | None                                | Called with the code. Throw an `Error` to show its message        |
+| `onReveal`    | `() => void`                                   | None                                | Called when the code is uncovered                                 |
 | `buttonLabel` | `string`                                       | `"Redeem gift card"`             | Text of the main button in `redeem` mode                          |
 | `note`        | `ReactNode`                                    | "Use your code within 30 days..." | Small print. `null` hides it                                     |
 | `accent`      | `"violet" \| "amber" \| "emerald" \| "rose" \| "sky"` | `"violet"`            | Colour of the button, glow and highlights                         |
-| `className`   | `string`                                       | —                                | Classes for the outer element                                     |
+| `className`   | `string`                                       | None                                | Classes for the outer element                                     |
 </MdxTable>
 
 ## Upgrading

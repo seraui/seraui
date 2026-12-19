@@ -4,7 +4,7 @@ import { Orbit, type OrbitItem } from "../orbits";
 import {
   GrayGridsLogo,
   NextJsTemplatesLogo,
-  PimjoLogo,
+  SeraLogo,
   SaasBoldLogo,
   StaticRunLogo,
   TailAdminLogo,
@@ -26,9 +26,9 @@ export default function OrbitSpokesExample() {
   return (
     <div className="flex w-full items-center justify-center py-4">
       <Orbit
-        label="Pimjo ecosystem products connected to hub"
-        centerLabel="Pimjo"
-        center={<PimjoLogo />}
+        label="Sera UI ecosystem products connected to hub"
+        centerLabel="Sera UI"
+        center={<SeraLogo />}
         items={items}
         connections="spokes"
         motion="float"

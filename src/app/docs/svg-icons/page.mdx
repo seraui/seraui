@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React SVG Icon Library | Sera UI',
-    description: 'A library of 100+ SVG icons as React components: search, resize, change the stroke, and copy any icon as SVG or JSX. Works offline, accessible and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn SVG Icon Library | Sera UI',
+    description: 'A library of 100+ SVG icons as React components: search, resize, change the stroke, and copy any icon as SVG or JSX. Works offline, accessible and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React SVG icons',
         'icon library',
@@ -9,8 +9,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React SVG Icon Library | Sera UI',
-        description: '100+ SVG icons to search, resize and copy. No dependencies.',
+        title: 'Shadcn SVG Icon Library | Sera UI',
+        description: '100+ SVG icons to search, resize and copy. No dependencies. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/svg-icons',
         images: [
@@ -18,14 +18,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'SVG Icon Library | Sera UI',
-        description: '100+ SVG icons to search, resize and copy. No dependencies.',
+        title: 'Shadcn SVG Icon Library | Sera UI',
+        description: '100+ SVG icons to search, resize and copy. No dependencies. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -48,7 +48,7 @@ import SvgIconsView from "./svg-icons-view";
 import IconsCompact from "./examples/compact";
 import IconsButtons from "./examples/buttons";
 
-# SVG Icon Library <AI dir="left"/>
+# Shadcn SVG Icon Library <AI dir="left"/>
 
 More than 100 icons that you use as one React component, `<Icon name="heart" />`. The icons are drawn inside the file, so they work offline and need no icon package and no outside service. Use `IconLibrary` to browse them: search by name, change the size and stroke, and press an icon to copy it as SVG, as a JSX line, or as its name.
 
@@ -156,11 +156,11 @@ To add your own icon, add a line to `iconData` with its name and a list of path 
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| name | IconName | — | Which icon to draw. |
+| name | IconName | None | Which icon to draw. |
 | size | number | 24 | Width and height in pixels. |
 | strokeWidth | number | 2 | Thickness of the line. |
-| title | string | — | A text for screen readers. Without it the icon is hidden from them. |
-| className | string | — | Classes, for example a text colour. |
+| title | string | None | A text for screen readers. Without it the icon is hidden from them. |
+| className | string | None | Classes, for example a text colour. |
 </MdxTable>
 
 ### IconLibrary

@@ -36,7 +36,7 @@ function getComponentItems(): SearchableItem[] {
     return components.map((component) => ({
       id: `component-${component.name}`,
       title: component.title || component.name,
-      description: component.description || `${component.name} component`,
+      description: `${component.description || `${component.name} component`} Install it with the shadcn CLI.`,
       href: `/docs/${component.name}`,
       category: "Components",
       keywords: [

@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Text Animation Components | Sera UI',
-    description: 'Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text.',
+    title: 'Shadcn Text Animation Components | Sera UI',
+    description: 'Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text. Install it with the shadcn CLI.',
     keywords: [
         'React text animation',
         'animated text components',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Text Animation Components - Sera UI',
-        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects.',
+        title: 'Shadcn Text Animation Components - Sera UI',
+        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/text',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Text Animation Components - Sera UI',
-        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects.',
+        title: 'Shadcn Text Animation Components - Sera UI',
+        description: 'Dependency-free React text animations with typewriter, gradient, glitch and particle effects. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -60,7 +60,7 @@ import GlitchExample from "./examples/glitch";
 import ParticleExample from "./examples/particle";
 import MaskedExample from "./examples/masked";
 
-# Text Animation Components <AI dir="left"/>
+# Shadcn Text Animation Components <AI dir="left"/>
 
 Dependency-free animated text for React and Tailwind CSS. Everything runs on CSS keyframes, follows your theme, keeps the text readable for screen readers, and stops moving when the user prefers reduced motion.
 
@@ -281,7 +281,7 @@ Shows an image through the letters and pans slowly across it. Use a bold, large 
 <MdxTable>
 | Prop       | Type                                                                        | Default      | Description                                         |
 | ---------- | --------------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
-| `text`     | `string`                                                                    | —            | The text to animate                                 |
+| `text`     | `string`                                                                    | None            | The text to animate                                 |
 | `effect`   | `'slide-in' \| 'scale-in' \| 'blur-in' \| 'bounce' \| 'pop-in' \| 'wave'`    | `'slide-in'` | Animation style                                     |
 | `by`       | `'character' \| 'word'`                                                     | `'character'`| What to animate one at a time                       |
 | `stagger`  | `number`                                                                    | `40` / `120` | Milliseconds between units (characters / words)     |
@@ -296,7 +296,7 @@ Shows an image through the letters and pans slowly across it. Use a bold, large 
 <MdxTable>
 | Prop          | Type       | Default | Description                              |
 | ------------- | ---------- | ------- | ---------------------------------------- |
-| `words`       | `string[]` | —       | Words to type, in order                  |
+| `words`       | `string[]` | None       | Words to type, in order                  |
 | `typeSpeed`   | `number`   | `70`    | Milliseconds per typed character         |
 | `deleteSpeed` | `number`   | `40`    | Milliseconds per deleted character       |
 | `pause`       | `number`   | `1600`  | Milliseconds to wait after a full word   |
@@ -309,7 +309,7 @@ Shows an image through the letters and pans slowly across it. Use a bold, large 
 <MdxTable>
 | Prop       | Type       | Default | Description                       |
 | ---------- | ---------- | ------- | --------------------------------- |
-| `words`    | `string[]` | —       | Words to cycle through            |
+| `words`    | `string[]` | None       | Words to cycle through            |
 | `interval` | `number`   | `2400`  | Milliseconds each word stays      |
 </MdxTable>
 
@@ -337,7 +337,7 @@ Shows an image through the letters and pans slowly across it. Use a bold, large 
 <MdxTable>
 | Prop       | Type      | Default | Description                              |
 | ---------- | --------- | ------- | ---------------------------------------- |
-| `children` | `string`  | —       | The text to glitch                       |
+| `children` | `string`  | None       | The text to glitch                       |
 | `speed`    | `number`  | `1`     | Higher is faster                         |
 | `shadows`  | `boolean` | `true`  | Red and cyan color split                 |
 | `onHover`  | `boolean` | `false` | Only glitch on hover or focus            |
@@ -357,6 +357,6 @@ Shows an image through the letters and pans slowly across it. Use a bold, large 
 <MdxTable>
 | Prop    | Type     | Default | Description                        |
 | ------- | -------- | ------- | ---------------------------------- |
-| `image` | `string` | —       | Image URL shown through the letters|
+| `image` | `string` | None       | Image URL shown through the letters|
 | `speed` | `number` | `12`    | Seconds for the slow pan           |
 </MdxTable>

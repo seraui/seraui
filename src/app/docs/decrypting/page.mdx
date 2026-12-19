@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Decrypting Text Component | Sera UI',
-    description: 'Animated decrypting text effect component with customizable characters and timing. Perfect for creating cyberpunk and hacker-style text animations.',
+    title: 'Shadcn Decrypting Text Component | Sera UI',
+    description: 'A text effect that scrambles through random characters before settling on the real text. Set the characters and the timing. Install it with the shadcn CLI.',
     keywords: [
         'React decrypting text',
         'text decryption animation',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Decrypting Text Component | Sera UI',
-        description: 'Animated React decrypting text effect component with customizable characters for creating cyberpunk-style animations.',
+        title: 'Shadcn Decrypting Text Component | Sera UI',
+        description: 'Animated React decrypting text effect component with customizable characters for creating cyberpunk-style animations. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/decrypting',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Decrypting Text Component | Sera UI',
-        description: 'Animated React decrypting text effect component with customizable characters for creating cyberpunk-style animations.',
+        title: 'Shadcn Decrypting Text Component | Sera UI',
+        description: 'Animated React decrypting text effect component with customizable characters for creating cyberpunk-style animations. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -55,7 +55,7 @@ import HoverExample from "./examples/hover";
 import RandomExample from "./examples/random";
 import CustomCharactersExample from "./examples/custom-characters";
 
-# Decrypting Text <AI dir="left"/>
+# Shadcn Decrypting Text <AI dir="left"/>
 
 Text that starts as random characters and resolves into the real message, one character at a time. It has no dependencies, follows your theme, keeps the final text readable for screen readers, and holds still for people who prefer reduced motion.
 
@@ -161,7 +161,7 @@ Pass your own pool with `characters`, and color the scrambled letters with `scra
 <MdxTable>
 | Prop                 | Type                                         | Default                 | Description                                         |
 | -------------------- | -------------------------------------------- | ----------------------- | --------------------------------------------------- |
-| `text`               | `string`                                     | —                       | The final text                                      |
+| `text`               | `string`                                     | None                       | The final text                                      |
 | `speed`              | `number`                                     | `60`                    | Milliseconds between each character resolving       |
 | `delay`              | `number`                                     | `0`                     | Milliseconds before the first character resolves    |
 | `scrambleInterval`   | `number`                                     | `40`                    | Milliseconds between scramble updates               |
@@ -170,6 +170,6 @@ Pass your own pool with `characters`, and color the scrambled letters with `scra
 | `trigger`            | `'view' \| 'mount'`                          | `'view'`                | Start when scrolled into view, or at once           |
 | `replayOnHover`      | `boolean`                                    | `false`                 | Play again when the pointer enters the text         |
 | `scrambledClassName` | `string`                                     | `'text-primary'`        | Classes for characters that are still scrambled     |
-| `onComplete`         | `() => void`                                 | —                       | Called when the text is fully resolved              |
+| `onComplete`         | `() => void`                                 | None                       | Called when the text is fully resolved              |
 | `as`                 | `'p' \| 'span' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'p'`           | Element to render                                   |
 </MdxTable>

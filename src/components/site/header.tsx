@@ -6,80 +6,9 @@ import { GitHubIcon } from "@/assets/icons/github";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SidebarMobile } from "./sidebar-mobile";
-import {
-  X,
-  LinkedinIcon,
-  BookOpen,
-  Heart,
-} from "lucide-react";
+import { BookOpen, X } from "lucide-react";
 import { Logo } from "@/assets/icons/logo";
 import { SearchModal } from "./search-modal";
-
-// Support Alert Banner Component
-const SupportAlertBanner = () => {
-  const [isVisible, setIsVisible] = useState(true);
-
-  const handleClose = () => {
-    setIsVisible(false);
-  };
-
-  if (!isVisible) return null;
-
-  return (
-    <>
-      <style jsx global>{`
-        :root {
-          --fd-banner-height: 3rem;
-        }
-        @keyframes fd-moving-banner {
-          from {
-            background-position: 0% 0;
-          }
-          to {
-            background-position: 100% 0;
-          }
-        }
-      `}</style>
-      <div className="relative flex flex-row items-center justify-center px-4 py-2 text-center text-sm font-medium bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-12">
-        <div
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, white, transparent), radial-gradient(circle at top center, white, transparent)",
-            maskComposite: "intersect",
-            animation: "fd-moving-banner 20s linear infinite",
-            backgroundImage:
-              "repeating-linear-gradient(70deg, rgba(165, 50, 90, 0.5) 0%, rgba(165, 50, 90, 0.5) 7.142857142857143%, transparent 14.285714285714286%, rgba(165, 50, 90, 0.5) 21.428571428571427%, transparent 28.571428571428573%, rgba(165, 50, 90, 0.5) 35.714285714285715%, transparent 42.857142857142854%, rgba(165, 50, 90, 0.5) 50%)",
-            backgroundSize: "200% 100%",
-            filter: "saturate(2)",
-          }}
-        />
-        <div className="relative z-10 flex items-center justify-between w-full max-w-[1536px]">
-          <div className="flex items-center gap-2">
-            <Heart className="h-4 w-4 shrink-0 fill-current animate-pulse text-rose-500" />
-            <span className="font-medium">
-              Pimjo has acquired Sera UI 🎉 —{" "}
-              <Link
-                href="https://links.pimjo.com/seraui-announcement"
-                className="underline hover:no-underline transition-all duration-200"
-              >
-                Learn More
-              </Link>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="shrink-0 p-1 cursor-pointer hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-full transition-colors duration-200 ml-4"
-            aria-label="Close banner"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    </>
-  );
-};
 
 // GitHub Star Badge Component with Caching
 const GitHubStarBadge = ({ repo }: { repo: string }) => {
@@ -186,7 +115,6 @@ const Header = () => {
 
   return (
     <>
-      <SupportAlertBanner />
       <AnimatePresence>
         {sidebarOpen && (
           <>
@@ -327,15 +255,6 @@ const Header = () => {
                 </kbd>
               </div>
             </button>
-            <Link
-              href="https://www.linkedin.com/company/pimjo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center h-9 w-9 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600"
-              aria-label="Linkedin"
-            >
-              <LinkedinIcon className="h-4 w-4 fill-zinc-950 dark:fill-zinc-50" />
-            </Link>
             <GitHubStarBadge repo="seraui/seraui" />
             <ThemeSwitcher />
           </nav>

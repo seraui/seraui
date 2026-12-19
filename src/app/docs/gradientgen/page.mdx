@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Gradient Generator | Sera UI',
-    description: 'Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn Gradient Generator | Sera UI',
+    description: 'Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React gradient generator',
         'CSS gradient generator',
@@ -9,8 +9,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Gradient Generator | Sera UI',
-        description: 'Build linear, radial and conic gradients and copy the code. No dependencies.',
+        title: 'Shadcn Gradient Generator | Sera UI',
+        description: 'Build linear, radial and conic gradients and copy the code. No dependencies. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/gradientgen',
         images: [
@@ -18,14 +18,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Gradient Generator | Sera UI',
-        description: 'Build linear, radial and conic gradients and copy the code. No dependencies.',
+        title: 'Shadcn Gradient Generator | Sera UI',
+        description: 'Build linear, radial and conic gradients and copy the code. No dependencies. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -48,7 +48,7 @@ import GradientGenView from "./gradientgen-view";
 import GradientSimple from "./examples/simple";
 import GradientHero from "./examples/hero";
 
-# Gradient Generator <AI dir="left"/>
+# Shadcn Gradient Generator <AI dir="left"/>
 
 Build a CSS gradient by eye and copy the code. Choose linear, radial or conic, edit up to eight colour stops (each with its own colour and position), set the angle or the centre, or start from one of 24 presets. The result copies as CSS, a Tailwind class, animated CSS or JSON. It is one React component with no dependencies, and the whole file is all you install.
 
@@ -156,7 +156,7 @@ The animated output turns the angle with a `@property` rule for linear and conic
 | presets | GradientPreset[] | 24 presets | The list in the preset grid, as name and colors. |
 | showPresets | boolean | true | Show the preset grid. |
 | showOutput | boolean | true | Show the code box. |
-| onChange | (value, css) => void | — | Called when anything changes. |
+| onChange | (value, css) => void | None | Called when anything changes. |
 </MdxTable>
 
 ### GradientPreview
@@ -164,8 +164,8 @@ The animated output turns the angle with a `@property` rule for linear and conic
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| value | GradientValue | — | The gradient to draw. |
-| className | string | — | Size and shape of the box. |
+| value | GradientValue | None | The gradient to draw. |
+| className | string | None | Size and shape of the box. |
 </MdxTable>
 
 ## Upgrading

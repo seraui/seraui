@@ -902,9 +902,9 @@ function SourceCodePreview() {
 
 const features: BentoCardProps[] = [
   {
-    name: "Beautiful Reusable React Components",
+    name: "Components You Copy Into Your Project",
     description:
-      "Versatile collection of pre-designed React and Next.js components based on JSX. From dynamic forms to interactive dashboards, Sera UI offers modular, reusable building blocks to accelerate your workflow and enhance project efficiency.",
+      "Buttons, forms, cards, drawers and dashboard pieces for React and Next.js. The shadcn CLI writes each component into your codebase as source files, so you can change anything in them.",
     href: "/docs/button",
     cta: "Browse components",
     className: "lg:col-span-4 has-[button:active]:active:scale-100",
@@ -914,9 +914,9 @@ const features: BentoCardProps[] = [
     children: <ComponentsPreview />,
   },
   {
-    name: "Highly-Customizable with Tailwind CSS",
+    name: "Styled with Tailwind CSS",
     description:
-      "Effortlessly style and theme your UI with Tailwind CSS. Leverage utility-first classes and flexible configurations to create pixel-perfect, brand-aligned designs without writing custom CSS, saving time and ensuring consistency.",
+      "Every component is styled with Tailwind classes and your theme colors, so it picks up your brand and dark mode. To change a color, a radius or the spacing, edit the classes in the file.",
     href: "/docs/installation",
     cta: "Read setup guide",
     className: "lg:col-span-5 has-[button:active]:active:scale-100",
@@ -926,9 +926,9 @@ const features: BentoCardProps[] = [
     children: <TailwindPreview />,
   },
   {
-    name: "200+ Unique UI Components",
+    name: "100+ Components in the Registry",
     description:
-      "Access a diverse set of over 100 customizable UI components. Seamlessly integrated and scalable, these elements enhance your application's visual appeal and functionality, simplifying asset management.",
+      "The registry has more than 100 components: inputs, overlays, navigation, text effects, backgrounds and full page sections. Each one has a docs page with a live preview, the code and its install command.",
     href: "/docs",
     cta: "Explore catalog",
     className: "lg:col-span-5",
@@ -938,9 +938,9 @@ const features: BentoCardProps[] = [
     children: <CatalogPreview />,
   },
   {
-    name: "Multi-framework Support with JSX",
+    name: "Works with React Frameworks",
     description:
-      "Sera UI supports multiple frameworks and based on JSX, including React and Next.js, offering flexible integration for diverse projects. Its modular design ensures compatibility and ease of use across various development environments.",
+      "The components are plain React and JSX, so they work in Next.js, Vite and Remix, and in any other React setup that runs Tailwind CSS.",
     href: "/docs/installation",
     cta: "View setup",
     className: "lg:col-span-4",
@@ -950,9 +950,9 @@ const features: BentoCardProps[] = [
     children: <FrameworksPreview />,
   },
   {
-    name: "Engaging Animations Powered by Framer Motion",
+    name: "Animations with Motion and CSS",
     description:
-      "Captivate users with fluid animations and transitions using Framer Motion. Sera UI delivers seamless micro-interactions and striking page transitions, balancing accessibility and performance to elevate user engagement.",
+      "Text effects, drawers and backgrounds come with their animation built in. Many use CSS only, and the moving effects switch off for visitors who prefer reduced motion.",
     href: "/docs/drawer",
     cta: "See animated UI",
     className: "lg:col-span-4 has-[button:active]:active:scale-100",
@@ -962,9 +962,9 @@ const features: BentoCardProps[] = [
     children: <MotionPreview />,
   },
   {
-    name: "Developer-Centric Design for Scalability",
+    name: "Source Code You Can Read",
     description:
-      "Built for developers, Sera UI emphasizes clean, modular, and extensible code. From startup MVPs to enterprise applications, it scales effortlessly, supporting rapid development and long-term maintainability.",
+      "Each component is a TypeScript file with typed props. Nothing is hidden in a package, so you can read how it works, rename things and delete what you do not need.",
     href: "/docs/bento-grid",
     cta: "Inspect a component",
     className: "lg:col-span-5 has-[button:active]:active:scale-100",
@@ -1010,7 +1010,7 @@ export function FeatureSection() {
     <section ref={sectionRef} className="mx-auto max-w-7xl px-4 py-16 md:py-24">
       <div className="mx-auto mb-12 max-w-2xl text-center">
         <h2 className="text-balance text-3xl font-semibold tracking-tight text-(--title,var(--foreground)) sm:text-4xl">
-          Key Features of Sera UI
+          What You Get with Sera UI
         </h2>
       </div>
 

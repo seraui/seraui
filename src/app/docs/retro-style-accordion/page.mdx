@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Retro Accordion | Sera UI',
-    description: 'A retro accordion with bold borders, a hard shadow and accent colours. Single or multiple open items, controlled or not, keyboard navigation, disabled items, theme-aware borders and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn Retro Accordion | Sera UI',
+    description: 'A retro accordion with bold borders, a hard shadow and accent colours. Single or multiple open items, controlled or not, keyboard navigation, disabled items, theme-aware borders and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React retro accordion',
         'neobrutalism accordion',
@@ -9,8 +9,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Retro Accordion | Sera UI',
-        description: 'A React retro accordion with a hard shadow and accent colours.',
+        title: 'Shadcn Retro Accordion | Sera UI',
+        description: 'A React retro accordion with a hard shadow and accent colours. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/retro-style-accordion',
         images: [
@@ -18,14 +18,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Retro Accordion | Sera UI',
-        description: 'A React retro accordion with a hard shadow and accent colours.',
+        title: 'Shadcn Retro Accordion | Sera UI',
+        description: 'A React retro accordion with a hard shadow and accent colours. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -48,7 +48,7 @@ import RetroAccordionView from "./retro-style-accordion-view";
 import MultipleExample from "./examples/multiple";
 import ControlledExample from "./examples/controlled";
 
-# Retro Accordion <AI dir="left"/>
+# Shadcn Retro Accordion <AI dir="left"/>
 
 A stack of boxes with thick black borders and hard shadows. Each box has a header you click to open it. The open header turns to the accent colour, the plus sign turns into a minus, and the box sinks a little into its shadow. It can keep one item open or several, it can be controlled by your code, and items can be disabled. It works fully with the keyboard, follows your theme (black borders in light mode, white in dark mode), has no dependencies, and the movement stops for reduced motion.
 
@@ -172,11 +172,11 @@ It also accepts every normal `div` prop.
 | --------------- | --------------------------------- | ---------- | --------------------------------------------------------------- |
 | `type`          | `"single" \| "multiple"`          | `"single"` | One open item, or several                                       |
 | `collapsible`   | `boolean`                         | `true`     | With `single`, whether the open item can be closed              |
-| `value`         | `string \| null` or `string[]`    | —          | Open item(s), for a controlled accordion                        |
-| `defaultValue`  | `string \| null` or `string[]`    | —          | Starting open item(s)                                           |
-| `onValueChange` | `(value) => void`                 | —          | Called with the new value (a list for `multiple`)               |
+| `value`         | `string \| null` or `string[]`    | None          | Open item(s), for a controlled accordion                        |
+| `defaultValue`  | `string \| null` or `string[]`    | None          | Starting open item(s)                                           |
+| `onValueChange` | `(value) => void`                 | None          | Called with the new value (a list for `multiple`)               |
 | `accent`        | `"green" \| "pink" \| "yellow" \| "blue" \| "purple" \| "orange" \| string` | `"green"` | Colour of the open header and the plus sign |
-| `className`     | `string`                          | —          | Classes, such as the width                                      |
+| `className`     | `string`                          | None          | Classes, such as the width                                      |
 </MdxTable>
 
 ### AccordionItem
@@ -184,9 +184,9 @@ It also accepts every normal `div` prop.
 <MdxTable>
 | Prop        | Type      | Default | Description                         |
 | ----------- | --------- | ------- | ----------------------------------- |
-| `value`     | `string`  | —       | A unique value for this item        |
+| `value`     | `string`  | None       | A unique value for this item        |
 | `disabled`  | `boolean` | `false` | Stop this item from being opened    |
-| `className` | `string`  | —       | Classes for the box                 |
+| `className` | `string`  | None       | Classes for the box                 |
 </MdxTable>
 
 ### AccordionTrigger And AccordionContent

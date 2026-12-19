@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React FAQ Section Component | Sera UI',
-    description: 'A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.',
+    title: 'Shadcn FAQ Section Component | Sera UI',
+    description: 'A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React FAQ component',
         'FAQ section',
@@ -10,8 +10,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React FAQ Section Component | Sera UI',
-        description: 'A React FAQ section with search, topic filters, three styles and a contact box.',
+        title: 'Shadcn FAQ Section Component | Sera UI',
+        description: 'A React FAQ section with search, topic filters, three styles and a contact box. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/faq',
         images: [
@@ -19,14 +19,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FAQ Section Component | Sera UI',
-        description: 'A React FAQ section with search, topic filters, three styles and a contact box.',
+        title: 'Shadcn FAQ Section Component | Sera UI',
+        description: 'A React FAQ section with search, topic filters, three styles and a contact box. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -50,7 +50,7 @@ import FaqCards from "./examples/cards";
 import FaqNumbered from "./examples/numbered";
 import FaqSplitDemo from "./examples/split";
 
-# FAQ Section <AI dir="left"/>
+# Shadcn FAQ Section <AI dir="left"/>
 
 A FAQ section built from small parts: a header, a list of questions that open to show their answers, a search field, topic buttons, a two-column layout and a contact box for readers who did not find their answer. Each question is a button, and the answer slides open under it. The list comes in three styles, and the layout follows the width of the section, not the screen. It follows your theme, works with the keyboard, has no dependencies, and the sliding stops for reduced motion.
 
@@ -177,7 +177,7 @@ It also accepts the normal `div` props.
 <MdxTable>
 | Prop           | Type                                      | Default                | Description                                          |
 | -------------- | ----------------------------------------- | ---------------------- | ---------------------------------------------------- |
-| `items`        | `FaqItem[]`                               | —                      | The questions and answers. Required                  |
+| `items`        | `FaqItem[]`                               | None                      | The questions and answers. Required                  |
 | `type`         | `"single"` or `"multiple"`                | `"single"`             | One open answer at a time, or any number             |
 | `defaultValue` | `string[]`                                | `[]`                   | Ids of the answers that start open                   |
 | `value`        | `string[]`                                | -                      | Open ids, for controlled use                         |

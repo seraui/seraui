@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Liquid Glass Component | Sera UI',
-    description: 'A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode.',
+    title: 'Shadcn Liquid Glass Component | Sera UI',
+    description: 'A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode. Install it with the shadcn CLI.',
     keywords: [
         'React glassmorphism',
         'liquid glass effect',
@@ -15,8 +15,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Liquid Glass Component | Sera UI',
-        description: 'Advanced React glassmorphism component with SVG filters for creating stunning liquid glass UI elements with chromatic aberration effects.',
+        title: 'Shadcn Liquid Glass Component | Sera UI',
+        description: 'A React glass panel that bends and refracts what is behind it, using SVG filters, with a slight color fringe at the edges. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/liquid-glass',
         images: [
@@ -24,14 +24,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Liquid Glass Component | Sera UI',
-        description: 'Advanced React glassmorphism component with SVG filters for creating stunning liquid glass UI elements with chromatic aberration effects.',
+        title: 'Shadcn Liquid Glass Component | Sera UI',
+        description: 'A React glass panel that bends and refracts what is behind it, using SVG filters, with a slight color fringe at the edges. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -54,7 +54,7 @@ import LiquidGlassView from "./liquid-glass-view";
 import LiquidGlassCard from "./examples/card";
 import LiquidGlassTinted from "./examples/tinted";
 
-# Liquid Glass <AI dir="left"/>
+# Shadcn Liquid Glass <AI dir="left"/>
 
 A glass button and a glass surface that bend the light behind them. In Chromium browsers (Chrome, Edge, Brave, Opera) the edges shift the red, green and blue of the background by different amounts, which gives the liquid look. Safari and Firefox cannot do that, so they show frosted glass (blur and saturation) instead. It needs no extra library besides `class-variance-authority`.
 
@@ -178,8 +178,8 @@ It takes every button attribute, and all `LiquidGlass` options below.
 |---|---|---|---|
 | variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. |
 | size | "sm", "md", "lg" or "icon" | "md" | Size and padding of the button. |
-| textClassName | string | — | Classes for the text. The default is white with a small shadow. |
-| tint | string | — | Any CSS colour, to colour the glass. |
+| textClassName | string | None | Classes for the text. The default is white with a small shadow. |
+| tint | string | None | Any CSS colour, to colour the glass. |
 | shine | boolean | true | Shows the highlight that follows the pointer. |
 </MdxTable>
 
@@ -191,7 +191,7 @@ It takes every `div` attribute.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. The options below change one part of it. |
-| tint | string | — | Any CSS colour, to colour the glass. |
+| tint | string | None | Any CSS colour, to colour the glass. |
 | shine | boolean | true | Shows the highlight that follows the pointer. |
 | borderRadius | number | 20 | Corner radius, in pixels. |
 | backgroundOpacity | number | from the look | Strength of the veil, from 0 to 1. |

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { FaGithub, FaLinkedin, FaDiscord, FaFacebook } from "react-icons/fa";
+import { FaGithub, FaDiscord } from "react-icons/fa";
 
 export const Footer = () => {
   return (
@@ -27,15 +27,6 @@ export const Footer = () => {
             <FaGithub />
           </a>
           <a
-            href="https://www.linkedin.com/company/pimjo"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="hover:text-blue-600 dark:hover:text-blue-400"
-          >
-            <FaLinkedin />
-          </a>
-          <a
             href="https://discord.gg/whEJ7K8de"
             target="_blank"
             rel="noopener noreferrer"
@@ -43,27 +34,6 @@ export const Footer = () => {
             className="hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             <FaDiscord />
-          </a>
-          <a
-            href="https://www.facebook.com/pimjoHQ"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            className="hover:text-blue-600 dark:hover:text-blue-400"
-          >
-            <FaFacebook />
-          </a>
-        </div>
-
-        <div className="text-zinc-500 dark:text-zinc-400 text-center md:text-right">
-          <span className="mr-1">An Open-source Project by</span>
-          <a
-            href="https://pimjo.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-zinc-700 dark:text-zinc-100 hover:underline"
-          >
-            Pimjo
           </a>
         </div>
       </div>

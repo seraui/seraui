@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'React Dock Component | Sera UI',
-    description: 'A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS.',
+    title: 'Shadcn Dock Component | Sera UI',
+    description: 'A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS. Install it with the shadcn CLI.',
     keywords: [
         'React dock component',
         'floating dock',
@@ -14,8 +14,8 @@ export const metadata = {
         'Sera UI components'
     ],
     openGraph: {
-        title: 'React Dock Component | Sera UI',
-        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library.',
+        title: 'Shadcn Dock Component | Sera UI',
+        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library. Install it with the shadcn CLI.',
         type: 'article',
         url: '/docs/dock',
         images: [
@@ -23,14 +23,14 @@ export const metadata = {
             url: "/og-image.png",
             width: 1200,
             height: 630,
-            alt: "Sera UI - Modern React Component Library",
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
           },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Dock Component | Sera UI',
-        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library.',
+        title: 'Shadcn Dock Component | Sera UI',
+        description: 'A macOS-style React dock with five looks, tooltips and keyboard support. No animation library. Install it with the shadcn CLI.',
         images: ["/og-image.png"]
     },
     alternates: {
@@ -54,7 +54,7 @@ import DockVariants from "./examples/variants";
 import DockColorful from "./examples/colorful";
 import DockLauncher from "./examples/launcher";
 
-# Dock <AI dir="left"/>
+# Shadcn Dock <AI dir="left"/>
 
 A row of icons that grows toward the pointer, like the macOS dock. Each item is a link or a button with a name that shows as a tooltip, and the current item can have a small dot. There are five looks, and the growth also follows the keyboard focus. It needs no animation library: the size is set straight from the pointer position, so the page does not render again on every mouse move.
 
@@ -191,12 +191,12 @@ Items without `href` are buttons. Use `active` for the dot that shows an open ap
 <MdxTable>
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| label | string | — | The name of the item: accessible name and tooltip. |
-| href | string | — | Makes the item a link. Without it, it is a button. |
+| label | string | None | The name of the item: accessible name and tooltip. |
+| href | string | None | Makes the item a link. Without it, it is a button. |
 | active | boolean | false | Shows the dot and sets aria-current. |
-| tone | string | — | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
+| tone | string | None | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
 | disabled | boolean | false | Disables a button item. |
-| onClick | (event) => void | — | Called when the item is pressed. |
+| onClick | (event) => void | None | Called when the item is pressed. |
 </MdxTable>
 
 ### DockSeparator

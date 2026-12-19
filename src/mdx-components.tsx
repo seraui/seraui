@@ -28,7 +28,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 mt-0 scroll-mt-24"
       {...props}
     >
-      React {children} 
+      {children}
     </h1>
   );
 },

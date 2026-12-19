@@ -404,26 +404,14 @@ export function FormBoldLogo({ className, ...props }: IconProps) {
   );
 }
 
-export function PimjoLogo({ className, ...props }: IconProps) {
+export function SeraLogo({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 200 200"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
+    <img
+      src="/logo.svg"
+      alt=""
+      aria-hidden
+      draggable={false}
       className={cn("size-full rounded-xl", className)}
-      {...props}
-    >
-      <path
-        d="M0 53.333C0 23.878 23.878 0 53.333 0h93.334C176.122 0 200 23.878 200 53.333v93.334C200 176.122 176.122 200 146.667 200H53.333C23.878 200 0 176.122 0 146.667V53.333z"
-        fill="#fff"
-      />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M145.333 89.202c0 23.564-19.102 42.666-42.666 42.666a42.564 42.564 0 01-15.205-2.788l-21.655 24.592c-2.021 2.295-5.807.865-5.807-2.192V89.202c0-23.564 19.103-42.667 42.667-42.667s42.666 19.103 42.666 42.667zm-22.655 0c0 11.052-8.959 20.011-20.011 20.011s-20.011-8.959-20.011-20.011 8.959-20.011 20.011-20.011 20.011 8.959 20.011 20.01z"
-        fill="#725CFF"
-      />
-    </svg>
+    />
   );
 }
