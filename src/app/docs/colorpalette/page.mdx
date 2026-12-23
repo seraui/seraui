@@ -47,10 +47,11 @@ import { AI } from "@/components/site/ai-button";
 import ColorPaletteView from "./colorpalette-view";
 import PaletteSwatches from "./examples/swatches";
 import PaletteBrand from "./examples/brand";
+import PalettePresets from "./examples/presets";
 
 # Shadcn Color Palette <AI dir="left"/>
 
-Make a palette from one base colour. Pick a colour, then choose a 50 to 950 scale like Tailwind's, or a colour harmony (complementary, split, analogous, triadic or tetradic). Every swatch shows its contrast with its own text colour, copies as HEX, RGB or HSL when you press it, and the whole palette exports as CSS variables, a Tailwind `@theme` block or JSON. The colour maths is written inside the component, so there is no colour library to install.
+Make a palette from one base colour. Pick a colour, then choose a 50 to 950 scale like Tailwind's, or a colour harmony (complementary, split, analogous, triadic or tetradic). Every swatch shows its contrast with its own text colour, copies as HEX, RGB or HSL when you press it, and the whole palette exports as CSS variables, a Tailwind `@theme` block or JSON. The colour maths is written inside the component, so there is no colour library to install. Twenty built-in palettes are included for when you want a starting point without picking a base colour.
 
 <Tabs defaultValue="preview">
   <TabsList>
@@ -111,6 +112,23 @@ The layout follows the width of the component, not the screen, so it also fits a
   </TabsContent>
 </Tabs>
 
+## Built-in Palettes
+
+Twenty ready-made palettes ship with the component. `presetPalettes` lists each name and its colours, and `presetPaletteGroups(preset)` turns one into the groups `ColorPalette` and `exportPalette` take, so a preset copies and exports like a generated palette.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<PalettePresets />} componentName="colorpalette-presets" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/colorpalette/examples/presets.tsx" />
+  </TabsContent>
+</Tabs>
+
 ## Use the Palette
 
 Turn off the menus and the export with `showControls` and `showExport`, and use `onColorChange` to colour your own page from the shades.
@@ -133,12 +151,15 @@ Turn off the menus and the export with `showControls` and `showExport`, and use 
 The colour functions are exported, so you can use them without the component.
 
 ```tsx
-import { generatePalette, exportPalette, contrastRatio, parseHex } from "@/components/ui/colorpalette";
+import { generatePalette, exportPalette, contrastRatio, parseHex, presetPalettes, presetPaletteGroups } from "@/components/ui/colorpalette";
 
 const groups = generatePalette("#0EA5E9", "shades");
 exportPalette(groups, "tailwind"); // "@theme { --color-brand-50: #F0F9FF; ... }"
 contrastRatio("#FFFFFF", "#0EA5E9"); // 2.77
 parseHex("0ea5e9"); // "#0EA5E9"
+presetPalettes.length; // 20
+presetPaletteGroups(presetPalettes[0]); // the Ocean palette, as groups
+exportPalette(presetPaletteGroups(presetPalettes[0]), "css"); // ":root { --brand-ocean-1: #073B4C; ... }"
 ```
 
 ## Accessibility
