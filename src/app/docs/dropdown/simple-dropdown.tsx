@@ -49,8 +49,11 @@ export default function SimpleDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" iconRight={<ChevronDownIcon />}>
-          Actions
+        <Button variant="outline">
+          <span className="inline-flex items-center gap-2">
+            Actions
+            <ChevronDownIcon />
+          </span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48" align="start">

@@ -3,7 +3,9 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+
+type ButtonProps = React.ComponentProps<typeof Button>;
 
 const icon = {
   xmlns: "http://www.w3.org/2000/svg",
@@ -117,11 +119,11 @@ export function CopyButton({
           isCopied && "animate-jiggle bg-success/15 motion-reduce:animate-none",
           className
         )}
-        iconLeft={isCopied ? <CheckIcon /> : <CopyIcon />}
         onClick={handleClick}
         {...props}
       >
-        <span className={cn(isCopied && "font-semibold")}>
+        <span className={cn("inline-flex items-center gap-2", isCopied && "font-semibold")}>
+          {isCopied ? <CheckIcon /> : <CopyIcon />}
           {isCopied ? copiedLabel : label}
         </span>
       </Button>
@@ -220,11 +222,11 @@ export function ProcessingButton({
           className
         )}
         aria-busy={state === "processing" || undefined}
-        iconLeft={content.icon}
         onClick={handleClick}
         {...props}
       >
-        <span className={cn(state !== "idle" && "font-semibold")}>
+        <span className={cn("inline-flex items-center gap-2", state !== "idle" && "font-semibold")}>
+          {content.icon}
           {content.label}
         </span>
       </Button>
