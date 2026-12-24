@@ -1,123 +1,169 @@
-# Seraui Documentation
+# Sera UI
 
-> Free and open-source UI component library for React, Next.js, and JSX/TSX frameworks. Styled with Tailwind CSS, empowers developers to create fast, beautiful, and customizable user interfaces for modern web projects. Easily copy and paste into your apps. Accessible. Customizable. Open Source.
+> Sera UI is an open-source, shadcn-compatible registry of animated React components, text effects, backgrounds and landing page sections. The shadcn CLI copies the source into your project, where most components follow your own theme. Built with TypeScript and Tailwind CSS v4. MIT licensed.
 
-This documentation covers all basic aspects and components of Sera UI or seraui.
+## Overview
 
-## Documentation sections
+- [Introduction](https://seraui.com/docs): Sera UI is an open-source React component library you add with the shadcn CLI. Components are accessible, easy to change and built with Tailwind CSS, with few dependencies and keyboard support.
+- [Installation](https://seraui.com/docs/installation): How to set up your project and add Sera UI components with the shadcn CLI or by hand. Requirements, steps for Tailwind CSS v4, and fixes for common problems.
 
-### Getting started
+## Install a component
 
-- [Introduction](https://seraui.com/docs)
-- [License](https://github.com/seraui/seraui/blob/main/LICENSE)
+Sera UI needs React, Tailwind CSS v4 and the `cn` helper that `npx shadcn@latest init` creates. Then add any component by name. The name is the last part of its docs URL:
 
-### Installation
+```bash
+npx shadcn@latest add "https://seraui.com/registry/<name>.json"
+```
 
-- [Seraui installation docs](https://seraui.com/docs/installation)
+## Components
 
-> Note: We have the exact same installation process as shadcn/ui.
+### Buttons & Actions
 
-- [Next.js](https://ui.shadcn.com/docs/installation/next)
-- [Vite](https://ui.shadcn.com/docs/installation/vite)
-- [Laravel](https://ui.shadcn.com/docs/installation/laravel)
-- [React Router](https://ui.shadcn.com/docs/installation/react-router)
-- [Astro](https://ui.shadcn.com/docs/installation/astro)
-- [Tanstack Start](https://ui.shadcn.com/docs/installation/tanstack)
-- [Tanstack Router](https://ui.shadcn.com/docs/installation/tanstack-router)
-- [Manual](https://ui.shadcn.com/docs/installation/manual)
-- [See all installation guide](https://ui.shadcn.com/docs/installation)
+- [Basic Button](https://seraui.com/docs/button): A button with a built-in ripple effect, several variants and sizes, and a loading state. Built with React and Tailwind CSS.
+- [Interactive Button](https://seraui.com/docs/interactive-button): Interactive React button components with built-in action feedback, including a copy-to-clipboard button and an async processing button with progress, success, and error states.
+- [Glow Button](https://seraui.com/docs/glow-button): A button with a soft glow that gets brighter on hover. Set the glow color. Use it for call-to-action buttons.
+- [Shimmer Button](https://seraui.com/docs/shimmer): Shimmer button and shimmer text utilities for React and Tailwind CSS. A highlight sweeps across the text, with options for color, speed, spread, angle, direction and play-once.
+- [Liquid Glass Button](https://seraui.com/docs/liquid-glass): A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode.
+- [Copy to Clipboard](https://seraui.com/docs/copybutton): A copy button that puts text on the clipboard and shows a short confirmation. Use it next to code snippets and other text people need to copy.
 
-### Components
+### Form Inputs & Controls
 
-- [3D Carousel](https://seraui.com/docs/3d-carousel)
-- [Modern Accordion](https://seraui.com/docs/accordion)
-- [Accordion Last](https://seraui.com/docs/accordion-last)
-- [Amazon Gift Card](https://seraui.com/docs/amazongift)
-- [Animated Badges](https://seraui.com/docs/animatedbadge)
-- [Announcement](https://seraui.com/docs/announcement)
-- [Aurora Text](https://seraui.com/docs/aurora)
-- [Badges](https://seraui.com/docs/badge)
-- [Bento Grid](https://seraui.com/docs/bento-grid)
-- [Buttons Component](https://seraui.com/docs/button)
-- [Card Component](https://seraui.com/docs/card)
-- [Carousel Components](https://seraui.com/docs/carousel)
-- [Developer profile](https://seraui.com/docs/codeprofile)
-- [ComboBox Component](https://seraui.com/docs/combo-box)
-- [Curved Text Component](https://seraui.com/docs/curved-text)
-- [Decrypting Text](https://seraui.com/docs/decrypting)
-- [Divider](https://seraui.com/docs/divider)
-- [Dock](https://seraui.com/docs/dock)
-- [Drawer](https://seraui.com/docs/drawer)
-- [Dropdown Menu](https://seraui.com/docs/dropdown)
-- [Falling Glitch](https://seraui.com/docs/falling-glitch)
-- [FAQ](https://seraui.com/docs/faq)
-- [File Tree](https://seraui.com/docs/filetree)
-- [FlipWords](https://seraui.com/docs/flipwords)
-- [Footer](https://seraui.com/docs/footer)
-- [Forgot Password](https://seraui.com/docs/forgotpassword)
-- [Fuzzy Text](https://seraui.com/docs/fuzzy)
-- [GlitchVault Card](https://seraui.com/docs/glitchvault)
-- [Glow Button](https://seraui.com/docs/glow-button)
-- [GlowLine](https://seraui.com/docs/glowline)
-- [Neon Gradient Card](https://seraui.com/docs/gradient)
-- [Gradient Accordion](https://seraui.com/docs/gradient-accordion)
-- [SaaS Hero](https://seraui.com/docs/hero)
-- [📖 How to Hide Table of Contents](https://seraui.com/docs/hide-toc-example)
-- [HTML Code Tabs](https://seraui.com/docs/html-code)
-- [Image Swiper](https://seraui.com/docs/imageswiper)
-- [Infinite Grid](https://seraui.com/docs/infinite-grid)
-- [Shadcn/ui (Recommended)](https://seraui.com/docs/installation)
-- [Orbits](https://seraui.com/docs/orbits)
-- [Kbd](https://seraui.com/docs/kbd)
-- [Letter Glitch](https://seraui.com/docs/letter-glitch)
-- [Liquid Glass Component](https://seraui.com/docs/liquid-glass)
-- [Login](https://seraui.com/docs/login)
-- [Magic Card](https://seraui.com/docs/magic)
-- [Logomarquee](https://seraui.com/docs/marquee)
-- [Masonary Grid](https://seraui.com/docs/masonary)
-- [Modal](https://seraui.com/docs/modal)
-- [Interactive Button](https://seraui.com/docs/interactive-button)
-- [Smooth Moving Grid](https://seraui.com/docs/moving-grid)
-- [Multi-Select Components](https://seraui.com/docs/multiselector)
-- [Navigation Components](https://seraui.com/docs/navbar)
-- [Network Visualization](https://seraui.com/docs/network)
-- [NFT Marketplace](https://seraui.com/docs/nftmarketplace)
-- [Noise Card Components](https://seraui.com/docs/noise)
-- [Noise Text](https://seraui.com/docs/noisetext)
-- [Orbiting Carousel](https://seraui.com/docs/orbit-carousel)
-- [Orbiting Skills](https://seraui.com/docs/orbiting)
-- [Password Input Components](https://seraui.com/docs/password)
-- [Portfolio Hero section](https://seraui.com/docs/portfolio)
-- [Pricing Section Component](https://seraui.com/docs/pricing)
-- [Chatbot UI](https://seraui.com/docs/prompt)
-- [Radio Buttons](https://seraui.com/docs/radio-buttons)
-- [Resize Handle Text](https://seraui.com/docs/resize-handle)
-- [Retro Button Components](https://seraui.com/docs/retro-button)
-- [Retro Card](https://seraui.com/docs/retro-card)
-- [Retro Style Accordion](https://seraui.com/docs/retro-style-accordion)
-- [Retro Form](https://seraui.com/docs/retro-style-form)
-- [Search Component](https://seraui.com/docs/search)
-- [Shimmer Button](https://seraui.com/docs/shimmer)
-- [Sign In](https://seraui.com/docs/signin)
-- [Sparkles Text](https://seraui.com/docs/sparklestext)
-- [Spotlight Card Component](https://seraui.com/docs/spotlightcard)
-- [Tabs Component](https://seraui.com/docs/tabs)
-- [Tabs View: Classic](https://seraui.com/docs/tabs-classic)
-- [Tabs View: Fancy](https://seraui.com/docs/tabs-fancy)
-- [Team Member](https://seraui.com/docs/teammember)
-- [Testimonial](https://seraui.com/docs/testimonial)
-- [Text Animation Components](https://seraui.com/docs/text)
-- [Text highlighter](https://seraui.com/docs/text-highlighter)
-- [Text Reveal Animation](https://seraui.com/docs/textreveal)
-- [3D Card Component](https://seraui.com/docs/threed-card)
-- [Number Ticker](https://seraui.com/docs/ticker)
-- [Toast](https://seraui.com/docs/toast)
-- [Two-Step Verification](https://seraui.com/docs/twostep)
-- [Verify Badge](https://seraui.com/docs/verify-badge)
-- [Video Gallery](https://seraui.com/docs/video-gallery)
-- [Video Text](https://seraui.com/docs/video-text)
-- [Modern Newsletter](https://seraui.com/docs/waitlist)
+- [Search Input](https://seraui.com/docs/search): A search input with clear button, keyboard shortcut, loading state and debounced search, plus a keyboard-friendly results list. React and Tailwind CSS.
+- [Password Input](https://seraui.com/docs/password): A password input with show / hide toggle, Caps Lock warning, strength meter and custom requirement rules. Accessible, theme aware, React and Tailwind CSS.
+- [Radio Buttons](https://seraui.com/docs/radio-buttons): Accessible radio groups for React and Tailwind CSS with default, card, tile and segmented styles.
+- [Combo Box](https://seraui.com/docs/combo-box): A searchable select for React: type to filter, single or multiple values, groups, descriptions, icons, disabled options and full keyboard support. Tailwind CSS and Motion.
+- [Multi-Select Dropdown](https://seraui.com/docs/multiselector): An accessible multi-select dropdown with search, chips, groups, descriptions, limits, clear button and form support. Keyboard friendly, works with your theme and has no dependencies. Built with React and Tailwind CSS.
+- [Command Prompt](https://seraui.com/docs/prompt): An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.
+- [Volume Slider](https://seraui.com/docs/volume-slider): A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.
+- [Star Rating](https://seraui.com/docs/rating): Accessible star rating for React and Tailwind CSS, built on radio inputs with keyboard, hover preview and read-only mode.
+- [Love React](https://seraui.com/docs/love-react): An animated heart toggle button for React and Tailwind CSS with a pop and burst effect and aria-pressed support.
+- [Pattern Lock](https://seraui.com/docs/pattern-lock): A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.
+- [Newsletter Signup](https://seraui.com/docs/waitlist): A newsletter and waitlist signup with email validation, loading, success and error states, topics, and card, inline and hero layouts. Built with React and Tailwind CSS.
 
-### Other resources
+### Badges & Feedback
 
-- [Seraui GitHub](https://github.com/seraui/seraui)
+- [Status Badge](https://seraui.com/docs/badge): A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.
+- [Animated Badge](https://seraui.com/docs/animatedbadge): A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.
+- [Verify Badge](https://seraui.com/docs/verify-badge): Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.
+- [Progress Bar](https://seraui.com/docs/progress): An animated progress bar with no dependencies. Variants, sizes, stripes, an indeterminate state and accessible progressbar semantics.
+- [Loading Spinners](https://seraui.com/docs/loaders): A set of 47 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.
+- [Toast Notification](https://seraui.com/docs/toast): Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.
+- [Announcement Banner](https://seraui.com/docs/announcement): Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.
+
+### Overlays & Disclosure
+
+- [Modal Dialog](https://seraui.com/docs/modal): Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.
+- [Slide-out Drawer](https://seraui.com/docs/drawer): A drawer that slides in from any side of the screen, with animated open and close. Use it for navigation menus and side panels.
+- [Dropdown Menu](https://seraui.com/docs/dropdown): Dropdown menus with animated open and close, several variants and any content inside. Use them for menus, user profiles and notifications.
+- [Basic Accordion](https://seraui.com/docs/accordion): An accordion that opens and closes with a short animation. Set the styling, and choose whether one item or several can be open at once. Built with React and Tailwind CSS.
+- [Fancy Accordion](https://seraui.com/docs/accordion-last): An accordion that can style its last item differently from the rest. Useful for FAQ sections and grouped content.
+- [Gradient Accordion](https://seraui.com/docs/gradient-accordion): An accordion with a gradient border that moves when an item opens. Set the gradient and styling. Works well for FAQ sections.
+
+### Cards
+
+- [Basic Card](https://seraui.com/docs/card): A card made of small parts (header, title, description, action, content, footer, media) with four looks, two sizes and a clickable mode. Built with React and Tailwind CSS.
+- [Gradient Card](https://seraui.com/docs/gradient): A card with an animated neon gradient border and glow. Presets or your own colours, border width, radius, glow strength, reduced motion support and no dependencies. Built with React and Tailwind CSS.
+- [Spotlight Card](https://seraui.com/docs/spotlightcard): A card with a light that follows the pointer, lighting up the inside, the border and an optional hidden grid. Colour presets or any colour, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.
+- [Magic Card Effect](https://seraui.com/docs/magic): A card with a glowing border and light that follow the pointer. Custom colours, size, inner spotlight, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.
+- [3D Card](https://seraui.com/docs/threed-card): A card that tilts in 3D toward the pointer, with depth, a glow and a shadow. Use it for products, profiles and featured content.
+- [Code Profile Card](https://seraui.com/docs/codeprofile): A developer profile shown as code in an editor window. Pass your own data; line numbers, syntax colors, a copy button and a status bar are built for you. React and Tailwind CSS.
+- [Team Member Card](https://seraui.com/docs/teammember): A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.
+- [Portfolio Showcase](https://seraui.com/docs/portfolio): A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.
+- [Glitch Vault Card](https://seraui.com/docs/glitchvault): A vault-style panel with a glitch animation and a locked, secure look. Fits gaming interfaces and sci-fi themed pages.
+- [Amazon Gift Card](https://seraui.com/docs/amazongift): A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS.
+- [NFT Marketplace Card](https://seraui.com/docs/nftmarketplace): A responsive NFT card with a live auction countdown, like button, price, last bid and optional link. Works without remote images, follows your theme and has no dependencies. Built with React and Tailwind CSS.
+
+### Navigation & Layout
+
+- [Basic Tabs](https://seraui.com/docs/tabs): Accessible tabs with an animated indicator, keyboard navigation and styling you can change. Use them to split content into panels.
+- [Classic Tabs](https://seraui.com/docs/tabs-classic): Tabs as big icon cards with their own gradient colors, and a content card below. Wraps on small screens, keyboard accessible, no dependencies.
+- [Fancy Tabs](https://seraui.com/docs/tabs-fancy): Side tabs with a sliding gradient highlight, icons and animated content. Stacks into a row on small screens. Keyboard accessible, no dependencies.
+- [Dock-style Tabs](https://seraui.com/docs/doctabs): A pill-shaped tab bar where the selected tab expands to show its label. Keyboard accessible, themed, no dependencies.
+- [App Dock](https://seraui.com/docs/dock): A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS.
+- [Bento Grid Layout](https://seraui.com/docs/bento-grid): A responsive bento grid of feature cards with icons, backgrounds, spans, custom content and a hover link. Follows your theme, works with the keyboard and has no dependencies. Built with React and Tailwind CSS.
+- [Masonry Grid](https://seraui.com/docs/masonary): A responsive masonry grid that balances columns by item height, works with any content, and comes with an image tile. No dependencies, no remote images. Built with React and Tailwind CSS.
+- [Section Divider](https://seraui.com/docs/divider): Section divider with solid, dashed, dotted and gradient lines, optional labels, horizontal and vertical orientation, and theme colors.
+- [Timeline Components](https://seraui.com/docs/timeline): A timeline that lists events in order, with dates and markers. Use it for project milestones, company history or activity feeds.
+- [File Tree Explorer](https://seraui.com/docs/filetree): A file tree with smooth folders, file type icons, selection and full keyboard support. No dependencies, and it follows your light and dark theme.
+
+### Carousels & Marquee
+
+- [Carousel](https://seraui.com/docs/carousel): Three carousels: a centered slider with auto play, a draggable card strip, and an expanding image gallery. Keyboard accessible, themed, no dependencies.
+- [Image Swiper Carousel](https://seraui.com/docs/imageswiper): An image swiper with touch gestures, navigation controls and animated transitions. Use it for image galleries and product photos.
+- [Orbiting Carousel](https://seraui.com/docs/orbit-carousel): A carousel that moves its items around a circle. Use it to show skills, technologies or portfolio pieces.
+- [3D Carousel](https://seraui.com/docs/3d-carousel): A ring of images that spins in 3D. Drag it, use the arrow keys or buttons, or let it turn on its own. No dependencies.
+- [Marquee Scroller](https://seraui.com/docs/marquee): An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.
+
+### Text Effects
+
+- [Text Animation](https://seraui.com/docs/text): Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text.
+- [Text Reveal Effect](https://seraui.com/docs/textreveal): Text that appears with a reveal animation as it scrolls into view. Choose the reveal effect.
+- [Random Text Reveal](https://seraui.com/docs/randomtextreveal): Text that scrambles into random letters and settles back on hover, click, scroll or mount. No dependencies, keeps your text readable for screen readers.
+- [Flip Words Animation](https://seraui.com/docs/flipwords): A heading that cycles through a list of words with a flip animation. Use it in hero headings where one word changes.
+- [Aurora Text Effect](https://seraui.com/docs/aurora): An aurora background with animated gradients and colors you can change. Use it behind hero sections and other page headers.
+- [Sparkles Text](https://seraui.com/docs/sparklestext): Text with small sparkles that twinkle around the letters. Set the colors, the number of sparkles and their size. Use it for headings and titles.
+- [Text Highlighter](https://seraui.com/docs/text-highlighter): Animated highlighter-pen effect for text. Sweeps on scroll, hover or from code, with any color, no dependencies.
+- [Fuzzy Text Effect](https://seraui.com/docs/fuzzy): A canvas text effect that shakes text with a fuzzy, glitchy distortion that grows on hover. No dependencies, theme-aware and accessible.
+- [Decrypting Text](https://seraui.com/docs/decrypting): A text effect that scrambles through random characters before settling on the real text. Set the characters and the timing.
+- [Letter Glitch Effect](https://seraui.com/docs/letter-glitch): A text effect where letters flicker through random characters. Set the characters and the timing.
+- [Noise Text](https://seraui.com/docs/noisetext): A React component that shows text on a blurred, glassy background with a grain overlay, with no image files or dependencies.
+- [Curved Text](https://seraui.com/docs/curved-text): Text that loops along a curved path. Sharp SVG, draggable, no dependencies.
+- [Number Ticker Counter](https://seraui.com/docs/ticker): An animated number counter for React. Counts up or down, formats currency, percentages and compact numbers, and starts when it scrolls into view. No dependencies.
+- [Resize Handle Text](https://seraui.com/docs/resize-handle): A selection frame with drag handles that really resizes its content. Pointer and keyboard support, size limits and a resize callback. No dependencies.
+- [Kbd Text](https://seraui.com/docs/kbd): A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.
+- [Video Text Overlay](https://seraui.com/docs/video-text): Video text component that shows a looping video through the letters. It fits its own box, follows your theme, and works without a video too.
+
+### Backgrounds & Effects
+
+- [Moving Grid Background](https://seraui.com/docs/moving-grid): An animated grid background with lines or dots, any direction and speed, pointer parallax, a soft glow, edge fade, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.
+- [Infinite Grid](https://seraui.com/docs/infinite-grid): A grid you can drag in any direction, and it keeps going without an edge. Dragging has momentum, and only the visible tiles are rendered. Use it for photo galleries and image browsers.
+- [Noise Background](https://seraui.com/docs/noise): Noise background wrapper that adds film grain to any color, gradient or card. No canvas loop, optional animation, and theme friendly.
+- [Falling Glitch Effect](https://seraui.com/docs/falling-glitch): A canvas background of falling, glitching characters. Custom colours, characters, speed and intensity, a see-through option, pause, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.
+- [Glow Line Effect](https://seraui.com/docs/glowline): A glowing line with a pulse animation. Set the colors and direction. Use it as a divider, a border or a decoration.
+- [Orbiting Circles Animation](https://seraui.com/docs/orbits): An orbiting circles showcase with pure CSS multi-ring rotation, counter-rotating nodes, and connected hub modes (spokes, spider web, full mesh). React and Tailwind CSS.
+- [Orbiting Skills](https://seraui.com/docs/orbiting): Icons of skills and technologies that circle around a center point. Use it on portfolio and about pages.
+- [Network Visualization](https://seraui.com/docs/network): A responsive network visualization with a central hub, concentric rings of avatars, animated connections, initials fallback and keyboard support.
+
+### Retro Components
+
+- [Retro-style Button](https://seraui.com/docs/retro-button): A retro button with a hard shadow that presses down on hover and click. Variants, sizes, loading, icons, asChild links, theme-aware borders and no extra dependencies beyond class-variance-authority. Built with React and Tailwind CSS.
+- [Retro-style Card](https://seraui.com/docs/retro-card): A retro card with a bright frame, bold borders and a hard shadow. Header, title, content and footer parts, accent colours, a clickable asChild option, theme-aware borders and no dependencies. Built with React and Tailwind CSS.
+- [Retro-style Accordion](https://seraui.com/docs/retro-style-accordion): A retro accordion with bold borders, a hard shadow and accent colours. Single or multiple open items, controlled or not, keyboard navigation, disabled items, theme-aware borders and no dependencies. Built with React and Tailwind CSS.
+- [Retro-style Form](https://seraui.com/docs/retro-style-form): A retro form built from a list of fields, with validation, error messages, password toggle, sections, select and text area, async submit, accent colours, accessible errors and no dependencies. Built with React and Tailwind CSS.
+
+### Authentication
+
+- [Login Form](https://seraui.com/docs/login): Login form components with validation, buttons for social sign-in, and a layout that fits small screens.
+- [Sign Up Form](https://seraui.com/docs/signin): A sign-up form with name, email and password fields, floating labels, a password strength bar and an optional step-by-step flow. Built with React and Tailwind CSS.
+- [Forgot Password Form](https://seraui.com/docs/forgotpassword): A password recovery flow in three parts: an email form that confirms the send and offers to resend, a one-digit-per-box code step, and a reset form with a strength bar. Validation, focus handling, theme aware and no dependencies. Built with React and Tailwind CSS.
+- [Two-Step Verification](https://seraui.com/docs/twostep): A two-step verification card and a standalone code input: auto-advance, paste and autofill support, a resend timer, error and success states. Built with React and Tailwind CSS.
+
+### Website Sections
+
+- [Navigation Header](https://seraui.com/docs/navbar): A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS.
+- [Hero Section](https://seraui.com/docs/hero): A hero section built from small parts: badge, title with gradient text, description, buttons, stats and a framed preview. Centered, left or split layouts, grid, dots, glow and aurora backgrounds, optional entrance animation and one small dependency (`class-variance-authority`). Built with React and Tailwind CSS.
+- [Pricing Section](https://seraui.com/docs/pricing): A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and one small animation dependency. Built with React and Tailwind CSS.
+- [Testimonial Section](https://seraui.com/docs/testimonial): A testimonial section built from small parts: card grid, masonry wall, carousel and sliding marquee, with star ratings and avatars that fall back to initials. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.
+- [FAQ Section](https://seraui.com/docs/faq): A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.
+- [Video Gallery](https://seraui.com/docs/video-gallery): A video gallery built from small parts: a grid of video cards in three styles with search and category filters, a player window made with the native dialog element, and a playlist. Videos load only when played. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.
+- [Footer Section](https://seraui.com/docs/footer): A footer built from small parts: brand, link columns, social icons, a newsletter form, a copyright row and legal links. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.
+
+### Tools & Utilities
+
+- [SVG Icon Library](https://seraui.com/docs/svg-icons): A library of 100+ SVG icons as React components: search, resize, change the stroke, and copy any icon as SVG or JSX. Works offline, accessible and no dependencies. Built with React and Tailwind CSS.
+- [Color Palette](https://seraui.com/docs/colorpalette): Make a colour palette from one base colour: a 50 to 950 scale or a colour harmony. Check text contrast, copy any value as HEX, RGB or HSL, and export CSS variables, Tailwind or JSON. Accessible and no dependencies. Built with React and Tailwind CSS.
+- [Gradient Generator](https://seraui.com/docs/gradientgen): Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS.
+- [Pattern Collection](https://seraui.com/docs/pattern): A searchable gallery of over 100 CSS background patterns: gradients, grids, dots and effects. Preview each one large, copy its code, and keep favourites. Keyboard friendly, no dependencies. Built with React and Tailwind CSS.
+- [HTML Code Runner](https://seraui.com/docs/html-code): A code block for HTML with syntax highlighting and a copy button. Use it in documentation and code examples.
+
+## Registry
+
+- [registry.json](https://seraui.com/registry/registry.json): Index of every component, in the shadcn registry format.
+- Component source: `https://seraui.com/registry/<name>.json` holds the full source code and dependencies of one component.
+- Component docs as Markdown: `https://seraui.com/docs-md/<name>.md`
+
+## Other resources
+
+- [GitHub](https://github.com/seraui/seraui): Source code and issues.
+- [License](https://github.com/seraui/seraui/blob/main/LICENSE): MIT.
+- [shadcn/ui](https://ui.shadcn.com/llms.txt): Documentation for the CLI, theming and base components that Sera UI builds on.

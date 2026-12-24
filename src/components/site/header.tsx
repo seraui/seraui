@@ -204,7 +204,7 @@ const Header = () => {
                     Sera&nbsp;UI
                   </span>
                   <span className="px-2 py-0.5 text-xs font-medium bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 rounded-full text-zinc-600 dark:text-zinc-300">
-                    1.0
+                    2.0
                   </span>
                 </div>
               </Link>

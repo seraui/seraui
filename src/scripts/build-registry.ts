@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { components } from "./components";
-import { CssVars, RegistryCss, RegistryItemSchema, RegistryType } from "./types";
+import { CssVars, RegistryCss, RegistryFile, RegistryItemSchema, RegistryType } from "./types";
 
 // Optional per-component metadata: src/app/docs/<name>/registry.meta.json
 type RegistryMeta = {
@@ -27,6 +27,13 @@ const registryPath = path.join(__dirname, "../../public/registry");
 if (!fs.existsSync(registryPath)) {
   fs.mkdirSync(registryPath);
 }
+
+// Entries for registry.json, the index the shadcn directory and MCP server read
+const indexItems: Array<
+  Omit<RegistryItemSchema, "$schema" | "files"> & {
+    files: Array<Omit<RegistryFile, "content">>;
+  }
+> = [];
 
 console.log(`Building component registry...`);
 for (const component of components) {
@@ -75,14 +82,14 @@ for (const component of components) {
         }
       }
 
-      // Add other .tsx files as additional files
-      const otherTsxFiles = dirContents.filter(file =>
-        file.endsWith('.tsx') &&
+      // Add other .ts/.tsx files as additional files. "-view" files are docs demos and don't ship.
+      const otherSourceFiles = dirContents.filter(file =>
+        /\.tsx?$/.test(file) &&
         file !== mainComponentFile &&
-        !file.includes('page.mdx')
+        !/-view(-[\w-]+)?\.tsx$/.test(file)
       );
 
-      for (const file of otherTsxFiles) {
+      for (const file of otherSourceFiles) {
         try {
           const fileContent = fs.readFileSync(path.join(componentDir, file), "utf-8");
           files.push({
@@ -142,7 +149,7 @@ for (const component of components) {
     name: component.name,
     title: component.title,
     description: component.description,
-    author: component.author ?? "Reche Soares",
+    author: component.author ?? "Sera UI",
     type: "registry:ui",
     dependencies: meta.dependencies ?? component.dependencies ?? [],
     devDependencies: meta.devDependencies ?? component.devDependencies ?? [],
@@ -160,7 +167,37 @@ for (const component of components) {
     JSON.stringify(componentSchema, null, 2)
   );
 
+  // The index must not include file contents
+  const { name, title, description, author, type, dependencies, devDependencies, registryDependencies } =
+    componentSchema;
+  indexItems.push({
+    name,
+    title,
+    description,
+    author,
+    type,
+    dependencies,
+    devDependencies,
+    registryDependencies,
+    files: files.map(({ path, type }) => ({ path, type })),
+  });
+
   console.log(`✅ Built registry for component: ${component.name}`);
 }
+
+fs.writeFileSync(
+  path.join(registryPath, "registry.json"),
+  JSON.stringify(
+    {
+      $schema: "https://ui.shadcn.com/schema/registry.json",
+      name: "seraui",
+      homepage: "https://seraui.com",
+      items: indexItems,
+    },
+    null,
+    2
+  )
+);
+console.log(`✅ Built registry index with ${indexItems.length} items`);
 
 console.log("🎉 Component Registry built successfully!");

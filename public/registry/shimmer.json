@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shimmer",
-  "title": "Shimmer",
-  "description": "A minimalistic shimmer component designed with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "title": "Shimmer Button",
+  "description": "Shimmer button and shimmer text utilities for React and Tailwind CSS. A highlight sweeps across the text, with options for color, speed, spread, angle, direction and play-once.",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "@radix-ui/react-slot",

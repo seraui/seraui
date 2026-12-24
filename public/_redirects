@@ -1,0 +1,6 @@
+# Redirects for the live site, read by Cloudflare Pages.
+/docs/modern-button /docs/interactive-button 301
+/registry/modern-button.json /registry/interactive-button.json 301
+/registry/retroButton.json /registry/retro-button.json 301
+/registry/retroCard.json /registry/retro-card.json 301
+/registry/strongPassword.json /registry/password.json 301

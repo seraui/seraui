@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tabs",
-  "title": "Tabs",
-  "description": "A minimalistic tab component designed with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "title": "Basic Tabs",
+  "description": "Accessible tabs with an animated indicator, keyboard navigation and styling you can change. Use them to split content into panels.",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

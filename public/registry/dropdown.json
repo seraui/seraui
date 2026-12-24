@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dropdown",
-  "title": "Dropdown",
-  "description": "A minimalistic dropdown component designed with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "title": "Dropdown Menu",
+  "description": "Dropdown menus with animated open and close, several variants and any content inside. Use them for menus, user profiles and notifications.",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

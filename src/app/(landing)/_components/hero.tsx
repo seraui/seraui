@@ -63,7 +63,7 @@ export const Hero = () => {
           </p>
 
           <div className="mb-6 sm:mb-8 max-w-full">
-            <CopyCommand command="npx shadcn add @seraui/hero-aurora" />
+            <CopyCommand command="npx shadcn@latest add https://seraui.com/registry/hero.json" />
           </div>
 
           {/* Action Buttons - better mobile layout */}

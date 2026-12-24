@@ -1,9 +1,9 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "amazongift",
-  "title": "Amazongift",
-  "description": "A minimalistic Amazon gift card component designed with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "title": "Amazon Gift Card",
+  "description": "A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS.",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],
@@ -21,11 +21,6 @@
     {
       "path": "amazongift-icons.tsx",
       "content": "import * as React from \"react\";\n\ntype IconProps = React.SVGProps<SVGSVGElement>;\n\nconst base = (p: IconProps): IconProps => ({\n  viewBox: \"0 0 24 24\",\n  fill: \"none\",\n  stroke: \"currentColor\",\n  strokeWidth: 2,\n  strokeLinecap: \"round\",\n  strokeLinejoin: \"round\",\n  \"aria-hidden\": true,\n  ...p,\n});\n\nexport const GiftIcon = (p: IconProps) => (\n  <svg {...base(p)}><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" /><path d=\"M12 8v13\" /><path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" /><path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" /></svg>\n);\nexport const CopyIcon = (p: IconProps) => (\n  <svg {...base(p)}><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></svg>\n);\nexport const CheckIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M20 6 9 17l-5-5\" /></svg>\n);\nexport const EyeIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>\n);\nexport const SpinnerIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M21 12a9 9 0 1 1-6.219-8.56\" /></svg>\n);\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "amazongift-view.tsx",
-      "content": "\"use client\";\n\nimport { GiftCard } from \"./amazongift\";\n\nexport default function AmazonGiftView() {\n  return (\n    <div className=\"flex w-full justify-center p-4\">\n      <GiftCard\n        onRedeem={async (code) => {\n          await new Promise((r) => setTimeout(r, 1000));\n          if (code.replace(/-/g, \"\") !== \"AS25NJZ1KLO9\") throw new Error(\"That code is not valid. Try AS25-NJZ1-KLO9.\");\n        }}\n      />\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]
