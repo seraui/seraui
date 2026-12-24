@@ -41,7 +41,7 @@ function generateComponentsFromDocs() {
         const componentName = entry.name;
         
         // Skip certain directories that aren't components or already handled
-        if (componentName === "installation" || componentName === "hide-toc-example" || componentName === "tabs") {
+        if (componentName === "installation" || componentName === "ai" || componentName === "hide-toc-example" || componentName === "tabs") {
           continue;
         }
 

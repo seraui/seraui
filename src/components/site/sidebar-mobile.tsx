@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { ScrollArea } from '@/components/site/scroll-area';
-import { navigation } from '@/constants/navigation';
+import { getActiveTopLink, navigation, topNavigation } from '@/constants/navigation';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -172,10 +172,40 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => vo
 };
 
 export const SidebarMobile = ({ onClose }: { onClose: () => void }) => {
+  const pathname = useCurrentPath();
+  const activeTopLink = getActiveTopLink(pathname);
+
   return (
     <aside className="w-full h-[calc(100%-60px)] sticky top-[60px] border-t border-zinc-100 dark:border-zinc-800 overflow-visible">
       <ScrollArea className="h-full w-full">
         <div className="py-6 px-6 relative overflow-visible">
+          <nav
+            aria-label="Main"
+            className="-mx-3 mb-5 border-b border-zinc-200/80 pb-5 dark:border-zinc-800/80"
+          >
+            <ul>
+              {topNavigation.map(item => {
+                const isActive = item.href === activeTopLink;
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={isActive ? (item.href === pathname ? 'page' : true) : undefined}
+                      className={cn(
+                        'block rounded-md px-3 py-2.5 text-base font-medium active:bg-zinc-200/70 dark:active:bg-zinc-800/70',
+                        isActive
+                          ? 'text-zinc-950 dark:text-zinc-50'
+                          : 'text-zinc-600 dark:text-zinc-400'
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           <nav role="navigation" aria-label="Documentation navigation">
             <ul className="space-y-1 relative">
               {menuData.map((item, index) => (

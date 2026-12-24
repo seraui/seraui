@@ -59,6 +59,8 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
   const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(getClaudePrompt(currentUrl))}`;
 
   const pathnameLastPart = pathname.split("/").at(-1);
+  // Only component pages have a registry item that v0 can open
+  const hasRegistryItem = !["index", "installation", "ai"].includes(componentName);
   const v0Url = `https://v0.dev/chat/api/open?url=${baseUrl}/registry/${pathnameLastPart}.json`;
 
   const handleCopyPage = async () => {
@@ -228,22 +230,24 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
               Open in Claude
             </Link>
 
-            <Link
-              href={v0Url}
-              target="_blank"
-              className="w-full flex items-center px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-150 font-medium no-underline"
-            >
-              <svg
-                fill="currentColor"
-                viewBox="0 0 147 70"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="size-4 mr-3 shrink-0"
+            {hasRegistryItem && (
+              <Link
+                href={v0Url}
+                target="_blank"
+                className="w-full flex items-center px-3 py-2 text-sm text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-150 font-medium no-underline"
               >
-                <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203zM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56z" />
-              </svg>
-              Open in v0
-            </Link>
+                <svg
+                  fill="currentColor"
+                  viewBox="0 0 147 70"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="size-4 mr-3 shrink-0"
+                >
+                  <path d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203zM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56z" />
+                </svg>
+                Open in v0
+              </Link>
+            )}
           </div>
         </div>
       )}
