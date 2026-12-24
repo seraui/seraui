@@ -1,0 +1,1856 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "seraui",
+  "homepage": "https://seraui.com",
+  "items": [
+    {
+      "name": "3d-carousel",
+      "title": "3D Carousel",
+      "description": "A ring of images that spins in 3D. Drag it, use the arrow keys or buttons, or let it turn on its own. No dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "3d-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "title": "Basic Accordion",
+      "description": "An accordion that opens and closes with a short animation. Set the styling, and choose whether one item or several can be open at once. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion-last",
+      "title": "Fancy Accordion",
+      "description": "An accordion that can style its last item differently from the rest. Useful for FAQ sections and grouped content.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "accordion-last.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "amazongift",
+      "title": "Amazon Gift Card",
+      "description": "A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "amazongift.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "amazongift-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animatedbadge",
+      "title": "Animated Badge",
+      "description": "A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "animatedbadge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement",
+      "title": "Announcement Banner",
+      "description": "Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "announcement.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aurora",
+      "title": "Aurora Text Effect",
+      "description": "An aurora background with animated gradients and colors you can change. Use it behind hero sections and other page headers.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "aurora.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Status Badge",
+      "description": "A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "title": "Bento Grid Layout",
+      "description": "A responsive bento grid of feature cards with icons, backgrounds, spans, custom content and a hover link. Follows your theme, works with the keyboard and has no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "bento-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Basic Button",
+      "description": "A button with a built-in ripple effect, several variants and sizes, and a loading state. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "action.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "commerce.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "icons.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "only.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "others.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "righticon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "social-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Basic Card",
+      "description": "A card made of small parts (header, title, description, action, content, footer, media) with four looks, two sizes and a clickable mode. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "Three carousels: a centered slider with auto play, a draggable card strip, and an expanding image gallery. Keyboard accessible, themed, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "demo-data.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "enhanced-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "imagecarousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "codeprofile",
+      "title": "Code Profile Card",
+      "description": "A developer profile shown as code in an editor window. Pass your own data; line numbers, syntax colors, a copy button and a status bar are built for you. React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "codeprofile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "colorpalette",
+      "title": "Color Palette",
+      "description": "Make a colour palette from one base colour: a 50 to 950 scale or a colour harmony. Check text contrast, copy any value as HEX, RGB or HSL, and export CSS variables, Tailwind or JSON. Accessible and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "colorpalette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combo-box",
+      "title": "Combo Box",
+      "description": "A searchable select for React: type to filter, single or multiple values, groups, descriptions, icons, disabled options and full keyboard support. Tailwind CSS and Motion.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "combo-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copybutton",
+      "title": "Copy to Clipboard",
+      "description": "A copy button that puts text on the clipboard and shows a short confirmation. Use it next to code snippets and other text people need to copy.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "copybutton.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "command-tabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "copybutton-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "curved-text",
+      "title": "Curved Text",
+      "description": "Text that loops along a curved path. Sharp SVG, draggable, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "curved-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "decrypting",
+      "title": "Decrypting Text",
+      "description": "A text effect that scrambles through random characters before settling on the real text. Set the characters and the timing.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "decrypting.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "divider",
+      "title": "Section Divider",
+      "description": "Section divider with solid, dashed, dotted and gradient lines, optional labels, horizontal and vertical orientation, and theme colors.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "title": "App Dock",
+      "description": "A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "doctabs",
+      "title": "Dock-style Tabs",
+      "description": "A pill-shaped tab bar where the selected tab expands to show its label. Keyboard accessible, themed, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "doctabs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "doctabs-gradient.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "doctabs-vertical.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Slide-out Drawer",
+      "description": "A drawer that slides in from any side of the screen, with animated open and close. Use it for navigation menus and side panels.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "title": "Dropdown Menu",
+      "description": "Dropdown menus with animated open and close, several variants and any content inside. Use them for menus, user profiles and notifications.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "dropdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "basic-dropdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "notification-dropdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "simple-dropdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "user-profile-dropdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "falling-glitch",
+      "title": "Falling Glitch Effect",
+      "description": "A canvas background of falling, glitching characters. Custom colours, characters, speed and intensity, a see-through option, pause, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "falling-glitch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "title": "FAQ Section",
+      "description": "A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "faq.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filetree",
+      "title": "File Tree Explorer",
+      "description": "A file tree with smooth folders, file type icons, selection and full keyboard support. No dependencies, and it follows your light and dark theme.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "filetree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flipwords",
+      "title": "Flip Words Animation",
+      "description": "A heading that cycles through a list of words with a flip animation. Use it in hero headings where one word changes.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "flipwords.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "title": "Footer Section",
+      "description": "A footer built from small parts: brand, link columns, social icons, a newsletter form, a copyright row and legal links. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "forgotpassword",
+      "title": "Forgot Password Form",
+      "description": "A password recovery flow in three parts: an email form that confirms the send and offers to resend, a one-digit-per-box code step, and a reset form with a strength bar. Validation, focus handling, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "forgotpassword.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fuzzy",
+      "title": "Fuzzy Text Effect",
+      "description": "A canvas text effect that shakes text with a fuzzy, glitchy distortion that grows on hover. No dependencies, theme-aware and accessible.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "fuzzy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glitchvault",
+      "title": "Glitch Vault Card",
+      "description": "A vault-style panel with a glitch animation and a locked, secure look. Fits gaming interfaces and sci-fi themed pages.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "glitchvault.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glow-button",
+      "title": "Glow Button",
+      "description": "A button with a soft glow that gets brighter on hover. Set the glow color. Use it for call-to-action buttons.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "glow-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glowline",
+      "title": "Glow Line Effect",
+      "description": "A glowing line with a pulse animation. Set the colors and direction. Use it as a divider, a border or a decoration.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "glowline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient",
+      "title": "Gradient Card",
+      "description": "A card with an animated neon gradient border and glow. Presets or your own colours, border width, radius, glow strength, reduced motion support and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gradient.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-accordion",
+      "title": "Gradient Accordion",
+      "description": "An accordion with a gradient border that moves when an item opens. Set the gradient and styling. Works well for FAQ sections.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gradient-accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradientgen",
+      "title": "Gradient Generator",
+      "description": "Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gradientgen.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hero",
+      "title": "Hero Section",
+      "description": "A hero section built from small parts: badge, title with gradient text, description, buttons, stats and a framed preview. Centered, left or split layouts, grid, dots, glow and aurora backgrounds, optional entrance animation and one small dependency (`class-variance-authority`). Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "hero.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "html-code",
+      "title": "HTML Code Runner",
+      "description": "A code block for HTML with syntax highlighting and a copy button. Use it in documentation and code examples.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "html-code.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "html-code-demo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "imageswiper",
+      "title": "Image Swiper Carousel",
+      "description": "An image swiper with touch gestures, navigation controls and animated transitions. Use it for image galleries and product photos.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "imageswiper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "infinite-grid",
+      "title": "Infinite Grid",
+      "description": "A grid you can drag in any direction, and it keeps going without an edge. Dragging has momentum, and only the visible tiles are rendered. Use it for photo galleries and image browsers.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "infinite-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "interactive-button",
+      "title": "Interactive Button",
+      "description": "Interactive React button components with built-in action feedback, including a copy-to-clipboard button and an async processing button with progress, success, and error states.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "interactive-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd Text",
+      "description": "A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "letter-glitch",
+      "title": "Letter Glitch Effect",
+      "description": "A text effect where letters flicker through random characters. Set the characters and the timing.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "letter-glitch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-glass",
+      "title": "Liquid Glass Button",
+      "description": "A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "liquid-glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loaders",
+      "title": "Loading Spinners",
+      "description": "A set of 47 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "loaders.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "title": "Login Form",
+      "description": "Login form components with validation, buttons for social sign-in, and a layout that fits small screens.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "login.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "login-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "love-react",
+      "title": "Love React",
+      "description": "An animated heart toggle button for React and Tailwind CSS with a pop and burst effect and aria-pressed support.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "love-react.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magic",
+      "title": "Magic Card Effect",
+      "description": "A card with a glowing border and light that follow the pointer. Custom colours, size, inner spotlight, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "magic.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "title": "Marquee Scroller",
+      "description": "An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "masonary",
+      "title": "Masonry Grid",
+      "description": "A responsive masonry grid that balances columns by item height, works with any content, and comes with an image tile. No dependencies, no remote images. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "masonary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "modal",
+      "title": "Modal Dialog",
+      "description": "Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "animation-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "basic-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "confirmation-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "form-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "icon-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "position-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "size-variants.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "success-modal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "variant-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "moving-grid",
+      "title": "Moving Grid Background",
+      "description": "An animated grid background with lines or dots, any direction and speed, pointer parallax, a soft glow, edge fade, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "moving-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "multiselector",
+      "title": "Multi-Select Dropdown",
+      "description": "An accessible multi-select dropdown with search, chips, groups, descriptions, limits, clear button and form support. Keyboard friendly, works with your theme and has no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "multiselector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navbar",
+      "title": "Navigation Header",
+      "description": "A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "network",
+      "title": "Network Visualization",
+      "description": "A responsive network visualization with a central hub, concentric rings of avatars, animated connections, initials fallback and keyboard support.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "network.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nftmarketplace",
+      "title": "NFT Marketplace Card",
+      "description": "A responsive NFT card with a live auction countdown, like button, price, last bid and optional link. Works without remote images, follows your theme and has no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "nftmarketplace.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "noise",
+      "title": "Noise Background",
+      "description": "Noise background wrapper that adds film grain to any color, gradient or card. No canvas loop, optional animation, and theme friendly.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "noise.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "noisetext",
+      "title": "Noise Text",
+      "description": "A React component that shows text on a blurred, glassy background with a grain overlay, with no image files or dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "noisetext.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbit-carousel",
+      "title": "Orbiting Carousel",
+      "description": "A carousel that moves its items around a circle. Use it to show skills, technologies or portfolio pieces.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "orbit-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbiting",
+      "title": "Orbiting Skills",
+      "description": "Icons of skills and technologies that circle around a center point. Use it on portfolio and about pages.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "orbiting.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbits",
+      "title": "Orbiting Circles Animation",
+      "description": "An orbiting circles showcase with pure CSS multi-ring rotation, counter-rotating nodes, and connected hub modes (spokes, spider web, full mesh). React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "orbits.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password",
+      "title": "Password Input",
+      "description": "A password input with show / hide toggle, Caps Lock warning, strength meter and custom requirement rules. Accessible, theme aware, React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "password.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "strongPassword.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pattern",
+      "title": "Pattern Collection",
+      "description": "A searchable gallery of over 100 CSS background patterns: gradients, grids, dots and effects. Preview each one large, copy its code, and keep favourites. Keyboard friendly, no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "pattern.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "patterns.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pattern-lock",
+      "title": "Pattern Lock",
+      "description": "A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "pattern-lock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "portfolio",
+      "title": "Portfolio Showcase",
+      "description": "A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "portfolio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing",
+      "title": "Pricing Section",
+      "description": "A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and one small animation dependency. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "motion"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "pricing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress Bar",
+      "description": "An animated progress bar with no dependencies. Variants, sizes, stripes, an indeterminate state and accessible progressbar semantics.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "title": "Command Prompt",
+      "description": "An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-buttons",
+      "title": "Radio Buttons",
+      "description": "Accessible radio groups for React and Tailwind CSS with default, card, tile and segmented styles.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "radio-buttons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "randomtextreveal",
+      "title": "Random Text Reveal",
+      "description": "Text that scrambles into random letters and settles back on hover, click, scroll or mount. No dependencies, keeps your text readable for screen readers.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "randomtextreveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "title": "Star Rating",
+      "description": "Accessible star rating for React and Tailwind CSS, built on radio inputs with keyboard, hover preview and read-only mode.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resize-handle",
+      "title": "Resize Handle Text",
+      "description": "A selection frame with drag handles that really resizes its content. Pointer and keyboard support, size limits and a resize callback. No dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "resize-handle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "retro-button",
+      "title": "Retro-style Button",
+      "description": "A retro button with a hard shadow that presses down on hover and click. Variants, sizes, loading, icons, asChild links, theme-aware borders and no extra dependencies beyond class-variance-authority. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "retro-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "retro-card",
+      "title": "Retro-style Card",
+      "description": "A retro card with a bright frame, bold borders and a hard shadow. Header, title, content and footer parts, accent colours, a clickable asChild option, theme-aware borders and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "retro-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "retro-style-accordion",
+      "title": "Retro-style Accordion",
+      "description": "A retro accordion with bold borders, a hard shadow and accent colours. Single or multiple open items, controlled or not, keyboard navigation, disabled items, theme-aware borders and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "retro-style-accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "retro-style-form",
+      "title": "Retro-style Form",
+      "description": "A retro form built from a list of fields, with validation, error messages, password toggle, sections, select and text area, async submit, accent colours, accessible errors and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "retro-style-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "title": "Search Input",
+      "description": "A search input with clear button, keyboard shortcut, loading state and debounced search, plus a keyboard-friendly results list. React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "search.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shimmer",
+      "title": "Shimmer Button",
+      "description": "Shimmer button and shimmer text utilities for React and Tailwind CSS. A highlight sweeps across the text, with options for color, speed, spread, angle, direction and play-once.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "shimmer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "shimmer-examples.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signin",
+      "title": "Sign Up Form",
+      "description": "A sign-up form with name, email and password fields, floating labels, a password strength bar and an optional step-by-step flow. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "signin.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "signin-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparklestext",
+      "title": "Sparkles Text",
+      "description": "Text with small sparkles that twinkle around the letters. Set the colors, the number of sparkles and their size. Use it for headings and titles.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "sparklestext.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spotlightcard",
+      "title": "Spotlight Card",
+      "description": "A card with a light that follows the pointer, lighting up the inside, the border and an optional hidden grid. Colour presets or any colour, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "spotlightcard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "svg-icons",
+      "title": "SVG Icon Library",
+      "description": "A library of 100+ SVG icons as React components: search, resize, change the stroke, and copy any icon as SVG or JSX. Works offline, accessible and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "svg-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Basic Tabs",
+      "description": "Accessible tabs with an animated indicator, keyboard navigation and styling you can change. Use them to split content into panels.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs-classic",
+      "title": "Classic Tabs",
+      "description": "Tabs as big icon cards with their own gradient colors, and a content card below. Wraps on small screens, keyboard accessible, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "tabs-classic.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs-fancy",
+      "title": "Fancy Tabs",
+      "description": "Side tabs with a sliding gradient highlight, icons and animated content. Stacks into a row on small screens. Keyboard accessible, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "tabs-fancy.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "teammember",
+      "title": "Team Member Card",
+      "description": "A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "teammember.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "testimonial",
+      "title": "Testimonial Section",
+      "description": "A testimonial section built from small parts: card grid, masonry wall, carousel and sliding marquee, with star ratings and avatars that fall back to initials. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "testimonial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "title": "Text Animation",
+      "description": "Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "glitch-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "gradient-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "masked-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "morphing-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "particle-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "shiny-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "typewriter-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text-highlighter",
+      "title": "Text Highlighter",
+      "description": "Animated highlighter-pen effect for text. Sweeps on scroll, hover or from code, with any color, no dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "text-highlighter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textreveal",
+      "title": "Text Reveal Effect",
+      "description": "Text that appears with a reveal animation as it scrolls into view. Choose the reveal effect.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "textreveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "threed-card",
+      "title": "3D Card",
+      "description": "A card that tilts in 3D toward the pointer, with depth, a glow and a shadow. Use it for products, profiles and featured content.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "threed-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ticker",
+      "title": "Number Ticker Counter",
+      "description": "An animated number counter for React. Counts up or down, formats currency, percentages and compact numbers, and starts when it scrolls into view. No dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "ticker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "title": "Timeline Components",
+      "description": "A timeline that lists events in order, with dates and markers. Use it for project milestones, company history or activity feeds.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast Notification",
+      "description": "Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "twostep",
+      "title": "Two-Step Verification",
+      "description": "A two-step verification card and a standalone code input: auto-advance, paste and autofill support, a resend timer, error and success states. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "twostep.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "twostep-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "verify-badge",
+      "title": "Verify Badge",
+      "description": "Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "verify-badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "verify-profile-example.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-gallery",
+      "title": "Video Gallery",
+      "description": "A video gallery built from small parts: a grid of video cards in three styles with search and category filters, a player window made with the native dialog element, and a playlist. Videos load only when played. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "video-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-text",
+      "title": "Video Text Overlay",
+      "description": "Video text component that shows a looping video through the letters. It fits its own box, follows your theme, and works without a video too.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "video-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume-slider",
+      "title": "Volume Slider",
+      "description": "A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "volume-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waitlist",
+      "title": "Newsletter Signup",
+      "description": "A newsletter and waitlist signup with email validation, loading, success and error states, topics, and card, inline and hero layouts. Built with React and Tailwind CSS.",
+      "author": "Reche Soares",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "waitlist.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "waitlist-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

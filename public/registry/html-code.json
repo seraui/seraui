@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "html-code",
-  "title": "Html Code",
-  "description": "A minimalistic html code component designed with React and Tailwind CSS.",
+  "title": "HTML Code Runner",
+  "description": "A code block for HTML with syntax highlighting and a copy button. Use it in documentation and code examples.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],

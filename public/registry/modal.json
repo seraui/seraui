@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "modal",
-  "title": "Modal",
-  "description": "A minimalistic modal component designed with React and Tailwind CSS.",
+  "title": "Modal Dialog",
+  "description": "Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],

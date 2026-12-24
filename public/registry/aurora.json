@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "aurora",
-  "title": "Aurora",
-  "description": "A minimalistic aurora component designed with React and Tailwind CSS.",
+  "title": "Aurora Text Effect",
+  "description": "An aurora background with animated gradients and colors you can change. Use it behind hero sections and other page headers.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],
@@ -27,11 +27,6 @@
     {
       "path": "aurora.tsx",
       "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AuroraTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  children: React.ReactNode;\n  /** Two or more CSS colors. The first is repeated at the end for a seamless loop. */\n  colors?: string[];\n  /** Higher is faster. 1 is a ten second loop. */\n  speed?: number;\n  /** Add a soft blurred glow behind the text. */\n  glow?: boolean;\n  /** Turn the movement off and keep the gradient still. */\n  animate?: boolean;\n}\n\nconst DEFAULT_COLORS = [\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"];\n\nfunction AuroraText({\n  children,\n  colors = DEFAULT_COLORS,\n  speed = 1,\n  glow = false,\n  animate = true,\n  className,\n  style,\n  ...props\n}: AuroraTextProps) {\n  const palette = colors.length > 0 ? colors : DEFAULT_COLORS;\n  const safeSpeed = Number.isFinite(speed) ? Math.max(speed, 0.1) : 1;\n  const gradient: React.CSSProperties = {\n    backgroundImage: `linear-gradient(100deg, ${[...palette, palette[0]].join(\", \")})`,\n    [\"--aurora-duration\" as string]: `${10 / safeSpeed}s`,\n  };\n  const layer =\n    \"bg-[length:200%_auto] bg-clip-text text-transparent\" +\n    (animate ? \" animate-aurora-text motion-reduce:animate-none\" : \"\");\n\n  return (\n    <span\n      data-slot=\"aurora-text\"\n      className={cn(\"relative inline-block\", className)}\n      style={style}\n      {...props}\n    >\n      <span className=\"sr-only\">{children}</span>\n      {glow && (\n        <span\n          aria-hidden=\"true\"\n          className={cn(\"absolute inset-0 select-none opacity-60 blur-xl\", layer)}\n          style={gradient}\n        >\n          {children}\n        </span>\n      )}\n      <span aria-hidden=\"true\" className={cn(\"relative\", layer)} style={gradient}>\n        {children}\n      </span>\n    </span>\n  );\n}\n\nexport { AuroraText };\nexport default AuroraText;\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "aurora-view.tsx",
-      "content": "import { AuroraText } from \"./aurora\";\n\nexport default function AuroraView() {\n  return (\n    <div className=\"flex w-full items-center justify-center p-8\">\n      <p className=\"text-center text-4xl font-bold text-foreground md:text-6xl\">\n        Create{\" \"}\n        <AuroraText colors={[\"#38BDF8\", \"#3B82F6\", \"#EC4899\"]}>beautiful</AuroraText>{\" \"}\n        things\n      </p>\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

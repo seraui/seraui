@@ -7,6 +7,7 @@
 
 import fs from "fs";
 import path from "path";
+import { getComponentTitle, getPageDescription } from "./docs-metadata";
 
 // Define the component type for generation
 interface ComponentData {
@@ -25,8 +26,8 @@ function generateComponentsFromDocs() {
   // Add the core tabs component manually since it's in a different location
   components.push({
     name: "tabs",
-    title: "Tabs",
-    description: "A minimalistic tab component designed with React and Tailwind CSS.",
+    title: getComponentTitle("tabs") ?? "Tabs",
+    description: getPageDescription("tabs") ?? "Tabs component for React and Tailwind CSS.",
     path: "../components/core/tabs.tsx",
     dependencies: [],
   });
@@ -44,33 +45,16 @@ function generateComponentsFromDocs() {
           continue;
         }
 
-        // Convert kebab-case to Title Case
-        const title = componentName
-          .split('-')
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-          .join(' ');
-
-        // Generate description based on component name
-        let description = `A minimalistic ${componentName.replace('-', ' ')} component designed with React and Tailwind CSS.`;
-        
-        // Custom descriptions for specific components
-        const customDescriptions: Record<string, string> = {
-          "amazongift": "A minimalistic Amazon gift card component designed with React and Tailwind CSS.",
-          "twostep": "A minimalistic two-step verification component designed with React and Tailwind CSS.",
-          "flipwords": "A minimalistic flip words animation component designed with React and Tailwind CSS.",
-          "pattern": "A collection of beautiful background patterns designed with React and Tailwind CSS.",
-          "accordion": "A minimalistic accordion component designed with React and Tailwind CSS.",
-          "accordion-last": "A minimalistic accordion component with last item styling designed with React and Tailwind CSS.",
-          "dropdown": "A minimalistic dropdown component designed with React and Tailwind CSS.",
-          "dock": "A minimalistic dock component designed with React and Tailwind CSS.",
-          "fuzzy": "A minimalistic fuzzy search component designed with React and Tailwind CSS.",
-          "password": "A minimalistic password input component designed with React and Tailwind CSS.",
-          "prompt": "A minimalistic prompt component designed with React and Tailwind CSS.",
-        };
-
-        if (customDescriptions[componentName]) {
-          description = customDescriptions[componentName];
-        }
+        // Title and description come from the sidebar and the docs page, with a generic fallback
+        const title =
+          getComponentTitle(componentName) ??
+          componentName
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+        const description =
+          getPageDescription(componentName) ??
+          `${title} component for React and Tailwind CSS.`;
 
         components.push({
           name: componentName,
@@ -113,8 +97,8 @@ type ComponentType = Omit<
 export const components: ComponentType[] = [
 ${components.map(component => `  {
     name: "${component.name}",
-    title: "${component.title}",
-    description: "${component.description}",
+    title: ${JSON.stringify(component.title)},
+    description: ${JSON.stringify(component.description)},
     path: "${component.path}",
     dependencies: [],
   }`).join(',\n')}

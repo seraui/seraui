@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "noise",
-  "title": "Noise",
-  "description": "A minimalistic noise component designed with React and Tailwind CSS.",
+  "title": "Noise Background",
+  "description": "Noise background wrapper that adds film grain to any color, gradient or card. No canvas loop, optional animation, and theme friendly.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],
@@ -48,11 +48,6 @@
     {
       "path": "noise.tsx",
       "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface NoiseProps extends React.HTMLAttributes<HTMLElement> {\n  /** Grain strength, from 0 to 1. */\n  intensity?: number;\n  /** Grain size. 1 is fine, larger is coarser. */\n  grainSize?: number;\n  /** Shift the grain like film. Off for reduced motion. */\n  animated?: boolean;\n  /** How the grain mixes with the background. */\n  blend?: \"overlay\" | \"soft-light\" | \"multiply\" | \"normal\";\n  as?: React.ElementType;\n}\n\nconst BLEND = {\n  overlay: \"mix-blend-overlay\",\n  \"soft-light\": \"mix-blend-soft-light\",\n  multiply: \"mix-blend-multiply\",\n  normal: \"mix-blend-normal\",\n} as const;\n\nfunction Noise({\n  intensity = 0.35,\n  grainSize = 1,\n  animated = false,\n  blend = \"overlay\",\n  as: Component = \"div\",\n  className,\n  children,\n  style,\n  ...props\n}: NoiseProps) {\n  // A small tiling noise image made by the browser, so there is no canvas loop.\n  const tile = React.useMemo(() => {\n    const freq = (0.9 / Math.max(grainSize, 0.25)).toFixed(3);\n    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/><feComponentTransfer><feFuncR type='linear' slope='2.4' intercept='-0.7'/><feFuncG type='linear' slope='2.4' intercept='-0.7'/><feFuncB type='linear' slope='2.4' intercept='-0.7'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;\n    return `url(\"data:image/svg+xml,${encodeURIComponent(svg)}\")`;\n  }, [grainSize]);\n\n  return (\n    <Component\n      data-slot=\"noise\"\n      className={cn(\"relative isolate overflow-hidden\", className)}\n      style={style}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className={cn(\n          \"pointer-events-none absolute z-0\",\n          BLEND[blend],\n          animated\n            ? \"-inset-1/2 animate-noise-shift will-change-transform motion-reduce:animate-none\"\n            : \"inset-0\"\n        )}\n        style={{\n          backgroundImage: tile,\n          backgroundSize: `${200 * grainSize}px ${200 * grainSize}px`,\n          opacity: Math.min(1, Math.max(0, intensity)),\n        }}\n      />\n      <div className=\"relative z-10 h-full\">{children}</div>\n    </Component>\n  );\n}\n\nexport { Noise };\nexport default Noise;\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "noise-view.tsx",
-      "content": "\"use client\";\n\nimport { Noise } from \"./noise\";\n\nconst cards = [\n  { name: \"Deep Ocean\", bg: \"bg-blue-700\" },\n  { name: \"Electric Purple\", bg: \"bg-violet-600\" },\n  { name: \"Forest Green\", bg: \"bg-emerald-700\" },\n  { name: \"Classic Black\", bg: \"bg-zinc-900\" },\n  { name: \"Crimson Red\", bg: \"bg-red-700\" },\n  { name: \"Vibrant Orange\", bg: \"bg-orange-500\" },\n];\n\nexport default function NoiseView() {\n  return (\n    <div className=\"grid w-full max-w-3xl grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3\">\n      {cards.map((c) => (\n        <Noise\n          key={c.name}\n          className={`${c.bg} flex aspect-[4/3] rounded-xl p-5 text-white shadow-lg`}\n          intensity={0.4}\n        >\n          <div className=\"flex h-full flex-col justify-between\">\n            <p className=\"text-lg font-semibold\">{c.name}</p>\n            <p className=\"text-sm text-white/80\">\n              A flat color with fine grain on top.\n            </p>\n          </div>\n        </Noise>\n      ))}\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

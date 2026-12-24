@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "signin",
-  "title": "Signin",
-  "description": "A minimalistic signin component designed with React and Tailwind CSS.",
+  "title": "Sign Up Form",
+  "description": "A sign-up form with name, email and password fields, floating labels, a password strength bar and an optional step-by-step flow. Built with React and Tailwind CSS.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [
@@ -23,11 +23,6 @@
     {
       "path": "signin-icons.tsx",
       "content": "import * as React from \"react\";\n\ntype IconProps = React.SVGProps<SVGSVGElement>;\n\nconst base = (p: IconProps): IconProps => ({\n  viewBox: \"0 0 24 24\",\n  fill: \"none\",\n  stroke: \"currentColor\",\n  strokeWidth: 2,\n  strokeLinecap: \"round\",\n  strokeLinejoin: \"round\",\n  \"aria-hidden\": true,\n  ...p,\n});\n\nexport const EyeIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>\n);\nexport const EyeOffIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\" /><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\" /><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\" /><path d=\"m2 2 20 20\" /></svg>\n);\nexport const ArrowRightIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" /></svg>\n);\nexport const SpinnerIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M21 12a9 9 0 1 1-6.219-8.56\" /></svg>\n);\nexport const ArrowLeftIcon = (p: IconProps) => (\n  <svg {...base(p)}><path d=\"M19 12H5\" /><path d=\"m12 19-7-7 7-7\" /></svg>\n);\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "signin-view.tsx",
-      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { SignUpForm, type SignUpValues } from \"./signin\";\n\nexport default function SignUpView() {\n  const [error, setError] = React.useState<string | null>(null);\n\n  const handleSubmit = async ({ email }: SignUpValues) => {\n    setError(null);\n    await new Promise((r) => setTimeout(r, 1200));\n    if (email.toLowerCase() === \"taken@example.com\") setError(\"This email is already used. Try signing in instead.\");\n  };\n\n  return (\n    <div className=\"flex w-full justify-center p-4\">\n      <SignUpForm\n        onSubmit={handleSubmit}\n        error={error}\n        terms=\"By creating an account, you agree to our Terms and Privacy Policy.\"\n      />\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "marquee",
-  "title": "Marquee",
-  "description": "A minimalistic marquee component designed with React and Tailwind CSS.",
+  "title": "Marquee Scroller",
+  "description": "An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],
@@ -42,11 +42,6 @@
     {
       "path": "marquee.tsx",
       "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n// An endless scrolling strip. The motion is pure CSS (the `animate-marquee`\n// utilities in globals.css), so it runs on the GPU and costs no JavaScript.\n\nexport type MarqueeProps = React.ComponentProps<\"div\"> & {\n  /** Scroll up instead of sideways. */\n  vertical?: boolean;\n  /** Reverse the direction. */\n  reverse?: boolean;\n  /** Pause while the pointer is over it or something inside has focus. */\n  pauseOnHover?: boolean;\n  /** Seconds for one full loop. Lower is faster. Default 40. */\n  duration?: number;\n  /** Space between items, as a CSS length. Default \"1rem\". */\n  gap?: string;\n  /** How many times the content is repeated. Raise it if the content is short. Default 4. */\n  repeat?: number;\n  /** Fade the edges out. Default false. */\n  fade?: boolean;\n};\n\nexport function Marquee({\n  children,\n  className,\n  vertical = false,\n  reverse = false,\n  pauseOnHover = false,\n  duration = 40,\n  gap = \"1rem\",\n  repeat = 4,\n  fade = false,\n  style,\n  ...props\n}: MarqueeProps) {\n  // Guard against 0, negative or fractional values.\n  const copies = Math.max(1, Math.floor(repeat) || 1);\n  const dir = vertical ? \"to bottom\" : \"to right\";\n\n  return (\n    <div\n      data-slot=\"marquee\"\n      data-orientation={vertical ? \"vertical\" : \"horizontal\"}\n      {...props}\n      className={cn(\n        \"group/marquee flex overflow-hidden\",\n        vertical ? \"flex-col\" : \"flex-row\",\n        className\n      )}\n      style={\n        {\n          \"--gap\": gap,\n          gap,\n          ...(fade && {\n            maskImage: `linear-gradient(${dir}, transparent, black 10%, black 90%, transparent)`,\n            WebkitMaskImage: `linear-gradient(${dir}, transparent, black 10%, black 90%, transparent)`,\n          }),\n          ...style,\n        } as React.CSSProperties\n      }\n    >\n      {Array.from({ length: copies }, (_, i) => (\n        <div\n          key={i}\n          // Only the first copy is read by screen readers; the rest are repeats.\n          aria-hidden={i > 0 || undefined}\n          // inert also removes focusable children (links, buttons) of the repeats from tab order.\n          inert={i > 0 || undefined}\n          className={cn(\n            \"flex shrink-0 justify-around\",\n            vertical ? \"animate-marquee-vertical flex-col\" : \"animate-marquee flex-row\",\n            reverse && \"[animation-direction:reverse]\",\n            pauseOnHover &&\n              \"group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]\",\n            \"will-change-transform motion-reduce:animate-none\"\n          )}\n          // Set the duration here: a var() inside the theme value would resolve once at the root.\n          style={{ gap, animationDuration: `${duration}s` }}\n        >\n          {children}\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport default Marquee;\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "marquee-view.tsx",
-      "content": "import { Marquee } from \"./marquee\";\n\nconst items = [\n  \"Design systems\", \"Accessibility\", \"Dark mode\", \"Animations\",\n  \"Forms\", \"Charts\", \"Navigation\", \"Feedback\",\n];\n\nexport default function MarqueeView() {\n  return (\n    <Marquee fade pauseOnHover duration={30} gap=\"1rem\" className=\"w-full py-2\">\n      {items.map((t) => (\n        <div\n          key={t}\n          className=\"flex h-14 items-center rounded-xl border bg-card px-6 text-sm font-medium text-title\"\n        >\n          {t}\n        </div>\n      ))}\n    </Marquee>\n  );\n}\n",
       "type": "registry:ui"
     }
   ]

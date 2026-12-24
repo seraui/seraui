@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
-  "title": "Button",
-  "description": "A minimalistic button component designed with React and Tailwind CSS.",
+  "title": "Basic Button",
+  "description": "A button with a built-in ripple effect, several variants and sizes, and a loading state. Built with React and Tailwind CSS.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [
@@ -54,11 +54,6 @@
     {
       "path": "action.tsx",
       "content": "import Button from \"./button\"\nimport {\n  DownloadIcon,\n  ShoppingCartIcon,\n  HeartIcon,\n  StarIcon,\n  ShareIcon,\n} from \"./icons\"\n\nconst ActionButton = () => {\n    return (\n      <div className=\"flex w-full flex-col items-center justify-center gap-8\">\n          {/* Action Buttons */}\n          <div className=\"flex flex-col gap-4\">\n            \n            <div className=\"flex flex-wrap items-center justify-center gap-4\">\n                <Button variant=\"default\" iconLeft={<DownloadIcon />}>\n                    Download\n                </Button>\n                <Button variant=\"default\" iconLeft={<ShoppingCartIcon />}>\n                    Add to Cart\n                </Button>\n                <Button variant=\"outline\" iconLeft={<HeartIcon />}>\n                    Add to Wishlist\n                </Button>\n                <Button variant=\"secondary\" iconLeft={<StarIcon />}>\n                    Rate Product\n                </Button>\n                <Button variant=\"ghost\" iconLeft={<ShareIcon />}>\n                    Share\n                </Button>\n            </div>\n          </div>\n      </div>\n    );\n  }\n  \n  export default ActionButton;\n  ",
-      "type": "registry:ui"
-    },
-    {
-      "path": "button-view.tsx",
-      "content": "import Button from \"./button\"\nconst ButtonView = () => {\n    return (\n      <div className=\"flex w-full flex-col items-center justify-center gap-8\">\n          {/* Basic Variants */}\n          <div className=\"flex flex-col gap-4\">\n            <div className=\"flex flex-wrap items-center justify-center gap-4\">\n                <Button variant=\"default\">Default</Button>\n                <Button variant=\"secondary\">Secondary</Button>\n                <Button variant=\"destructive\">Destructive</Button>\n                <Button variant=\"outline\">Outline</Button>\n                <Button variant=\"ghost\">Ghost</Button>\n                <Button variant=\"link\">Link</Button>\n            </div>\n          </div>\n\n          {/* Sizes and Loading */}\n          <div className=\"flex flex-col gap-4\">\n            <div className=\"flex flex-wrap items-center justify-center gap-4\">\n                <Button variant=\"default\" size=\"sm\">Small</Button>\n                <Button variant=\"default\" size=\"lg\">Large</Button>\n                <Button variant=\"default\" loading>Loading</Button>\n                <Button variant=\"outline\" loading>Loading</Button>\n            </div>\n          </div>\n      </div>\n    );\n  }\n  \n  export default ButtonView;\n  ",
       "type": "registry:ui"
     },
     {

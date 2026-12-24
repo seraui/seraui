@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text",
-  "title": "Text",
-  "description": "A minimalistic text component designed with React and Tailwind CSS.",
+  "title": "Text Animation",
+  "description": "Dependency-free animated text components for React and Tailwind CSS: entrance effects, typewriter, morphing, shiny, gradient, glitch, particle and image-masked text.",
   "author": "Reche Soares",
   "type": "registry:ui",
   "dependencies": [],
@@ -194,11 +194,6 @@
     {
       "path": "shiny-text.tsx",
       "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface ShinyTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** Seconds for one sweep. */\n  speed?: number;\n  disabled?: boolean;\n}\n\nfunction ShinyText({ speed = 3, disabled = false, className, style, children, ...props }: ShinyTextProps) {\n  return (\n    <span\n      data-slot=\"shiny-text\"\n      className={cn(\n        \"inline-block bg-[linear-gradient(110deg,color-mix(in_srgb,var(--color-foreground)_35%,transparent)_40%,var(--color-foreground)_50%,color-mix(in_srgb,var(--color-foreground)_35%,transparent)_60%)] bg-[length:250%_100%] bg-clip-text text-transparent\",\n        !disabled && \"animate-text-shine motion-reduce:animate-none\",\n        className\n      )}\n      style={{ \"--shine-duration\": `${speed}s`, ...style } as React.CSSProperties}\n      {...props}\n    >\n      {children}\n    </span>\n  );\n}\n\nexport { ShinyText };\nexport default ShinyText;\n",
-      "type": "registry:ui"
-    },
-    {
-      "path": "text-view.tsx",
-      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { TextAnimation, type TextAnimationEffect } from \"./text\";\n\nconst effects: TextAnimationEffect[] = [\"slide-in\", \"scale-in\", \"blur-in\", \"bounce\", \"pop-in\", \"wave\"];\n\nexport default function TextView() {\n  const [effect, setEffect] = React.useState<TextAnimationEffect>(\"slide-in\");\n  const [run, setRun] = React.useState(0);\n\n  return (\n    <div className=\"flex w-full flex-col items-center gap-8 p-6\">\n      <div className=\"flex flex-wrap justify-center gap-2\" role=\"group\" aria-label=\"Effect\">\n        {effects.map((name) => (\n          <button\n            key={name}\n            type=\"button\"\n            aria-pressed={effect === name}\n            onClick={() => {\n              setEffect(name);\n              setRun((r) => r + 1);\n            }}\n            className={cn(\n              \"cursor-pointer rounded-full border px-3 py-1 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50\",\n              effect === name\n                ? \"border-primary bg-primary text-primary-foreground\"\n                : \"border-border bg-card text-muted-foreground [@media(hover:hover)]:hover:text-foreground\"\n            )}\n          >\n            {name}\n          </button>\n        ))}\n        <button\n          type=\"button\"\n          onClick={() => setRun((r) => r + 1)}\n          disabled={effect === \"wave\"}\n          title={effect === \"wave\" ? \"Wave loops, so there is nothing to replay\" : undefined}\n          className=\"cursor-pointer rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97] motion-reduce:active:scale-100 [@media(hover:hover)]:hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 disabled:hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50\"\n        >\n          Replay\n        </button>\n      </div>\n      <TextAnimation\n        key={`${effect}-${run}`}\n        as=\"p\"\n        effect={effect}\n        text=\"Simplicity is the ultimate sophistication.\"\n        className=\"max-w-xl text-center text-3xl font-bold leading-[1.35] tracking-tight md:text-5xl md:leading-[1.3]\"\n      />\n    </div>\n  );\n}\n",
       "type": "registry:ui"
     },
     {
