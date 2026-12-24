@@ -6,6 +6,7 @@
 
 - [Introduction](https://seraui.com/docs): Sera UI is an open-source React component library you add with the shadcn CLI. Components are accessible, easy to change and built with Tailwind CSS, with few dependencies and keyboard support.
 - [Installation](https://seraui.com/docs/installation): How to set up your project and add Sera UI components with the shadcn CLI or by hand. Requirements, steps for Tailwind CSS v4, and fixes for common problems.
+- [Use with AI](https://seraui.com/docs/ai): Let an AI assistant find and install Sera UI components: set up the shadcn MCP server, give it llms.txt or a page as Markdown, or open a component in v0.
 
 ## Install a component
 

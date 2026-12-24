@@ -18,6 +18,7 @@ export const navigation: NavigationItem[] = [
         href: "/docs/installation",
         badge: "Updated",
       },
+      { label: "Use with AI", href: "/docs/ai", badge: "New" },
     ],
   },
   {
@@ -222,3 +223,41 @@ export const navigation: NavigationItem[] = [
     ],
   },
 ];
+
+type TopNavigationItem = {
+  label: string;
+  href: string;
+  /** Sidebar groups this link stands for. It is shown as active on every page in them. */
+  groups?: string[];
+};
+
+export const topNavigation: TopNavigationItem[] = [
+  { label: "Components", href: "/docs" },
+  {
+    label: "Sections",
+    href: "/docs/hero",
+    groups: ["Website Sections", "Authentication"],
+  },
+  {
+    label: "Effects",
+    href: "/docs/text",
+    groups: ["Text Effects", "Backgrounds & Effects"],
+  },
+  { label: "AI", href: "/docs/ai" },
+];
+
+/** The header link for a page. Docs pages outside the other links count as Components. */
+export function getActiveTopLink(pathname: string): string | undefined {
+  const path = pathname.replace(/\/$/, "");
+  if (path !== "/docs" && !path.startsWith("/docs/")) return undefined;
+
+  const group = navigation.find((item) =>
+    item.children.some((child) => child.href === path)
+  )?.label;
+
+  const match = topNavigation.find(
+    (item) =>
+      item.href === path || (group !== undefined && item.groups?.includes(group))
+  );
+  return (match ?? topNavigation[0]).href;
+}

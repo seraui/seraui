@@ -6,7 +6,10 @@ import { GitHubIcon } from "@/assets/icons/github";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SidebarMobile } from "./sidebar-mobile";
-import { BookOpen, X } from "lucide-react";
+import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { getActiveTopLink, topNavigation } from "@/constants/navigation";
+import { cn } from "@/lib/utils";
 import { Logo } from "@/assets/icons/logo";
 import { SearchModal } from "./search-modal";
 
@@ -97,6 +100,8 @@ const Header = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
+  const activeTopLink = getActiveTopLink(pathname);
 
   const toggleSidebar = () => setSidebarOpen((prev) => !prev);
 
@@ -180,7 +185,7 @@ const Header = () => {
 
       <div className="w-full sticky top-0 z-[9998] bg-white/80 dark:bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-200/80 dark:border-zinc-800/80">
         <header className="mx-auto max-w-[1536px] h-14 px-4 md:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-12">
+          <div className="flex items-center gap-4 lg:gap-8">
             <div className="flex items-center gap-4">
               <button
                 type="button"
@@ -203,27 +208,43 @@ const Header = () => {
                   <span className="font-semibold text-lg tracking-tight text-zinc-900 dark:text-zinc-100">
                     Sera&nbsp;UI
                   </span>
-                  <span className="px-2 py-0.5 text-xs font-medium bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 rounded-full text-zinc-600 dark:text-zinc-300">
+                  <span className="hidden lg:inline px-2 py-0.5 text-xs font-medium bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-zinc-700/60 rounded-full text-zinc-600 dark:text-zinc-300">
                     2.0
                   </span>
                 </div>
               </Link>
             </div>
-            <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-              <Link
-                className="flex items-center gap-2 px-2.5 py-1.5 -mx-2.5 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600"
-                href="/docs"
-              >
-                <BookOpen className="h-4 w-4" />
-                Components
-              </Link>
+            <nav
+              aria-label="Main"
+              className="hidden md:flex items-center gap-1 text-sm font-medium"
+            >
+              {topNavigation.map((item) => {
+                const isActive = item.href === activeTopLink;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={
+                      isActive ? (item.href === pathname ? "page" : true) : undefined
+                    }
+                    className={cn(
+                      "px-2.5 py-1.5 rounded-md hover:text-zinc-950 dark:hover:text-zinc-50 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 active:scale-[0.97] transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600",
+                      isActive
+                        ? "text-zinc-950 dark:text-zinc-50"
+                        : "text-zinc-600 dark:text-zinc-400"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
           <nav className="flex items-center space-x-2.5 md:space-x-3">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex items-center justify-center md:justify-between gap-3 w-9 md:w-auto md:min-w-[280px] px-0 md:px-3 h-9 rounded-md bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 hover:border-zinc-300/80 dark:hover:border-zinc-700/80 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left cursor-pointer backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600"
+              className="flex items-center justify-center md:justify-between gap-3 w-9 md:w-auto lg:min-w-[280px] px-0 md:px-3 h-9 rounded-md bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 hover:border-zinc-300/80 dark:hover:border-zinc-700/80 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left cursor-pointer backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600"
               aria-label="Search"
             >
               <div className="flex items-center gap-2">
@@ -245,7 +266,7 @@ const Header = () => {
                   Search
                 </span>
               </div>
-              <div className="hidden md:flex items-center gap-1">
+              <div className="hidden lg:flex items-center gap-1">
                 <kbd className="px-1.5 py-0.5 text-xs font-mono bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 rounded border border-zinc-300/50 dark:border-zinc-700/50">
                   Ctrl
                 </kbd>
