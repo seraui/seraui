@@ -9,7 +9,11 @@ export default function SuccessModalView() {
 
   return (
     <div className="flex justify-center p-4">
-      <Button variant="success" onClick={() => setOpen(true)}>
+      <Button
+        variant="secondary"
+        className="bg-success text-success-foreground shadow-xs hover:bg-success/90"
+        onClick={() => setOpen(true)}
+      >
         Complete order
       </Button>
 

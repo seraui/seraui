@@ -1,1 +1,16 @@
-{ "dependencies": [], "registryDependencies": ["button"] }
+{
+  "dependencies": [],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": {
+    "light": {
+      "success": "oklch(0.632 0.186 147.369)",
+      "success-foreground": "oklch(1 0 0)"
+    },
+    "dark": {
+      "success": "oklch(0.729 0.212 147.822)",
+      "success-foreground": "oklch(1 0 0)"
+    }
+  }
+}
