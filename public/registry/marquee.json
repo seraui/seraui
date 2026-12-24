@@ -3,7 +3,7 @@
   "name": "marquee",
   "title": "Marquee Scroller",
   "description": "An endless scrolling strip for logos, cards and text: horizontal or vertical, reverse, pause on hover, fading edges and adjustable speed. Pure CSS animation, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

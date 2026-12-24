@@ -3,7 +3,7 @@
   "name": "teammember",
   "title": "Team Member Card",
   "description": "A team section built from small parts: a grid and a member card in four styles (card, centered, overlay and horizontal), with social links and initials when a photo is missing. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

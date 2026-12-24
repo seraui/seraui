@@ -3,7 +3,7 @@
   "name": "toast",
   "title": "Toast Notification",
   "description": "Toast notifications with the shadcn / Sonner API: success, error, warning, info, loading and promise toasts, actions, positions and auto-dismiss. No dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

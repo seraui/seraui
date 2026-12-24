@@ -3,7 +3,7 @@
   "name": "accordion",
   "title": "Basic Accordion",
   "description": "An accordion that opens and closes with a short animation. Set the styling, and choose whether one item or several can be open at once. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

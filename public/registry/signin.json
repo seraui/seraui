@@ -3,7 +3,7 @@
   "name": "signin",
   "title": "Sign Up Form",
   "description": "A sign-up form with name, email and password fields, floating labels, a password strength bar and an optional step-by-step flow. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

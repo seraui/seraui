@@ -3,7 +3,7 @@
   "name": "noise",
   "title": "Noise Background",
   "description": "Noise background wrapper that adds film grain to any color, gradient or card. No canvas loop, optional animation, and theme friendly.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

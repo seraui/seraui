@@ -3,7 +3,7 @@
   "name": "combo-box",
   "title": "Combo Box",
   "description": "A searchable select for React: type to filter, single or multiple values, groups, descriptions, icons, disabled options and full keyboard support. Tailwind CSS and Motion.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority",

@@ -3,7 +3,7 @@
   "name": "bento-grid",
   "title": "Bento Grid Layout",
   "description": "A responsive bento grid of feature cards with icons, backgrounds, spans, custom content and a hover link. Follows your theme, works with the keyboard and has no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

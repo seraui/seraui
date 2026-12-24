@@ -3,7 +3,7 @@
   "name": "multiselector",
   "title": "Multi-Select Dropdown",
   "description": "An accessible multi-select dropdown with search, chips, groups, descriptions, limits, clear button and form support. Keyboard friendly, works with your theme and has no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

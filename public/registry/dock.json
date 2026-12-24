@@ -3,7 +3,7 @@
   "name": "dock",
   "title": "App Dock",
   "description": "A macOS-style dock that grows toward the pointer. Five looks, links or buttons, tooltips, an active dot and full keyboard support, with no animation library. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

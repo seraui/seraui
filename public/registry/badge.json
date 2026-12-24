@@ -3,7 +3,7 @@
   "name": "badge",
   "title": "Status Badge",
   "description": "A React badge component for status, labels and counts, with semantic colors, three sizes, icons, status dots and removable tags. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

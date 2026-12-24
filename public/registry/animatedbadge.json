@@ -3,7 +3,7 @@
   "name": "animatedbadge",
   "title": "Animated Badge",
   "description": "A pill badge with a light that travels around its border. Theme colors, three sizes, icons, adjustable speed and link support. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

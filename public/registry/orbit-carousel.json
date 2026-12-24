@@ -3,7 +3,7 @@
   "name": "orbit-carousel",
   "title": "Orbiting Carousel",
   "description": "A carousel that moves its items around a circle. Use it to show skills, technologies or portfolio pieces.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "footer",
   "title": "Footer Section",
   "description": "A footer built from small parts: brand, link columns, social icons, a newsletter form, a copyright row and legal links. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

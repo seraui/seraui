@@ -3,7 +3,7 @@
   "name": "glow-button",
   "title": "Glow Button",
   "description": "A button with a soft glow that gets brighter on hover. Set the glow color. Use it for call-to-action buttons.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

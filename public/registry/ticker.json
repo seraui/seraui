@@ -3,7 +3,7 @@
   "name": "ticker",
   "title": "Number Ticker Counter",
   "description": "An animated number counter for React. Counts up or down, formats currency, percentages and compact numbers, and starts when it scrolls into view. No dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

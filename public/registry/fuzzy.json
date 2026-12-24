@@ -3,7 +3,7 @@
   "name": "fuzzy",
   "title": "Fuzzy Text Effect",
   "description": "A canvas text effect that shakes text with a fuzzy, glitchy distortion that grows on hover. No dependencies, theme-aware and accessible.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

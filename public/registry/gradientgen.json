@@ -3,7 +3,7 @@
   "name": "gradientgen",
   "title": "Gradient Generator",
   "description": "Build linear, radial and conic CSS gradients: edit colour stops, angle and centre, start from a preset, and copy CSS, Tailwind, animated CSS or JSON. Keyboard friendly and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

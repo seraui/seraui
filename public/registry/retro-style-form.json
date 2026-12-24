@@ -3,7 +3,7 @@
   "name": "retro-style-form",
   "title": "Retro-style Form",
   "description": "A retro form built from a list of fields, with validation, error messages, password toggle, sections, select and text area, async submit, accent colours, accessible errors and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "shimmer",
   "title": "Shimmer Button",
   "description": "Shimmer button and shimmer text utilities for React and Tailwind CSS. A highlight sweeps across the text, with options for color, speed, spread, angle, direction and play-once.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "@radix-ui/react-slot",

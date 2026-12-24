@@ -3,7 +3,7 @@
   "name": "glitchvault",
   "title": "Glitch Vault Card",
   "description": "A vault-style panel with a glitch animation and a locked, secure look. Fits gaming interfaces and sci-fi themed pages.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

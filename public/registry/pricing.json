@@ -3,7 +3,7 @@
   "name": "pricing",
   "title": "Pricing Section",
   "description": "A pricing section built from small parts: monthly and yearly toggle, plan cards with a featured plan, feature lists, buttons and a comparison table. Responsive without media queries, keyboard friendly, theme aware and one small animation dependency. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority",

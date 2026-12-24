@@ -3,7 +3,7 @@
   "name": "announcement",
   "title": "Announcement Banner",
   "description": "Announcement pills and full-width announcement banners for launches, offers and status updates. Links, tags, dismissible banners that remember being closed. React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

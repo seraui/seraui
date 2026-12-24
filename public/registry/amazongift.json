@@ -3,7 +3,7 @@
   "name": "amazongift",
   "title": "Amazon Gift Card",
   "description": "A gift card for redeeming or revealing a code: formatted code input, loading, success and error states, a reveal-and-copy cover, accent colours and any currency. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

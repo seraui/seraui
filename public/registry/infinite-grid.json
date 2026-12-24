@@ -3,7 +3,7 @@
   "name": "infinite-grid",
   "title": "Infinite Grid",
   "description": "A grid you can drag in any direction, and it keeps going without an edge. Dragging has momentum, and only the visible tiles are rendered. Use it for photo galleries and image browsers.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

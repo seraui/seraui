@@ -3,7 +3,7 @@
   "name": "resize-handle",
   "title": "Resize Handle Text",
   "description": "A selection frame with drag handles that really resizes its content. Pointer and keyboard support, size limits and a resize callback. No dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

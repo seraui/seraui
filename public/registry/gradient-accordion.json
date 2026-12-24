@@ -3,7 +3,7 @@
   "name": "gradient-accordion",
   "title": "Gradient Accordion",
   "description": "An accordion with a gradient border that moves when an item opens. Set the gradient and styling. Works well for FAQ sections.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

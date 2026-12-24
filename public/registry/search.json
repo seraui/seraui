@@ -3,7 +3,7 @@
   "name": "search",
   "title": "Search Input",
   "description": "A search input with clear button, keyboard shortcut, loading state and debounced search, plus a keyboard-friendly results list. React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

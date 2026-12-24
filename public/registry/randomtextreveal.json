@@ -3,7 +3,7 @@
   "name": "randomtextreveal",
   "title": "Random Text Reveal",
   "description": "Text that scrambles into random letters and settles back on hover, click, scroll or mount. No dependencies, keeps your text readable for screen readers.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

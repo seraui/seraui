@@ -3,7 +3,7 @@
   "name": "glowline",
   "title": "Glow Line Effect",
   "description": "A glowing line with a pulse animation. Set the colors and direction. Use it as a divider, a border or a decoration.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

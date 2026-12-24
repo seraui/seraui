@@ -3,7 +3,7 @@
   "name": "kbd",
   "title": "Kbd Text",
   "description": "A keyboard key component for shortcuts, with themes, sizes and a pressed state. No dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

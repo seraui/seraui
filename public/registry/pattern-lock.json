@@ -3,7 +3,7 @@
   "name": "pattern-lock",
   "title": "Pattern Lock",
   "description": "A pointer-drawn pattern lock for set and unlock flows in React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

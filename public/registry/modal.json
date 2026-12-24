@@ -3,7 +3,7 @@
   "name": "modal",
   "title": "Modal Dialog",
   "description": "Accessible modal and dialog for React with six animations, six sizes, three positions, three looks (default, centered, glass) and icons. Plain React and Tailwind CSS, no extra package.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

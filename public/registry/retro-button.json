@@ -3,7 +3,7 @@
   "name": "retro-button",
   "title": "Retro-style Button",
   "description": "A retro button with a hard shadow that presses down on hover and click. Variants, sizes, loading, icons, asChild links, theme-aware borders and no extra dependencies beyond class-variance-authority. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

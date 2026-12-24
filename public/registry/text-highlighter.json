@@ -3,7 +3,7 @@
   "name": "text-highlighter",
   "title": "Text Highlighter",
   "description": "Animated highlighter-pen effect for text. Sweeps on scroll, hover or from code, with any color, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

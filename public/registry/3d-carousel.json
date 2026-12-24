@@ -3,7 +3,7 @@
   "name": "3d-carousel",
   "title": "3D Carousel",
   "description": "A ring of images that spins in 3D. Drag it, use the arrow keys or buttons, or let it turn on its own. No dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

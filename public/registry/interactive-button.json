@@ -3,7 +3,7 @@
   "name": "interactive-button",
   "title": "Interactive Button",
   "description": "Interactive React button components with built-in action feedback, including a copy-to-clipboard button and an async processing button with progress, success, and error states.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

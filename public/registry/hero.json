@@ -3,7 +3,7 @@
   "name": "hero",
   "title": "Hero Section",
   "description": "A hero section built from small parts: badge, title with gradient text, description, buttons, stats and a framed preview. Centered, left or split layouts, grid, dots, glow and aurora backgrounds, optional entrance animation and one small dependency (`class-variance-authority`). Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

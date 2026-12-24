@@ -3,7 +3,7 @@
   "name": "loaders",
   "title": "Loading Spinners",
   "description": "A set of 47 loading spinners made with CSS and SVG: spin, ring, dots, bars, ripple and more, in five sizes with any colour, plus a loading overlay. Screen reader friendly, calm under reduced motion and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

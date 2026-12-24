@@ -3,7 +3,7 @@
   "name": "timeline",
   "title": "Timeline Components",
   "description": "A timeline that lists events in order, with dates and markers. Use it for project milestones, company history or activity feeds.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

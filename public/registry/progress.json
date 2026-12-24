@@ -3,7 +3,7 @@
   "name": "progress",
   "title": "Progress Bar",
   "description": "An animated progress bar with no dependencies. Variants, sizes, stripes, an indeterminate state and accessible progressbar semantics.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "accordion-last",
   "title": "Fancy Accordion",
   "description": "An accordion that can style its last item differently from the rest. Useful for FAQ sections and grouped content.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

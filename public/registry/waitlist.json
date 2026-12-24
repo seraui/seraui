@@ -3,7 +3,7 @@
   "name": "waitlist",
   "title": "Newsletter Signup",
   "description": "A newsletter and waitlist signup with email validation, loading, success and error states, topics, and card, inline and hero layouts. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

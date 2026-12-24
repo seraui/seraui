@@ -3,7 +3,7 @@
   "name": "testimonial",
   "title": "Testimonial Section",
   "description": "A testimonial section built from small parts: card grid, masonry wall, carousel and sliding marquee, with star ratings and avatars that fall back to initials. Responsive by container width, keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

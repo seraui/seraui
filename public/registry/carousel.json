@@ -3,7 +3,7 @@
   "name": "carousel",
   "title": "Carousel",
   "description": "Three carousels: a centered slider with auto play, a draggable card strip, and an expanding image gallery. Keyboard accessible, themed, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

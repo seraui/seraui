@@ -3,7 +3,7 @@
   "name": "doctabs",
   "title": "Dock-style Tabs",
   "description": "A pill-shaped tab bar where the selected tab expands to show its label. Keyboard accessible, themed, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

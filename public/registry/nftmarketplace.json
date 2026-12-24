@@ -3,7 +3,7 @@
   "name": "nftmarketplace",
   "title": "NFT Marketplace Card",
   "description": "A responsive NFT card with a live auction countdown, like button, price, last bid and optional link. Works without remote images, follows your theme and has no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

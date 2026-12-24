@@ -3,7 +3,7 @@
   "name": "codeprofile",
   "title": "Code Profile Card",
   "description": "A developer profile shown as code in an editor window. Pass your own data; line numbers, syntax colors, a copy button and a status bar are built for you. React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

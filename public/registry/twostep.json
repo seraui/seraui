@@ -3,7 +3,7 @@
   "name": "twostep",
   "title": "Two-Step Verification",
   "description": "A two-step verification card and a standalone code input: auto-advance, paste and autofill support, a resend timer, error and success states. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

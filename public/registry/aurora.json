@@ -3,7 +3,7 @@
   "name": "aurora",
   "title": "Aurora Text Effect",
   "description": "An aurora background with animated gradients and colors you can change. Use it behind hero sections and other page headers.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "textreveal",
   "title": "Text Reveal Effect",
   "description": "Text that appears with a reveal animation as it scrolls into view. Choose the reveal effect.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

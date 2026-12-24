@@ -3,7 +3,7 @@
   "name": "svg-icons",
   "title": "SVG Icon Library",
   "description": "A library of 100+ SVG icons as React components: search, resize, change the stroke, and copy any icon as SVG or JSX. Works offline, accessible and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

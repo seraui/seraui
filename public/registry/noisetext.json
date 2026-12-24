@@ -3,7 +3,7 @@
   "name": "noisetext",
   "title": "Noise Text",
   "description": "A React component that shows text on a blurred, glassy background with a grain overlay, with no image files or dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

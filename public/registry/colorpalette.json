@@ -3,7 +3,7 @@
   "name": "colorpalette",
   "title": "Color Palette",
   "description": "Make a colour palette from one base colour: a 50 to 950 scale or a colour harmony. Check text contrast, copy any value as HEX, RGB or HSL, and export CSS variables, Tailwind or JSON. Accessible and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

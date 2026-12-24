@@ -3,7 +3,7 @@
   "name": "gradient",
   "title": "Gradient Card",
   "description": "A card with an animated neon gradient border and glow. Presets or your own colours, border width, radius, glow strength, reduced motion support and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

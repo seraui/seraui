@@ -3,7 +3,7 @@
   "name": "drawer",
   "title": "Slide-out Drawer",
   "description": "A drawer that slides in from any side of the screen, with animated open and close. Use it for navigation menus and side panels.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

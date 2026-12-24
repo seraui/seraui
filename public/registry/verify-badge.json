@@ -3,7 +3,7 @@
   "name": "verify-badge",
   "title": "Verify Badge",
   "description": "Verification badges and seals in basic, gold and premium tiers for profiles, sellers and partners. Accessible, theme aware and built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

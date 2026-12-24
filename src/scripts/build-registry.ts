@@ -149,7 +149,7 @@ for (const component of components) {
     name: component.name,
     title: component.title,
     description: component.description,
-    author: component.author ?? "Reche Soares",
+    author: component.author ?? "Sera UI",
     type: "registry:ui",
     dependencies: meta.dependencies ?? component.dependencies ?? [],
     devDependencies: meta.devDependencies ?? component.devDependencies ?? [],

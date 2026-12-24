@@ -3,7 +3,7 @@
   "name": "tabs",
   "title": "Basic Tabs",
   "description": "Accessible tabs with an animated indicator, keyboard navigation and styling you can change. Use them to split content into panels.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

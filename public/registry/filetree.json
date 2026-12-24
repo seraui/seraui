@@ -3,7 +3,7 @@
   "name": "filetree",
   "title": "File Tree Explorer",
   "description": "A file tree with smooth folders, file type icons, selection and full keyboard support. No dependencies, and it follows your light and dark theme.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

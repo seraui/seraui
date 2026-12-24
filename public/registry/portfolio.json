@@ -3,7 +3,7 @@
   "name": "portfolio",
   "title": "Portfolio Showcase",
   "description": "A portfolio hero section: pass your name, role, skills, links and an optional side card. Split or centered layout, fade-in animation, theme colors. React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

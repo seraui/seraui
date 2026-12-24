@@ -3,7 +3,7 @@
   "name": "login",
   "title": "Login Form",
   "description": "Login form components with validation, buttons for social sign-in, and a layout that fits small screens.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

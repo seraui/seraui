@@ -3,7 +3,7 @@
   "name": "video-gallery",
   "title": "Video Gallery",
   "description": "A video gallery built from small parts: a grid of video cards in three styles with search and category filters, a player window made with the native dialog element, and a playlist. Videos load only when played. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

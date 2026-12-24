@@ -3,7 +3,7 @@
   "name": "radio-buttons",
   "title": "Radio Buttons",
   "description": "Accessible radio groups for React and Tailwind CSS with default, card, tile and segmented styles.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

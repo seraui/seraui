@@ -3,7 +3,7 @@
   "name": "navbar",
   "title": "Navigation Header",
   "description": "A navigation header built from small parts: brand, links, dropdown menu, action buttons and an animated mobile menu. Default, glass, floating and transparent styles, sticky option, keyboard support and only one small dependency (class-variance-authority). Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

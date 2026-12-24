@@ -3,7 +3,7 @@
   "name": "faq",
   "title": "FAQ Section",
   "description": "A FAQ section built from small parts: a list of questions and answers with search and topic filters, three styles (divided, cards and numbered), a two-column layout and a contact box. Keyboard friendly, theme aware and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

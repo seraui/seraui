@@ -3,7 +3,7 @@
   "name": "threed-card",
   "title": "3D Card",
   "description": "A card that tilts in 3D toward the pointer, with depth, a glow and a shadow. Use it for products, profiles and featured content.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "curved-text",
   "title": "Curved Text",
   "description": "Text that loops along a curved path. Sharp SVG, draggable, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

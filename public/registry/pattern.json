@@ -3,7 +3,7 @@
   "name": "pattern",
   "title": "Pattern Collection",
   "description": "A searchable gallery of over 100 CSS background patterns: gradients, grids, dots and effects. Preview each one large, copy its code, and keep favourites. Keyboard friendly, no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

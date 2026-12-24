@@ -3,7 +3,7 @@
   "name": "tabs-classic",
   "title": "Classic Tabs",
   "description": "Tabs as big icon cards with their own gradient colors, and a content card below. Wraps on small screens, keyboard accessible, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

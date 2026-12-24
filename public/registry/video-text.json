@@ -3,7 +3,7 @@
   "name": "video-text",
   "title": "Video Text Overlay",
   "description": "Video text component that shows a looping video through the letters. It fits its own box, follows your theme, and works without a video too.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

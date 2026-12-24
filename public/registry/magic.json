@@ -3,7 +3,7 @@
   "name": "magic",
   "title": "Magic Card Effect",
   "description": "A card with a glowing border and light that follow the pointer. Custom colours, size, inner spotlight, keyboard focus support, reduced motion and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

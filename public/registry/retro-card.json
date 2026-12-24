@@ -3,7 +3,7 @@
   "name": "retro-card",
   "title": "Retro-style Card",
   "description": "A retro card with a bright frame, bold borders and a hard shadow. Header, title, content and footer parts, accent colours, a clickable asChild option, theme-aware borders and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

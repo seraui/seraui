@@ -3,7 +3,7 @@
   "name": "falling-glitch",
   "title": "Falling Glitch Effect",
   "description": "A canvas background of falling, glitching characters. Custom colours, characters, speed and intensity, a see-through option, pause, offscreen and reduced-motion handling, and no dependencies. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

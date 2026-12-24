@@ -3,7 +3,7 @@
   "name": "decrypting",
   "title": "Decrypting Text",
   "description": "A text effect that scrambles through random characters before settling on the real text. Set the characters and the timing.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

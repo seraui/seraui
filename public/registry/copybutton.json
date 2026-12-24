@@ -3,7 +3,7 @@
   "name": "copybutton",
   "title": "Copy to Clipboard",
   "description": "A copy button that puts text on the clipboard and shows a short confirmation. Use it next to code snippets and other text people need to copy.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

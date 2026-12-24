@@ -3,7 +3,7 @@
   "name": "liquid-glass",
   "title": "Liquid Glass Button",
   "description": "A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [
     "class-variance-authority"

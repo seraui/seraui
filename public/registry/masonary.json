@@ -3,7 +3,7 @@
   "name": "masonary",
   "title": "Masonry Grid",
   "description": "A responsive masonry grid that balances columns by item height, works with any content, and comes with an image tile. No dependencies, no remote images. Built with React and Tailwind CSS.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "html-code",
   "title": "HTML Code Runner",
   "description": "A code block for HTML with syntax highlighting and a copy button. Use it in documentation and code examples.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

@@ -3,7 +3,7 @@
   "name": "volume-slider",
   "title": "Volume Slider",
   "description": "A volume slider on a native range input for React and Tailwind CSS, with an icon that changes with the level.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],

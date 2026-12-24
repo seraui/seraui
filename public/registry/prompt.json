@@ -3,7 +3,7 @@
   "name": "prompt",
   "title": "Command Prompt",
   "description": "An AI prompt input with slash commands, attachments, tool chips, a model picker and send / stop, plus a working chat demo. React and Tailwind CSS, no dependencies.",
-  "author": "Reche Soares",
+  "author": "Sera UI",
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],
