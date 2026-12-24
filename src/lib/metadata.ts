@@ -1,127 +1,21 @@
 import type { Metadata } from "next";
 
-// Split keywords into chunks for better performance
-const coreKeywords = [
-  "React components",
-  "UI library",
-  "React component library",
-  "Tailwind CSS components",
-  "Framer Motion components",
-  "Next.js components",
-  "Modern UI library",
-  "Web components",
-  "React UI kit",
-  "Design system React",
-];
-
-const bangladeshiKeywords = [
-  "Bangladeshi UI library",
-  "First UI library from Bangladesh",
-  "Made in Bangladesh UI library",
-  "Bangla UI library",
-  "React UI library for Bangladesh",
-  "বাংলা UI লাইব্রেরি",
-  "রিঅ্যাক্ট কম্পোনেন্ট বাংলাদেশ",
-];
-
-const shadcnKeywords = [
-  "shadcn ui alternative",
-  "shadcn ui vs Sera UI",
-  "Free shadcn ui alternative",
-  "Lighter than shadcn ui",
-  "Easier shadcn ui",
-];
-
-const tailwindKeywords = [
-  "Tailwind CSS UI library",
-  "Tailwind CSS component library",
-  "Free Tailwind components",
-  "Best Tailwind UI kit",
-  "Tailwind CSS templates",
-];
-
-const nextjsKeywords = [
-  "Best UI library for Next.js",
-  "Next.js UI components",
-  "Next.js component library",
-  "Next.js Tailwind CSS starter",
-];
-
-// Additional comprehensive keywords for maximum SEO coverage
-const componentKeywords = [
-  "React button component",
-  "Animated button component",
-  "Tailwind CSS card component",
-  "React modal/dialog component",
-  "Accessible modal React",
-  "React data table component",
-  "React form input components",
-  "React date picker component",
-  "React dropdown/select component",
-  "React tooltip component",
-  "React spinner/loader component",
-  "React toast/notification component",
-  "React accordion component",
-  "React tabs component",
-  "React carousel/slider component",
-  "React progress bar component",
-  "React avatar component",
-  "React badge component",
-  "React breadcrumbs component",
-  "React pagination component",
-  "React skeleton loader",
-];
-
-const howToKeywords = [
-  "How to build a design system in React",
-  "How to create a React component library",
-  "How to animate components in React",
-  "How to make responsive components with Tailwind",
-  "How to add dark mode to a React app",
-  "How to build accessible forms in React",
-  "Best way to structure React components",
-  "Tutorial for building a UI library",
-  "Make my Next.js app look good",
-  "Quick UI for React projects",
-];
-
-const longTailKeywords = [
-  "Simple React UI kit",
-  "Beautiful Tailwind buttons",
-  "Lightweight Next.js components",
-  "Fast React data grid",
-  "Modern dashboard UI kit",
-  "Elegant form components",
-  "Free React admin template",
-  "Open source design system",
-  "Custom React hooks for UI",
-  "Premium UI kit alternative",
-  "React UI library examples",
-  "Next.js Tailwind tutorial",
-  "Production-ready UI library",
-  "React TypeScript components",
-  "Accessible web components",
-  "Framer Motion examples",
-  "JavaScript UI library",
-  "Headless component library",
-  "React UI patterns",
-  "Component driven development",
-  "Atomic design React",
-  "Developer-friendly UI kit",
-  "Best React libraries 2025",
-  "Free lightweight React components",
-];
-
-// Combine all keywords
 export const allKeywords = [
-  ...coreKeywords,
-  ...bangladeshiKeywords,
-  ...shadcnKeywords,
-  ...tailwindKeywords,
-  ...nextjsKeywords,
-  ...componentKeywords,
-  ...howToKeywords,
-  ...longTailKeywords,
+  "shadcn/ui components",
+  "shadcn registry",
+  "shadcn blocks",
+  "animated shadcn components",
+  "animated React components",
+  "React text effects",
+  "React background effects",
+  "landing page sections",
+  "hero section component",
+  "pricing section component",
+  "login form component",
+  "Tailwind CSS v4 components",
+  "Next.js components",
+  "open source UI components",
+  "UI library from Bangladesh",
 ];
 
 export const metadata: Metadata = {

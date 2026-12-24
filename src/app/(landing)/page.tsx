@@ -1,4 +1,5 @@
 import Header from '@/components/site/header';
+import { allKeywords } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { FeatureSection } from './_components/feature';
 import { Footer } from './_components/footer';
@@ -12,13 +13,7 @@ export const metadata: Metadata = {
   title: 'Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source',
   description:
     "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
-  keywords: [
-    'React components',
-    'UI library',
-    'Tailwind CSS',
-    'Framer Motion',
-    'TypeScript',
-  ],
+  keywords: allKeywords,
   openGraph: {
     title: 'Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source',
     description:
@@ -29,7 +24,7 @@ export const metadata: Metadata = {
         url: 'https://seraui.com/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Sera UI - Open Source React Component Library',
+        alt: 'Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source',
       },
     ],
   },
