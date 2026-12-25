@@ -1,6 +1,6 @@
-# Color Palette 
+# Shadcn Color Palette 
 
-Make a palette from one base colour. Pick a colour, then choose a 50 to 950 scale like Tailwind's, or a colour harmony (complementary, split, analogous, triadic or tetradic). Every swatch shows its contrast with its own text colour, copies as HEX, RGB or HSL when you press it, and the whole palette exports as CSS variables, a Tailwind `@theme` block or JSON. The colour maths is written inside the component, so there is no colour library to install.
+Make a palette from one base colour. Pick a colour, then choose a 50 to 950 scale like Tailwind's, or a colour harmony (complementary, split, analogous, triadic or tetradic). Every swatch shows its contrast with its own text colour, copies as HEX, RGB or HSL when you press it, and the whole palette exports as CSS variables, a Tailwind `@theme` block or JSON. The colour maths is written inside the component, so there is no colour library to install. Twenty built-in palettes are included for when you want a starting point without picking a base colour.
 
 ## Preview
 
@@ -21,6 +21,18 @@ Interactive component preview available in the web version.
 ## Code
 
 See implementation in: `src/app/docs/colorpalette/examples/swatches.tsx`
+
+## Built-in Palettes
+
+Twenty ready-made palettes ship with the component. `presetPalettes` lists each name and its colours, and `presetPaletteGroups(preset)` turns one into the groups `ColorPalette` and `exportPalette` take, so a preset copies and exports like a generated palette.
+
+## Preview
+
+Interactive component preview available in the web version.
+
+## Code
+
+See implementation in: `src/app/docs/colorpalette/examples/presets.tsx`
 
 ## Use the Palette
 
@@ -44,6 +56,9 @@ const groups = generatePalette("#0EA5E9", "shades");
 exportPalette(groups, "tailwind"); // "@theme { --color-brand-50: #F0F9FF; ... }"
 contrastRatio("#FFFFFF", "#0EA5E9"); // 2.77
 parseHex("0ea5e9"); // "#0EA5E9"
+presetPalettes.length; // 20
+presetPaletteGroups(presetPalettes[0]); // the Ocean palette, as groups
+exportPalette(presetPaletteGroups(presetPalettes[0]), "css"); // ":root { --brand-ocean-1: #073B4C; ... }"
 ```
 
 ## Accessibility
@@ -64,16 +79,16 @@ parseHex("0ea5e9"); // "#0EA5E9"
 | defaultFormat | "hex", "rgb" or "hsl" | "hex" | The first value format on the swatches. |
 | showControls | boolean | true | Show the harmony and format menus. |
 | showExport | boolean | true | Show the export box. |
-| onColorChange | (hex: string) => void | — | Called when the base colour changes. |
+| onColorChange | (hex: string) => void | None | Called when the base colour changes. |
 
 ### ColorPalette
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| groups | PaletteGroup[] | — | The swatches to show, in groups. |
+| groups | PaletteGroup[] | None | The swatches to show, in groups. |
 | format | "hex", "rgb" or "hsl" | "hex" | The value a swatch shows and copies. |
 | showContrast | boolean | true | Show the contrast badge. |
-| onCopy | (value, swatch) => void | — | Called after a swatch is copied. |
+| onCopy | (value, swatch) => void | None | Called after a swatch is copied. |
 
 ## Upgrading
 
