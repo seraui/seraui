@@ -8,7 +8,7 @@ import { MovingGrid } from '@/app/docs/moving-grid/moving-grid';
 import { SparklesText } from '@/app/docs/sparklestext/sparklestext';
 import { TextHighlighter } from '@/app/docs/text-highlighter/text-highlighter';
 import { TextReveal } from '@/app/docs/textreveal/textreveal';
-import { Section, SectionHeader } from './section';
+import { Section } from './section';
 import { Tile } from './tile';
 
 /** Small abstract posters, drawn in code so the page loads no pictures for them. */
@@ -32,13 +32,11 @@ const posters = [
 ];
 
 export const Effects = () => (
-  <Section id="effects">
-    <SectionHeader
-      id="effects"
-      title="Effects that earn a second look"
-      description="Text effects and backgrounds for the parts of a page people remember. Every one below is live."
-    />
-
+  <Section
+    id="effects"
+    title="Effects that earn a second look"
+    description="Text effects and backgrounds for the parts of a page people remember. Every one below is live."
+  >
     <ul
       role="list"
       className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"

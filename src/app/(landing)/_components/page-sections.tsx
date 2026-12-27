@@ -8,7 +8,7 @@ import LoginView from '@/app/docs/login/login-view';
 import PricingView from '@/app/docs/pricing/pricing-view';
 import { cn } from '@/lib/utils';
 import { CopyCommand } from './copy-command';
-import { Section, SectionHeader } from './section';
+import { Section } from './section';
 
 const previews = [
   { name: 'hero', label: 'Hero', View: HeroView },
@@ -41,13 +41,11 @@ export const PageSections = () => {
   };
 
   return (
-    <Section id="sections">
-      <SectionHeader
-        id="sections"
-        title="Start with whole sections"
-        description="Finished, responsive and ready for your copy. Try them here, then install the one you need."
-      />
-
+    <Section
+      id="sections"
+      title="Start with whole sections"
+      description="Finished, responsive and ready for your copy. Try them here, then install the one you need."
+    >
       <div className="overflow-hidden rounded-2xl border bg-card">
         <div className="flex flex-col gap-3 border-b p-3 lg:flex-row lg:items-center lg:justify-between">
           <div

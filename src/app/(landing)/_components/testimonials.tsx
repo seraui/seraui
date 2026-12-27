@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { Button } from '@/app/docs/button/button';
-import { Section, SectionHeader } from './section';
+import { Section } from './section';
 import {
   featuredTestimonials,
   moreTestimonials,
@@ -52,8 +52,7 @@ export const Testimonials = () => {
   };
 
   return (
-    <Section id="testimonials">
-      <SectionHeader id="testimonials" title="What developers say" />
+    <Section id="testimonials" title="What developers say">
       <Columns items={featuredTestimonials} />
 
       {/* A second set of columns, so the first six cards stay where they are. */}

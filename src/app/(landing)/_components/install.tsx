@@ -1,5 +1,5 @@
 import { CopyCommand } from './copy-command';
-import { Section, SectionHeader } from './section';
+import { Section } from './section';
 import { ThemeDemo } from './theme-demo';
 
 const points = [
@@ -18,33 +18,30 @@ const points = [
 ];
 
 export const Install = () => (
-  <Section id="install">
-    <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <SectionHeader
-          id="install"
-          title="Install in one command"
-          className="mb-6 sm:mb-8"
-        />
-        <dl className="space-y-6">
-          {points.map((point) => (
-            <div key={point.title}>
-              <dt className="font-medium">{point.title}</dt>
-              <dd className="mt-1 text-pretty text-muted-foreground">
-                {point.text}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="min-w-0 space-y-3">
-        <ThemeDemo />
-        <CopyCommand
-          command="npx shadcn@latest add https://seraui.com/registry/radio-buttons.json"
-          className="w-full"
-        />
-      </div>
+  <Section
+    id="install"
+    title="Install in one command"
+    headerClassName="mb-6 sm:mb-8"
+    columns="items-center gap-10 lg:grid-cols-2 lg:gap-16"
+    lead={
+      <dl className="space-y-6">
+        {points.map((point) => (
+          <div key={point.title}>
+            <dt className="font-medium">{point.title}</dt>
+            <dd className="mt-1 text-pretty text-muted-foreground">
+              {point.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    }
+  >
+    <div className="min-w-0 space-y-3">
+      <ThemeDemo />
+      <CopyCommand
+        command="npx shadcn@latest add https://seraui.com/registry/radio-buttons.json"
+        className="w-full"
+      />
     </div>
   </Section>
 );

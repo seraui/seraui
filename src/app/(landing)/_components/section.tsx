@@ -1,44 +1,92 @@
 import { cn } from '@/lib/utils';
 
-type SectionProps = React.ComponentProps<'section'> & { id: string };
-
-/** Shared width and spacing for every homepage section. */
-export const Section = ({ id, className, children, ...props }: SectionProps) => (
-  <section
-    id={id}
-    aria-labelledby={`${id}-title`}
-    className={cn('scroll-mt-14 py-14 sm:py-20', className)}
-    {...props}
-  >
-    <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">{children}</div>
-  </section>
-);
-
-type SectionHeaderProps = {
-  /** The same id as the section. */
+type SectionProps = {
+  /** The `#anchor` of the section. */
   id: string;
   title: string;
   description?: React.ReactNode;
+  /** Sits beside the heading on wide screens, below it on phones. */
+  action?: React.ReactNode;
+  /** Grid classes. Puts the heading in a first column and `children` in the next. */
+  columns?: string;
+  /** Goes under the heading, in its column. Only useful with `columns`. */
+  lead?: React.ReactNode;
   className?: string;
+  headerClassName?: string;
+  children: React.ReactNode;
 };
 
-export const SectionHeader = ({
+/**
+ * Shared width, spacing and heading for every homepage section. The heading is
+ * always rendered here, so the section's accessible name cannot go missing.
+ */
+export const Section = ({
   id,
   title,
   description,
+  action,
+  columns,
+  lead,
   className,
-}: SectionHeaderProps) => (
-  <div className={cn('mb-8 max-w-2xl sm:mb-10', className)}>
-    <h2
-      id={`${id}-title`}
-      className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
+  headerClassName,
+  children,
+}: SectionProps) => {
+  const titleId = `${id}-title`;
+  const spacing = 'mb-8 sm:mb-10';
+
+  const heading = (
+    <div className={cn('max-w-2xl', !action && spacing, headerClassName)}>
+      <h2
+        id={titleId}
+        className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
+      >
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-3 text-pretty text-base text-muted-foreground sm:text-lg">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+
+  const header = action ? (
+    <div
+      className={cn(
+        'flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between',
+        spacing
+      )}
     >
-      {title}
-    </h2>
-    {description && (
-      <p className="mt-3 text-pretty text-base text-muted-foreground sm:text-lg">
-        {description}
-      </p>
-    )}
-  </div>
-);
+      {heading}
+      {action}
+    </div>
+  ) : (
+    heading
+  );
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={titleId}
+      className={cn('scroll-mt-14 py-14 sm:py-20', className)}
+    >
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        {columns ? (
+          <div className={cn('grid', columns)}>
+            <div className="min-w-0">
+              {header}
+              {lead}
+            </div>
+            {children}
+          </div>
+        ) : (
+          <>
+            {header}
+            {lead}
+            {children}
+          </>
+        )}
+      </div>
+    </section>
+  );
+};

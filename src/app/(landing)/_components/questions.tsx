@@ -1,4 +1,5 @@
-import { Faq, FaqHeader, FaqList, FaqSplit } from '@/app/docs/faq/faq';
+import { FaqList } from '@/app/docs/faq/faq';
+import { Section } from './section';
 
 const items = [
   {
@@ -35,23 +36,21 @@ const items = [
   },
 ];
 
+/** `@container/faq` is what `FaqList` measures to pick its text size and padding. */
 export const Questions = () => (
-  <Faq
+  <Section
     id="faq"
-    aria-label="Frequently asked questions"
-    className="scroll-mt-14 bg-transparent [&>div]:max-w-6xl"
+    title="Questions"
+    description="Short answers to what people ask first."
+    className="@container/faq py-12 sm:py-16"
+    headerClassName="mb-0 sm:mb-0 [&>p]:mt-4 @3xl/faq:sticky @3xl/faq:top-6"
+    columns="gap-10 @3xl/faq:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/faq:gap-14"
   >
-    <FaqSplit
-      aside={
-        <FaqHeader
-          align="left"
-          title="Questions"
-          description="Short answers to what people ask first."
-          className="[&_h2]:font-semibold"
-        />
-      }
-    >
-      <FaqList items={items} type="multiple" defaultValue={['1']} />
-    </FaqSplit>
-  </Faq>
+    <FaqList
+      items={items}
+      type="multiple"
+      defaultValue={['1']}
+      className="min-w-0"
+    />
+  </Section>
 );
