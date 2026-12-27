@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "../theme";
 import { GitHubStarsLink, TopLinks, type HeaderLookProps } from "./parts";
 
-/** The full-width bar above the docs and the 404 page. */
+/** The full-width bar above the docs. */
 export const DocsBar = ({ menuButton, searchButton }: HeaderLookProps) => {
   return (
     <div className="w-full sticky top-0 z-[9998] bg-white/80 dark:bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-200/80 dark:border-zinc-800/80">
