@@ -6,7 +6,7 @@ import { CopyIcon } from '../shared/copy-icon';
 
 type InstallCommandProps = { name: RegistryName; className?: string };
 
-/** Unlike the shared CopyCommand, this wraps on phones, so the component name is never cut off. */
+/** Wraps on phones, so the component name is never cut off. */
 export const InstallCommand = ({ name, className }: InstallCommandProps) => {
   const { copied, copy } = useCopy();
   const { installCommand } = getComponentReference(name);
