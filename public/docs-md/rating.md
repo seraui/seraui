@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/rating/rating-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add rating.json
+npx shadcn@latest add "https://seraui.com/registry/rating.json"
 ```
 
 Copy the component into your project. It needs no extra packages.

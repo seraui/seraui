@@ -78,7 +78,7 @@ See implementation in: `src/app/docs/button/commerce.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add button.json
+npx shadcn@latest add "https://seraui.com/registry/button.json"
 ```
 
     Code available at: `src/app/docs/button/button.tsx`

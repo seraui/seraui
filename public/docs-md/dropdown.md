@@ -63,7 +63,7 @@ See implementation in: `src/app/docs/dropdown/notification-dropdown.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add dropdown.json
+npx shadcn@latest add "https://seraui.com/registry/dropdown.json"
 ```
 
     Code available at: `src/app/docs/dropdown/dropdown.tsx`

@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/pattern-lock/pattern-lock-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add pattern-lock.json
+npx shadcn@latest add "https://seraui.com/registry/pattern-lock.json"
 ```
 
 Copy the component into your project. It needs no extra packages.
