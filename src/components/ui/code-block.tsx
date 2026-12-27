@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, isValidElement, ReactElement } from "react
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { codeToHtml } from "shiki";
+import { useCopy } from "@/hooks/use-copy";
 import { useAnimateHeightOnUpdate } from "@/hooks/use-animate-height";
 import { ReactIcon } from "@/assets/icons/react";
 import { TypeScriptIcon } from "@/assets/icons/typescript";
@@ -121,7 +122,7 @@ const normalizeLanguage = (lang: string): string => {
 };
 
 export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const [highlightedHtml, setHighlightedHtml] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
   const [rawCode, setRawCode] = useState<string>("");
@@ -242,16 +243,6 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
     highlightCode();
   }, [rawCode, detectedLanguage]);
 
-  const copyToClipboard = async () => {
-    try {
-      await navigator.clipboard.writeText(rawCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
-    }
-  };
-
   const hasHeader = isLoading || Boolean(detectedLanguage && detectedLanguage !== "text");
 
   return (
@@ -312,7 +303,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
 
       {!isLoading && (
         <button
-          onClick={copyToClipboard}
+          onClick={() => copy(rawCode)}
           className={cn(
             "absolute right-2 flex h-[1lh] w-[1lh] cursor-pointer items-center justify-center rounded-md transition-all duration-200",
             "bg-background/80 backdrop-blur-sm border border-border",

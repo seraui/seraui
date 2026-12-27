@@ -85,38 +85,9 @@ It creates `components.json`, adds the `cn` helper in `lib/utils.ts`, and puts t
 
 ## Add a component with the CLI (recommended)
 
-Every component has a registry file at `https://seraui.com/registry/<name>.json`:
+Every component has a registry file at <RegistryUrl name="<name>" />:
 
-<PMTabs>
-  <PNPMTabContent>
-
-```bash
-pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </PNPMTabContent>
-  <NPMTabContent>
-
-```bash
-npx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </NPMTabContent>
-  <YarnTabContent>
-
-```bash
-yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </YarnTabContent>
-  <BunTabContent>
-
-```bash
-bunx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </BunTabContent>
-</PMTabs>
+<PMTabs command={`add button.json`} />
 
 The command:
 

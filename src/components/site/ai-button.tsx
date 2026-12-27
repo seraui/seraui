@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useCopy } from "@/hooks/use-copy";
+import { getRegistryUrl } from "@/lib/component-reference";
 
 interface AIButtonProps {
   dir?: "left" | "right";
@@ -10,7 +12,7 @@ interface AIButtonProps {
 
 export function AIButton({ dir = "right" }: AIButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
@@ -58,30 +60,22 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
   const chatGptUrl = `https://chatgpt.com/?model=gpt-4&q=${encodeURIComponent(getChatGPTPrompt(currentUrl))}`;
   const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(getClaudePrompt(currentUrl))}`;
 
-  const pathnameLastPart = pathname.split("/").at(-1);
   // Only component pages have a registry item that v0 can open
   const hasRegistryItem = !["index", "installation", "ai"].includes(componentName);
-  const v0Url = `https://v0.dev/chat/api/open?url=${baseUrl}/registry/${pathnameLastPart}.json`;
+  const v0Url = `https://v0.dev/chat/api/open?url=${getRegistryUrl(componentName)}`;
 
   const handleCopyPage = async () => {
-    try {
-      // Create a ChatGPT prompt with the markdown URL
-      const chatGPTPrompt =
-        componentName === "index"
-          ? `I need help understanding the SeraUI component library documentation. Please analyze this markdown documentation: ${markdownUrl}
+    // Create a ChatGPT prompt with the markdown URL
+    const chatGPTPrompt =
+      componentName === "index"
+        ? `I need help understanding the SeraUI component library documentation. Please analyze this markdown documentation: ${markdownUrl}
 
           Can you explain the overall architecture and available components?`
-          : `I need help understanding the SeraUI ${componentName} component. Please analyze this markdown documentation: ${markdownUrl}
+        : `I need help understanding the SeraUI ${componentName} component. Please analyze this markdown documentation: ${markdownUrl}
 
           Can you explain the available props, styling options, and provide usage examples?`;
 
-      await navigator.clipboard.writeText(chatGPTPrompt);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000); // Reset after 2 seconds
-      setIsOpen(false);
-    } catch (err) {
-      console.error("Failed to copy ChatGPT prompt:", err);
-    }
+    if (await copy(chatGPTPrompt)) setIsOpen(false);
   };
 
   return (
@@ -97,7 +91,7 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
             onClick={handleCopyPage}
             className="contents"
           >
-            {isCopied ? (
+            {copied ? (
               <svg
                 width="16"
                 height="16"
@@ -128,7 +122,7 @@ export function AIButton({ dir = "right" }: AIButtonProps) {
               </svg>
             )}
 
-            {isCopied ? "Copied!" : "Copy Page"}
+            {copied ? "Copied!" : "Copy Page"}
           </button>
         </div>
 

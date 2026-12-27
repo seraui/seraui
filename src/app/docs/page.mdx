@@ -116,36 +116,7 @@ New to the setup? Read the [Installation guide](/docs/installation) first. It ta
 
 Run one of these commands in your project to add a component (here, `Button`):
 
-<PMTabs>
-  <PNPMTabContent>
-
-```bash
-pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </PNPMTabContent>
-  <NPMTabContent>
-
-```bash
-npx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </NPMTabContent>
-  <YarnTabContent>
-
-```bash
-yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </YarnTabContent>
-  <BunTabContent>
-
-```bash
-bunx shadcn@latest add "https://seraui.com/registry/button.json"
-```
-
-  </BunTabContent>
-</PMTabs>
+<PMTabs command={`add button.json`} />
 
 The CLI writes the component into your project, installs the packages it needs, and adds any CSS it uses, such as animation keyframes. Every component page shows its own command in the **Installation** section.
 

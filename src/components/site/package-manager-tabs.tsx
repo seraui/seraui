@@ -3,41 +3,23 @@
 import React from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/site/tabs";
 import { PackageManagerIcon } from "@/components/site/package-manager-icon";
-import { usePackageManager, type PackageManager } from "@/contexts/package-manager-context";
+import { CodeBlock } from "@/components/ui/code-block";
+import {
+  usePackageManager,
+  type PackageManager,
+  PM_COMMANDS,
+} from "@/contexts/package-manager-context";
 
-interface PackageManagerTabsProps {
-  children: React.ReactNode;
-  className?: string;
-}
+const packageManagers = Object.keys(PM_COMMANDS) as PackageManager[];
 
-interface TabContentProps {
-  packageManager: PackageManager;
-  children: React.ReactNode;
-}
-
-// Individual tab content component
-export function PMTabContent({ packageManager, children }: TabContentProps) {
-  return (
-    <TabsContent
-      value={packageManager}
-      className="motion-safe:animate-none [&>div]:mt-4 [&_code]:motion-safe:animate-[tabs-fade-in_150ms_ease-out_both]"
-    >
-      {children}
-    </TabsContent>
-  );
-}
-
-// Main package manager tabs component
-export function PackageManagerTabs({ children, className }: PackageManagerTabsProps) {
+/** A shadcn command as one tab per package manager. */
+export function PackageManagerTabs({ command }: { command: string }) {
   const { packageManager, setPackageManager } = usePackageManager();
 
-  const packageManagers: PackageManager[] = ["npm", "pnpm", "yarn", "bun"];
-
   return (
-    <Tabs 
-      value={packageManager} 
+    <Tabs
+      value={packageManager}
       onValueChange={(value) => setPackageManager(value as PackageManager)}
-      className={className}
     >
       <TabsList>
         {packageManagers.map((pm) => (
@@ -47,27 +29,19 @@ export function PackageManagerTabs({ children, className }: PackageManagerTabsPr
           </TabsTrigger>
         ))}
       </TabsList>
-      {children}
+      {packageManagers.map((pm) => (
+        <TabsContent
+          key={pm}
+          value={pm}
+          className="motion-safe:animate-none [&>div]:mt-4 [&_code]:motion-safe:animate-[tabs-fade-in_150ms_ease-out_both]"
+        >
+          <CodeBlock>
+            <code className="language-bash">
+              {`${PM_COMMANDS[pm]} shadcn@latest ${command}`}
+            </code>
+          </CodeBlock>
+        </TabsContent>
+      ))}
     </Tabs>
   );
 }
-
-// Convenience components for each package manager
-export function NPMTabContent({ children }: { children: React.ReactNode }) {
-  return <PMTabContent packageManager="npm">{children}</PMTabContent>;
-}
-
-export function PNPMTabContent({ children }: { children: React.ReactNode }) {
-  return <PMTabContent packageManager="pnpm">{children}</PMTabContent>;
-}
-
-export function YarnTabContent({ children }: { children: React.ReactNode }) {
-  return <PMTabContent packageManager="yarn">{children}</PMTabContent>;
-}
-
-export function BunTabContent({ children }: { children: React.ReactNode }) {
-  return <PMTabContent packageManager="bun">{children}</PMTabContent>;
-}
-
-// Export alias for PackageManagerTabs
-export { PackageManagerTabs as PMTabs };

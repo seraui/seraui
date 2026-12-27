@@ -5,8 +5,8 @@ Shared domain terms for the Sera UI docs site and component registry.
 ## Site Primitives
 
 - **Tabs** (`src/components/site/tabs.tsx`): Shared Radix-based tab primitive used across docs pages (`Preview` / `Code`, `CLI` / `Manual`) and `PackageManagerTabs`. Uses an instance-scoped sliding active pill (`motion/react` `layoutId`), a borderless `TabsContent` panel, and a 150ms `ease-out` content fade-in.
-- **PackageManagerTabs** (`src/components/site/package-manager-tabs.tsx`, aliased as `PMTabs`): Tabbed command switcher synced with `PackageManagerContext` for `npm`, `pnpm`, `yarn`, and `bun`, displaying colored brand icons from `/logos/install/*.svg` and fading only the inner `<code>` command on switch.
-- **Cli** (`src/components/site/cli.tsx`): Copyable single-command install bar that resolves registry paths (`https://seraui.com/registry/<name>.json`) and syncs with `PackageManagerContext` using a sliding pill bar, `/logos/install/*.svg` icons, and a command-only fade.
+- **PackageManagerTabs** (`src/components/site/package-manager-tabs.tsx`): One shadcn command as a tab with a code block per package manager (`npm`, `pnpm`, `yarn`, `bun`), synced with `PackageManagerContext`. Shows brand icons from `/logos/install/*.svg` and fades only the inner `<code>` command on switch. MDX pages use it as `PMTabs`, exported by `cli.tsx`.
+- **Cli** (`src/components/site/cli.tsx`): Copyable single-command install bar. `add <name>.json` becomes the full install source, and a name outside the registry fails the build. Its look is `cli-bar.tsx`, which syncs with `PackageManagerContext` using a sliding pill bar, `/logos/install/*.svg` icons, and a command-only fade.
 - **PackageManagerContext** (`src/contexts/package-manager-context.tsx`): React context persisting the user's selected package manager (`npm`, `pnpm`, `yarn`, `bun`) in `localStorage` under `preferred-package-manager`.
 
 ## Registry

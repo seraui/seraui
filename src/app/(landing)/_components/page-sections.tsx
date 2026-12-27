@@ -12,9 +12,9 @@ import { CopyCommand } from './copy-command';
 import { Section } from './section';
 
 const previews = [
-  { ...getComponentReference('hero'), name: 'hero', View: HeroView },
-  { ...getComponentReference('pricing'), name: 'pricing', View: PricingView },
-  { ...getComponentReference('login'), name: 'login', View: LoginView },
+  { ...getComponentReference('hero'), View: HeroView },
+  { ...getComponentReference('pricing'), View: PricingView },
+  { ...getComponentReference('login'), View: LoginView },
 ];
 
 /** Links in the demos point to "#", which would jump to the top of this page. */

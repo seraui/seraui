@@ -1,15 +1,11 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import { useEffect, useRef, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Logo } from "@/assets/icons/logo";
-import { SidebarMobile } from "../sidebar-mobile";
-
-// Defined once so re-renders don't run the ref again and steal focus back.
-const focusOnMount = (node: HTMLDivElement | null) =>
-  node?.focus({ preventScroll: true });
+import { MobileMenuBody } from "./mobile-menu-body";
 
 /** The phone menu: a modal drawer with the main links and the docs navigation. */
 export const MobileMenu = ({
@@ -20,6 +16,12 @@ export const MobileMenu = ({
   onClose: () => void;
 }) => {
   const shouldReduceMotion = useReducedMotion();
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  // Follows `open`, not the mount: reopening during the exit animation keeps the same drawer.
+  useEffect(() => {
+    if (open) drawerRef.current?.focus({ preventScroll: true });
+  }, [open]);
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
@@ -58,7 +60,7 @@ export const MobileMenu = ({
           />
           <motion.div
             key="mobile-sidebar-drawer"
-            ref={focusOnMount}
+            ref={drawerRef}
             role="dialog"
             aria-modal="true"
             aria-label="Navigation menu"
@@ -107,7 +109,7 @@ export const MobileMenu = ({
                 <X className="size-5" />
               </button>
             </div>
-            <SidebarMobile onClose={onClose} />
+            <MobileMenuBody onClose={onClose} />
           </motion.div>
         </>
       )}

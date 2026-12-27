@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { glob } from "glob";
+import { PM_COMMANDS, type PackageManager } from "@/contexts/package-manager-context";
+import { resolveAddCommand } from "@/lib/add-command";
+import { getRegistryUrl } from "@/lib/component-reference";
 
 const docsPath = path.join(__dirname, "../app/docs");
 const publicPath = path.join(__dirname, "../../public");
@@ -17,6 +20,16 @@ interface MdxFile {
   relativePath: string;
   urlPath: string;
 }
+
+const packageManagers: [PackageManager, string][] = [
+  ["npm", "NPM"],
+  ["pnpm", "PNPM"],
+  ["yarn", "Yarn"],
+  ["bun", "Bun"],
+];
+
+const toShadcnBlock = (pm: PackageManager, command: string) =>
+  `\`\`\`bash\n${PM_COMMANDS[pm]} shadcn@latest ${resolveAddCommand(command)}\n\`\`\``;
 
 /**
  * Converts MDX content to plain Markdown by removing:
@@ -65,39 +78,24 @@ function convertMdxToMd(content: string, componentPath: string): string {
     }
   );
   
-  // Convert simple <PMTabs> to markdown
+  // Convert <PMTabs> to one code block per package manager
   mdContent = mdContent.replace(
-    /<PMTabs>([\s\S]*?)<\/PMTabs>/g,
-    (match, content) => {
-      // Extract tab contents
-      const npmMatch = content.match(/<NPMTabContent>([\s\S]*?)<\/NPMTabContent>/);
-      const pnpmMatch = content.match(/<PNPMTabContent>([\s\S]*?)<\/PNPMTabContent>/);
-      const yarnMatch = content.match(/<YarnTabContent>([\s\S]*?)<\/YarnTabContent>/);
-      const bunMatch = content.match(/<BunTabContent>([\s\S]*?)<\/BunTabContent>/);
-      
-      let result = '';
-      
-      if (npmMatch) {
-        result += '### NPM\n' + npmMatch[1].trim() + '\n\n';
-      }
-      if (pnpmMatch) {
-        result += '### PNPM\n' + pnpmMatch[1].trim() + '\n\n';
-      }
-      if (yarnMatch) {
-        result += '### Yarn\n' + yarnMatch[1].trim() + '\n\n';
-      }
-      if (bunMatch) {
-        result += '### Bun\n' + bunMatch[1].trim() + '\n\n';
-      }
-      
-      return result;
-    }
+    /<PMTabs\s+command=\{`([^`]+)`\}\s*\/>/g,
+    (match, command) =>
+      packageManagers
+        .map(([pm, label]) => `### ${label}\n${toShadcnBlock(pm, command)}`)
+        .join('\n\n')
   );
-  
+
   // Convert <Cli> component to code block
   mdContent = mdContent.replace(
     /<Cli\s+command=\{`([^`]+)`\}\s*\/>/g,
-    '```bash\nnpx shadcn@latest $1\n```'
+    (match, command) => toShadcnBlock('npm', command)
+  );
+
+  mdContent = mdContent.replace(
+    /<RegistryUrl\s+name="([^"]+)"\s*\/>/g,
+    (match, name) => `\`${getRegistryUrl(name)}\``
   );
   
   // Convert <CodeBlock> to a reference

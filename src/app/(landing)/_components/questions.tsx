@@ -36,15 +36,19 @@ const items = [
   },
 ];
 
-/** `@container/faq` is what `FaqList` measures to pick its text size and padding. */
+/**
+ * `FaqList` sizes its text and padding by a container named `faq`, which its own `Faq`
+ * wrapper would provide together with a second section and other spacing. So this section
+ * takes that name. The columns below only measure the section and do not need it.
+ */
 export const Questions = () => (
   <Section
     id="faq"
     title="Questions"
     description="Short answers to what people ask first."
     className="@container/faq py-12 sm:py-16"
-    headerClassName="mb-0 sm:mb-0 [&>p]:mt-4 @3xl/faq:sticky @3xl/faq:top-6"
-    columns="gap-10 @3xl/faq:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl/faq:gap-14"
+    headerClassName="mb-0 gap-4 sm:mb-0 @3xl:sticky @3xl:top-6"
+    columns="gap-10 @3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @3xl:gap-14"
   >
     <FaqList
       items={items}

@@ -2,17 +2,25 @@ import { navigation } from '@/constants/navigation';
 // Type only: importing the list itself would add the whole registry to the client bundle.
 import type { RegistryName } from '@/scripts/components';
 
-/** What `shadcn add` receives. The only place that decides how a Component is addressed. */
-export const getInstallSource = (name: string) =>
+/** Where the site documents a Component. */
+export const getDocsHref = (name: string) => `/docs/${name}`;
+
+/** The file that holds a Component's source for the shadcn CLI and v0. */
+export const getRegistryUrl = (name: string) =>
   `https://seraui.com/registry/${name}.json`;
 
 /**
+ * What every install command passes to `shadcn add`. Always the production URL, so that
+ * the prerendered command and the one in the browser match (React hydration error #418).
+ */
+export const getInstallSource = (name: string) => getRegistryUrl(name);
+
+/**
  * Everything the site shows about a Component, from its registry name.
- * TypeScript rejects unknown names. The throw covers MDX, which is not type-checked,
- * and Components missing from the docs navigation.
+ * TypeScript rejects unknown names. The throw covers Components missing from the docs navigation.
  */
 export const getComponentReference = (name: RegistryName) => {
-  const href = `/docs/${name}`;
+  const href = getDocsHref(name);
   const title = navigation
     .flatMap((group) => group.children)
     .find((child) => child.href === href)?.label;
@@ -24,6 +32,7 @@ export const getComponentReference = (name: RegistryName) => {
 
   const installSource = getInstallSource(name);
   return {
+    name,
     href,
     title,
     installSource,

@@ -7,14 +7,19 @@ type SectionProps = {
   description?: React.ReactNode;
   /** Sits beside the heading on wide screens, below it on phones. */
   action?: React.ReactNode;
-  /** Grid classes. Puts the heading in a first column and `children` in the next. */
-  columns?: string;
-  /** Goes under the heading, in its column. Only useful with `columns`. */
-  lead?: React.ReactNode;
   className?: string;
+  /** For the box around the title and description: its margin, gap or position. */
   headerClassName?: string;
   children: React.ReactNode;
-};
+} & (
+  | {
+      /** Grid classes. Puts the heading in a first column and `children` in the next. */
+      columns: string;
+      /** Goes under the heading, in its column. */
+      lead?: React.ReactNode;
+    }
+  | { columns?: undefined; lead?: undefined }
+);
 
 /**
  * Shared width, spacing and heading for every homepage section. The heading is
@@ -35,7 +40,7 @@ export const Section = ({
   const spacing = 'mb-8 sm:mb-10';
 
   const heading = (
-    <div className={cn('max-w-2xl', !action && spacing, headerClassName)}>
+    <div className={cn('flex max-w-2xl flex-col gap-3', !action && spacing, headerClassName)}>
       <h2
         id={titleId}
         className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
@@ -43,7 +48,7 @@ export const Section = ({
         {title}
       </h2>
       {description && (
-        <p className="mt-3 text-pretty text-base text-muted-foreground sm:text-lg">
+        <p className="text-pretty text-base text-muted-foreground sm:text-lg">
           {description}
         </p>
       )}
@@ -82,7 +87,6 @@ export const Section = ({
         ) : (
           <>
             {header}
-            {lead}
             {children}
           </>
         )}

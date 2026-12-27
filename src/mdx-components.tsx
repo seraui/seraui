@@ -2,16 +2,16 @@ import type { MDXComponents } from 'mdx/types';
 import { createSlug } from './lib/utils';
 import { CodeBlock } from './components/ui/code-block';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/site/tabs';
-import { Cli } from './components/site/cli';
+import { Cli, PMTabs } from './components/site/cli';
 import { AIButton } from './components/site/ai-button';
-import {
-  PackageManagerTabs as PMTabs,
-  PMTabContent,
-  NPMTabContent,
-  PNPMTabContent,
-  YarnTabContent,
-  BunTabContent,
-} from './components/site/package-manager-tabs';
+import { getRegistryUrl } from './lib/component-reference';
+
+const InlineCode = (props: React.ComponentProps<'code'>) => (
+  <code
+    className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[13px] font-mono text-zinc-800 dark:text-zinc-200 before:content-none after:content-none"
+    {...props}
+  />
+);
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -119,14 +119,7 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
       }
 
       // Otherwise, it's inline code, so style it appropriately
-      return (
-        <code
-          className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 text-[13px] font-mono text-zinc-800 dark:text-zinc-200 before:content-none after:content-none"
-          {...props}
-        >
-          {children}
-        </code>
-      );
+      return <InlineCode {...props}>{children}</InlineCode>;
     },
 
     pre: ({ children, className, id, style }: React.ComponentProps<'pre'>) => {
@@ -303,10 +296,6 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     Cli,
     AI: AIButton,
     PMTabs,
-    PMTabContent,
-    NPMTabContent,
-    PNPMTabContent,
-    YarnTabContent,
-    BunTabContent,
+    RegistryUrl: ({ name }: { name: string }) => <InlineCode>{getRegistryUrl(name)}</InlineCode>,
   };
 }

@@ -1,11 +1,8 @@
 'use client';
 
-import { Check, Copy } from 'lucide-react';
 import { useCopy } from '@/hooks/use-copy';
 import { cn } from '@/lib/utils';
-
-const iconClass =
-  'col-start-1 row-start-1 size-4 transition-[opacity,scale,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100 motion-reduce:blur-none';
+import { CopyIcon } from './copy-icon';
 
 export const CopyCommand = ({
   command,
@@ -30,22 +27,7 @@ export const CopyCommand = ({
         $
       </span>
       <span className="min-w-0 flex-1 truncate text-left">{command}</span>
-      <span aria-hidden="true" className="grid shrink-0">
-        <Copy
-          className={cn(
-            iconClass,
-            'text-muted-foreground',
-            copied && 'scale-90 opacity-0 blur-[2px]'
-          )}
-        />
-        <Check
-          className={cn(
-            iconClass,
-            'text-emerald-600 dark:text-emerald-400',
-            !copied && 'scale-90 opacity-0 blur-[2px]'
-          )}
-        />
-      </span>
+      <CopyIcon copied={copied} className="shrink-0 text-muted-foreground" />
       <span role="status" className="sr-only">
         {copied ? 'Copied' : ''}
       </span>

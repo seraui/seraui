@@ -1,12 +1,12 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { TopLinks } from '@/components/site/header/parts';
 import { ScrollArea } from '@/components/site/scroll-area';
 import { navigation } from '@/constants/navigation';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, ChevronRight } from 'lucide-react';
+import { TopLinks } from './parts';
 
 // Custom hook for static export compatibility
 const useCurrentPath = () => {
@@ -174,7 +174,8 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => vo
   );
 };
 
-export const SidebarMobile = ({ onClose }: { onClose: () => void }) => {
+/** What scrolls inside the phone menu: the main links, then the docs navigation. */
+export const MobileMenuBody = ({ onClose }: { onClose: () => void }) => {
   return (
     <aside className="w-full h-[calc(100%-60px)] sticky top-[60px] border-t border-zinc-100 dark:border-zinc-800 overflow-visible">
       <ScrollArea className="h-full w-full">

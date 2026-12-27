@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { Check, Clipboard } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import React, { useState, useEffect, useId } from "react";
+import { useCopy } from "@/hooks/use-copy";
 import { transformTsxToJsx } from "@/lib/tsx-to-jsx-transformer";
 
 type LanguageType = 'tsx' | 'jsx';
@@ -43,7 +44,7 @@ const CodeCopy = ({
   selectedLanguage?: LanguageType;
   onLanguageChange?: (language: LanguageType) => void;
 }) => {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const pillLayoutId = useId();
   const shouldReduceMotion = useReducedMotion();
 
@@ -63,15 +64,6 @@ const CodeCopy = ({
 
     transformCode();
   }, [code, selectedLanguage]);
-
-  const copyCode = () => {
-    navigator.clipboard.writeText(transformedCode);
-    setCopied(true);
-
-    setTimeout(() => {
-      setCopied(false);
-    }, 1000);
-  };
 
   const languages: { id: LanguageType; label: string; title: string; Icon: typeof TSXIcon }[] = [
     { id: "tsx", label: "TS", title: "TypeScript React", Icon: TSXIcon },
@@ -119,7 +111,7 @@ const CodeCopy = ({
       {/* Copy button */}
       <button
         type="button"
-        onClick={copyCode}
+        onClick={() => copy(transformedCode)}
         className={cn(
           "relative z-20 flex h-[1lh] w-[1lh] cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary",
           className

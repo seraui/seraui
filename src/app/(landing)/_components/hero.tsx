@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Check, Copy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -9,11 +9,13 @@ import { useCopy } from '@/hooks/use-copy';
 import { getComponentReference } from '@/lib/component-reference';
 import { cn } from '@/lib/utils';
 import { Collage } from './collage';
+import { CopyIcon } from './copy-icon';
 import { DotField } from './dot-field';
 
 const EASE_OUT = 'cubic-bezier(0.23,1,0.32,1)';
 /** Brand: the logo's violet and the default button's blues. */
 const BRAND = ['#8c52ff', '#b794ff', '#6a9eff', '#2a7cff'];
+const TITLE_ID = 'hero-title';
 const INSTALL_COMMAND = getComponentReference('hero').installCommand;
 
 /* ------------------------------------------------------------------ */
@@ -27,7 +29,8 @@ const EntranceStyles = () => (
     }
     .hero-in { animation: hero-rise 640ms ${EASE_OUT} both; }
 
-    /* Badge: a light that travels round the pill's border, with a halo. */
+    /* Badge: a light that travels round the pill's border, with a halo.
+       It loops and repaints on purpose: the approved look. */
     @property --hero-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
     @keyframes hero-spin { to { --hero-angle: 360deg; } }
     .hero-beam, .hero-halo {
@@ -103,7 +106,7 @@ const Rose = () => (
 const HEADLINE_START = 90;
 const WORD_STEP = 55;
 
-const Headline = () => {
+const Headline = ({ id }: { id: string }) => {
   const lines: ReactNode[][] = [
     ['Make', 'your', <Rose key="rose" />, 'shadcn'],
     [
@@ -116,7 +119,7 @@ const Headline = () => {
   let i = 0;
   return (
     <h1
-      id="hero-title"
+      id={id}
       className="mt-8 text-[clamp(2.5rem,7.4vw,6rem)] font-semibold leading-[0.95] tracking-[-0.045em]"
     >
       <span className="sr-only">Make your shadcn site move.</span>
@@ -185,7 +188,7 @@ const NewBadge = () => (
     Set up your AI assistant
     <ArrowRight
       aria-hidden="true"
-      className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:translate-x-0.5"
+      className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:[@media(hover:hover)]:group-hover:translate-x-0.5"
     />
   </Link>
 );
@@ -216,10 +219,7 @@ const BrowseButton = () => (
 const labelClass =
   'col-start-1 row-start-1 text-center transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:translate-y-0 motion-reduce:blur-none';
 
-const iconClass =
-  'col-start-1 row-start-1 size-4 transition-[opacity,scale,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100 motion-reduce:blur-none';
-
-const CopyInstallButton = ({ className }: { className?: string }) => {
+const CopyInstallButton = () => {
   const { copied, copy } = useCopy();
 
   return (
@@ -229,20 +229,10 @@ const CopyInstallButton = ({ className }: { className?: string }) => {
       aria-label={`Copy install command: ${INSTALL_COMMAND}`}
       className={cn(
         pill,
-        'border border-foreground/10 bg-foreground/[0.06] text-foreground backdrop-blur-md [@media(hover:hover)]:hover:bg-foreground/10',
-        className
+        'border border-foreground/10 bg-foreground/[0.06] text-foreground backdrop-blur-md [@media(hover:hover)]:hover:bg-foreground/10'
       )}
     >
-      <span aria-hidden="true" className="grid">
-        <Copy className={cn(iconClass, copied && 'scale-90 opacity-0 blur-[2px]')} />
-        <Check
-          className={cn(
-            iconClass,
-            'text-emerald-600 dark:text-emerald-400',
-            !copied && 'scale-90 opacity-0 blur-[2px]'
-          )}
-        />
-      </span>
+      <CopyIcon copied={copied} />
       {/* Both labels share one cell, so the button keeps its width. */}
       <span aria-hidden="true" className="grid">
         <span className={cn(labelClass, copied && '-translate-y-1.5 opacity-0 blur-[3px]')}>
@@ -318,7 +308,7 @@ export const Hero = ({ componentCount }: { componentCount: number }) => (
     <EntranceStyles />
     <div className="p-2 sm:p-3">
       <section
-        aria-labelledby="hero-title"
+        aria-labelledby={TITLE_ID}
         className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-b from-zinc-200/70 via-zinc-100/60 to-background ring-1 ring-black/[0.06] dark:from-zinc-800/80 dark:via-zinc-900/70 dark:to-background dark:ring-white/[0.08]"
       >
         <DotField className="-z-10 text-zinc-900/45 dark:text-zinc-100/40" />
@@ -331,7 +321,7 @@ export const Hero = ({ componentCount }: { componentCount: number }) => (
             <NewBadge />
           </In>
 
-          <Headline />
+          <Headline id={TITLE_ID} />
 
           <In
             as="p"

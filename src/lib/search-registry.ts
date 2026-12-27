@@ -1,4 +1,5 @@
 import { navigation } from "@/constants/navigation";
+import { getDocsHref } from "@/lib/component-reference";
 import { components } from "@/scripts/components";
 
 export interface SearchableItem {
@@ -37,7 +38,7 @@ function getComponentItems(): SearchableItem[] {
       id: `component-${component.name}`,
       title: component.title || component.name,
       description: `${component.description || `${component.name} component`} Install it with the shadcn CLI.`,
-      href: `/docs/${component.name}`,
+      href: getDocsHref(component.name),
       category: "Components",
       keywords: [
         component.name.toLowerCase(),
