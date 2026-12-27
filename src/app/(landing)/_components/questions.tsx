@@ -1,5 +1,5 @@
 import { FaqList } from '@/app/docs/faq/faq';
-import { Section } from './section';
+import { Section } from './shared/section';
 
 const items = [
   {

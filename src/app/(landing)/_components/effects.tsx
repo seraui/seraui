@@ -8,8 +8,8 @@ import { MovingGrid } from '@/app/docs/moving-grid/moving-grid';
 import { SparklesText } from '@/app/docs/sparklestext/sparklestext';
 import { TextHighlighter } from '@/app/docs/text-highlighter/text-highlighter';
 import { TextReveal } from '@/app/docs/textreveal/textreveal';
-import { Section } from './section';
-import { Tile } from './tile';
+import { Section } from './shared/section';
+import { Tile } from './shared/tile';
 
 /** Small abstract posters, drawn in code so the page loads no pictures for them. */
 const poster = (title: string, background: string, shapes: string) => ({

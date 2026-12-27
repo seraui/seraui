@@ -15,7 +15,7 @@ import { OrbitingSkills } from '@/app/docs/orbiting/orbiting';
 import { SpotlightCard } from '@/app/docs/spotlightcard/spotlightcard';
 import { NumberTicker } from '@/app/docs/ticker/ticker';
 import { getComponentReference } from '@/lib/component-reference';
-import { Tile } from './tile';
+import { Tile } from '../shared/tile';
 
 const Letter = ({ text, bg, fg = '#fff' }: { text: string; bg: string; fg?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">

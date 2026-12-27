@@ -1,6 +1,6 @@
 import { getComponentReference } from '@/lib/component-reference';
-import { CopyCommand } from './copy-command';
-import { Section } from './section';
+import { CopyCommand } from '../shared/copy-command';
+import { Section } from '../shared/section';
 import { ThemeDemo } from './theme-demo';
 
 const points = [

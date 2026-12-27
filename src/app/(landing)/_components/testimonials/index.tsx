@@ -2,12 +2,12 @@
 
 import { useRef, useState } from 'react';
 import { Button } from '@/app/docs/button/button';
-import { Section } from './section';
+import { Section } from '../shared/section';
 import {
   featuredTestimonials,
   moreTestimonials,
   type TestimonialItem,
-} from './testimonials-data';
+} from './data';
 
 const Columns = ({ items }: { items: TestimonialItem[] }) => (
   <ul role="list" className="gap-4 sm:columns-2 lg:columns-3">

@@ -8,8 +8,8 @@ import LoginView from '@/app/docs/login/login-view';
 import PricingView from '@/app/docs/pricing/pricing-view';
 import { getComponentReference } from '@/lib/component-reference';
 import { cn } from '@/lib/utils';
-import { CopyCommand } from './copy-command';
-import { Section } from './section';
+import { CopyCommand } from './shared/copy-command';
+import { Section } from './shared/section';
 
 const previews = [
   { ...getComponentReference('hero'), View: HeroView },

@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/app/docs/button/button';
-import { CopyCommand } from './copy-command';
-import { Section } from './section';
+import { CopyCommand } from './shared/copy-command';
+import { Section } from './shared/section';
 
 const tools = [
   {

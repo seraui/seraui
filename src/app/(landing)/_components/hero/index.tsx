@@ -9,7 +9,7 @@ import { useCopy } from '@/hooks/use-copy';
 import { getComponentReference } from '@/lib/component-reference';
 import { cn } from '@/lib/utils';
 import { Collage } from './collage';
-import { CopyIcon } from './copy-icon';
+import { CopyIcon } from '../shared/copy-icon';
 import { DotField } from './dot-field';
 
 const EASE_OUT = 'cubic-bezier(0.23,1,0.32,1)';

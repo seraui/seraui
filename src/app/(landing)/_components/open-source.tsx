@@ -4,7 +4,7 @@ import { Button } from '@/app/docs/button/button';
 import { NumberTicker } from '@/app/docs/ticker/ticker';
 import { GitHubIcon } from '@/assets/icons/github';
 import { useGitHubStats } from '@/hooks/use-github-stats';
-import { Section } from './section';
+import { Section } from './shared/section';
 
 const repo = 'https://github.com/seraui/seraui';
 
