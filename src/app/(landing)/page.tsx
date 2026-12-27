@@ -3,7 +3,7 @@ import registry from '../../../public/registry/registry.json';
 import { AiTools } from './_components/ai-tools';
 import { Effects } from './_components/effects';
 import { Footer } from './_components/footer';
-import { HeroPrototype } from './_components/hero-prototype';
+import { Hero } from './_components/hero';
 import { Install } from './_components/install';
 import { OpenSource } from './_components/open-source';
 import { PageSections } from './_components/page-sections';
@@ -18,8 +18,7 @@ export default function Page() {
     <div className="landing min-h-screen bg-background text-foreground">
       <Header look="landing" />
       <main>
-        {/* PROTOTYPE: hero variant A. */}
-        <HeroPrototype componentCount={registry.items.length} />
+        <Hero componentCount={registry.items.length} />
         <Install />
         <Effects />
         <PageSections />
