@@ -6,14 +6,15 @@ import { useRef, useState } from 'react';
 import HeroView from '@/app/docs/hero/hero-view';
 import LoginView from '@/app/docs/login/login-view';
 import PricingView from '@/app/docs/pricing/pricing-view';
+import { getComponentReference } from '@/lib/component-reference';
 import { cn } from '@/lib/utils';
 import { CopyCommand } from './copy-command';
 import { Section } from './section';
 
 const previews = [
-  { name: 'hero', label: 'Hero', View: HeroView },
-  { name: 'pricing', label: 'Pricing', View: PricingView },
-  { name: 'login', label: 'Login', View: LoginView },
+  { ...getComponentReference('hero'), name: 'hero', View: HeroView },
+  { ...getComponentReference('pricing'), name: 'pricing', View: PricingView },
+  { ...getComponentReference('login'), name: 'login', View: LoginView },
 ];
 
 /** Links in the demos point to "#", which would jump to the top of this page. */
@@ -24,7 +25,7 @@ const ignoreEmptyLinks = (e: React.MouseEvent) => {
 export const PageSections = () => {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const { name, label } = previews[current];
+  const { href, title, installCommand } = previews[current];
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const last = previews.length - 1;
@@ -68,18 +69,18 @@ export const PageSections = () => {
                 tabIndex={i === current ? 0 : -1}
                 onClick={() => setCurrent(i)}
                 className={cn(
-                  'h-11 flex-1 cursor-pointer rounded-lg px-4 text-sm font-medium outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:active:scale-100 lg:flex-none',
+                  'h-11 flex-auto cursor-pointer rounded-lg px-1.5 text-sm font-medium outline-none transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:active:scale-100 sm:flex-1 sm:px-4 lg:flex-none',
                   i === current
                     ? 'bg-muted text-foreground'
                     : 'text-muted-foreground [@media(hover:hover)]:hover:text-foreground'
                 )}
               >
-                {preview.label}
+                {preview.title}
               </button>
             ))}
           </div>
           <CopyCommand
-            command={`npx shadcn@latest add https://seraui.com/registry/${name}.json`}
+            command={installCommand}
             className="w-full lg:w-auto"
           />
         </div>
@@ -102,10 +103,10 @@ export const PageSections = () => {
         ))}
 
         <Link
-          href={`/docs/${name}`}
+          href={href}
           className="group flex items-center justify-between border-t px-4 py-3 text-sm font-medium text-muted-foreground outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground"
         >
-          {label} docs and variants
+          {title} docs and variants
           <ArrowRight
             aria-hidden="true"
             className="size-4 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transform-none [@media(hover:hover)]:group-hover:translate-x-0.5"

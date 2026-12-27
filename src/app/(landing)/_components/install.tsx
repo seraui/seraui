@@ -1,3 +1,4 @@
+import { getComponentReference } from '@/lib/component-reference';
 import { CopyCommand } from './copy-command';
 import { Section } from './section';
 import { ThemeDemo } from './theme-demo';
@@ -39,7 +40,7 @@ export const Install = () => (
     <div className="min-w-0 space-y-3">
       <ThemeDemo />
       <CopyCommand
-        command="npx shadcn@latest add https://seraui.com/registry/radio-buttons.json"
+        command={getComponentReference('radio-buttons').installCommand}
         className="w-full"
       />
     </div>

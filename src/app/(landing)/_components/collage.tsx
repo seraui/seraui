@@ -14,6 +14,7 @@ import { FlipWords } from '@/app/docs/flipwords/flipwords';
 import { OrbitingSkills } from '@/app/docs/orbiting/orbiting';
 import { SpotlightCard } from '@/app/docs/spotlightcard/spotlightcard';
 import { NumberTicker } from '@/app/docs/ticker/ticker';
+import { getComponentReference } from '@/lib/component-reference';
 import { Tile } from './tile';
 
 const Letter = ({ text, bg, fg = '#fff' }: { text: string; bg: string; fg?: string }) => (
@@ -74,8 +75,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-6"
   >
     <Tile
-      name="Aurora Text"
-      href="/docs/aurora"
+      name="aurora"
       className="sm:col-span-2 lg:col-span-4"
       stageClassName="min-h-40 px-6 sm:min-h-52"
     >
@@ -85,8 +85,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     </Tile>
 
     <Tile
-      name="Orbiting Circles"
-      href="/docs/orbiting"
+      name="orbiting"
       className="lg:col-span-2 lg:row-span-2"
       stageClassName="p-4"
     >
@@ -99,8 +98,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     </Tile>
 
     <Tile
-      name="Flip Words"
-      href="/docs/flipwords"
+      name="flipwords"
       className="lg:col-span-2"
       stageClassName="px-6"
     >
@@ -116,8 +114,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     </Tile>
 
     <Tile
-      name="Number Ticker"
-      href="/docs/ticker"
+      name="ticker"
       className="lg:col-span-2"
       stageClassName="flex-col gap-1 px-6"
     >
@@ -129,8 +126,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     </Tile>
 
     <Tile
-      name="Spotlight Card"
-      href="/docs/spotlightcard"
+      name="spotlightcard"
       className="lg:col-span-2"
       stageClassName="p-4 pb-0"
     >
@@ -145,8 +141,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
     </Tile>
 
     <Tile
-      name="Dock"
-      href="/docs/dock"
+      name="dock"
       className="sm:col-span-2 lg:col-span-4"
       stageClassName="items-end px-4 pb-6 pt-16"
     >
@@ -154,14 +149,14 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
         <DockItem label="All components" href="/docs">
           <Home />
         </DockItem>
-        <DockItem label="Buttons" href="/docs/button">
+        <DockItem label="Buttons" href={getComponentReference('button').href}>
           <MousePointerClick />
         </DockItem>
-        <DockItem label="Text effects" href="/docs/text">
+        <DockItem label="Text effects" href={getComponentReference('text').href}>
           <Type />
         </DockItem>
         <DockSeparator />
-        <DockItem label="Sections" href="/docs/hero">
+        <DockItem label="Sections" href={getComponentReference('hero').href}>
           <LayoutTemplate />
         </DockItem>
         <DockItem label="AI tools" href="/docs/ai">

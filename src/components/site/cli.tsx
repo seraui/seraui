@@ -1,8 +1,11 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useCopy } from "@/hooks/use-copy";
+import { getComponentReference } from "@/lib/component-reference";
 import { cn } from "@/lib/utils";
+import type { RegistryName } from "@/scripts/components";
 import { PackageManagerIcon } from "@/components/site/package-manager-icon";
 import { Copy, Check } from "lucide-react";
 import {
@@ -17,31 +20,15 @@ type CliProps = {
 
 export const Cli = ({ command }: CliProps) => {
   const { packageManager: pm, setPackageManager: setPm } = usePackageManager();
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const pillLayoutId = useId();
   const shouldReduceMotion = useReducedMotion();
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullCommand);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
-    }
-  };
-
-  // Dynamically build the registry URL if command looks like 'add *.json'
-  let finalCommand = command;
-  if (typeof window !== "undefined") {
-    // Match 'add something.json' optionally with quotes
-    const match = command.match(/^add\s+"?([\w-]+\.json)"?$/);
-    if (match) {
-      const file = match[1];
-      finalCommand = `add \"${window.location.origin}/registry/${file}\"`;
-    }
-  }
-
+  // Docs pages write `add <name>.json`. Anything else, such as `mcp init`, is shown as is.
+  const name = command.match(/^add\s+"?([\w-]+)\.json"?$/)?.[1];
+  const finalCommand = name
+    ? `add "${getComponentReference(name as RegistryName).installSource}"`
+    : command;
   const fullCommand = `${PM_COMMANDS[pm]} shadcn@latest ${finalCommand}`;
 
   return (
@@ -91,7 +78,7 @@ export const Cli = ({ command }: CliProps) => {
         </div>
         <button
           type="button"
-          onClick={handleCopy}
+          onClick={() => copy(fullCommand)}
           className="flex h-[1lh] w-[1lh] cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           title={copied ? "Copied!" : "Copy command"}
           aria-label={copied ? "Copied command" : "Copy command"}

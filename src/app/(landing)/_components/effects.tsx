@@ -42,8 +42,7 @@ export const Effects = () => (
       className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
     >
       <Tile
-        name="Infinite Grid"
-        href="/docs/infinite-grid"
+        name="infinite-grid"
         className="col-span-2 lg:row-span-2"
         stageClassName="min-h-80"
       >
@@ -57,11 +56,7 @@ export const Effects = () => (
         />
       </Tile>
 
-      <Tile
-        name="Curved Text"
-        href="/docs/curved-text"
-        className="col-span-2"
-      >
+      <Tile name="curved-text" className="col-span-2">
         <CurvedText
           text="Drag me, throw me, make me yours."
           fontSize={40}
@@ -70,7 +65,7 @@ export const Effects = () => (
         />
       </Tile>
 
-      <Tile name="Sparkles Text" href="/docs/sparklestext">
+      <Tile name="sparklestext">
         <SparklesText
           as="p"
           colors={['#fbbf24', '#f97316']}
@@ -80,17 +75,13 @@ export const Effects = () => (
         </SparklesText>
       </Tile>
 
-      <Tile
-        name="Glow Line"
-        href="/docs/glowline"
-        stageClassName="bg-zinc-950"
-      >
+      <Tile name="glowline" stageClassName="bg-zinc-950">
         <GlowLine position="30%" color="#3b82f6" animation="sweep" thickness={2} />
         <GlowLine position="50%" color="#f43f5e" animation="pulse" thickness={2} />
         <GlowLine position="70%" color="#a855f7" animation="sweep" thickness={2} />
       </Tile>
 
-      <Tile name="Text Reveal" href="/docs/textreveal" stageClassName="px-4">
+      <Tile name="textreveal" stageClassName="px-4">
         <TextReveal
           text="Words that arrive one at a time, right when you scroll to them."
           once={false}
@@ -98,11 +89,7 @@ export const Effects = () => (
         />
       </Tile>
 
-      <Tile
-        name="Text Highlighter"
-        href="/docs/text-highlighter"
-        stageClassName="px-4"
-      >
+      <Tile name="text-highlighter" stageClassName="px-4">
         <p className="text-balance text-center text-base font-medium leading-relaxed sm:text-lg">
           Point at{' '}
           <TextHighlighter
@@ -126,7 +113,7 @@ export const Effects = () => (
         </p>
       </Tile>
 
-      <Tile name="Moving Grid" href="/docs/moving-grid">
+      <Tile name="moving-grid">
         <MovingGrid
           cellSize={28}
           glow="#f43f5e"
@@ -136,7 +123,7 @@ export const Effects = () => (
         </MovingGrid>
       </Tile>
 
-      <Tile name="Falling Glitch" href="/docs/falling-glitch">
+      <Tile name="falling-glitch">
         <FallingGlitch className="absolute inset-0" fontSize={12}>
           <p className="text-2xl font-bold sm:text-3xl tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
             Sera UI

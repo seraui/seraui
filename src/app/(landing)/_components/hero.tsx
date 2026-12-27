@@ -3,8 +3,10 @@
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { AuroraText } from '@/app/docs/aurora/aurora';
+import { useCopy } from '@/hooks/use-copy';
+import { getComponentReference } from '@/lib/component-reference';
 import { cn } from '@/lib/utils';
 import { Collage } from './collage';
 import { DotField } from './dot-field';
@@ -12,8 +14,7 @@ import { DotField } from './dot-field';
 const EASE_OUT = 'cubic-bezier(0.23,1,0.32,1)';
 /** Brand: the logo's violet and the default button's blues. */
 const BRAND = ['#8c52ff', '#b794ff', '#6a9eff', '#2a7cff'];
-const INSTALL_COMMAND =
-  'npx shadcn@latest add https://seraui.com/registry/hero.json';
+const INSTALL_COMMAND = getComponentReference('hero').installCommand;
 
 /* ------------------------------------------------------------------ */
 /* Entrance: one CSS stagger, no JS, skipped under reduced motion.     */
@@ -219,25 +220,12 @@ const iconClass =
   'col-start-1 row-start-1 size-4 transition-[opacity,scale,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100 motion-reduce:blur-none';
 
 const CopyInstallButton = ({ className }: { className?: string }) => {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(INSTALL_COMMAND);
-    } catch {
-      return;
-    }
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), 1800);
-  };
+  const { copied, copy } = useCopy();
 
   return (
     <button
       type="button"
-      onClick={copy}
+      onClick={() => copy(INSTALL_COMMAND)}
       aria-label={`Copy install command: ${INSTALL_COMMAND}`}
       className={cn(
         pill,
