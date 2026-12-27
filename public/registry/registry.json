@@ -809,6 +809,22 @@
       ]
     },
     {
+      "name": "light-curtain-text",
+      "title": "Light Curtain Text",
+      "description": "Headline text that parts into fine slats of light as an aurora passes through it, with rays that rise off the letters. Custom colors and speed, pointer interaction, real selectable text, and no dependencies.",
+      "author": "Sera UI",
+      "type": "registry:ui",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "light-curtain-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "liquid-glass",
       "title": "Liquid Glass Button",
       "description": "A liquid glass button and surface for React and Tailwind CSS. The edges bend and split the light behind them in Chromium browsers, with a frosted glass fallback in Safari and Firefox. Four looks, a tint option, and dark mode.",

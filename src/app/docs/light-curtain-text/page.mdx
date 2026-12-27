@@ -1,0 +1,154 @@
+export const metadata = {
+    title: 'Shadcn Light Curtain Text | Sera UI',
+    description: 'Headline text that parts into fine slats of light as an aurora passes through it, with rays that rise off the letters. Custom colors and speed, pointer interaction, real selectable text, and no dependencies. Install it with the shadcn CLI.',
+    keywords: [
+        'React text animation',
+        'aurora text effect',
+        'WebGL text effect',
+        'animated headline',
+        'light rays text',
+        'Tailwind CSS text effect',
+        'Sera UI components'
+    ],
+    openGraph: {
+        title: 'Shadcn Light Curtain Text | Sera UI',
+        description: 'Headline text that opens into rays of light and settles back to solid. No dependencies. Install it with the shadcn CLI.',
+        type: 'article',
+        url: '/docs/light-curtain-text',
+        images: [
+          {
+            url: "/og-image.png",
+            width: 1200,
+            height: 630,
+            alt: "Sera UI: Animated shadcn/ui Components and Blocks",
+          },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Shadcn Light Curtain Text | Sera UI',
+        description: 'Headline text that opens into rays of light and settles back to solid. No dependencies. Install it with the shadcn CLI.',
+        images: ["/og-image.png"]
+    },
+    alternates: {
+        canonical: '/docs/light-curtain-text',
+    },
+};
+
+import { CodeBlock } from "@/components/site/code-block";
+import { ComponentRenderer } from "@/components/site/component-renderer";
+import { Cli } from "@/components/site/cli";
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "@/components/site/tabs.tsx";
+import { MdxTable } from "@/components/site/mdx-table.tsx";
+import { AI } from "@/components/site/ai-button";
+import LightCurtainTextView from "./light-curtain-text-view";
+import ColorsExample from "./examples/colors";
+import ShapeExample from "./examples/shape";
+
+# Shadcn Light Curtain Text <AI dir="left"/>
+
+Headline text with an aurora passing through it. Where the light falls, the letters part into fine vertical slats that slide up and throw rays above them, then settle back to solid. The curtain also opens under the pointer. It is drawn with WebGL, has no dependencies, and stops while it is off screen.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<LightCurtainTextView />} componentName="light-curtain-text" />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/light-curtain-text/light-curtain-text-view.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Installation
+
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add light-curtain-text.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/light-curtain-text/light-curtain-text.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Usage
+
+```tsx
+import { LightCurtainText } from "@/components/ui/light-curtain-text";
+
+export function Hero() {
+  return (
+    <h1 className="text-8xl font-semibold tracking-tighter">
+      <LightCurtainText>{"Hard to\nignore"}</LightCurtainText>
+    </h1>
+  );
+}
+```
+
+Set the font, size and color on the parent. The text wraps like any other text, and `\n` starts a new line. It works best on large, heavy headlines, because small letters are too thin to split. Leave some space above the text for the rays.
+
+## Colors And Speed
+
+`colors` takes two CSS colors, including variables such as `var(--primary)`. Text outside the light keeps its own color, so it follows your theme.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ColorsExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/light-curtain-text/examples/colors.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Rays And Slats
+
+`rays` sets how far the light rises, and 0 keeps it inside the letters. `slat` sets the width of one slat as a part of the font size.
+
+<Tabs defaultValue="preview">
+  <TabsList>
+    <TabsTrigger value="preview">Preview</TabsTrigger>
+    <TabsTrigger value="code">Code</TabsTrigger>
+  </TabsList>
+  <TabsContent value="preview">
+    <ComponentRenderer component={<ShapeExample />} />
+  </TabsContent>
+  <TabsContent value="code">
+    <CodeBlock filePath="src/app/docs/light-curtain-text/examples/shape.tsx" />
+  </TabsContent>
+</Tabs>
+
+## Good To Know
+
+- The words are real text in the page, so they can be read by screen readers, found by search engines, selected and copied.
+- Under `prefers-reduced-motion` it shows one still picture.
+- Without WebGL, and in high contrast mode, it shows plain text.
+- Each one uses its own WebGL context, and browsers allow only a limited number per page. Use it for a headline or two, not for a list.
+
+## Props
+
+<MdxTable>
+| Prop          | Type               | Default                  | Description                                                  |
+| ------------- | ------------------ | ------------------------ | ------------------------------------------------------------ |
+| `children`    | `string`           | None                     | The text. `\n` starts a new line                             |
+| `colors`      | `[string, string]` | `['#8c52ff', '#2a7cff']` | The two colors of the light                                  |
+| `speed`       | `number`           | `1`                      | Higher is faster                                             |
+| `rays`        | `number`           | `1`                      | How far the rays rise. 0 turns them off                      |
+| `slat`        | `number`           | `0.0435`                 | Width of one slat, as a part of the font size                |
+| `interactive` | `boolean`          | `true`                   | Open the curtain under the pointer                           |
+| `className`   | `string`           | None                     | Classes for the wrapper                                      |
+</MdxTable>

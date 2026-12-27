@@ -59,6 +59,7 @@ export type RegistryName =
   | "interactive-button"
   | "kbd"
   | "letter-glitch"
+  | "light-curtain-text"
   | "liquid-glass"
   | "loaders"
   | "login"
@@ -418,6 +419,13 @@ export const components: ComponentType[] = [
     title: "Letter Glitch Effect",
     description: "A text effect where letters flicker through random characters. Set the characters and the timing.",
     path: "../app/docs/letter-glitch",
+    dependencies: [],
+  },
+  {
+    name: "light-curtain-text",
+    title: "Light Curtain Text",
+    description: "Headline text that parts into fine slats of light as an aurora passes through it, with rays that rise off the letters. Custom colors and speed, pointer interaction, real selectable text, and no dependencies.",
+    path: "../app/docs/light-curtain-text",
     dependencies: [],
   },
   {

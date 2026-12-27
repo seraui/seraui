@@ -144,6 +144,11 @@ export const navigation: NavigationItem[] = [
       },
       { label: "Flip Words Animation", href: "/docs/flipwords" },
       { label: "Aurora Text Effect", href: "/docs/aurora" },
+      {
+        label: "Light Curtain Text",
+        href: "/docs/light-curtain-text",
+        badge: "New",
+      },
       { label: "Sparkles Text", href: "/docs/sparklestext" },
       {
         label: "Text Highlighter",

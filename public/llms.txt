@@ -102,6 +102,7 @@ npx shadcn@latest add "https://seraui.com/registry/<name>.json"
 - [Random Text Reveal](https://seraui.com/docs/randomtextreveal): Text that scrambles into random letters and settles back on hover, click, scroll or mount. No dependencies, keeps your text readable for screen readers.
 - [Flip Words Animation](https://seraui.com/docs/flipwords): A heading that cycles through a list of words with a flip animation. Use it in hero headings where one word changes.
 - [Aurora Text Effect](https://seraui.com/docs/aurora): An aurora background with animated gradients and colors you can change. Use it behind hero sections and other page headers.
+- [Light Curtain Text](https://seraui.com/docs/light-curtain-text): Headline text that parts into fine slats of light as an aurora passes through it, with rays that rise off the letters. Custom colors and speed, pointer interaction, real selectable text, and no dependencies.
 - [Sparkles Text](https://seraui.com/docs/sparklestext): Text with small sparkles that twinkle around the letters. Set the colors, the number of sparkles and their size. Use it for headings and titles.
 - [Text Highlighter](https://seraui.com/docs/text-highlighter): Animated highlighter-pen effect for text. Sweeps on scroll, hover or from code, with any color, no dependencies.
 - [Fuzzy Text Effect](https://seraui.com/docs/fuzzy): A canvas text effect that shakes text with a fuzzy, glitchy distortion that grows on hover. No dependencies, theme-aware and accessible.
