@@ -1,10 +1,15 @@
-import Header from '@/components/site/header';
 import { allKeywords } from '@/lib/metadata';
 import type { Metadata } from 'next';
-import { FeatureSection } from './_components/feature';
+import registry from '../../../public/registry/registry.json';
+import { AiTools } from './_components/ai-tools';
+import { Effects } from './_components/effects';
 import { Footer } from './_components/footer';
-import { Hero } from './_components/hero';
-import Testimonial from './_components/testimonial';
+import { HeroPrototype } from './_components/hero-prototype';
+import { Install } from './_components/install';
+import { OpenSource } from './_components/open-source';
+import { PageSections } from './_components/page-sections';
+import { Questions } from './_components/questions';
+import { Testimonials } from './_components/testimonials';
 
 // Force static generation for landing page
 export const dynamic = 'force-static';
@@ -39,12 +44,19 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen">
-      <Header />
-      <Hero />
-      <FeatureSection />
-      <Testimonial />
+    <div className="landing min-h-screen bg-background text-foreground">
+      {/* PROTOTYPE: hero variant A. Restore <Header /> + <Hero /> when done. */}
+      <main>
+        <HeroPrototype componentCount={registry.items.length} />
+        <Install />
+        <Effects />
+        <PageSections />
+        <AiTools />
+        <OpenSource />
+        <Testimonials />
+        <Questions />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

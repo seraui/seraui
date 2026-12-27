@@ -9,69 +9,16 @@ import { SidebarMobile } from "./sidebar-mobile";
 import { X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getActiveTopLink, topNavigation } from "@/constants/navigation";
+import { useGitHubStats } from "@/hooks/use-github-stats";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/assets/icons/logo";
 import { SearchModal } from "./search-modal";
 
-// GitHub Star Badge Component with Caching
-const GitHubStarBadge = ({ repo }: { repo: string }) => {
-  const [stars, setStars] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
+const formatStars = (count: number) =>
+  count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count.toString();
 
-  useEffect(() => {
-    const fetchStars = async () => {
-      try {
-        const now = Date.now();
-        const cacheKey = `github-stars-${repo}`;
-        const cacheTimeKey = `github-stars-time-${repo}`;
-
-        // Check cache first (cache for 1 hour = 3600000ms)
-        if (typeof window !== "undefined") {
-          const cached = localStorage.getItem(cacheKey);
-          const cacheTime = localStorage.getItem(cacheTimeKey);
-
-          if (cached && cacheTime && now - parseInt(cacheTime) < 3600000) {
-            setStars(parseInt(cached));
-            setLoading(false);
-            return;
-          }
-        }
-
-        console.log("Fetching stars for repo:", repo);
-        const response = await fetch(`https://api.github.com/repos/${repo}`);
-        console.log("Response status:", response.status);
-
-        if (response.ok) {
-          const data = await response.json();
-          console.log("Star count:", data.stargazers_count);
-          setStars(data.stargazers_count);
-
-          // Cache the result
-          if (typeof window !== "undefined") {
-            localStorage.setItem(cacheKey, data.stargazers_count.toString());
-            localStorage.setItem(cacheTimeKey, now.toString());
-          }
-        } else {
-          console.error("Failed to fetch stars, status:", response.status);
-          setStars(0);
-        }
-      } catch (error) {
-        console.error("Failed to fetch GitHub stars:", error);
-        setStars(0);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchStars();
-  }, [repo]);
-
-  const formatStars = (count: number) => {
-    if (count >= 1000) {
-      return `${(count / 1000).toFixed(1)}k`;
-    }
-    return count.toString();
-  };
+const GitHubStarBadge = () => {
+  const { stars } = useGitHubStats();
 
   const buttonClass =
     "flex items-center gap-2 px-3 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:focus-visible:ring-zinc-600";
@@ -82,14 +29,10 @@ const GitHubStarBadge = ({ repo }: { repo: string }) => {
       target="_blank"
       rel="noopener noreferrer"
       className={buttonClass}
-      aria-label="GitHub"
+      aria-label={`Sera UI on GitHub, ${stars} stars`}
     >
-      <span
-        className={`inline-block min-w-[4ch] text-center text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400 ${
-          loading ? "animate-pulse" : ""
-        }`}
-      >
-        {loading ? "..." : stars !== null ? formatStars(stars) : "N/A"}
+      <span className="inline-block min-w-[4ch] text-center text-xs font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
+        {formatStars(stars)}
       </span>
       <GitHubIcon className="h-4 w-4 fill-zinc-950 dark:fill-zinc-50" />
     </Link>
@@ -276,7 +219,7 @@ const Header = () => {
                 </kbd>
               </div>
             </button>
-            <GitHubStarBadge repo="seraui/seraui" />
+            <GitHubStarBadge />
             <ThemeSwitcher />
           </nav>
         </header>

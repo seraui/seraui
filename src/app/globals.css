@@ -286,6 +286,41 @@ html.dark .shiki span {
   --grid-line-color: rgba(229,231,235,0.015);
 }
 
+/* Homepage: the theme tokens in the header's zinc, so live components match the page around them. */
+.landing {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.21 0.006 285.885);
+  --title: oklch(0.21 0.006 285.885);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.006 285.885);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.5 0.016 285.938);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.871 0.006 286.286);
+}
+.dark .landing {
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --title: oklch(0.985 0 0);
+  --card: oklch(0.18 0.005 285.823);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.24 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+}
+
+/* Set by `OnScreen`: hold every CSS animation inside while it is out of view. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
 /* Enhanced grid background for hero sections */
 .grid-bg-hero {
   background-image:
@@ -491,6 +526,30 @@ input[type="range"]:focus::-moz-range-thumb {
   }
 }
 
+/* Animations that read a variable from the element, such as its own duration or delay.
+   They must be `inline`: otherwise the variable is read once, on :root, and is always the default. */
+@theme inline {
+  --animate-text-rise: text-rise var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both;
+  --animate-text-scale-in: text-scale-in var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both;
+  --animate-text-blur-in: text-blur-in var(--ta-duration,0.8s) ease-out both;
+  --animate-text-bounce-in: text-bounce-in var(--ta-duration,0.8s) ease-out both;
+  --animate-text-pop-in: text-pop-in var(--ta-duration,0.5s) ease-out both;
+  --animate-text-wave: text-wave var(--ta-duration,1.6s) ease-in-out infinite;
+  --animate-text-shine: text-shine var(--shine-duration,3s) linear infinite;
+  --animate-text-gradient: text-gradient var(--gradient-duration,6s) ease infinite;
+  --animate-text-glitch: text-glitch var(--glitch-duration,2s) linear infinite alternate-reverse;
+  --animate-text-particle: text-particle var(--p-duration,6s) ease-in-out var(--p-delay,0s) infinite;
+  --animate-text-mask-pan: text-mask-pan var(--pan-duration,12s) ease-in-out infinite alternate;
+  --animate-flip-letter-in: flip-letter-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
+  --animate-flip-3d-in: flip-3d-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
+  --animate-flip-slide-in: flip-slide-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
+  --animate-flip-fade-in: flip-fade-in var(--flip-duration,0.5s) ease-out both;
+  --animate-reveal-word: reveal-word var(--reveal-duration,0.8s) cubic-bezier(0.25,0.46,0.45,0.94) both;
+  --animate-aurora-text: aurora-text var(--aurora-duration,10s) ease-in-out infinite;
+  --animate-sparkle-twinkle: sparkle-twinkle var(--sparkle-duration,2s) ease-in-out var(--sparkle-delay,0s) infinite;
+  --animate-noise-text-shift: noise-text-shift var(--noise-duration,0.8s) steps(1) infinite;
+}
+
 @theme {
   --animate-ripple: ripple 0.7s ease-out forwards;
   --animate-fade-in-up: fade-in-up 0.6s ease-out both;
@@ -537,31 +596,12 @@ input[type="range"]:focus::-moz-range-thumb {
   --animate-glow-sweep-x: glow-sweep-x 2.8s ease-in-out infinite;
   --animate-glow-sweep-y: glow-sweep-y 2.8s ease-in-out infinite;
   --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
-  --animate-text-rise: text-rise var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both;
-  --animate-text-scale-in: text-scale-in var(--ta-duration,0.6s) cubic-bezier(0.2,0.7,0.2,1) both;
-  --animate-text-blur-in: text-blur-in var(--ta-duration,0.8s) ease-out both;
-  --animate-text-bounce-in: text-bounce-in var(--ta-duration,0.8s) ease-out both;
-  --animate-text-pop-in: text-pop-in var(--ta-duration,0.5s) ease-out both;
-  --animate-text-wave: text-wave var(--ta-duration,1.6s) ease-in-out infinite;
-  --animate-text-shine: text-shine var(--shine-duration,3s) linear infinite;
-  --animate-text-gradient: text-gradient var(--gradient-duration,6s) ease infinite;
   --animate-text-caret: text-caret 1s steps(1) infinite;
-  --animate-text-glitch: text-glitch var(--glitch-duration,2s) linear infinite alternate-reverse;
-  --animate-text-particle: text-particle var(--p-duration,6s) ease-in-out var(--p-delay,0s) infinite;
-  --animate-text-mask-pan: text-mask-pan var(--pan-duration,12s) ease-in-out infinite alternate;
-  --animate-flip-letter-in: flip-letter-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
   --animate-flip-word-out: flip-word-out 0.5s ease-in both;
-  --animate-flip-3d-in: flip-3d-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
   --animate-flip-3d-out: flip-3d-out 0.4s ease-in both;
-  --animate-flip-slide-in: flip-slide-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
   --animate-flip-slide-out: flip-slide-out 0.4s ease-in both;
-  --animate-flip-fade-in: flip-fade-in var(--flip-duration,0.5s) ease-out both;
   --animate-flip-fade-out: flip-fade-out 0.4s ease-in both;
-  --animate-reveal-word: reveal-word var(--reveal-duration,0.8s) cubic-bezier(0.25,0.46,0.45,0.94) both;
-  --animate-aurora-text: aurora-text var(--aurora-duration,10s) ease-in-out infinite;
-  --animate-sparkle-twinkle: sparkle-twinkle var(--sparkle-duration,2s) ease-in-out var(--sparkle-delay,0s) infinite;
   --animate-tab-panel-in: tab-panel-in 0.25s ease-out both;
-  --animate-noise-text-shift: noise-text-shift var(--noise-duration,0.8s) steps(1) infinite;
   --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
   --animate-progress-stripes: progress-stripes 1s linear infinite;
   --animate-heart-pop: heart-pop 0.5s ease forwards;

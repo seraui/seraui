@@ -1,15 +1,33 @@
 'use client';
 
 import { Check, Copy } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
 
-export const CopyCommand = ({ command }: { command: string }) => {
+const iconClass =
+  'col-start-1 row-start-1 size-4 transition-[opacity,scale,filter] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:scale-100 motion-reduce:blur-none';
+
+export const CopyCommand = ({
+  command,
+  className,
+}: {
+  command: string;
+  className?: string;
+}) => {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const copy = async () => {
-    await navigator.clipboard.writeText(command);
+    try {
+      await navigator.clipboard.writeText(command);
+    } catch {
+      return; // The browser blocked the clipboard, so do not claim it was copied.
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 1800);
   };
 
   return (
@@ -17,15 +35,34 @@ export const CopyCommand = ({ command }: { command: string }) => {
       type="button"
       onClick={copy}
       aria-label={`Copy command: ${command}`}
-      className="group flex items-center gap-3 max-w-full rounded-xl border border-border/60 bg-background/60 px-4 py-3 font-mono text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 backdrop-blur-sm transition-colors hover:border-zinc-400 dark:hover:border-zinc-600"
-    >
-      <span className="text-zinc-400 select-none">$</span>
-      <span className="truncate">{command}</span>
-      {copied ? (
-        <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-      ) : (
-        <Copy className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-zinc-600 dark:group-hover:text-zinc-200" />
+      className={cn(
+        'group flex h-11 max-w-full cursor-pointer items-center gap-3 rounded-xl border bg-card px-4 font-mono text-xs text-foreground outline-none transition-[border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:active:scale-100 sm:text-sm [@media(hover:hover)]:hover:border-foreground/25',
+        className
       )}
+    >
+      <span aria-hidden="true" className="select-none text-muted-foreground">
+        $
+      </span>
+      <span className="min-w-0 flex-1 truncate text-left">{command}</span>
+      <span aria-hidden="true" className="grid shrink-0">
+        <Copy
+          className={cn(
+            iconClass,
+            'text-muted-foreground',
+            copied && 'scale-90 opacity-0 blur-[2px]'
+          )}
+        />
+        <Check
+          className={cn(
+            iconClass,
+            'text-emerald-600 dark:text-emerald-400',
+            !copied && 'scale-90 opacity-0 blur-[2px]'
+          )}
+        />
+      </span>
+      <span role="status" className="sr-only">
+        {copied ? 'Copied' : ''}
+      </span>
     </button>
   );
 };
