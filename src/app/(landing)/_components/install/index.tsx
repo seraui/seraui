@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppNetwork } from './app-network';
 import { ControlDemos, TimelineDemo } from './demos';
 import { HalftoneBurst, WAVE_SPEED } from './halftone-burst';
@@ -8,6 +8,9 @@ import { InstallCommand } from './install-command';
 import { ThemePicker } from './theme-picker';
 import { Themed } from './themed';
 import { type Theme, themes } from './themes';
+
+/** How long each color stays before the next one spreads out, in ms. */
+const CYCLE_INTERVAL = 4500;
 
 const points = [
   {
@@ -29,9 +32,16 @@ const center = (el: Element) => {
   return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
 };
 
-/** Live components around one app. A picked theme spreads out from the middle and recolors them. */
+/**
+ * Live components around one app. A theme spreads out from the middle and recolors them.
+ * The themes take turns while the section is in view, until the visitor picks one.
+ */
 export const Install = () => {
   const [theme, setTheme] = useState(themes[0]);
+  const [picked, setPicked] = useState(false);
+  const [inView, setInView] = useState(false);
+  // The pointer or keyboard focus is on the picker, so the selection must hold still.
+  const [choosing, setChoosing] = useState(false);
   // The theme each group shows. It changes when the wave reaches the group.
   const [left, setLeft] = useState(theme);
   const [middle, setMiddle] = useState(theme);
@@ -43,7 +53,7 @@ export const Install = () => {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const pick = (next: Theme) => {
+  const spread = useCallback((next: Theme) => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setTheme(next);
@@ -61,6 +71,32 @@ export const Install = () => {
     };
     recolor(leftRef.current, setLeft);
     recolor(rightRef.current, setRight);
+  }, []);
+
+  useEffect(() => {
+    if (!middleRef.current) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      // The same line that opens the halftone burst, so the first color is seen first.
+      { rootMargin: '0px 0px -50% 0px' }
+    );
+    observer.observe(middleRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (picked || choosing || !inView) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const id = window.setInterval(() => {
+      if (document.hidden || reduced.matches) return;
+      spread(themes[(themes.indexOf(theme) + 1) % themes.length]);
+    }, CYCLE_INTERVAL);
+    return () => clearInterval(id);
+  }, [theme, picked, choosing, inView, spread]);
+
+  const pick = (next: Theme) => {
+    setPicked(true);
+    spread(next);
   };
 
   return (
@@ -95,6 +131,10 @@ export const Install = () => {
           </Themed>
           <div
             data-clear
+            onMouseEnter={() => setChoosing(true)}
+            onMouseLeave={() => setChoosing(false)}
+            onFocus={() => setChoosing(true)}
+            onBlur={() => setChoosing(false)}
             className="mx-auto flex w-fit flex-col items-center md:col-span-2 lg:order-4 lg:col-span-3"
           >
             <p className="font-medium">It arrives in your colors. Pick one.</p>
