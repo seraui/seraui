@@ -1,6 +1,6 @@
 # Sera UI
 
-Docs site + shadcn-compatible registry for copy-paste React/Tailwind v4 components. Next.js 15 App Router, statically exported (`output: "export"`): no server functions, API routes, or runtime data fetching.
+Docs site + shadcn-compatible registry for copy-paste React/Tailwind v4 components. Next.js 15 App Router, statically exported (`output: "export"`): no Next.js server functions or API routes. The one exception is the Cloudflare function in `functions/`.
 
 ## Commands
 
@@ -38,7 +38,8 @@ The site is hosted on Cloudflare Pages. When a page or registry item is renamed,
 
 - `src/components/site/`: docs-site chrome (code block, renderer, tabs). Not shipped.
 - `src/components/ui/`: shared site UI. Not shipped.
-- `src/app/(landing)/`: marketing homepage.
+- `src/app/(landing)/`: marketing homepage. Its live demos import the real components from `src/app/docs/`.
+- `functions/`: Cloudflare Pages Functions, only `/api/github-stats` (ADR 0002). They do not run in `npm run dev`; test with `npm run build && npx wrangler pages dev out`.
 
 ## Agent skills
 
