@@ -531,7 +531,7 @@ input[type="range"]:focus::-moz-range-thumb {
   --animate-flip-slide-in: flip-slide-in var(--flip-duration,0.5s) cubic-bezier(0.2,0.7,0.2,1) both;
   --animate-flip-fade-in: flip-fade-in var(--flip-duration,0.5s) ease-out both;
   --animate-reveal-word: reveal-word var(--reveal-duration,0.8s) cubic-bezier(0.25,0.46,0.45,0.94) both;
-  --animate-aurora-text: aurora-text var(--aurora-duration,10s) ease-in-out infinite;
+  --animate-aurora-text: aurora-text var(--aurora-duration,10s) linear infinite;
   --animate-sparkle-twinkle: sparkle-twinkle var(--sparkle-duration,2s) ease-in-out var(--sparkle-delay,0s) infinite;
   --animate-noise-text-shift: noise-text-shift var(--noise-duration,0.8s) steps(1) infinite;
 }
@@ -707,9 +707,10 @@ input[type="range"]:focus::-moz-range-thumb {
     to { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
 
+  /* Three lights, then the sweep. Each layer moves by one whole repeat, so the loop has no seam. */
   @keyframes aurora-text {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    from { background-position: 300% 0%, 0% 200%, 200% 300%, 200% 50%; }
+    to { background-position: 0% 300%, 500% 0%, 0% 0%, 0% 50%; }
   }
 
   @keyframes sparkle-twinkle {

@@ -10,23 +10,23 @@
   "registryDependencies": [],
   "cssVars": {
     "theme": {
-      "animate-aurora-text": "aurora-text var(--aurora-duration,10s) ease-in-out infinite"
+      "animate-aurora-text": "aurora-text var(--aurora-duration,10s) linear infinite"
     }
   },
   "css": {
     "@keyframes aurora-text": {
-      "0%, 100%": {
-        "background-position": "0% 50%"
+      "from": {
+        "background-position": "300% 0%, 0% 200%, 200% 300%, 200% 50%"
       },
-      "50%": {
-        "background-position": "100% 50%"
+      "to": {
+        "background-position": "0% 300%, 500% 0%, 0% 0%, 0% 50%"
       }
     }
   },
   "files": [
     {
       "path": "aurora.tsx",
-      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AuroraTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  children: React.ReactNode;\n  /** Two or more CSS colors. The first is repeated at the end for a seamless loop. */\n  colors?: string[];\n  /** Higher is faster. 1 is a ten second loop. */\n  speed?: number;\n  /** Add a soft blurred glow behind the text. */\n  glow?: boolean;\n  /** Turn the movement off and keep the gradient still. */\n  animate?: boolean;\n}\n\nconst DEFAULT_COLORS = [\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"];\n\nfunction AuroraText({\n  children,\n  colors = DEFAULT_COLORS,\n  speed = 1,\n  glow = false,\n  animate = true,\n  className,\n  style,\n  ...props\n}: AuroraTextProps) {\n  const palette = colors.length > 0 ? colors : DEFAULT_COLORS;\n  const safeSpeed = Number.isFinite(speed) ? Math.max(speed, 0.1) : 1;\n  const gradient: React.CSSProperties = {\n    backgroundImage: `linear-gradient(100deg, ${[...palette, palette[0]].join(\", \")})`,\n    [\"--aurora-duration\" as string]: `${10 / safeSpeed}s`,\n  };\n  const layer =\n    \"bg-[length:200%_auto] bg-clip-text text-transparent\" +\n    (animate ? \" animate-aurora-text motion-reduce:animate-none\" : \"\");\n\n  return (\n    <span\n      data-slot=\"aurora-text\"\n      className={cn(\"relative inline-block\", className)}\n      style={style}\n      {...props}\n    >\n      <span className=\"sr-only\">{children}</span>\n      {glow && (\n        <span\n          aria-hidden=\"true\"\n          className={cn(\"absolute inset-0 select-none opacity-60 blur-xl\", layer)}\n          style={gradient}\n        >\n          {children}\n        </span>\n      )}\n      <span aria-hidden=\"true\" className={cn(\"relative\", layer)} style={gradient}>\n        {children}\n      </span>\n    </span>\n  );\n}\n\nexport { AuroraText };\nexport default AuroraText;\n",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface AuroraTextProps extends React.HTMLAttributes<HTMLSpanElement> {\n  children: React.ReactNode;\n  /** Two or more CSS colors. The first is repeated at the end for a seamless loop. */\n  colors?: string[];\n  /** Higher is faster. 1 is a ten second loop. */\n  speed?: number;\n  /** Add a soft blurred glow behind the text. */\n  glow?: boolean;\n  /** Turn the movement off and keep the gradient still. */\n  animate?: boolean;\n}\n\nconst DEFAULT_COLORS = [\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"];\n\nfunction AuroraText({\n  children,\n  colors = DEFAULT_COLORS,\n  speed = 1,\n  glow = false,\n  animate = true,\n  className,\n  style,\n  ...props\n}: AuroraTextProps) {\n  const palette = colors.length > 0 ? colors : DEFAULT_COLORS;\n  const safeSpeed = Number.isFinite(speed) ? Math.max(speed, 0.1) : 1;\n  // Three soft lights drift over a slow sweep of the whole palette. Each layer repeats, and one\n  // loop of `aurora-text` moves it by exactly one repeat, so the loop has no seam.\n  const light = (i: number, size: string) =>\n    `radial-gradient(ellipse ${size} at 50% 50%, ${palette[i % palette.length]}, transparent)`;\n  const gradient: React.CSSProperties = {\n    backgroundImage: [\n      light(1, \"38% 48%\"),\n      light(2, \"42% 46%\"),\n      light(3, \"30% 48%\"),\n      `linear-gradient(100deg, ${[...palette, palette[0]].join(\", \")})`,\n    ].join(\", \"),\n    backgroundSize: \"150% 150%, 125% 200%, 200% 150%, 200% 100%\",\n    [\"--aurora-duration\" as string]: `${10 / safeSpeed}s`,\n  };\n  const layer =\n    \"bg-clip-text text-transparent\" +\n    (animate ? \" animate-aurora-text motion-reduce:animate-none\" : \"\");\n\n  return (\n    <span\n      data-slot=\"aurora-text\"\n      className={cn(\"relative inline-block\", className)}\n      style={style}\n      {...props}\n    >\n      <span className=\"sr-only\">{children}</span>\n      {glow && (\n        <span\n          aria-hidden=\"true\"\n          className={cn(\"absolute inset-0 select-none opacity-60 blur-xl\", layer)}\n          style={gradient}\n        >\n          {children}\n        </span>\n      )}\n      <span aria-hidden=\"true\" className={cn(\"relative\", layer)} style={gradient}>\n        {children}\n      </span>\n    </span>\n  );\n}\n\nexport { AuroraText };\nexport default AuroraText;\n",
       "type": "registry:ui"
     }
   ]
