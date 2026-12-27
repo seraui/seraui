@@ -1,6 +1,7 @@
 import Header from '@/components/site/header';
 import registry from '../../../public/registry/registry.json';
 import { AiTools } from './_components/ai-tools';
+import { Collage } from './_components/collage';
 import { Effects } from './_components/effects';
 import { Footer } from './_components/footer';
 import { Hero } from './_components/hero';
@@ -18,7 +19,8 @@ export default function Page() {
     <div className="landing min-h-screen bg-background text-foreground">
       <Header look="landing" />
       <main>
-        <Hero componentCount={registry.items.length} />
+        <Hero />
+        <Collage componentCount={registry.items.length} />
         <Install />
         <Effects />
         <PageSections />

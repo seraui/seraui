@@ -15,7 +15,7 @@ import { OrbitingSkills } from '@/app/docs/orbiting/orbiting';
 import { SpotlightCard } from '@/app/docs/spotlightcard/spotlightcard';
 import { NumberTicker } from '@/app/docs/ticker/ticker';
 import { getComponentReference } from '@/lib/component-reference';
-import { Tile } from '../shared/tile';
+import { Tile } from './shared/tile';
 
 const Letter = ({ text, bg, fg = '#fff' }: { text: string; bg: string; fg?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -69,11 +69,12 @@ const rings = [
 
 /** Six real components under the hero, each with a link to its docs. */
 export const Collage = ({ componentCount }: { componentCount: number }) => (
-  <ul
-    role="list"
-    aria-label="Live components"
-    className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-6"
-  >
+  <div className="mx-auto w-full max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
+    <ul
+      role="list"
+      aria-label="Live components"
+      className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-6"
+    >
     <Tile
       name="aurora"
       className="sm:col-span-2 lg:col-span-4"
@@ -164,5 +165,6 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
         </DockItem>
       </Dock>
     </Tile>
-  </ul>
+    </ul>
+  </div>
 );
