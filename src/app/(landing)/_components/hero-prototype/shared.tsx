@@ -5,17 +5,11 @@
  * Question: what should the landing hero look like? See ./index.tsx.
  */
 
-import { ArrowRight, Check, Copy, Search } from 'lucide-react';
+import { ArrowRight, Check, Copy } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AuroraText } from '@/app/docs/aurora/aurora';
-import { Logo } from '@/assets/icons/logo';
-import { GitHubIcon } from '@/assets/icons/github';
-import { SearchModal } from '@/components/site/search-modal';
-import { ThemeSwitcher } from '@/components/site/theme';
-import { topNavigation } from '@/constants/navigation';
-import { useGitHubStats } from '@/hooks/use-github-stats';
 import { cn } from '@/lib/utils';
 
 export const EASE_OUT = 'cubic-bezier(0.23,1,0.32,1)';
@@ -470,138 +464,5 @@ export const DotField = ({
         className
       )}
     />
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Nav: a landing-only header. Prototype: no mobile drawer.            */
-/* ------------------------------------------------------------------ */
-
-const navLink =
-  'rounded-full px-3 py-1.5 text-sm text-muted-foreground outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground';
-
-const Stars = () => {
-  const { stars } = useGitHubStats();
-  return (
-    <Link
-      href="https://github.com/seraui/seraui"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Sera UI on GitHub, ${stars} stars`}
-      className="flex h-9 items-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.04] px-3 text-sm font-medium outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:bg-foreground/[0.08]"
-    >
-      <GitHubIcon className="size-4 fill-current" />
-      <span className="min-w-[3.5ch] tabular-nums">
-        {stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : stars}
-      </span>
-    </Link>
-  );
-};
-
-const LandingNav = ({
-  className,
-  style,
-  compact = false,
-}: {
-  className?: string;
-  style?: CSSProperties;
-  /** Collapse the search field to an icon: used by the floating island. */
-  compact?: boolean;
-}) => {
-  const [searchOpen, setSearchOpen] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setSearchOpen(true);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  return (
-    <>
-      <header style={style} className={cn('relative z-10 flex items-center justify-between gap-4', className)}>
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="flex items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Logo className="size-6 fill-rose-500" />
-            <span className="text-[17px] font-semibold tracking-tight">Sera UI</span>
-          </Link>
-          <nav aria-label="Main" className="hidden items-center md:flex">
-            {topNavigation.map((item) => (
-              <Link key={item.label} href={item.href} className={navLink}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="flex items-center gap-2">
-          {/* The field narrows to an icon when compact; label and shortcut fade. */}
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-label="Search"
-            className={cn(
-              'flex h-9 w-9 cursor-pointer items-center overflow-hidden rounded-full border border-foreground/10 bg-foreground/[0.04] text-sm text-muted-foreground outline-none transition-[width,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none [@media(hover:hover)]:hover:bg-foreground/[0.08]',
-              !compact && 'lg:w-56'
-            )}
-          >
-            {/* 34px = the 36px button minus its border: the icon sits dead centre. */}
-            <span aria-hidden="true" className="grid size-[34px] shrink-0 place-items-center">
-              <Search className="size-4" />
-            </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                'flex flex-1 items-center justify-between whitespace-nowrap pr-1.5 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
-                compact ? 'opacity-0' : 'opacity-0 lg:opacity-100'
-              )}
-            >
-              Search
-              <kbd className="rounded-full bg-foreground/[0.08] px-2 py-0.5 font-sans text-xs">⌘K</kbd>
-            </span>
-          </button>
-          <Stars />
-          <ThemeSwitcher />
-        </div>
-      </header>
-      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-    </>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Floating nav: a wide pill at the top that squeezes to an island     */
-/* once the page scrolls.                                              */
-/* ------------------------------------------------------------------ */
-
-export const FloatingNav = () => {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:top-6">
-      <LandingNav
-        compact={scrolled}
-        style={{ width: scrolled ? 'min(100%, 46rem)' : 'min(100%, max(80%, 46rem))' }}
-        className={cn(
-          'pointer-events-auto h-14 rounded-full border pl-5 pr-2 backdrop-blur-xl transition-[width,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
-          scrolled
-            ? 'border-foreground/10 bg-background/75 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.35)]'
-            : 'border-foreground/[0.07] bg-background/30 shadow-none'
-        )}
-      />
-    </div>
   );
 };

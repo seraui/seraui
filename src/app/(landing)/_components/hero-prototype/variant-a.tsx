@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * PROTOTYPE, throwaway. Variant A, "Inset panel": a rounded panel holds the
- * nav and a centred hero. The halftone is dense at the top and dissolves
+ * PROTOTYPE, throwaway. Variant A, "Inset panel": a rounded panel holds a
+ * centred hero. The halftone is dense at the top and dissolves
  * downwards. The framework row closes the panel; the collage follows it.
  */
 
@@ -11,7 +11,6 @@ import {
   BrowseButton,
   CopyInstallButton,
   DotField,
-  FloatingNav,
   FrameworkRow,
   Headline,
   In,
@@ -28,7 +27,6 @@ const shape: DotShape = (x, y, w, h) => {
 
 export const VariantA = ({ componentCount }: { componentCount: number }) => (
   <>
-    <FloatingNav />
     <div className="p-2 sm:p-3">
       <section
         aria-labelledby="hero-title"
@@ -36,7 +34,7 @@ export const VariantA = ({ componentCount }: { componentCount: number }) => (
       >
         <DotField shape={shape} maxRadius={3} className="-z-10 text-zinc-900/45 dark:text-zinc-100/40" />
 
-        {/* Room for the fixed nav, which floats over the top of the panel. */}
+        {/* Room for the site header, which floats over the top of the panel. */}
         <div aria-hidden="true" className="h-20 sm:h-24" />
 
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">

@@ -1,3 +1,4 @@
+import Header from '@/components/site/header';
 import { allKeywords } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import registry from '../../../public/registry/registry.json';
@@ -45,8 +46,9 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="landing min-h-screen bg-background text-foreground">
-      {/* PROTOTYPE: hero variant A. Restore <Header /> + <Hero /> when done. */}
+      <Header look="landing" />
       <main>
+        {/* PROTOTYPE: hero variant A. */}
         <HeroPrototype componentCount={registry.items.length} />
         <Install />
         <Effects />
