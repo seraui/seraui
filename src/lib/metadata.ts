@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const allKeywords = [
+const allKeywords = [
   "shadcn/ui components",
   "shadcn registry",
   "shadcn blocks",
@@ -18,11 +18,14 @@ export const allKeywords = [
   "UI library from Bangladesh",
 ];
 
+export const siteTitle =
+  "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source";
+const siteDescription =
+  "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.";
+
 export const metadata: Metadata = {
-  title:
-    "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
-  description:
-    "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
+  title: siteTitle,
+  description: siteDescription,
   keywords: allKeywords,
   authors: [{ name: "Sera UI Team", url: "https://github.com/seraui" }],
   creator: "Sera UI",
@@ -36,33 +39,26 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Tags shared by every page (site name, locale, X account) are in SharedSocialTags.
   openGraph: {
-    title:
-      "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
-    description:
-      "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
+    title: siteTitle,
+    description: siteDescription,
     url: "https://seraui.com",
-    siteName: "Sera UI",
     images: [
       {
         url: "https://seraui.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
-        type: "image/png",
+        alt: siteTitle,
       },
     ],
-    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sera UI: Animated shadcn/ui Components & Blocks, Free & Open Source",
-    description:
-      "Open-source shadcn/ui registry of animated components, text effects, backgrounds and landing page sections. Install with the shadcn CLI. Built with Tailwind and Motion.",
+    title: siteTitle,
+    description: siteDescription,
     images: ["https://seraui.com/og-image.png"],
-    creator: "@sera_ui",
-    site: "@sera_ui",
   },
   robots: {
     index: true,

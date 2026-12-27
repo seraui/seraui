@@ -4,8 +4,8 @@ import { CriticalCSS } from '@/components/performance/critical-css';
 import { PerformanceMonitor } from '@/components/performance/PerformanceMonitor';
 import { ResourcePreloader } from '@/components/performance/resource-preloader';
 import { WebVitals } from '@/components/performance/web-vitals';
-import { LazyOpenGraph } from '@/components/seo/LazyOpenGraph';
 import { MetaTags } from '@/components/seo/MetaTags';
+import { SharedSocialTags } from '@/components/seo/SharedSocialTags';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { PackageManagerProvider } from '@/contexts/package-manager-context';
 import { metadata } from '@/lib/metadata';
@@ -47,7 +47,7 @@ export default function RootLayout({
         {/* Load analytics and structured data after initial render */}
         <GoogleAnalytics />
         <StructuredData />
-        <LazyOpenGraph />
+        <SharedSocialTags />
       </body>
     </html>
   );
