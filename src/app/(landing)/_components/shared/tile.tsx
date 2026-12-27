@@ -8,7 +8,9 @@ import { OnScreen } from './on-screen';
 type TileProps = {
   /** Registry name. The caption shows the Component's title and links to its docs. */
   name: RegistryName;
+  /** Colours set here cover the stage and the caption, so a tile is always one surface. */
   className?: string;
+  style?: React.CSSProperties;
   stageClassName?: string;
   children: React.ReactNode;
 };
@@ -17,6 +19,7 @@ type TileProps = {
 export const Tile = ({
   name,
   className,
+  style,
   stageClassName,
   children,
 }: TileProps) => {
@@ -25,9 +28,10 @@ export const Tile = ({
   return (
     <li
       className={cn(
-        'flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card',
+        'flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground',
         className
       )}
+      style={style}
     >
       <OnScreen
         className={cn(
@@ -39,7 +43,7 @@ export const Tile = ({
       </OnScreen>
       <Link
         href={href}
-        className="group relative z-10 flex items-center justify-between gap-2 rounded-b-2xl px-4 py-3 text-sm font-medium text-muted-foreground outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground"
+        className="group relative z-10 flex items-center justify-between gap-2 rounded-b-2xl px-4 py-3 text-sm font-medium text-current/70 outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-current [@media(hover:hover)]:hover:text-current"
       >
         {title}
         <ArrowRight
