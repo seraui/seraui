@@ -169,16 +169,16 @@ seraui/
 #### CLI Installation (Recommended)
 ```bash
 # Using npm
-npx shadcn@latest add "https://seraui.com/registry/button.json"
+npx shadcn@latest add @seraui/button
 
 # Using pnpm
-pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
+pnpm dlx shadcn@latest add @seraui/button
 
 # Using yarn
-yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
+yarn dlx shadcn@latest add @seraui/button
 
 # Using bun
-bunx shadcn@latest add "https://seraui.com/registry/button.json"
+bunx shadcn@latest add @seraui/button
 ```
 
 #### Manual Installation

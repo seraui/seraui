@@ -71,7 +71,20 @@ A drawer that slides in from any side of the screen. It has the same API as the 
 
 ## Installation
 
-Copy `drawer.tsx` into your project. It has no dependencies beyond React and the `cn` helper.
+<Tabs defaultValue="cli">
+  <TabsList>
+    <TabsTrigger value="cli">CLI</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+  <TabsContent value="cli">
+    <Cli command={`add drawer.json`} />
+  </TabsContent>
+  <TabsContent value="manual">
+    <CodeBlock filePath="src/app/docs/drawer/drawer.tsx" />
+  </TabsContent>
+</Tabs>
+
+The drawer has no dependencies beyond React and the `cn` helper.
 
 ## Features
 

@@ -31,7 +31,7 @@ ${gettingStarted.children.map((child) => link(child.label, child.href)).join("\n
 Sera UI needs React, Tailwind CSS v4 and the \`cn\` helper that \`npx shadcn@latest init\` creates. Then add any component by name. The name is the last part of its docs URL:
 
 \`\`\`bash
-npx shadcn@latest add "${getInstallSource("<name>")}"
+npx shadcn@latest add ${getInstallSource("<name>")}
 \`\`\`
 
 ## Components

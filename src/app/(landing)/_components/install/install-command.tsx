@@ -9,8 +9,7 @@ type InstallCommandProps = { name: RegistryName; className?: string };
 /** Wraps on phones, so the component name is never cut off. */
 export const InstallCommand = ({ name, className }: InstallCommandProps) => {
   const { copied, copy } = useCopy();
-  const { installCommand } = getComponentReference(name);
-  const file = `${name}.json`;
+  const { installCommand, installSource } = getComponentReference(name);
 
   return (
     <button
@@ -23,9 +22,9 @@ export const InstallCommand = ({ name, className }: InstallCommandProps) => {
       )}
     >
       <span className="min-w-0 flex-1 text-muted-foreground">
-        {installCommand.slice(0, -file.length)}
+        {installCommand.slice(0, -installSource.length)}
         <wbr />
-        <span className="whitespace-nowrap text-foreground">{file}</span>
+        <span className="whitespace-nowrap text-foreground">{installSource}</span>
       </span>
       <CopyIcon copied={copied} className="shrink-0 text-muted-foreground" />
       <span role="status" className="sr-only">

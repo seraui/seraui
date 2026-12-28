@@ -33,22 +33,22 @@ Our CLI will guide you through the process of adding components to your project.
 
 **npm**
 ```bash
-npx shadcn@latest add "https://seraui.com/registry/button.json"
+npx shadcn@latest add @seraui/button
 ```
 
 **pnpm**
 ```bash
-pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
+pnpm dlx shadcn@latest add @seraui/button
 ```
 
 **yarn**
 ```bash
-yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
+yarn dlx shadcn@latest add @seraui/button
 ```
 
 **bun**
 ```bash
-bunx shadcn@latest add "https://seraui.com/registry/button.json"
+bunx shadcn@latest add @seraui/button
 ```
 
 ### Manual Installation

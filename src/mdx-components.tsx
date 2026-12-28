@@ -4,7 +4,6 @@ import { CodeBlock } from './components/ui/code-block';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './components/site/tabs';
 import { Cli, PMTabs } from './components/site/cli';
 import { AIButton } from './components/site/ai-button';
-import { getRegistryUrl } from './lib/component-reference';
 
 const InlineCode = (props: React.ComponentProps<'code'>) => (
   <code
@@ -296,6 +295,5 @@ h1: ({ children, ...props }: React.ComponentProps<'h1'>) => {
     Cli,
     AI: AIButton,
     PMTabs,
-    RegistryUrl: ({ name }: { name: string }) => <InlineCode>{getRegistryUrl(name)}</InlineCode>,
   };
 }

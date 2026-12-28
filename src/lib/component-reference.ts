@@ -10,10 +10,10 @@ export const getRegistryUrl = (name: string) =>
   `https://seraui.com/registry/${name}.json`;
 
 /**
- * What every install command passes to `shadcn add`. Always the production URL, so that
- * the prerendered command and the one in the browser match (React hydration error #418).
+ * What every install command passes to `shadcn add`. The CLI finds the `@seraui` namespace
+ * in shadcn's registry directory, so projects need no setup.
  */
-export const getInstallSource = (name: string) => getRegistryUrl(name);
+export const getInstallSource = (name: string) => `@seraui/${name}`;
 
 /**
  * Everything the site shows about a Component, from its registry name.

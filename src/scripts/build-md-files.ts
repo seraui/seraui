@@ -3,7 +3,6 @@ import path from "path";
 import { glob } from "glob";
 import { PM_COMMANDS, type PackageManager } from "@/contexts/package-manager-context";
 import { resolveAddCommand } from "@/lib/add-command";
-import { getRegistryUrl } from "@/lib/component-reference";
 
 const docsPath = path.join(__dirname, "../app/docs");
 const publicPath = path.join(__dirname, "../../public");
@@ -93,11 +92,6 @@ function convertMdxToMd(content: string, componentPath: string): string {
     (match, command) => toShadcnBlock('npm', command)
   );
 
-  mdContent = mdContent.replace(
-    /<RegistryUrl\s+name="([^"]+)"\s*\/>/g,
-    (match, name) => `\`${getRegistryUrl(name)}\``
-  );
-  
   // Convert <CodeBlock> to a reference
   mdContent = mdContent.replace(
     /<CodeBlock\s+filePath="([^"]+)"\s*\/>/g,
@@ -134,7 +128,7 @@ async function findMdxFiles(): Promise<MdxFile[]> {
     const content = fs.readFileSync(filePath, 'utf-8');
     const relativePath = path.relative(docsPath, filePath);
     // Extract component name from path (remove \page.mdx and normalize slashes)
-    const urlPath = relativePath.replace(/\\page\.mdx$/, '').replace(/\/page\.mdx$/, '').replace(/\\/g, '/');
+    const urlPath = relativePath.replace(/\\/g, '/').replace(/(^|\/)page\.mdx$/, '');
     
     return {
       path: filePath,
