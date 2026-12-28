@@ -34,9 +34,9 @@ export const Hero = () => (
             delay={520}
             className="mt-7 max-w-xl text-pretty text-base text-muted-foreground [text-shadow:0_0_3px_var(--background),0_0_6px_var(--background),0_0_12px_var(--background)] sm:text-lg"
           >
-            100+ animated components, text effects and page sections
-            for shadcn/ui. Free and open source. One command installs the code,
-            styled by your own theme.
+            Animated components, text effects and ready-made page sections for
+            shadcn/ui. One command installs the code into your project, styled
+            by your own theme.
           </In>
 
           <In delay={600} className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

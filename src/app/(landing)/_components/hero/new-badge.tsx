@@ -18,16 +18,34 @@ const OrbChip = ({ children }: { children: ReactNode }) => (
 
 export const NewBadge = () => (
   <Link
-    href="/docs/ai"
-    className="group relative isolate inline-flex h-8 items-center gap-2 rounded-full border border-foreground/10 bg-background/80 pl-1 pr-3 text-sm text-muted-foreground backdrop-blur-md outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground"
+    href="/docs/installation"
+    className="group relative isolate inline-flex h-8 items-center gap-2 rounded-full border border-foreground/10 bg-background/80 pl-3.5 pr-3 text-xs whitespace-nowrap text-muted-foreground backdrop-blur-md outline-none sm:text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground"
   >
     <span aria-hidden="true" className="hero-halo" />
     <span aria-hidden="true" className="hero-beam" />
-    <OrbChip>New</OrbChip>
-    Set up your AI assistant
+    Free & Open Source
+    <span aria-hidden="true" className="size-1 rounded-full bg-current opacity-50" />
+    Works with shadcn CLI
     <ArrowRight
       aria-hidden="true"
       className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:[@media(hover:hover)]:group-hover:translate-x-0.5"
     />
   </Link>
 );
+
+// Example of new component href
+// export const NewBadge = () => (
+//   <Link
+//     href="/docs/ai"
+//     className="group relative isolate inline-flex h-8 items-center gap-2 rounded-full border border-foreground/10 bg-background/80 pl-1 pr-3 text-sm text-muted-foreground backdrop-blur-md outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring [@media(hover:hover)]:hover:text-foreground"
+//   >
+//     <span aria-hidden="true" className="hero-halo" />
+//     <span aria-hidden="true" className="hero-beam" />
+//     <OrbChip>New</OrbChip>
+//     Set up your AI assistant
+//     <ArrowRight
+//       aria-hidden="true"
+//       className="size-3.5 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:[@media(hover:hover)]:group-hover:translate-x-0.5"
+//     />
+//   </Link>
+// );
