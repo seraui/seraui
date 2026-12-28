@@ -89,7 +89,7 @@ function VolumeSlider({
           {...props}
         />
       </div>
-      {showValue && <span className="text-muted-foreground w-10 text-right text-sm tabular-nums">{current}%</span>}
+      {showValue && <span className="text-muted-foreground w-10 text-right text-sm tabular-nums">{Math.round(percent)}%</span>}
     </div>
   );
 }
