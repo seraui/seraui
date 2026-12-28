@@ -1,4 +1,4 @@
-# Toast Notification 
+# Shadcn Toast Notification 
 
 Short, temporary messages about the result of an action. The API matches the shadcn/ui toast (Sonner): add `` once, then call `toast()` from anywhere. It needs no extra packages: plain React and Tailwind CSS.
 

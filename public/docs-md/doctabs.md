@@ -1,4 +1,4 @@
-# Dock-style Tabs 
+# Shadcn Dock-style Tabs 
 
 A pill-shaped tab bar where the selected tab opens up to show its label and the others stay as icons. It works with the keyboard, follows your theme in light and dark mode, supports separators and badges, and has no dependencies.
 
@@ -87,10 +87,10 @@ Code available at: `src/app/docs/doctabs/examples/gradient.tsx`
 
 | Prop                  | Type                          | Default    | Description                                              |
 | --------------------- | ----------------------------- | ---------- | -------------------------------------------------------- |
-| `items`               | `DockItem[]`                  | —          | Tabs and separators                                      |
-| `value`               | `string \| null`              | —          | Selected tab, for controlled use                         |
+| `items`               | `DockItem[]`                  | None          | Tabs and separators                                      |
+| `value`               | `string \| null`              | None          | Selected tab, for controlled use                         |
 | `defaultValue`        | `string \| null`              | first tab  | Initial tab, for uncontrolled use                        |
-| `onValueChange`       | `(value: string \| null) => void` | —     | Called when the selection changes                        |
+| `onValueChange`       | `(value: string \| null) => void` | None     | Called when the selection changes                        |
 | `labels`              | `'active' \| 'always'`        | `'active'` | Which tabs show their label                              |
 | `clearOnOutsideClick` | `boolean`                     | `false`    | Clear the selection on a click outside                   |
 | `idPrefix`            | `string`                      | generated  | Prefix for tab and panel ids                             |

@@ -1,4 +1,4 @@
-# Command Prompt 
+# Shadcn Command Prompt 
 
 A prompt box for AI chat apps. The text area grows as you type, `/` opens a command menu, the `+` menu attaches files and turns tools on, and you can pick a model. While a reply streams, the send button becomes a stop button. Plain React and Tailwind CSS, no dependencies.
 

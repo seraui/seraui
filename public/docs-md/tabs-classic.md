@@ -1,4 +1,4 @@
-# Tabs View: Classic 
+# Shadcn Tabs View: Classic 
 
 Tabs shown as big cards, each with an icon and its own gradient color. The selected card fills with its color and points at the content card below, which picks up the same color on its top bar and button. Cards lift, shine and tilt their icon on hover, and the content rises in with its top bar sweeping across. The cards wrap onto more rows on small screens. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -46,10 +46,10 @@ See implementation in: `src/app/docs/tabs-classic/examples/controlled.tsx`
 
 | Prop            | Type                              | Default    | Description                                      |
 | --------------- | --------------------------------- | ---------- | ------------------------------------------------ |
-| `items`         | `ClassicTabItem[]`                | —          | The tabs                                         |
-| `value`         | `string \| number`                | —          | Selected tab id, for controlled use              |
+| `items`         | `ClassicTabItem[]`                | None          | The tabs                                         |
+| `value`         | `string \| number`                | None          | Selected tab id, for controlled use              |
 | `defaultValue`  | `string \| number`                | first tab  | First selected tab id                            |
-| `onValueChange` | `(id: string \| number) => void`  | —          | Called when the selection changes                |
+| `onValueChange` | `(id: string \| number) => void`  | None          | Called when the selection changes                |
 | `minCardWidth`  | `number`                          | `7`        | Smallest card width in rem before the row wraps  |
 
 ### ClassicTabItem

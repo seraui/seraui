@@ -1,4 +1,4 @@
-# Network Visualization 
+# Shadcn Network Visualization 
 
 A hub with concentric rings of people, services or teams. Every node joins the ring inside it, a highlighted connection steps through the network, and hovering or focusing a node shows its label and link. The layout scales with its own width, so it behaves the same in a narrow preview, a sidebar or a full page.
 

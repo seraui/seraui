@@ -1,4 +1,4 @@
-# Glitch Vault Card 
+# Shadcn Glitch Vault Card 
 
 A wrapper that fills its background with letters that light up around your pointer and fade out behind it. The effect draws on one small canvas, only runs while the pointer is over the card, and follows your theme colors.
 

@@ -1,4 +1,4 @@
-# Text Animation Components 
+# Shadcn Text Animation Components 
 
 Dependency-free animated text for React and Tailwind CSS. Everything runs on CSS keyframes, follows your theme, keeps the text readable for screen readers, and stops moving when the user prefers reduced motion.
 
@@ -129,7 +129,7 @@ See implementation in: `src/app/docs/text/examples/masked.tsx`
 
 | Prop       | Type                                                                        | Default      | Description                                         |
 | ---------- | --------------------------------------------------------------------------- | ------------ | --------------------------------------------------- |
-| `text`     | `string`                                                                    | —            | The text to animate                                 |
+| `text`     | `string`                                                                    | None            | The text to animate                                 |
 | `effect`   | `'slide-in' \| 'scale-in' \| 'blur-in' \| 'bounce' \| 'pop-in' \| 'wave'`    | `'slide-in'` | Animation style                                     |
 | `by`       | `'character' \| 'word'`                                                     | `'character'`| What to animate one at a time                       |
 | `stagger`  | `number`                                                                    | `40` / `120` | Milliseconds between units (characters / words)     |
@@ -142,7 +142,7 @@ See implementation in: `src/app/docs/text/examples/masked.tsx`
 
 | Prop          | Type       | Default | Description                              |
 | ------------- | ---------- | ------- | ---------------------------------------- |
-| `words`       | `string[]` | —       | Words to type, in order                  |
+| `words`       | `string[]` | None       | Words to type, in order                  |
 | `typeSpeed`   | `number`   | `70`    | Milliseconds per typed character         |
 | `deleteSpeed` | `number`   | `40`    | Milliseconds per deleted character       |
 | `pause`       | `number`   | `1600`  | Milliseconds to wait after a full word   |
@@ -153,7 +153,7 @@ See implementation in: `src/app/docs/text/examples/masked.tsx`
 
 | Prop       | Type       | Default | Description                       |
 | ---------- | ---------- | ------- | --------------------------------- |
-| `words`    | `string[]` | —       | Words to cycle through            |
+| `words`    | `string[]` | None       | Words to cycle through            |
 | `interval` | `number`   | `2400`  | Milliseconds each word stays      |
 
 ### ShinyText
@@ -175,7 +175,7 @@ See implementation in: `src/app/docs/text/examples/masked.tsx`
 
 | Prop       | Type      | Default | Description                              |
 | ---------- | --------- | ------- | ---------------------------------------- |
-| `children` | `string`  | —       | The text to glitch                       |
+| `children` | `string`  | None       | The text to glitch                       |
 | `speed`    | `number`  | `1`     | Higher is faster                         |
 | `shadows`  | `boolean` | `true`  | Red and cyan color split                 |
 | `onHover`  | `boolean` | `false` | Only glitch on hover or focus            |
@@ -191,7 +191,7 @@ See implementation in: `src/app/docs/text/examples/masked.tsx`
 
 | Prop    | Type     | Default | Description                        |
 | ------- | -------- | ------- | ---------------------------------- |
-| `image` | `string` | —       | Image URL shown through the letters|
+| `image` | `string` | None       | Image URL shown through the letters|
 | `speed` | `number` | `12`    | Seconds for the slow pan           |
 
 ---

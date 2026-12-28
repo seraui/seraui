@@ -1,4 +1,4 @@
-# 3D Carousel 
+# Shadcn 3D Carousel 
 
 A ring of images that turns in 3D space. Drag it to spin it, and it keeps turning with momentum. It tilts a little as the mouse moves up and down, and spins slowly by itself when left alone. It works with the keyboard and touch, shrinks to fit narrow containers, and has no dependencies.
 

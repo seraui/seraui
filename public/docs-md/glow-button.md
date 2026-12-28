@@ -1,10 +1,10 @@
-# Glow Button 
+# Shadcn Glow Button 
 
-A visually striking button component with an animated glow effect that creates an engaging hover interaction. Perfect for call-to-action buttons and highlighting important actions in your interface.
+A button with a glow around it that gets brighter on hover. Use it for a call to action or to draw attention to one action on the page.
 
 ## Description
 
-The Glow Button features a subtle glow animation that intensifies on hover, creating a modern and interactive user experience. The component maintains accessibility standards while providing eye-catching visual feedback.
+The glow is a soft animation that gets stronger on hover. The button is a real button element, so it works with the keyboard and screen readers.
 
 ## Preview
 
@@ -14,11 +14,22 @@ Interactive component preview available in the web version.
 
 See implementation in: `src/app/docs/glow-button/glow-button.tsx`
 
+## Installation
+
+    CLI
+    Manual
+
+    ```bash
+npx shadcn@latest add @seraui/glow-button
+```
+
+    Code available at: `src/app/docs/glow-button/glow-button.tsx`
+
 ## Customization
 
 ### Adding New Color Variants
 
-You can easily add new color variants by extending the `variants` object in the component. Each variant requires both light and dark theme configurations.
+You can add new color variants by extending the `variants` object in the component. Each variant requires both light and dark theme configurations.
 
 ```tsx
 const variants = {

@@ -1,4 +1,4 @@
-# Status Badge 
+# Shadcn Status Badge 
 
 Badges show small labels, counts, status indicators or metadata. Use them for statuses, categories, tags and notification counts. Built with React and Tailwind CSS, with semantic colors that follow your theme in light and dark mode.
 

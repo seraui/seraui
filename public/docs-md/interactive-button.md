@@ -1,30 +1,29 @@
-# Interactive Button 
+# Shadcn Interactive Button 
 
-Buttons that show the result of an action: a copy button that confirms the copy, and a processing button that shows progress, success and failure. Both build on the Sera UI [Button](/docs/button), use your theme colors, and announce their result to screen readers.
+Buttons that show the result of an action: a copy button that confirms the copy, and a processing button that shows progress, success and failure. Both build on the shadcn `Button` in your project, use your theme colors, and announce their result to screen readers.
 
 ## Copy Button
 
 Copies text to the clipboard and shows a short "Copied!" confirmation. Without `textToCopy`, it copies the current page URL.
 
-## Preview
-
-Interactive component preview available in the web version.
-
-## Code
-
-See implementation in: `src/app/docs/interactive-button/button.tsx`
+*Interactive component preview available in the web version.*} componentName="interactive-button" />
 
 ## Processing Button
 
 Runs an async task you pass in `onProcess`. Resolve to `true` for success, or `false` (or throw) for failure. The button resets after `resetAfter` milliseconds.
 
-## Preview
+*Interactive component preview available in the web version.*} componentName="interactive-button" />
 
-Interactive component preview available in the web version.
+## Installation
 
-## Code
+    CLI
+    Manual
 
-See implementation in: `src/app/docs/interactive-button/button2.tsx`
+    ```bash
+npx shadcn@latest add @seraui/interactive-button
+```
+
+    Code available at: `src/app/docs/interactive-button/interactive-button.tsx`
 
 ## Usage
 
@@ -59,7 +58,7 @@ See implementation in: `src/app/docs/interactive-button/button2.tsx`
 | `errorLabel` | `string` | `"Failed"` | Text on failure |
 | `resetAfter` | `number` | `2000` | When to reset to the start state, in ms |
 
-Both also accept the [Button](/docs/button) props, such as `size` and `disabled`.
+Both also accept the props of your `Button`, such as `size` and `disabled`.
 
 ---
 

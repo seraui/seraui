@@ -1,5 +1,5 @@
-# Buttons Component 
-A customizable and interactive button component with a built-in ripple effect.
+# Shadcn Buttons Component 
+A button with a built-in ripple effect, variants, sizes and a loading state.
 
 ## Basic Variants
 ## Preview
@@ -78,14 +78,14 @@ See implementation in: `src/app/docs/button/commerce.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/button.json"
+npx shadcn@latest add @seraui/button
 ```
 
     Code available at: `src/app/docs/button/button.tsx`
 
 ## Button Component
 
-A customizable and interactive button component with a built-in ripple effect.
+A button with a built-in ripple effect, variants, sizes and a loading state.
 
 ### Installation & Import
 
@@ -185,7 +185,7 @@ You can put the button into a loading state, which disables it and shows a spinn
 | `variant`   | `'default'` \| `'destructive'` \| `'outline'` \| `'secondary'` \| `'ghost'` \| `'link'`            | `'default'`   | The visual style of the button.                                                                                      |
 | `size`      | `'default'` \| `'sm'` \| `'lg'`                                                                    | `'default'`   | The size of the button.                                                                                              |
 | `loading`   | `boolean`                                                                                          | `false`       | If `true`, the button will be disabled and show a loading spinner.                                                  |
-| `...props`  | `React.ButtonHTMLAttributes`                                                   | —             | Any other standard `button` attributes (e.g., `onClick`, `disabled`, `className`) will be passed through.           |
+| `...props`  | `React.ButtonHTMLAttributes`                                                   | None             | Any other standard `button` attributes (e.g., `onClick`, `disabled`, `className`) will be passed through.           |
 
 ---
 

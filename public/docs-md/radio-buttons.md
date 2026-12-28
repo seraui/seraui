@@ -1,4 +1,4 @@
-# Radio Buttons 
+# Shadcn Radio Buttons 
 
 An accessible radio group built on native inputs, with four looks: classic radio, bordered card, icon tile and segmented control.
 

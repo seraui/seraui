@@ -1,4 +1,4 @@
-# Progress Bar 
+# Shadcn Progress Bar 
 
 A dependency-free progress bar. It follows your theme, animates with plain CSS, supports labels, stripes and an indeterminate state, and exposes `role="progressbar"` with the right ARIA values.
 
@@ -77,12 +77,12 @@ See implementation in: `src/app/docs/progress/examples/custom-max.tsx`
 | `max`            | `number`                                                       | `100`       | Maximum value                                        |
 | `variant`        | `'default' \| 'gradient' \| 'success' \| 'warning' \| 'error'` | `'default'` | Fill color                                           |
 | `size`           | `'sm' \| 'md' \| 'lg'`                                         | `'md'`      | Bar height                                           |
-| `label`          | `ReactNode`                                                    | —           | Text above the bar                                   |
+| `label`          | `ReactNode`                                                    | None           | Text above the bar                                   |
 | `showValue`      | `boolean`                                                      | `false`     | Show the percentage above the bar                    |
 | `striped`        | `boolean`                                                      | `false`     | Diagonal stripes on the fill                         |
 | `animateStripes` | `boolean`                                                      | `true`      | Move the stripes                                     |
 | `animated`       | `boolean`                                                      | `true`      | Transition width changes                             |
-| `className`      | `string`                                                       | —           | Applied to the wrapper                               |
+| `className`      | `string`                                                       | None           | Applied to the wrapper                               |
 
 ---
 

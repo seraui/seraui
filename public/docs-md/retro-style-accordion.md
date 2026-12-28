@@ -1,4 +1,4 @@
-# Retro Accordion 
+# Shadcn Retro Accordion 
 
 A stack of boxes with thick black borders and hard shadows. Each box has a header you click to open it. The open header turns to the accent colour, the plus sign turns into a minus, and the box sinks a little into its shadow. It can keep one item open or several, it can be controlled by your code, and items can be disabled. It works fully with the keyboard, follows your theme (black borders in light mode, white in dark mode), has no dependencies, and the movement stops for reduced motion.
 
@@ -59,19 +59,19 @@ It also accepts every normal `div` prop.
 | --------------- | --------------------------------- | ---------- | --------------------------------------------------------------- |
 | `type`          | `"single" \| "multiple"`          | `"single"` | One open item, or several                                       |
 | `collapsible`   | `boolean`                         | `true`     | With `single`, whether the open item can be closed              |
-| `value`         | `string \| null` or `string[]`    | —          | Open item(s), for a controlled accordion                        |
-| `defaultValue`  | `string \| null` or `string[]`    | —          | Starting open item(s)                                           |
-| `onValueChange` | `(value) => void`                 | —          | Called with the new value (a list for `multiple`)               |
+| `value`         | `string \| null` or `string[]`    | None          | Open item(s), for a controlled accordion                        |
+| `defaultValue`  | `string \| null` or `string[]`    | None          | Starting open item(s)                                           |
+| `onValueChange` | `(value) => void`                 | None          | Called with the new value (a list for `multiple`)               |
 | `accent`        | `"green" \| "pink" \| "yellow" \| "blue" \| "purple" \| "orange" \| string` | `"green"` | Colour of the open header and the plus sign |
-| `className`     | `string`                          | —          | Classes, such as the width                                      |
+| `className`     | `string`                          | None          | Classes, such as the width                                      |
 
 ### AccordionItem
 
 | Prop        | Type      | Default | Description                         |
 | ----------- | --------- | ------- | ----------------------------------- |
-| `value`     | `string`  | —       | A unique value for this item        |
+| `value`     | `string`  | None       | A unique value for this item        |
 | `disabled`  | `boolean` | `false` | Stop this item from being opened    |
-| `className` | `string`  | —       | Classes for the box                 |
+| `className` | `string`  | None       | Classes for the box                 |
 
 ### AccordionTrigger And AccordionContent
 

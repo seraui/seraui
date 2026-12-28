@@ -1,4 +1,4 @@
-# Navigation Header 
+# Shadcn Navigation Header 
 
 The bar at the top of a site. It is built from small parts that you place in any order: a brand, links, dropdown lists, a search field, a theme switch, buttons and a menu button. When the bar becomes narrow, the links hide and a menu button opens a panel under the bar. It has four styles (default, glass, floating and transparent), can stay at the top while the page scrolls (and hide when you scroll down), follows your theme, works fully with the keyboard, needs only class-variance-authority, and the movement stops for reduced motion.
 
@@ -106,10 +106,10 @@ It also accepts the normal `header` props.
 | `variant`      | `"default" \| "glass" \| "floating" \| "transparent"`   | `"default"` | Look of the bar                                  |
 | `sticky`       | `boolean`                                               | `false`     | Stay at the top while the page scrolls           |
 | `hideOnScroll` | `boolean`                                               | `false`     | With `sticky`: slide away when scrolling down, return when scrolling up |
-| `open`         | `boolean`                                               | —           | Controlled state of the mobile menu              |
-| `onOpenChange` | `(open: boolean) => void`                               | —           | Called when the mobile menu opens or closes      |
-| `className`    | `string`                                                | —           | Classes for the header                           |
-| `barClassName` | `string`                                                | —           | Classes for the bar itself, such as its colour or border |
+| `open`         | `boolean`                                               | None           | Controlled state of the mobile menu              |
+| `onOpenChange` | `(open: boolean) => void`                               | None           | Called when the mobile menu opens or closes      |
+| `className`    | `string`                                                | None           | Classes for the header                           |
+| `barClassName` | `string`                                                | None           | Classes for the bar itself, such as its colour or border |
 
 With `transparent`, the bar has no background at the top of the page, and gets one after the page scrolls.
 

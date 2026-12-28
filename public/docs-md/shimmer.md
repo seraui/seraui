@@ -1,4 +1,4 @@
-# Shimmer Button 
+# Shadcn Shimmer Button 
 A button and text utility with a shimmer highlight that sweeps across the label. The effect is pure CSS, follows the text color, and works with the same `shimmer` classes as shadcn/ui.
 
 ## Preview

@@ -1,4 +1,4 @@
-# Retro Button 
+# Shadcn Retro Button 
 
 A chunky button with a thick border and a hard, offset shadow. On hover, it moves a little towards the shadow, and when pressed, it sinks all the way into it, like a real key. It has five variants, four sizes, a loading state that keeps the button's width, icon support, and an `asChild` option for links. The border and shadow follow your theme (pure black in light mode, white in dark mode), the focus ring is always visible, and the press animation stops for reduced motion.
 
@@ -67,7 +67,7 @@ It also accepts every normal `button` prop.
 | `asChild`   | `boolean`                                                           | `false`     | Render the single child with the button's styles     |
 | `disabled`  | `boolean`                                                           | `false`     | Turn the button off                                  |
 | `type`      | `"button" \| "submit" \| "reset"`                                   | `"button"`  | Type of the button                                   |
-| `className` | `string`                                                            | —           | Extra classes                                        |
+| `className` | `string`                                                            | None           | Extra classes                                        |
 
 `retroButtonVariants` is also exported, so you can give the same look to your own elements.
 

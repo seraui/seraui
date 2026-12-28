@@ -14,7 +14,13 @@ The shadcn MCP server lets your assistant search the Sera UI registry, read a co
 
 ### 1. Add the registry
 
-Add `@seraui` to the `registries` in your `components.json`:
+The MCP server only searches registries listed in your `components.json`. Add `@seraui` with one command:
+
+```bash
+npx shadcn@latest registry add @seraui
+```
+
+It adds this entry, which you can also write by hand:
 
 ```json
 {
@@ -24,7 +30,7 @@ Add `@seraui` to the `registries` in your `components.json`:
 }
 ```
 
-This also gives you the short install command, such as `npx shadcn@latest add @seraui/hero`.
+If you have already installed a component with `npx shadcn@latest add @seraui/hero`, the CLI added the entry for you.
 
 ### 2. Connect your assistant
 

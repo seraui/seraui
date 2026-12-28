@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T03:30:24.718Z",
-  "totalFiles": 103,
+  "generatedAt": "2026-12-28T09:28:47.396Z",
+  "totalFiles": 105,
   "files": [
     {
       "name": "3d-carousel",
@@ -19,6 +19,12 @@
       "path": "/docs/accordion-last.md",
       "url": "/docs/accordion-last",
       "originalMdx": "accordion-last/page.mdx"
+    },
+    {
+      "name": "ai",
+      "path": "/docs/ai.md",
+      "url": "/docs/ai",
+      "originalMdx": "ai/page.mdx"
     },
     {
       "name": "amazongift",
@@ -121,6 +127,12 @@
       "path": "/docs/dock.md",
       "url": "/docs/dock",
       "originalMdx": "dock/page.mdx"
+    },
+    {
+      "name": "docs",
+      "path": "/docs/index.md",
+      "url": "/docs/",
+      "originalMdx": "page.mdx"
     },
     {
       "name": "doctabs",
@@ -273,6 +285,12 @@
       "originalMdx": "letter-glitch/page.mdx"
     },
     {
+      "name": "light-curtain-text",
+      "path": "/docs/light-curtain-text.md",
+      "url": "/docs/light-curtain-text",
+      "originalMdx": "light-curtain-text/page.mdx"
+    },
+    {
       "name": "liquid-glass",
       "path": "/docs/liquid-glass.md",
       "url": "/docs/liquid-glass",
@@ -379,12 +397,6 @@
       "path": "/docs/orbits.md",
       "url": "/docs/orbits",
       "originalMdx": "orbits/page.mdx"
-    },
-    {
-      "name": "page.mdx",
-      "path": "/docs/page.mdx.md",
-      "url": "/docs/page.mdx",
-      "originalMdx": "page.mdx"
     },
     {
       "name": "password",

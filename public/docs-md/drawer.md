@@ -1,4 +1,4 @@
-# Drawer 
+# Shadcn Drawer 
 
 A drawer that slides in from any side of the screen. It has the same API as the shadcn/ui Drawer but needs no extra packages: plain React and Tailwind CSS, with focus trapping and keyboard navigation built in.
 
@@ -12,7 +12,16 @@ See implementation in: `src/app/docs/drawer/drawer.tsx`
 
 ## Installation
 
-Copy `drawer.tsx` into your project. It has no dependencies beyond React and the `cn` helper.
+    CLI
+    Manual
+
+    ```bash
+npx shadcn@latest add @seraui/drawer
+```
+
+    Code available at: `src/app/docs/drawer/drawer.tsx`
+
+The drawer has no dependencies beyond React and the `cn` helper.
 
 ## Features
 

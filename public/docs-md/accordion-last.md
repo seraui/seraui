@@ -1,4 +1,4 @@
-# Fancy Accordion 
+# Shadcn Fancy Accordion 
 
 An accordion where every question is its own card. A numbered badge fills with an accent color when its item opens, an accent bar grows down the side, and a soft glow lights the card. Cards lift a little on hover. Choose one open item or several, pick an accent color, and use your own icons in the badge. It follows your theme in light and dark mode and has no dependencies.
 
@@ -59,15 +59,15 @@ See implementation in: `src/app/docs/accordion-last/examples/controlled.tsx`
 
 | Prop            | Type                                                                  | Default     | Description                                      |
 | --------------- | --------------------------------------------------------------------- | ----------- | ------------------------------------------------ |
-| `items`         | `FancyAccordionItem[]`                                                | —           | The items                                        |
+| `items`         | `FancyAccordionItem[]`                                                | None           | The items                                        |
 | `type`          | `"single" \| "multiple"`                                              | `"single"`  | One open item at a time, or several              |
 | `collapsible`   | `boolean`                                                             | `true`      | In `single` mode, allow closing the open item    |
-| `value`         | `string[]`                                                            | —           | Open item ids, for controlled use                |
+| `value`         | `string[]`                                                            | None           | Open item ids, for controlled use                |
 | `defaultValue`  | `string[]`                                                            | `[]`        | Item ids open at first                           |
-| `onValueChange` | `(value: string[]) => void`                                           | —           | Called when the open items change                |
+| `onValueChange` | `(value: string[]) => void`                                           | None           | Called when the open items change                |
 | `accent`        | `"primary" \| "blue" \| "violet" \| "emerald" \| "rose" \| "amber"`  | `"primary"` | Color of the badge, bar and glow                 |
 | `numbered`      | `boolean`                                                             | `true`      | Show 01, 02, 03 in the badge                     |
-| `className`     | `string`                                                              | —           | Classes for the root element                     |
+| `className`     | `string`                                                              | None           | Classes for the root element                     |
 
 ### FancyAccordionItem
 

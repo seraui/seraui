@@ -1,4 +1,4 @@
-# Loading Spinners 
+# Shadcn Loading Spinners 
 
 A set of 47 loading spinners made with CSS and SVG, in five sizes and any colour, and a `LoadingOverlay` that covers a card while it loads. You use them as one React component, ``, instead of pasting a piece of HTML. A spinner is a status message for screen readers, and its movement is replaced by a slow fade when the user asks for reduced motion. It follows your theme, and has no dependencies.
 
@@ -70,7 +70,7 @@ It also accepts the normal `div` props.
 
 | Prop      | Type            | Default     | Description                                          |
 | --------- | --------------- | ----------- | ---------------------------------------------------- |
-| `loading` | `boolean`       | —           | Show the overlay. Required                           |
+| `loading` | `boolean`       | None           | Show the overlay. Required                           |
 | `variant` | `SpinnerName`   | `"spin"`    | Spinner in the overlay                               |
 | `size`    | `SpinnerSize`   | `"lg"`      | Size of that spinner                                 |
 | `label`   | `string`        | "Loading"   | Text under the spinner, also read by screen readers  |

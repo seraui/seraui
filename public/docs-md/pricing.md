@@ -1,4 +1,4 @@
-# Pricing Section 
+# Shadcn Pricing Section 
 
 A pricing section built from small parts that you place in any order: a header, a monthly and yearly switch, plan cards, prices, feature lists, buttons and a table that compares plans. One card can be featured with a coloured border and a tag. The prices change with the billing period and fade in when they do. The cards line up by the width of the section, not the screen: three plans are in one column under 576px and in three columns above it, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, uses `motion` for the price fade, and the movement stops for reduced motion.
 
@@ -76,8 +76,8 @@ It also accepts the normal `section` props.
 | Prop             | Type                           | Default     | Description                                  |
 | ---------------- | ------------------------------ | ----------- | -------------------------------------------- |
 | `defaultPeriod`  | `"monthly" \| "yearly"`        | `"monthly"` | Starting period when you do not control it   |
-| `period`         | `"monthly" \| "yearly"`        | —           | Controlled billing period                    |
-| `onPeriodChange` | `(period) => void`             | —           | Called when the period changes               |
+| `period`         | `"monthly" \| "yearly"`        | None           | Controlled billing period                    |
+| `onPeriodChange` | `(period) => void`             | None           | Called when the period changes               |
 
 ### Parts
 

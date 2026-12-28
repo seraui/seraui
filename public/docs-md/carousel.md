@@ -1,4 +1,4 @@
-# Carousel Components 
+# Shadcn Carousel Components 
 
 Three carousels for images and cards. They follow your theme in light and dark mode, work with the keyboard, touch and mouse, and have no dependencies. Each takes an `items` array, so you only pass your own data.
 
@@ -79,28 +79,28 @@ See implementation in: `src/app/docs/carousel/imagecarousel-view.tsx`
 
 | Prop            | Type                         | Default        | Description                                  |
 | --------------- | ---------------------------- | -------------- | -------------------------------------------- |
-| `items`         | `{ src, title, alt? }[]`     | —              | The slides                                   |
+| `items`         | `{ src, title, alt? }[]`     | None              | The slides                                   |
 | `autoPlay`      | `number`                     | `3000`         | Milliseconds per slide. `0` for none         |
 | `initialIndex`  | `number`                     | middle slide   | First slide shown                            |
 | `label`         | `string`                     | `'Carousel'`   | Accessible name                              |
-| `onIndexChange` | `(index: number) => void`    | —              | Called when the slide changes                |
+| `onIndexChange` | `(index: number) => void`    | None              | Called when the slide changes                |
 
 ### CardCarousel
 
 | Prop            | Type                                        | Default    | Description                       |
 | --------------- | ------------------------------------------- | ---------- | --------------------------------- |
-| `items`         | `{ src, title, description?, href?, alt? }[]` | —        | The cards                         |
+| `items`         | `{ src, title, description?, href?, alt? }[]` | None        | The cards                         |
 | `label`         | `string`                                    | `'Cards'`  | Accessible name                   |
-| `cardClassName` | `string`                                    | —          | Classes for each card, such as size |
+| `cardClassName` | `string`                                    | None          | Classes for each card, such as size |
 
 ### ImageCarousel
 
 | Prop            | Type                       | Default       | Description                                |
 | --------------- | -------------------------- | ------------- | ------------------------------------------ |
-| `items`         | `{ src, title, subtitle, alt? }[]` | —     | The images. `subtitle` is the large line   |
+| `items`         | `{ src, title, subtitle, alt? }[]` | None     | The images. `subtitle` is the large line   |
 | `initialIndex`  | `number`                   | middle image  | Image open at first                        |
 | `activate`      | `'click' \| 'hover'`        | `'click'`     | What opens an image                        |
-| `onIndexChange` | `(index: number) => void`  | —             | Called when another image opens            |
+| `onIndexChange` | `(index: number) => void`  | None             | Called when another image opens            |
 
 ---
 

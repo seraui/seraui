@@ -1,4 +1,4 @@
-# Login Form 
+# Shadcn Login Form 
 
 A sign-in form that checks its fields, shows a spinner while it signs in, and reports an error. It has social buttons in three layouts, a show-password button, an optional remember-me box and forgot-password link, and three looks: card, gradient header and plain. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -70,8 +70,8 @@ See implementation in: `src/app/docs/login/examples/plain.tsx`
 
 | Prop              | Type                                         | Default                          | Description                                                      |
 | ----------------- | -------------------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
-| `onSubmit`        | `(values: LoginValues) => void \| Promise`   | —                                | Called with `email`, `password` and `remember` when both fields pass the checks |
-| `onProviderClick` | `(id: string) => void`                       | —                                | Called when a social button is clicked                           |
+| `onSubmit`        | `(values: LoginValues) => void \| Promise`   | None                                | Called with `email`, `password` and `remember` when both fields pass the checks |
+| `onProviderClick` | `(id: string) => void`                       | None                                | Called when a social button is clicked                           |
 | `variant`         | `"card" \| "gradient" \| "plain"`           | `"card"`                         | Look of the form                                                 |
 | `title`           | `ReactNode`                                  | `"Welcome back"`                 | Heading                                                          |
 | `description`     | `ReactNode`                                  | `"Enter your credentials..."`    | Text under the heading                                           |
@@ -87,8 +87,8 @@ See implementation in: `src/app/docs/login/examples/plain.tsx`
 | `signupText`      | `ReactNode`                                  | `"Sign up"`                      | Text of that link                                                |
 | `submitLabel`     | `string`                                     | `"Sign in"`                      | Text of the main button                                          |
 | `loading`         | `boolean`                                    | automatic                        | Spinner and disabled form                                        |
-| `error`           | `ReactNode`                                  | —                                | Message for a failed sign-in                                     |
-| `className`       | `string`                                     | —                                | Classes for the outer element                                    |
+| `error`           | `ReactNode`                                  | None                                | Message for a failed sign-in                                     |
+| `className`       | `string`                                     | None                                | Classes for the outer element                                    |
 
 ### LoginProvider
 

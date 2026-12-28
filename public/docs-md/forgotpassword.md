@@ -1,4 +1,4 @@
-# Forgot Password Form 
+# Shadcn Forgot Password Form 
 
 A password recovery flow in three parts that you can use alone or one after the other. `ForgotPasswordForm` asks for the email and then, in the same card, says to check the inbox, with a resend link that waits a few seconds. `ForgotPasswordCode` takes a code with one box per digit. `ResetPasswordForm` sets the new password with a strength bar and a checklist. Fields are checked when the user leaves them, errors are linked to the field, and focus moves to the new title when the card changes. It follows your theme, has no dependencies, and the spinner stops spinning for reduced motion.
 
@@ -64,7 +64,7 @@ It also accepts the normal `div` props.
 
 | Prop            | Type                                   | Default                          | Description                                           |
 | --------------- | -------------------------------------- | -------------------------------- | ----------------------------------------------------- |
-| `onSubmit`      | `(email) => void or Promise`           | —                                | Send the email. Throw an error to show a message      |
+| `onSubmit`      | `(email) => void or Promise`           | None                                | Send the email. Throw an error to show a message      |
 | `title`         | `ReactNode`                            | "Forgot your password?"          | Title of the first step                               |
 | `description`   | `ReactNode`                            | A short sentence                 | Text under the title                                  |
 | `icon`          | `ReactNode`, or `null` to hide         | A key                            | Icon above the title                                  |
@@ -78,9 +78,9 @@ It also accepts the normal `div` props.
 
 | Prop            | Type                           | Default           | Description                                          |
 | --------------- | ------------------------------ | ----------------- | ---------------------------------------------------- |
-| `onVerify`      | `(code) => void or Promise`    | —                 | Check the code. Throw an error to show a message     |
-| `onResend`      | `() => void or Promise`        | —                 | Send a new code                                      |
-| `email`         | `string`                       | —                 | Shown in the text                                    |
+| `onVerify`      | `(code) => void or Promise`    | None                 | Check the code. Throw an error to show a message     |
+| `onResend`      | `() => void or Promise`        | None                 | Send a new code                                      |
+| `email`         | `string`                       | None                 | Shown in the text                                    |
 | `length`        | `number`                       | `6`               | Number of digits                                     |
 | `resendSeconds` | `number`                       | `30`              | Seconds before a new code can be asked for           |
 | `variant`       | `"card"` or `"plain"`          | `"card"`          | With or without the card                             |
@@ -91,7 +91,7 @@ It also takes `title`, `icon`, `submitLabel`, `backHref` and `backLabel`, like t
 
 | Prop          | Type                           | Default           | Description                                           |
 | ------------- | ------------------------------ | ----------------- | ----------------------------------------------------- |
-| `onSubmit`    | `(password) => void or Promise` | —                | Save the password. Throw an error to show a message   |
+| `onSubmit`    | `(password) => void or Promise` | None                | Save the password. Throw an error to show a message   |
 | `minLength`   | `number`                       | `8`               | Shortest password that can be saved                   |
 | `signInHref`  | `string`                       | `"#"`             | Where the link on the done screen goes                |
 | `variant`     | `"card"` or `"plain"`          | `"card"`          | With or without the card                              |

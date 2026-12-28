@@ -1,4 +1,4 @@
-# HTML Code Runner 
+# Shadcn HTML Code Runner 
 
 Show an HTML snippet with a live preview and a highlighted code tab. The preview runs in a sandboxed frame with the Tailwind CDN, follows your light or dark theme, and the code tab has line numbers and a copy button.
 

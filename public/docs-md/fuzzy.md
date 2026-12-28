@@ -1,4 +1,4 @@
-# Fuzzy Text Effect 
+# Shadcn Fuzzy Text Effect 
 
 Text drawn on a canvas and shaken sideways, row by row, for a fuzzy, glitchy look. The shake grows when you hover or focus it. It follows your theme color, has no dependencies, and stays still for people who prefer reduced motion.
 
@@ -43,7 +43,7 @@ See implementation in: `src/app/docs/fuzzy/examples/always-fuzzy.tsx`
 
 | Prop             | Type               | Default          | Description                                           |
 | ---------------- | ------------------ | ---------------- | ----------------------------------------------------- |
-| `text`           | `string`           | —                | The text to draw                                      |
+| `text`           | `string`           | None                | The text to draw                                      |
 | `fontSize`       | `number`           | `96`             | Font size in pixels. Shrinks to fit narrow containers |
 | `fontWeight`     | `number \| string` | `800`            | Font weight                                           |
 | `fontFamily`     | `string`           | parent font      | Any CSS font family                                   |

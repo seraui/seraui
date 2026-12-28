@@ -1,4 +1,4 @@
-# Verify Badge 
+# Shadcn Verify Badge 
 
 Verification marks for profiles, sellers and partners, in three tiers: `basic`, `gold` and `premium`. Use `VerifyIcon` for the seal next to a name, and `VerifyBadge` for a labeled pill. Both have accessible names and follow your theme in light and dark mode.
 

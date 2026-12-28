@@ -13,7 +13,7 @@
 Sera UI needs React, Tailwind CSS v4 and the `cn` helper that `npx shadcn@latest init` creates. Then add any component by name. The name is the last part of its docs URL:
 
 ```bash
-npx shadcn@latest add "https://seraui.com/registry/<name>.json"
+npx shadcn@latest add @seraui/<name>
 ```
 
 ## Components

@@ -1,4 +1,4 @@
-# Decrypting Text 
+# Shadcn Decrypting Text 
 
 Text that starts as random characters and resolves into the real message, one character at a time. It has no dependencies, follows your theme, keeps the final text readable for screen readers, and holds still for people who prefer reduced motion.
 
@@ -54,7 +54,7 @@ See implementation in: `src/app/docs/decrypting/examples/custom-characters.tsx`
 
 | Prop                 | Type                                         | Default                 | Description                                         |
 | -------------------- | -------------------------------------------- | ----------------------- | --------------------------------------------------- |
-| `text`               | `string`                                     | —                       | The final text                                      |
+| `text`               | `string`                                     | None                       | The final text                                      |
 | `speed`              | `number`                                     | `60`                    | Milliseconds between each character resolving       |
 | `delay`              | `number`                                     | `0`                     | Milliseconds before the first character resolves    |
 | `scrambleInterval`   | `number`                                     | `40`                    | Milliseconds between scramble updates               |
@@ -63,7 +63,7 @@ See implementation in: `src/app/docs/decrypting/examples/custom-characters.tsx`
 | `trigger`            | `'view' \| 'mount'`                          | `'view'`                | Start when scrolled into view, or at once           |
 | `replayOnHover`      | `boolean`                                    | `false`                 | Play again when the pointer enters the text         |
 | `scrambledClassName` | `string`                                     | `'text-primary'`        | Classes for characters that are still scrambled     |
-| `onComplete`         | `() => void`                                 | —                       | Called when the text is fully resolved              |
+| `onComplete`         | `() => void`                                 | None                       | Called when the text is fully resolved              |
 | `as`                 | `'p' \| 'span' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'p'`           | Element to render                                   |
 
 ---

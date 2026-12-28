@@ -1,4 +1,4 @@
-# Magic Card Effect 
+# Shadcn Magic Card Effect 
 
 A card wrapper with a glowing border. A soft coloured light follows the pointer, lights up the 1px edge of the card, and also tints the inside a little. It works with mouse, pen and touch, and it also shows up when someone tabs into a button inside the card. You choose the colours and the size of the light. It uses your theme colours for the card, has no dependencies, and fades without motion when the visitor asks for reduced motion.
 
@@ -55,7 +55,7 @@ It also accepts every normal `div` prop.
 | `spotlight`        | `boolean`  | `true`                                 | Also tint the inside of the card near the pointer          |
 | `spotlightOpacity` | `number`   | `0.1`                                  | Strength of the inside tint, 0 to 1                        |
 | `disabled`         | `boolean`  | `false`                                | Turn the effect off                                        |
-| `className`        | `string`   | —                                      | Classes for the outer element, such as width and radius    |
+| `className`        | `string`   | None                                      | Classes for the outer element, such as width and radius    |
 
 `magicColors` is also exported, if you want the default colours.
 

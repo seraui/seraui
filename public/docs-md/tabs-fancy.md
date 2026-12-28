@@ -1,4 +1,4 @@
-# Tabs View: Fancy 
+# Shadcn Tabs View: Fancy 
 
 Tabs down the side, with a gradient highlight and soft glow that glide between them. The content slides in from the direction you moved. On small screens the tabs sit in a row above the content. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -71,10 +71,10 @@ See implementation in: `src/app/docs/tabs-fancy/examples/controlled.tsx`
 
 | Prop            | Type                                | Default                          | Description                                         |
 | --------------- | ----------------------------------- | -------------------------------- | --------------------------------------------------- |
-| `items`         | `FancyTabItem[]`                    | —                                | The tabs                                            |
-| `value`         | `string \| number`                  | —                                | Selected tab id, for controlled use                 |
+| `items`         | `FancyTabItem[]`                    | None                                | The tabs                                            |
+| `value`         | `string \| number`                  | None                                | Selected tab id, for controlled use                 |
 | `defaultValue`  | `string \| number`                  | first tab                        | First selected tab id                               |
-| `onValueChange` | `(id: string \| number) => void`    | —                                | Called when the selection changes                   |
+| `onValueChange` | `(id: string \| number) => void`    | None                                | Called when the selection changes                   |
 | `orientation`   | `'auto' \\| 'vertical' \\| 'horizontal'` | `'auto'`                | Side layout, row layout, or by screen width         |
 | `glow`          | `boolean`                           | `true`                           | Soft glow behind the selected tab                   |
 | `swipe`         | `boolean`                           | `true`                           | Swipe the content to change tab on touch            |

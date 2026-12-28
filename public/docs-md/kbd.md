@@ -1,4 +1,4 @@
-# Kbd 
+# Shadcn Kbd 
 
 A keyboard key for shortcuts and key hints, such as Ctrl + C. It uses the real `` element, follows your theme in light and dark mode, and comes with three variants, three sizes, a group for key combinations, and a pressed state. It has no dependencies.
 
@@ -70,14 +70,14 @@ See implementation in: `src/app/docs/kbd/examples/live.tsx`
 | `size`      | `'sm' \| 'md' \| 'lg'`              | `'md'`      | Size of the key                          |
 | `variant`   | `'default' \| 'outline' \| 'ghost'` | `'default'` | Look of the key                          |
 | `pressed`   | `boolean`                           | `false`     | Shows the key as pressed                 |
-| `className` | `string`                            | —           | Extra classes                            |
+| `className` | `string`                            | None           | Extra classes                            |
 
 ### KbdGroup
 
 | Prop        | Type        | Default | Description                                          |
 | ----------- | ----------- | ------- | ---------------------------------------------------- |
 | `separator` | `ReactNode` | `'+'`   | Shown between the keys. `null` for none              |
-| `className` | `string`    | —       | Extra classes                                        |
+| `className` | `string`    | None       | Extra classes                                        |
 
 ---
 

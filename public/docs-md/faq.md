@@ -1,4 +1,4 @@
-# FAQ Section 
+# Shadcn FAQ Section 
 
 A FAQ section built from small parts: a header, a list of questions that open to show their answers, a search field, topic buttons, a two-column layout and a contact box for readers who did not find their answer. Each question is a button, and the answer slides open under it. The list comes in three styles, and the layout follows the width of the section, not the screen. It follows your theme, works with the keyboard, has no dependencies, and the sliding stops for reduced motion.
 
@@ -63,7 +63,7 @@ It also accepts the normal `div` props.
 
 | Prop           | Type                                      | Default                | Description                                          |
 | -------------- | ----------------------------------------- | ---------------------- | ---------------------------------------------------- |
-| `items`        | `FaqItem[]`                               | —                      | The questions and answers. Required                  |
+| `items`        | `FaqItem[]`                               | None                      | The questions and answers. Required                  |
 | `type`         | `"single"` or `"multiple"`                | `"single"`             | One open answer at a time, or any number             |
 | `defaultValue` | `string[]`                                | `[]`                   | Ids of the answers that start open                   |
 | `value`        | `string[]`                                | -                      | Open ids, for controlled use                         |

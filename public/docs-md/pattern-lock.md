@@ -1,4 +1,4 @@
-# Pattern Lock 
+# Shadcn Pattern Lock 
 
 A pattern lock for set and unlock flows. Draw with a mouse, finger or pen. Dots are numbered from the top left, starting at 0.
 
@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/pattern-lock/pattern-lock-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/pattern-lock.json"
+npx shadcn@latest add @seraui/pattern-lock
 ```
 
 Copy the component into your project. It needs no extra packages.

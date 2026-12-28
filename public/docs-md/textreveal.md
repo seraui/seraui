@@ -1,4 +1,4 @@
-# Text Reveal 
+# Shadcn Text Reveal 
 
 Reveals a sentence word by word, with a soft blur and fade, or lights it up as you scroll. It uses CSS keyframes with no dependencies, follows your theme, and always keeps the full text readable for screen readers.
 
@@ -42,7 +42,7 @@ See implementation in: `src/app/docs/textreveal/examples/by-character.tsx`
 
 | Prop       | Type                         | Default  | Description                                                        |
 | ---------- | ---------------------------- | -------- | ------------------------------------------------------------------ |
-| `text`     | `string`                     | —        | The text to reveal                                                 |
+| `text`     | `string`                     | None        | The text to reveal                                                 |
 | `variant`  | `'blur' \| 'scroll'`         | `'blur'` | Reveal once when visible, or follow the scroll position            |
 | `by`       | `'word' \| 'character'`      | `'word'` | Reveal one word or one character at a time                         |
 | `stagger`  | `number`                     | `80` / `25` | Milliseconds between units (`blur` only)                        |

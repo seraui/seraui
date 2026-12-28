@@ -1,4 +1,4 @@
-# Masonry Grid 
+# Shadcn Masonry Grid 
 
 A grid where items of different heights fit together without gaps, like a photo wall. You give it your items and a function that draws each one, so it works for photos, cards, notes or anything else. It adds each item to the shortest column, so the columns end at about the same height, and the order still reads left to right, row by row. The number of columns follows the width of its container. It also ships a ready-made image tile with a hover overlay and a like button. It has no dependencies. The old version needed `framer-motion` without saying so. This one does not.
 
@@ -48,15 +48,15 @@ It also accepts every normal `div` prop.
 
 | Prop          | Type                                  | Default | Description                                                  |
 | ------------- | ------------------------------------- | ------- | ------------------------------------------------------------ |
-| `items`       | `T[]`                                 | —       | Your data                                                    |
-| `renderItem`  | `(item: T, index: number) => ReactNode` | —     | Draws one item                                               |
+| `items`       | `T[]`                                 | None       | Your data                                                    |
+| `renderItem`  | `(item: T, index: number) => ReactNode` | None     | Draws one item                                               |
 | `getKey`      | `(item: T, index: number) => Key`     | index   | A stable key for each item                                   |
 | `getRatio`    | `(item: T, index: number) => number`  | `1`     | Height divided by width, used to balance the columns         |
 | `columnWidth` | `number`                              | `240`   | Smallest width of a column, in px                            |
-| `columns`     | `number`                              | —       | Fixed number of columns. Replaces `columnWidth`              |
+| `columns`     | `number`                              | None       | Fixed number of columns. Replaces `columnWidth`              |
 | `maxColumns`  | `number`                              | `6`     | Most columns to show                                         |
 | `gap`         | `number`                              | `16`    | Space between items, in px                                   |
-| `className`   | `string`                              | —       | Classes for the grid                                         |
+| `className`   | `string`                              | None       | Classes for the grid                                         |
 
 ### MasonryTile
 
@@ -64,12 +64,12 @@ It also accepts every normal `figure` prop.
 
 | Prop            | Type                       | Default | Description                                           |
 | --------------- | -------------------------- | ------- | ----------------------------------------------------- |
-| `title`         | `string`                   | —       | Shown on hover, and read by screen readers            |
-| `image`         | `string`                   | —       | Image address. A gradient made from the title if left out |
+| `title`         | `string`                   | None       | Shown on hover, and read by screen readers            |
+| `image`         | `string`                   | None       | Image address. A gradient made from the title if left out |
 | `ratio`         | `number`                   | `1`     | Shape of the gradient tile, height divided by width   |
-| `liked`         | `boolean`                  | —       | Like state, for a controlled tile                     |
+| `liked`         | `boolean`                  | None       | Like state, for a controlled tile                     |
 | `defaultLiked`  | `boolean`                  | `false` | Starting like state                                   |
-| `onLikedChange` | `(liked: boolean) => void` | —       | Called when the like button is pressed                |
+| `onLikedChange` | `(liked: boolean) => void` | None       | Called when the like button is pressed                |
 
 ## Upgrading
 

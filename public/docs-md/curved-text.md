@@ -1,4 +1,4 @@
-# Curved Text 
+# Shadcn Curved Text 
 
 Text that loops along a curve, like a banner on a wave. It is drawn as SVG, so it stays sharp on every screen, follows your text color and font, and fills the width of its container. People can drag it, and it keeps drifting the way they threw it. It has no dependencies.
 
@@ -43,7 +43,7 @@ See implementation in: `src/app/docs/curved-text/examples/static.tsx`
 
 | Prop                | Type                        | Default      | Description                                            |
 | ------------------- | --------------------------- | ------------ | ------------------------------------------------------ |
-| `text`              | `string`                    | —            | The text to loop                                       |
+| `text`              | `string`                    | None            | The text to loop                                       |
 | `speed`             | `number`                    | `60`         | Pixels per second                                      |
 | `curveHeight`       | `number`                    | `50`         | How far the middle rises. Negative bends it down       |
 | `direction`         | `'left' \| 'right'`          | `'left'`     | Which way the text moves                               |
@@ -52,7 +52,7 @@ See implementation in: `src/app/docs/curved-text/examples/static.tsx`
 | `fontWeight`        | `CSSProperties['fontWeight']` | `700`      | Font weight                                            |
 | `height`            | `number`                    | `200`        | Height of the area in pixels                           |
 | `separator`         | `string`                    | three spaces | Text between each repeat                               |
-| `onDirectionChange` | `(dir) => void`             | —            | Called when a drag changes the direction               |
+| `onDirectionChange` | `(dir) => void`             | None            | Called when a drag changes the direction               |
 
 ---
 

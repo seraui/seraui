@@ -2,14 +2,15 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-12-14T03:30:24.723Z
-**Total files:** 103
+**Generated at:** 2026-12-28T09:28:47.400Z
+**Total files:** 105
 
 ## Available Files
 
 - [3d-carousel](/docs/3d-carousel.md) - Source: `3d-carousel/page.mdx`
 - [accordion](/docs/accordion.md) - Source: `accordion/page.mdx`
 - [accordion-last](/docs/accordion-last.md) - Source: `accordion-last/page.mdx`
+- [ai](/docs/ai.md) - Source: `ai/page.mdx`
 - [amazongift](/docs/amazongift.md) - Source: `amazongift/page.mdx`
 - [animatedbadge](/docs/animatedbadge.md) - Source: `animatedbadge/page.mdx`
 - [announcement](/docs/announcement.md) - Source: `announcement/page.mdx`
@@ -27,6 +28,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [decrypting](/docs/decrypting.md) - Source: `decrypting/page.mdx`
 - [divider](/docs/divider.md) - Source: `divider/page.mdx`
 - [dock](/docs/dock.md) - Source: `dock/page.mdx`
+- [docs](/docs/index.md) - Source: `page.mdx`
 - [doctabs](/docs/doctabs.md) - Source: `doctabs/page.mdx`
 - [drawer](/docs/drawer.md) - Source: `drawer/page.mdx`
 - [dropdown](/docs/dropdown.md) - Source: `dropdown/page.mdx`
@@ -52,6 +54,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [interactive-button](/docs/interactive-button.md) - Source: `interactive-button/page.mdx`
 - [kbd](/docs/kbd.md) - Source: `kbd/page.mdx`
 - [letter-glitch](/docs/letter-glitch.md) - Source: `letter-glitch/page.mdx`
+- [light-curtain-text](/docs/light-curtain-text.md) - Source: `light-curtain-text/page.mdx`
 - [liquid-glass](/docs/liquid-glass.md) - Source: `liquid-glass/page.mdx`
 - [loaders](/docs/loaders.md) - Source: `loaders/page.mdx`
 - [login](/docs/login.md) - Source: `login/page.mdx`
@@ -70,7 +73,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [orbit-carousel](/docs/orbit-carousel.md) - Source: `orbit-carousel/page.mdx`
 - [orbiting](/docs/orbiting.md) - Source: `orbiting/page.mdx`
 - [orbits](/docs/orbits.md) - Source: `orbits/page.mdx`
-- [page.mdx](/docs/page.mdx.md) - Source: `page.mdx`
 - [password](/docs/password.md) - Source: `password/page.mdx`
 - [pattern](/docs/pattern.md) - Source: `pattern/page.mdx`
 - [pattern-lock](/docs/pattern-lock.md) - Source: `pattern-lock/page.mdx`

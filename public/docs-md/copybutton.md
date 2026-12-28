@@ -1,4 +1,4 @@
-# Copy To Clipboard 
+# Shadcn Copy To Clipboard 
 
 Copy buttons for text, links and commands. The icon turns into a check after a click, and an error icon shows if the browser blocks the copy. You get a single button, a ready made field, and install commands with a tab for each package manager. They follow your theme in light and dark mode, are screen reader friendly, and have no dependencies.
 
@@ -101,31 +101,31 @@ It uses the Clipboard API first. If the browser refuses, for example on a page w
 
 | Prop          | Type                              | Default    | Description                                        |
 | ------------- | --------------------------------- | ---------- | -------------------------------------------------- |
-| `text`        | `string \| () => string`           | —          | Text to copy, or a function that returns it        |
+| `text`        | `string \| () => string`           | None          | Text to copy, or a function that returns it        |
 | `variant`     | `'ghost' \| 'outline' \| 'solid'` | `'ghost'`  | Look of the button                                 |
 | `size`        | `'sm' \| 'md' \| 'lg'`            | `'md'`     | Size of the button                                 |
-| `label`       | `string`                          | —          | Text next to the icon. Without it, icon only       |
+| `label`       | `string`                          | None          | Text next to the icon. Without it, icon only       |
 | `copiedLabel` | `string`                          | `'Copied'` | Text shown after copying                           |
 | `timeout`     | `number`                          | `2000`     | Milliseconds before it goes back to normal         |
-| `onCopy`      | `(text: string) => void`          | —          | Called after a successful copy                     |
-| `onError`     | `(error: unknown) => void`        | —          | Called when copying fails                          |
+| `onCopy`      | `(text: string) => void`          | None          | Called after a successful copy                     |
+| `onError`     | `(error: unknown) => void`        | None          | Called when copying fails                          |
 
 ### CopyField
 
 | Prop      | Type                     | Default | Description                         |
 | --------- | ------------------------ | ------- | ----------------------------------- |
-| `value`   | `string`                 | —       | Text shown and copied               |
-| `prefix`  | `string`                 | —       | A hint before the text, such as `$` |
-| `onCopy`  | `(text: string) => void` | —       | Called after a successful copy      |
+| `value`   | `string`                 | None       | Text shown and copied               |
+| `prefix`  | `string`                 | None       | A hint before the text, such as `$` |
+| `onCopy`  | `(text: string) => void` | None       | Called after a successful copy      |
 
 ### CommandTabs
 
 | Prop            | Type                                            | Default       | Description                                    |
 | --------------- | ----------------------------------------------- | ------------- | ---------------------------------------------- |
-| `commands`      | `Partial>`       | —             | One command for each manager. Missing ones get no tab |
-| `value`         | `PackageManager`                                | —             | Open tab, for controlled use                   |
+| `commands`      | `Partial>`       | None             | One command for each manager. Missing ones get no tab |
+| `value`         | `PackageManager`                                | None             | Open tab, for controlled use                   |
 | `defaultValue`  | `PackageManager`                                | first command | Tab open at the start                          |
-| `onValueChange` | `(value: PackageManager) => void`               | —             | Called when the tab changes                    |
+| `onValueChange` | `(value: PackageManager) => void`               | None             | Called when the tab changes                    |
 
 `PackageManager` is `'npm' | 'pnpm' | 'yarn' | 'bun' | 'deno'`.
 

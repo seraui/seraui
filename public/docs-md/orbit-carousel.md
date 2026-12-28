@@ -1,4 +1,4 @@
-# Orbiting Carousel 
+# Shadcn Orbiting Carousel 
 
 A carousel that places items on a circle around a detail card. Click an item, use the arrows or let it autoplay, and the ring rotates so the chosen item lands at the top. Motion is CSS-only and the size follows its container.
 

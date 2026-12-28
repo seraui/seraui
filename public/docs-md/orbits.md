@@ -1,4 +1,4 @@
-# Orbiting Circles 
+# Shadcn Orbiting Circles 
 
 An orbiting circles showcase for integrations, tech stacks, and ecosystems. Build multi-ring CSS orbits with counter-rotating icons, or switch to connected hub modes (`spokes`, `web`, or `mesh`) with theme-aware tokens and reduced-motion support.
 

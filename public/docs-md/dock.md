@@ -1,4 +1,4 @@
-# Dock 
+# Shadcn Dock 
 
 A row of icons that grows toward the pointer, like the macOS dock. Each item is a link or a button with a name that shows as a tooltip, and the current item can have a small dot. There are five looks, and the growth also follows the keyboard focus. It needs no animation library: the size is set straight from the pointer position, so the page does not render again on every mouse move.
 
@@ -70,12 +70,12 @@ See implementation in: `src/app/docs/dock/examples/launcher.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| label | string | — | The name of the item: accessible name and tooltip. |
-| href | string | — | Makes the item a link. Without it, it is a button. |
+| label | string | None | The name of the item: accessible name and tooltip. |
+| href | string | None | Makes the item a link. Without it, it is a button. |
 | active | boolean | false | Shows the dot and sets aria-current. |
-| tone | string | — | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
+| tone | string | None | Gradient classes for the colorful look, such as from-sky-400 to-blue-600. |
 | disabled | boolean | false | Disables a button item. |
-| onClick | (event) => void | — | Called when the item is pressed. |
+| onClick | (event) => void | None | Called when the item is pressed. |
 
 ### DockSeparator
 

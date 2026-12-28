@@ -1,4 +1,4 @@
-# Dropdown Menu 
+# Shadcn Dropdown Menu 
 
 A menu of actions or options that opens from a button. It has the same API as the shadcn/ui Dropdown Menu but needs no extra packages: plain React and Tailwind CSS, with full keyboard support.
 
@@ -63,7 +63,7 @@ See implementation in: `src/app/docs/dropdown/notification-dropdown.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/dropdown.json"
+npx shadcn@latest add @seraui/dropdown
 ```
 
     Code available at: `src/app/docs/dropdown/dropdown.tsx`

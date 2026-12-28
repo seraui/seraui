@@ -1,4 +1,4 @@
-# Retro Card 
+# Shadcn Retro Card 
 
 A card with a thick bright frame, bold black borders and a hard offset shadow, around a plain panel for your content. It comes with parts you can combine: a header with a title and a description, a content area and a footer. There are six accent colours, and you can use any colour of your own. A card can be interactive, so it lifts on hover and shows a focus ring, and it can be a link with `asChild`. The borders and the shadow are black in light mode and white in dark mode. It has no dependencies, and the hover movement stops for reduced motion.
 
@@ -63,7 +63,7 @@ It also accepts every normal `div` prop.
 | `accent`      | `"green" \| "pink" \| "yellow" \| "blue" \| "purple" \| "orange" \| string` | `"green"` | A preset, or any CSS colour, for the frame |
 | `interactive` | `boolean`                                                         | `false`   | Lift on hover, sink when pressed, show a focus ring  |
 | `asChild`     | `boolean`                                                         | `false`   | Render the single child, such as a link, as the card |
-| `className`   | `string`                                                          | —         | Classes for the card, such as its width              |
+| `className`   | `string`                                                          | None         | Classes for the card, such as its width              |
 
 ### Parts
 

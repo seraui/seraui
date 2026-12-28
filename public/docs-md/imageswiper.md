@@ -1,4 +1,4 @@
-# Image Swiper 
+# Shadcn Image Swiper 
 
 A stack of image cards you can swipe away with a mouse, finger, arrow keys or the buttons. The size follows the width you give it, and the stack works with any number of images.
 

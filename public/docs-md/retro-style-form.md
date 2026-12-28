@@ -1,4 +1,4 @@
-# Retro Form 
+# Shadcn Retro Form 
 
 A form with the retro look: a bright frame, thick black borders and a hard shadow. You describe it with a list of fields, and it draws the labels, inputs, validation and the submit button. Fields can be text, email, password (with a show button), phone, date, number, select or text area, and can have icons, hints and section titles. Errors appear when someone leaves a field and when they submit, and the first wrong field gets focus. The submit can be async: the button shows it is busy, then the form shows a success message or the error. It follows your theme, has no dependencies, and no longer needs an icon library.
 
@@ -51,15 +51,15 @@ It also accepts the normal `form` props, except `onSubmit`.
 
 | Prop             | Type                                   | Default    | Description                                      |
 | ---------------- | -------------------------------------- | ---------- | ------------------------------------------------ |
-| `fields`         | `FieldConfig[]`                        | —          | The fields to show                               |
-| `onSubmit`       | `(values) => void \| Promise`    | —          | Called with the values when all fields are valid |
-| `title`          | `ReactNode`                            | —          | Heading of the form                              |
-| `description`    | `ReactNode`                            | —          | Text under the heading                           |
+| `fields`         | `FieldConfig[]`                        | None          | The fields to show                               |
+| `onSubmit`       | `(values) => void \| Promise`    | None          | Called with the values when all fields are valid |
+| `title`          | `ReactNode`                            | None          | Heading of the form                              |
+| `description`    | `ReactNode`                            | None          | Text under the heading                           |
 | `submitLabel`    | `string`                               | `"Submit"` | Text of the button                               |
-| `successMessage` | `string`                               | —          | Message shown after a successful submit          |
-| `defaultValues`  | `Record`               | —          | Starting values by field name                    |
+| `successMessage` | `string`                               | None          | Message shown after a successful submit          |
+| `defaultValues`  | `Record`               | None          | Starting values by field name                    |
 | `accent`         | `keyof typeof retroFormAccents`        | `"green"`  | Colour of the frame, icon boxes and button       |
-| `className`      | `string`                               | —          | Classes for the frame, such as the width         |
+| `className`      | `string`                               | None          | Classes for the frame, such as the width         |
 
 ### FieldConfig
 

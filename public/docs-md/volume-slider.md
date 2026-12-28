@@ -1,4 +1,4 @@
-# Volume Slider 
+# Shadcn Volume Slider 
 
 A volume slider on a native range input, so keyboard and touch work by default. The icon changes with the level.
 
@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/volume-slider/volume-slider-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/volume-slider.json"
+npx shadcn@latest add @seraui/volume-slider
 ```
 
 Copy the component into your project. It needs no extra packages.

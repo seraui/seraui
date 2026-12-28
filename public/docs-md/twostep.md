@@ -1,4 +1,4 @@
-# Two-Step Verification 
+# Shadcn Two-Step Verification 
 
 A verification card with a row of boxes for the code, and the same row as a separate `OtpInput` you can use anywhere. Typing moves to the next box, Backspace goes back, and pasting or an autofilled text message code fills every box at once. The card verifies the code, shows a spinner and a clear error, counts down before "Resend code" works, and shows a success state. It follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -62,9 +62,9 @@ See implementation in: `src/app/docs/twostep/examples/manual.tsx`
 
 | Prop            | Type                                | Default                    | Description                                                         |
 | --------------- | ----------------------------------- | -------------------------- | ------------------------------------------------------------------- |
-| `onVerify`      | `(code: string) => void \| Promise` | —                          | Called with the code. Throw an `Error` to show its message          |
-| `onResend`      | `() => void \| Promise`             | —                          | Called when the person asks for a new code                          |
-| `destination`   | `string`                            | —                          | Where the code was sent, shown in the description                   |
+| `onVerify`      | `(code: string) => void \| Promise` | None                          | Called with the code. Throw an `Error` to show its message          |
+| `onResend`      | `() => void \| Promise`             | None                          | Called when the person asks for a new code                          |
+| `destination`   | `string`                            | None                          | Where the code was sent, shown in the description                   |
 | `length`        | `number`                            | `6`                        | Number of boxes                                                     |
 | `type`          | `"numeric" \| "alphanumeric"`       | `"numeric"`                | Digits only, or letters and digits                                  |
 | `title`         | `ReactNode`                         | `"Two-step verification"`  | Heading                                                             |
@@ -81,18 +81,18 @@ See implementation in: `src/app/docs/twostep/examples/manual.tsx`
 | Prop           | Type                              | Default     | Description                                              |
 | -------------- | --------------------------------- | ----------- | -------------------------------------------------------- |
 | `length`       | `number`                          | `6`         | Number of boxes                                          |
-| `value`        | `string`                          | —           | The code, for controlled use                             |
+| `value`        | `string`                          | None           | The code, for controlled use                             |
 | `defaultValue` | `string`                          | `""`        | The code at first                                        |
-| `onChange`     | `(value: string) => void`         | —           | Called on every change                                   |
-| `onComplete`   | `(value: string) => void`         | —           | Called once when every box is filled                     |
+| `onChange`     | `(value: string) => void`         | None           | Called on every change                                   |
+| `onComplete`   | `(value: string) => void`         | None           | Called once when every box is filled                     |
 | `type`         | `"numeric" \| "alphanumeric"`     | `"numeric"` | Digits only, or letters and digits in capitals           |
 | `mask`         | `boolean`                         | `false`     | Hide the characters                                      |
-| `groupSize`    | `number`                          | —           | A dash after every this many boxes                       |
+| `groupSize`    | `number`                          | None           | A dash after every this many boxes                       |
 | `size`         | `"sm" \| "default" \| "lg"`      | `"default"` | Size of the boxes                                        |
 | `invalid`      | `boolean`                         | `false`     | Red boxes and `aria-invalid`                             |
 | `disabled`     | `boolean`                         | `false`     | Turn the boxes off                                       |
 | `autoFocus`    | `boolean`                         | `false`     | Focus the first empty box when it appears                |
-| `name`         | `string`                          | —           | Adds a hidden field with the whole code, for form posts  |
+| `name`         | `string`                          | None           | Adds a hidden field with the whole code, for form posts  |
 
 ## Upgrading
 

@@ -1,4 +1,4 @@
-# Search Input 
+# Shadcn Search Input 
 
 A search field with a clear button, an optional keyboard shortcut, a loading state and a debounced `onSearch` callback. Build search panels on top of it, like the results list below, which works with the arrow keys.
 

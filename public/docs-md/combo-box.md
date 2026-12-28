@@ -1,4 +1,4 @@
-# Combo Box 
+# Shadcn Combo Box 
 
 A select you can type into. Typing filters the list and highlights the match; pick with the mouse or the keyboard. It handles one or many values, groups, descriptions, icons and disabled options, and follows your theme in light and dark mode.
 

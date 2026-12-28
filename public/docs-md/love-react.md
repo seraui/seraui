@@ -1,4 +1,4 @@
-# Love React 
+# Shadcn Love React 
 
 A heart toggle button with a pop and burst animation. It uses `aria-pressed`, so it reads as a toggle.
 
@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/love-react/love-react-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/love-react.json"
+npx shadcn@latest add @seraui/love-react
 ```
 
 Add the heart animations to your global CSS file, then copy the component.

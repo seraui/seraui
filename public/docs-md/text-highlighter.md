@@ -1,4 +1,4 @@
-# Text Highlighter 
+# Shadcn Text Highlighter 
 
 A highlighter pen for text. A color sweeps across a word or phrase when it scrolls into view, on hover, on mount, or when you call it from code. It wraps across lines, takes any CSS color or gradient, and follows your theme by default. It has no dependencies.
 
@@ -85,9 +85,9 @@ See implementation in: `src/app/docs/text-highlighter/examples/controlled.tsx`
 | `delay`              | `number`                                    | `0`                      | Milliseconds before it starts                                  |
 | `once`               | `boolean`                                   | `true`                   | Keep the highlight. When false, it resets when out of view     |
 | `amount`             | `number`                                    | `0.3`                    | Fraction of the text visible before `inView` starts            |
-| `highlightClassName` | `string`                                    | —                        | Classes for the highlighted span, such as `rounded px-1`       |
+| `highlightClassName` | `string`                                    | None                        | Classes for the highlighted span, such as `rounded px-1`       |
 | `as`                 | `React.ElementType`                         | `'span'`                 | Wrapper element                                                |
-| `ref`                | `TextHighlighterRef`                        | —                        | Gives `animate(direction?)` and `reset()`                      |
+| `ref`                | `TextHighlighterRef`                        | None                        | Gives `animate(direction?)` and `reset()`                      |
 
 ---
 

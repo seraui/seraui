@@ -1,4 +1,4 @@
-# Falling Glitch 
+# Shadcn Falling Glitch 
 
 A background of small characters that fall down the screen and keep changing colour and shape, drawn on a canvas. Put your own content on top of it. You choose the colours, the characters, the size, the speed, and how much glitching there is. The background can be solid or see-through, and the edges can fade out. It stops when it is scrolled out of view or the tab is hidden, shows a still picture when the visitor asks for reduced motion, keeps the same speed on fast and slow screens, and has no dependencies.
 
@@ -57,7 +57,7 @@ It also accepts every normal `div` prop.
 | `glitchIntensity` | `number`         | `0.05`                         | Share of characters that change each time, 0 to 1     |
 | `vignette`        | `boolean`        | `true`                         | Fade the edges into the background                    |
 | `paused`          | `boolean`        | `false`                        | Stop the animation                                    |
-| `className`       | `string`         | —                              | Classes for the box, such as its height               |
+| `className`       | `string`         | None                              | Classes for the box, such as its height               |
 
 `glitchColors` is also exported, with the default colour list. Speeds can change while it runs without restarting the animation. Changing `colors`, `characters`, `fontSize` or `background` rebuilds the characters.
 

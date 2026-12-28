@@ -1,4 +1,4 @@
-# Resize Handle 
+# Shadcn Resize Handle 
 
 A selection frame, like the ones in design tools, that really resizes. Drag any corner or edge, or focus the frame and use the arrow keys. The edge opposite the one you drag stays in place, because the frame keeps its starting footprint in the layout and grows over its surroundings. Whatever you put inside fills the frame, so text can scale with it. It has no dependencies and follows your theme.
 
@@ -39,8 +39,8 @@ See implementation in: `src/app/docs/resize-handle/examples/corners.tsx`
 | `handles`       | `'corners' \| 'all'`    | `'all'`    | Four corner handles, or corners plus edges              |
 | `showHandles`   | `'always' \| 'active'`  | `'always'` | Always visible, or only on hover and focus              |
 | `step`          | `number`                | `8`        | Keyboard step in pixels                                 |
-| `onResize`      | `({ width, height }) => void` | —    | Called on every size change                             |
-| `className`     | `string`                | —          | Classes for the frame, such as its corner radius        |
+| `onResize`      | `({ width, height }) => void` | None    | Called on every size change                             |
+| `className`     | `string`                | None          | Classes for the frame, such as its corner radius        |
 
 ---
 

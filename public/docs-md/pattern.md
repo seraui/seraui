@@ -1,4 +1,4 @@
-# Pattern Collection 
+# Shadcn Pattern Collection 
 
 A gallery of over 100 CSS background patterns: gradients, grids, dots, shapes and effects. Search or filter by category, open any pattern in a large preview, and copy its code to paste behind your own content. It is one React component, ``, plus `PatternPreview` to use a pattern in your own page. Favourites are kept in the browser, the whole gallery works with a keyboard, and it has no dependencies.
 
@@ -47,7 +47,7 @@ See implementation in: `src/app/docs/pattern/examples/background.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| patterns | PatternItem[] | — | The patterns to show. |
+| patterns | PatternItem[] | None | The patterns to show. |
 | columns | 2, 3 or 4 | 4 | Most columns, by the width of the gallery. |
 | searchable | boolean | true | Show the search field. |
 | categories | boolean | true | Show the category buttons. |
@@ -59,19 +59,19 @@ See implementation in: `src/app/docs/pattern/examples/background.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| pattern | object with a style (CSSProperties) | — | The pattern to draw. |
-| className | string | — | Size and shape of the box. |
+| pattern | object with a style (CSSProperties) | None | The pattern to draw. |
+| className | string | None | Size and shape of the box. |
 
 ### PatternDialog
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| pattern | PatternItem or null | — | The pattern to show. null closes it. |
-| onClose | () => void | — | Called when the dialog closes. |
-| onPrevious / onNext | () => void | — | Show the arrow buttons. |
-| onCopy | () => void | — | Called by the Copy code button. |
+| pattern | PatternItem or null | None | The pattern to show. null closes it. |
+| onClose | () => void | None | Called when the dialog closes. |
+| onPrevious / onNext | () => void | None | Show the arrow buttons. |
+| onCopy | () => void | None | Called by the Copy code button. |
 | copied | boolean | false | Shows the Copied text. |
-| position | string | — | Text such as "3 of 40". |
+| position | string | None | Text such as "3 of 40". |
 
 ## Upgrading
 

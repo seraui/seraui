@@ -1,4 +1,4 @@
-# Neon Gradient Card 
+# Shadcn Neon Gradient Card 
 
 A wrapper that gives any content a slowly moving gradient border with a soft neon glow behind it. The glow gets brighter when the card is hovered or when focus is inside it. It has four colour presets, takes your own colours, and lets you set the border width, the corner radius and how strong the glow is. It uses your theme for the card surface, has no dependencies, and stops moving when the visitor asks for reduced motion.
 
@@ -55,7 +55,7 @@ It also accepts every normal `div` prop.
 | `animated`    | `boolean`                                | `true`    | Move the gradient                                                 |
 | `duration`    | `number`                                 | `4`       | Seconds for one loop                                              |
 | `surface`     | `boolean`                                | `true`    | Give the inside a theme background                                |
-| `className`   | `string`                                 | —         | Classes for the outer element, such as width                      |
+| `className`   | `string`                                 | None         | Classes for the outer element, such as width                      |
 
 `gradientPresets` is also exported, if you want the colour lists.
 

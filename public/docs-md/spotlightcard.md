@@ -1,4 +1,4 @@
-# Spotlight Card 
+# Shadcn Spotlight Card 
 
 A card with a soft light that follows the pointer. The light tints the inside of the card, makes the thin border glow, and can also uncover a dot grid that is hidden everywhere else. Pick one of five colours or pass any CSS colour. It works with mouse, pen and touch, shows up when someone tabs into a button inside the card, uses your theme for the card surface, has no dependencies, and fades without motion when the visitor asks for reduced motion.
 
@@ -68,7 +68,7 @@ It also accepts every normal `div` prop.
 | `borderWidth` | `number`                                                        | `1.5`    | Thickness of the lit border, in px                    |
 | `radius`      | `number`                                                        | `16`     | Corner radius, in px                                  |
 | `disabled`    | `boolean`                                                       | `false`  | Turn the effect off                                   |
-| `className`   | `string`                                                        | —        | Classes for the card, such as width                   |
+| `className`   | `string`                                                        | None        | Classes for the card, such as width                   |
 
 `spotlightHues` is also exported, with the hue of each colour preset.
 

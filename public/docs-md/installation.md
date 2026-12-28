@@ -30,26 +30,26 @@ It creates `components.json`, adds the `cn` helper in `lib/utils.ts`, and puts t
 
 ## Add a component with the CLI (recommended)
 
-Every component has a registry file at `https://seraui.com/registry/.json`:
+Every component installs by name, such as `@seraui/button`. Sera UI is in the shadcn registry directory, so there is nothing to configure:
 
 ### NPM
 ```bash
-npx shadcn@latest add "https://seraui.com/registry/button.json"
+npx shadcn@latest add @seraui/button
 ```
 
 ### PNPM
 ```bash
-pnpm dlx shadcn@latest add "https://seraui.com/registry/button.json"
+pnpm dlx shadcn@latest add @seraui/button
 ```
 
 ### Yarn
 ```bash
-yarn dlx shadcn@latest add "https://seraui.com/registry/button.json"
+yarn dlx shadcn@latest add @seraui/button
 ```
 
 ### Bun
 ```bash
-bunx shadcn@latest add "https://seraui.com/registry/button.json"
+bunx shadcn@latest add @seraui/button
 ```
 
 The command:
@@ -110,7 +110,13 @@ The component needs keyframes in your CSS. Run the CLI install again (it adds th
 
 **The CLI cannot reach the registry**
 
-Open the registry URL in your browser. If it loads, check your network or proxy. If it does not, [open an issue](https://github.com/seraui/seraui/issues) with the component name.
+If it does not recognize `@seraui`, check that you run `shadcn@latest`: older versions do not support namespaces. You can also install from the full URL:
+
+```bash
+npx shadcn@latest add "https://seraui.com/registry/button.json"
+```
+
+If that fails too, open the URL in your browser. If it loads, check your network or proxy. If it does not, [open an issue](https://github.com/seraui/seraui/issues) with the component name.
 
 ---
 

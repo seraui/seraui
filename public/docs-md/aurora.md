@@ -1,6 +1,6 @@
-# Aurora Text 
+# Shadcn Aurora Text 
 
-Text filled with a slow, drifting aurora gradient. Pick your own colors and speed, add a soft glow, and keep the words readable for screen readers. It uses one CSS animation with no dependencies, and the gradient stays still for people who prefer reduced motion.
+Text filled with soft lights that drift over each other like an aurora. Pick your own colors and speed, add a soft glow, and keep the words readable for screen readers. It uses one CSS animation with no dependencies, and the gradient stays still for people who prefer reduced motion.
 
 ## Preview
 
@@ -42,12 +42,12 @@ See implementation in: `src/app/docs/aurora/examples/palettes.tsx`
 
 | Prop        | Type        | Default                                    | Description                                       |
 | ----------- | ----------- | ------------------------------------------ | ------------------------------------------------- |
-| `children`  | `ReactNode` | —                                          | The text to color                                 |
+| `children`  | `ReactNode` | None                                          | The text to color                                 |
 | `colors`    | `string[]`  | `['#FF0080','#7928CA','#0070F3','#38bdf8']` | Two or more CSS colors                           |
 | `speed`     | `number`    | `1`                                        | Higher is faster. 1 is a ten second loop          |
 | `glow`      | `boolean`   | `false`                                    | Soft blurred glow behind the text                 |
 | `animate`   | `boolean`   | `true`                                     | Turn the movement off                             |
-| `className` | `string`    | —                                          | Classes for the wrapper                           |
+| `className` | `string`    | None                                          | Classes for the wrapper                           |
 
 ---
 

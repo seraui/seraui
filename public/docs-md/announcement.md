@@ -1,4 +1,4 @@
-# Announcement Banner 
+# Shadcn Announcement Banner 
 
 Tell visitors about launches, offers and status updates. Use `Announcement` for a pill, for example above a hero heading, and `AnnouncementBanner` for a full-width bar at the top of the page. Both use your theme colors in light and dark mode.
 

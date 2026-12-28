@@ -1,4 +1,4 @@
-# Gradient Generator 
+# Shadcn Gradient Generator 
 
 Build a CSS gradient by eye and copy the code. Choose linear, radial or conic, edit up to eight colour stops (each with its own colour and position), set the angle or the centre, or start from one of 24 presets. The result copies as CSS, a Tailwind class, animated CSS or JSON. It is one React component with no dependencies, and the whole file is all you install.
 
@@ -60,14 +60,14 @@ The animated output turns the angle with a `@property` rule for linear and conic
 | presets | GradientPreset[] | 24 presets | The list in the preset grid, as name and colors. |
 | showPresets | boolean | true | Show the preset grid. |
 | showOutput | boolean | true | Show the code box. |
-| onChange | (value, css) => void | — | Called when anything changes. |
+| onChange | (value, css) => void | None | Called when anything changes. |
 
 ### GradientPreview
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| value | GradientValue | — | The gradient to draw. |
-| className | string | — | Size and shape of the box. |
+| value | GradientValue | None | The gradient to draw. |
+| className | string | None | Size and shape of the box. |
 
 ## Upgrading
 

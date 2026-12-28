@@ -1,4 +1,4 @@
-# Video Text 
+# Shadcn Video Text 
 
 Text that plays a video through its letters. The letters are cut out with the CSS `clip-path` property, so the video stays a real video and the text uses your page fonts. The text is fitted to the component's own box, so it looks the same in a narrow card or a full-width hero. Without a video, or if the video fails to load, the letters show a theme gradient instead of disappearing.
 

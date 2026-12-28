@@ -1,4 +1,4 @@
-# Animated Badge 
+# Shadcn Animated Badge 
 
 A pill badge with a light that travels around its border. Use it to draw attention to announcements, new features or live states, for example above a hero heading. The color follows your theme in light and dark mode.
 

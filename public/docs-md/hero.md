@@ -1,4 +1,4 @@
-# Hero Section 
+# Shadcn Hero Section 
 
 The first thing people see on a page. This hero is built from small parts that you place in any order: a badge, a title with gradient text, a description, buttons, a row of numbers, an email form, user avatars, a logo strip and a framed area for a preview. It can be centered, left aligned, or split in two columns, and it has six backgrounds (grid, dots, glow, aurora, spotlight and rings). It follows your theme in light and dark mode, is fully responsive, needs only `class-variance-authority`, and the optional entrance animation stops for reduced motion.
 
@@ -90,7 +90,7 @@ It also accepts the normal `section` props.
 | `layout`    | `"center" \| "left" \| "split"`    | `"center"` | How the parts are placed                                            |
 | `size`      | `"sm" \| "md" \| "lg"`             | `"md"`     | Space above and below                                               |
 | `animate`   | `boolean`                          | `false`    | Fade the parts in one after another                                 |
-| `className` | `string`                           | —          | Classes for the section                                             |
+| `className` | `string`                           | None          | Classes for the section                                             |
 
 ### Parts
 

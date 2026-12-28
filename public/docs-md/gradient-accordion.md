@@ -1,4 +1,4 @@
-# Gradient Accordion 
+# Shadcn Gradient Accordion 
 
 An accordion with a gradient border on every card. At rest the border is soft. When an item opens, the gradient brightens and slides, the title takes the gradient color, the chevron fills with it, and an optional glow appears behind the card. Pick a preset or pass any CSS gradient. It follows your theme in light and dark mode and has no dependencies.
 
@@ -58,15 +58,15 @@ See implementation in: `src/app/docs/gradient-accordion/examples/controlled.tsx`
 
 | Prop            | Type                                                          | Default     | Description                                        |
 | --------------- | ------------------------------------------------------------- | ----------- | -------------------------------------------------- |
-| `items`         | `GradientAccordionItem[]`                                     | —           | The items                                          |
+| `items`         | `GradientAccordionItem[]`                                     | None           | The items                                          |
 | `type`          | `"single" \| "multiple"`                                      | `"single"`  | One open item at a time, or several                |
 | `collapsible`   | `boolean`                                                     | `true`      | In `single` mode, allow closing the open item      |
-| `value`         | `string[]`                                                    | —           | Open item ids, for controlled use                  |
+| `value`         | `string[]`                                                    | None           | Open item ids, for controlled use                  |
 | `defaultValue`  | `string[]`                                                    | `[]`        | Item ids open at first                             |
-| `onValueChange` | `(value: string[]) => void`                                   | —           | Called when the open items change                  |
+| `onValueChange` | `(value: string[]) => void`                                   | None           | Called when the open items change                  |
 | `gradient`      | `"aurora" \| "sunset" \| "ocean" \| "forest" \| "candy" \| string` | `"aurora"`  | A preset name, or any CSS gradient                 |
 | `glow`          | `boolean`                                                     | `true`      | Soft glow behind open items                        |
-| `className`     | `string`                                                      | —           | Classes for the root element                       |
+| `className`     | `string`                                                      | None           | Classes for the root element                       |
 
 ### GradientAccordionItem
 

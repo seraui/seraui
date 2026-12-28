@@ -1,4 +1,4 @@
-# Team Member Card 
+# Shadcn Team Member Card 
 
 A team section built from small parts: a header, a grid, and a member card in four styles. Each card shows a photo, name, role, an optional short text, and links to social profiles. The grid follows the width of the section, not the screen: it has two columns when narrow, three from 768px and four from 1024px of section width, and a narrow column gets the same treatment. When a photo is missing or fails to load, coloured initials are shown. It follows your theme, works with the keyboard, and has no dependencies.
 
@@ -60,11 +60,11 @@ It also accepts the normal `li` props.
 
 | Prop      | Type                                                        | Default  | Description                                           |
 | --------- | ----------------------------------------------------------- | -------- | ----------------------------------------------------- |
-| `name`    | `string`                                                    | —        | The name. Required                                    |
-| `role`    | `string`                                                    | —        | Job title                                             |
-| `bio`     | `string`                                                    | —        | A short text about the person                         |
-| `image`   | `string`                                                    | —        | Photo URL. Initials are shown without it or on error  |
-| `links`   | `{ network, href, label? }[]`                               | —        | Social links. `network` is `github`, `x`, `linkedin`, `instagram` or `website` |
+| `name`    | `string`                                                    | None        | The name. Required                                    |
+| `role`    | `string`                                                    | None        | Job title                                             |
+| `bio`     | `string`                                                    | None        | A short text about the person                         |
+| `image`   | `string`                                                    | None        | Photo URL. Initials are shown without it or on error  |
+| `links`   | `{ network, href, label? }[]`                               | None        | Social links. `network` is `github`, `x`, `linkedin`, `instagram` or `website` |
 | `variant` | `"card"`, `"centered"`, `"overlay"` or `"horizontal"`      | `"card"` | The style of the card                                 |
 | `as`      | `"h2"`, `"h3"`, `"h4"` or `"div"`                          | `"h3"`   | Element for the name                                  |
 

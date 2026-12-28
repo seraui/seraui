@@ -1,4 +1,4 @@
-# Modal Dialog 
+# Shadcn Modal Dialog 
 
 A dialog that opens above the page. It traps focus, closes with Esc or a click outside, locks page scroll, and gives focus back to the button that opened it. It uses plain React and CSS, so it needs no extra package.
 

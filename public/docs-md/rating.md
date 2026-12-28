@@ -1,4 +1,4 @@
-# Star Rating 
+# Shadcn Star Rating 
 
 A star rating built on radio inputs. Arrow keys change the value, hover previews it, and `readOnly` shows a static score.
 
@@ -16,7 +16,7 @@ See implementation in: `src/app/docs/rating/rating-view.tsx`
     Manual
 
     ```bash
-npx shadcn@latest add "https://seraui.com/registry/rating.json"
+npx shadcn@latest add @seraui/rating
 ```
 
 Copy the component into your project. It needs no extra packages.

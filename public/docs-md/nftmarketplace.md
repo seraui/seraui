@@ -1,4 +1,4 @@
-# NFT Marketplace Card 
+# Shadcn NFT Marketplace Card 
 
 A card for one NFT in a marketplace grid. It shows the artwork, a live auction countdown, a like button, the title, the creator, the last bid, the price and a bid button. Without an `image`, it draws a gradient artwork from the title, so the demo needs no pictures from other sites. The countdown ticks every second, switches to "Ended" and disables the button when the auction is over. It follows your theme, lifts a little on hover (not for reduced motion), and has no dependencies. The page used to show a whole marketplace with a title and 12 fixed cards. Now it is one card that you place in your own grid.
 
@@ -48,22 +48,22 @@ It also accepts every normal `article` prop.
 
 | Prop            | Type                       | Default     | Description                                                  |
 | --------------- | -------------------------- | ----------- | ------------------------------------------------------------ |
-| `title`         | `string`                   | —           | Name of the NFT                                              |
-| `image`         | `string`                   | —           | Image address. A gradient made from the title if left out    |
-| `creator`       | `string`                   | —           | Creator or collection name                                   |
-| `price`         | `string \| number`         | —           | Current price                                                |
+| `title`         | `string`                   | None           | Name of the NFT                                              |
+| `image`         | `string`                   | None           | Image address. A gradient made from the title if left out    |
+| `creator`       | `string`                   | None           | Creator or collection name                                   |
+| `price`         | `string \| number`         | None           | Current price                                                |
 | `currency`      | `string`                   | `"ETH"`     | Text after the price                                         |
 | `priceLabel`    | `string`                   | `"Price"`   | Text above the price                                         |
-| `lastBid`       | `string`                   | —           | Last bid, under the title                                    |
-| `endsAt`        | `Date \| number`           | —           | When the auction ends. Without it, there is no timer         |
-| `edition`       | `string`                   | —           | Edition label on the artwork, such as `"1/1"`                |
-| `liked`         | `boolean`                  | —           | Like state, for a controlled card                            |
+| `lastBid`       | `string`                   | None           | Last bid, under the title                                    |
+| `endsAt`        | `Date \| number`           | None           | When the auction ends. Without it, there is no timer         |
+| `edition`       | `string`                   | None           | Edition label on the artwork, such as `"1/1"`                |
+| `liked`         | `boolean`                  | None           | Like state, for a controlled card                            |
 | `defaultLiked`  | `boolean`                  | `false`     | Starting like state                                          |
-| `onLikedChange` | `(liked: boolean) => void` | —           | Called when the like button is pressed                       |
-| `onAction`      | `() => void`               | —           | Called by the button. Without it, there is no button         |
+| `onLikedChange` | `(liked: boolean) => void` | None           | Called when the like button is pressed                       |
+| `onAction`      | `() => void`               | None           | Called by the button. Without it, there is no button         |
 | `actionLabel`   | `string`                   | `"Place bid"` | Text of the button                                         |
-| `href`          | `string`                   | —           | Makes the title a link that covers the card                  |
-| `className`     | `string`                   | —           | Classes for the card                                         |
+| `href`          | `string`                   | None           | Makes the title a link that covers the card                  |
+| `className`     | `string`                   | None           | Classes for the card                                         |
 
 `formatTimeLeft(ms)` is also exported, if you need the same time text elsewhere.
 

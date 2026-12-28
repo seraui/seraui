@@ -1,4 +1,4 @@
-# Divider 
+# Shadcn Divider 
 
 A line that separates content, with an optional label in the middle. It follows your theme's border color and has no built-in margin, so you decide the spacing.
 

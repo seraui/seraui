@@ -1,4 +1,4 @@
-# Card 
+# Shadcn Card 
 
 A card built from small parts: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter` and `CardMedia`. Put together only the parts you need. It has four looks, two sizes, and a clickable mode for cards that are links. It follows your theme in light and dark mode and has no dependencies.
 
@@ -61,7 +61,7 @@ See implementation in: `src/app/docs/card/examples/stats.tsx`
 | `size`        | `"default" \| "sm"`                               | `"default"` | Spacing of the card and its parts                             |
 | `interactive` | `boolean`                                         | `false`     | Hover lift and focus ring, for cards that are links or buttons |
 | `asChild`     | `boolean`                                         | `false`     | Render the single child, such as a link, with the card styles |
-| `className`   | `string`                                          | —           | Extra classes, such as a width                                |
+| `className`   | `string`                                          | None           | Extra classes, such as a width                                |
 
 ### Other parts
 

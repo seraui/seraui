@@ -1,4 +1,4 @@
-# Footer Section 
+# Shadcn Footer Section 
 
 A footer built from small parts that you place in any order: a brand with a short text, titled link columns, social icons, a newsletter form, and a bottom row with the copyright and legal links. The layout follows the width of the footer, not the screen: the link columns are two per row when narrow, three from 576px and four from 896px, and a narrow column gets the same treatment. It follows your theme, works with the keyboard, and has no dependencies.
 

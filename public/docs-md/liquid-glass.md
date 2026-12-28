@@ -1,4 +1,4 @@
-# Liquid Glass 
+# Shadcn Liquid Glass 
 
 A glass button and a glass surface that bend the light behind them. In Chromium browsers (Chrome, Edge, Brave, Opera) the edges shift the red, green and blue of the background by different amounts, which gives the liquid look. Safari and Firefox cannot do that, so they show frosted glass (blur and saturation) instead. It needs no extra library besides `class-variance-authority`.
 
@@ -64,8 +64,8 @@ It takes every button attribute, and all `LiquidGlass` options below.
 |---|---|---|---|
 | variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. |
 | size | "sm", "md", "lg" or "icon" | "md" | Size and padding of the button. |
-| textClassName | string | — | Classes for the text. The default is white with a small shadow. |
-| tint | string | — | Any CSS colour, to colour the glass. |
+| textClassName | string | None | Classes for the text. The default is white with a small shadow. |
+| tint | string | None | Any CSS colour, to colour the glass. |
 | shine | boolean | true | Shows the highlight that follows the pointer. |
 
 ### LiquidGlass
@@ -75,7 +75,7 @@ It takes every `div` attribute.
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | variant | "subtle", "default", "bold" or "ghost" | "default" | The look of the glass. The options below change one part of it. |
-| tint | string | — | Any CSS colour, to colour the glass. |
+| tint | string | None | Any CSS colour, to colour the glass. |
 | shine | boolean | true | Shows the highlight that follows the pointer. |
 | borderRadius | number | 20 | Corner radius, in pixels. |
 | backgroundOpacity | number | from the look | Strength of the veil, from 0 to 1. |

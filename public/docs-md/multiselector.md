@@ -1,4 +1,4 @@
-# Multi-Select Dropdown 
+# Shadcn Multi-Select Dropdown 
 
 A field where people pick several options from a list. The picks show as chips that can be removed, and typing filters the list. It can group options, show a description and an icon on each one, limit how many can be chosen, show "+N more" when there are many chips, clear everything with one button, and send its values with a normal form. It follows the combobox pattern for screen readers, works fully with the keyboard, uses your theme, and has no dependencies. This one component replaces the four separate multi-selects the page used to have.
 
@@ -70,22 +70,22 @@ See implementation in: `src/app/docs/multiselector/examples/form.tsx`
 
 | Prop                | Type                         | Default                | Description                                            |
 | ------------------- | ---------------------------- | ---------------------- | ------------------------------------------------------ |
-| `options`           | `MultiSelectOption[]`        | —                      | The list: `value`, `label`, and optional `description`, `icon`, `group`, `disabled` |
-| `value`             | `string[]`                   | —                      | Picked values, for a controlled field                  |
+| `options`           | `MultiSelectOption[]`        | None                      | The list: `value`, `label`, and optional `description`, `icon`, `group`, `disabled` |
+| `value`             | `string[]`                   | None                      | Picked values, for a controlled field                  |
 | `defaultValue`      | `string[]`                   | `[]`                   | Starting values, for an uncontrolled field             |
-| `onValueChange`     | `(value: string[]) => void`  | —                      | Called when the picks change                           |
+| `onValueChange`     | `(value: string[]) => void`  | None                      | Called when the picks change                           |
 | `placeholder`       | `string`                     | `"Select options..."`  | Text when nothing is picked                            |
 | `searchPlaceholder` | `string`                     | `"Search..."`          | Text of the search once something is picked            |
 | `emptyText`         | `string`                     | `"No options found."`  | Text when the filter finds nothing                     |
-| `maxCount`          | `number`                     | —                      | Show at most this many chips, then "+N more"           |
-| `maxSelected`       | `number`                     | —                      | Most picks allowed                                     |
+| `maxCount`          | `number`                     | None                      | Show at most this many chips, then "+N more"           |
+| `maxSelected`       | `number`                     | None                      | Most picks allowed                                     |
 | `clearable`         | `boolean`                    | `true`                 | Show the clear-all button                              |
 | `disabled`          | `boolean`                    | `false`                | Turn the field off                                     |
 | `invalid`           | `boolean`                    | `false`                | Show the error style and set `aria-invalid`            |
-| `name`              | `string`                     | —                      | Name for hidden form inputs                            |
-| `id`                | `string`                     | —                      | `id` of the input, for a ``             |
-| `aria-label`        | `string`                     | —                      | Label for screen readers when you have no visible one  |
-| `className`         | `string`                     | —                      | Classes for the outer element, such as width           |
+| `name`              | `string`                     | None                      | Name for hidden form inputs                            |
+| `id`                | `string`                     | None                      | `id` of the input, for a ``             |
+| `aria-label`        | `string`                     | None                      | Label for screen readers when you have no visible one  |
+| `className`         | `string`                     | None                      | Classes for the outer element, such as width           |
 
 ## Upgrading
 

@@ -1,4 +1,4 @@
-# Password Input 
+# Shadcn Password Input 
 
 A password field with a show / hide button and a Caps Lock warning. Turn on `showStrength` for a strength meter and a requirements checklist that update as you type. It follows your theme in light and dark mode.
 

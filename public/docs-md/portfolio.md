@@ -1,4 +1,4 @@
-# Portfolio Showcase 
+# Shadcn Portfolio Showcase 
 
 A hero section for a portfolio. Pass your name, role, skills, links and buttons as props, and pick a layout: `split` puts the text next to a slot for a card, image or stats, and `centered` stacks an avatar above the text. It fades in on load and follows your theme in light and dark mode.
 

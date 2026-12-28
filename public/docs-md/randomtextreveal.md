@@ -1,4 +1,4 @@
-# Random Text Reveal 
+# Shadcn Random Text Reveal 
 
 Text that scrambles into random letters and settles back into place, from left to right. Start it on hover, click, when it scrolls into view, or on mount. Letters keep their case and digits stay digits, so the shape of the text holds still. It has no dependencies, never changes the width of your layout, and is read normally by screen readers.
 
@@ -55,13 +55,13 @@ See implementation in: `src/app/docs/randomtextreveal/examples/on-view.tsx`
 
 | Prop                 | Type                                       | Default                  | Description                                              |
 | -------------------- | ------------------------------------------ | ------------------------ | -------------------------------------------------------- |
-| `text`               | `string`                                   | —                        | The text to reveal                                       |
+| `text`               | `string`                                   | None                        | The text to reveal                                       |
 | `trigger`            | `'hover' \| 'click' \| 'view' \| 'mount'`   | `'hover'`                | What starts the reveal                                   |
 | `duration`           | `number`                                   | `800`                    | Total milliseconds for the reveal                        |
 | `interval`           | `number`                                   | `40`                     | Milliseconds between scramble updates                    |
 | `characters`         | `string`                                   | same kind as each letter | Custom scramble characters                               |
 | `scrambledClassName` | `string`                                   | `'text-primary'`         | Classes for letters that haven't settled                 |
-| `onComplete`         | `() => void`                               | —                        | Called when the reveal finishes                          |
+| `onComplete`         | `() => void`                               | None                        | Called when the reveal finishes                          |
 | `as`                 | `'span' \| 'p' \| 'div' \| 'h1' \| 'h2' \| 'h3'` | `'span'`        | Element to render                                        |
 
 ---

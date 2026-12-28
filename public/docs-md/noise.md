@@ -1,4 +1,4 @@
-# Noise Background 
+# Shadcn Noise Background 
 
 A wrapper that adds a fine film grain to any background: a flat color, a gradient or your theme's card. The grain is a small tiling image made by the browser, so it costs almost nothing, and it can optionally shift like film.
 

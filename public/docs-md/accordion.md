@@ -1,4 +1,4 @@
-# Modern Accordion 
+# Shadcn Accordion 
 
 An accordion with smooth open and close motion, optional icons, and a keyboard-friendly header on every item. Show one item at a time or several. Pick a look with `variant`, `size` and `indicator`. It follows your theme in light and dark mode and has no dependencies.
 
@@ -57,16 +57,16 @@ See implementation in: `src/app/docs/accordion/examples/controlled.tsx`
 
 | Prop            | Type                                      | Default     | Description                                          |
 | --------------- | ----------------------------------------- | ----------- | ---------------------------------------------------- |
-| `items`         | `AccordionItemData[]`                     | —           | The items                                            |
+| `items`         | `AccordionItemData[]`                     | None           | The items                                            |
 | `type`          | `"single" \| "multiple"`                  | `"single"`  | One open item at a time, or several                  |
 | `collapsible`   | `boolean`                                 | `true`      | In `single` mode, allow closing the open item        |
-| `value`         | `string[]`                                | —           | Open item ids, for controlled use                    |
+| `value`         | `string[]`                                | None           | Open item ids, for controlled use                    |
 | `defaultValue`  | `string[]`                                | `[]`        | Item ids open at first                               |
-| `onValueChange` | `(value: string[]) => void`               | —           | Called when the open items change                    |
+| `onValueChange` | `(value: string[]) => void`               | None           | Called when the open items change                    |
 | `variant`       | `"default" \| "separated" \| "flush"`     | `"default"` | Look of the accordion                                |
 | `size`          | `"sm" \| "default" \| "lg"`               | `"default"` | Text size and spacing                                |
 | `indicator`     | `"chevron" \| "plus"`                     | `"chevron"` | Icon on the right of each item                       |
-| `className`     | `string`                                  | —           | Classes for the root element                         |
+| `className`     | `string`                                  | None           | Classes for the root element                         |
 
 ### AccordionItemData
 

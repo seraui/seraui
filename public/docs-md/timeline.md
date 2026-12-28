@@ -1,4 +1,4 @@
-# Timeline 
+# Shadcn Timeline 
 
 A vertical timeline for work history, milestones and roadmaps. Items can carry status markers, bullet details and tags, collapse like an accordion, and switch to a center-axis layout on wide screens.
 

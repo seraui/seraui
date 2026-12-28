@@ -1,4 +1,4 @@
-# Glow Line Effect 
+# Shadcn Glow Line Effect 
 
 A thin neon line with a soft glow, horizontal or vertical, in any color. It can pulse or send a bright spot along the line, and it works as an absolute decoration or as a normal line in your layout.
 

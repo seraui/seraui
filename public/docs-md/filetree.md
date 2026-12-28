@@ -1,4 +1,4 @@
-# File Tree 
+# Shadcn File Tree 
 
 A file tree for showing folders and files. Folders open and close smoothly, files get an icon from their extension, and the chosen file is highlighted. It follows your theme in light and dark mode, works fully with the keyboard, and has no dependencies.
 
@@ -81,26 +81,26 @@ const nodes: FileTreeNode[] = [
 
 | Prop               | Type                                    | Default       | Description                                           |
 | ------------------ | --------------------------------------- | ------------- | ----------------------------------------------------- |
-| `nodes`            | `FileTreeNode[]`                        | —             | The files and folders to show                         |
-| `value`            | `string \| null`                        | —             | Selected file id, for controlled use                  |
+| `nodes`            | `FileTreeNode[]`                        | None             | The files and folders to show                         |
+| `value`            | `string \| null`                        | None             | Selected file id, for controlled use                  |
 | `defaultValue`     | `string \| null`                        | `null`        | File selected at the start                            |
-| `onValueChange`    | `(id: string, node: FileTreeNode) => void` | —          | Called when a file is selected                        |
-| `expanded`         | `string[]`                              | —             | Ids of open folders, for controlled use               |
+| `onValueChange`    | `(id: string, node: FileTreeNode) => void` | None          | Called when a file is selected                        |
+| `expanded`         | `string[]`                              | None             | Ids of open folders, for controlled use               |
 | `defaultExpanded`  | `string[] \| 'all'`                     | `[]`          | Folders open at the start                             |
-| `onExpandedChange` | `(ids: string[]) => void`               | —             | Called when folders open or close                     |
+| `onExpandedChange` | `(ids: string[]) => void`               | None             | Called when folders open or close                     |
 | `showGuides`       | `boolean`                               | `true`        | Shows vertical lines next to open folders             |
 | `size`             | `'sm' \| 'md'`                          | `'md'`        | Row size                                              |
 | `label`            | `string`                                | `'File tree'` | Accessible name of the tree                           |
-| `className`        | `string`                                | —             | Extra classes                                         |
+| `className`        | `string`                                | None             | Extra classes                                         |
 
 ### FileTreeNode
 
 | Prop       | Type              | Default | Description                                         |
 | ---------- | ----------------- | ------- | --------------------------------------------------- |
-| `name`     | `string`          | —       | Text shown for the item                             |
+| `name`     | `string`          | None       | Text shown for the item                             |
 | `id`       | `string`          | path    | Unique id, such as `src/App.tsx`                    |
-| `children` | `FileTreeNode[]`  | —       | Makes the node a folder                             |
-| `icon`     | `ReactNode`       | —       | Replaces the icon picked from the name              |
+| `children` | `FileTreeNode[]`  | None       | Makes the node a folder                             |
+| `icon`     | `ReactNode`       | None       | Replaces the icon picked from the name              |
 
 ## Troubleshooting
 

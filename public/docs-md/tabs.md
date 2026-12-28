@@ -1,4 +1,4 @@
-# Tabs Component 
+# Shadcn Tabs Component 
 
 A simple tab bar with a card for its content. A line or pill slides to the selected tab, and the content fades in. It follows your theme in light and dark mode, works with the keyboard, scrolls sideways when there are many tabs, and has no dependencies.
 
@@ -56,12 +56,12 @@ See implementation in: `src/app/docs/tabs/examples/controlled.tsx`
 | Prop            | Type                                 | Default       | Description                                    |
 | --------------- | ------------------------------------ | ------------- | ---------------------------------------------- |
 | `items`         | `TabItem[]`                          | `[]`          | The tabs                                       |
-| `value`         | `string \| number`                   | —             | Selected tab id, for controlled use            |
+| `value`         | `string \| number`                   | None             | Selected tab id, for controlled use            |
 | `defaultValue`  | `string \| number`                   | first tab     | First selected tab id                          |
-| `onValueChange` | `(id: string \| number) => void`     | —             | Called when the selection changes              |
+| `onValueChange` | `(id: string \| number) => void`     | None             | Called when the selection changes              |
 | `variant`       | `'underline' \| 'pill'`              | `'underline'` | Style of the indicator                         |
 | `fullWidth`     | `boolean`                            | `false`       | Tabs share the full width                      |
-| `className`     | `string`                             | —             | Extra classes for the card                     |
+| `className`     | `string`                             | None             | Extra classes for the card                     |
 
 ### TabItem
 

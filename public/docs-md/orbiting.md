@@ -1,4 +1,4 @@
-# Orbiting Skills 
+# Shadcn Orbiting Skills 
 
 Skills and technologies orbiting a central hub. Rotation is pure CSS, tiles stay upright, and the layout scales with its container. Pass any number of rings, each with its own speed, direction and size.
 

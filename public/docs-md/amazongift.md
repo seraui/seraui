@@ -1,4 +1,4 @@
-# Amazon Gift Card 
+# Shadcn Amazon Gift Card 
 
 A gift card with two jobs. In `redeem` mode, the person types a code, which formats itself into groups of four, and the card checks it, shows a spinner, and then shows an error or a "added to your balance" message. In `reveal` mode, you give the code, and the person uncovers it by clicking the striped cover and copies it with one button. It works for any shop and any currency, has five accent colours, follows your theme in light and dark mode, works with the keyboard, and has no dependencies.
 
@@ -59,12 +59,12 @@ See implementation in: `src/app/docs/amazongift/examples/brands.tsx`
 | `description` | `ReactNode`                                    | depends on `mode`                | Text under the heading                                            |
 | `code`        | `string`                                       | `"AS25-NJZ1-KLO9"`               | The code to uncover, in `reveal` mode                             |
 | `codeLength`  | `number`                                       | `12`                             | Characters in a code, shown in groups of 4                        |
-| `onRedeem`    | `(code: string) => void \| Promise`            | —                                | Called with the code. Throw an `Error` to show its message        |
-| `onReveal`    | `() => void`                                   | —                                | Called when the code is uncovered                                 |
+| `onRedeem`    | `(code: string) => void \| Promise`            | None                                | Called with the code. Throw an `Error` to show its message        |
+| `onReveal`    | `() => void`                                   | None                                | Called when the code is uncovered                                 |
 | `buttonLabel` | `string`                                       | `"Redeem gift card"`             | Text of the main button in `redeem` mode                          |
 | `note`        | `ReactNode`                                    | "Use your code within 30 days..." | Small print. `null` hides it                                     |
 | `accent`      | `"violet" \| "amber" \| "emerald" \| "rose" \| "sky"` | `"violet"`            | Colour of the button, glow and highlights                         |
-| `className`   | `string`                                       | —                                | Classes for the outer element                                     |
+| `className`   | `string`                                       | None                                | Classes for the outer element                                     |
 
 ## Upgrading
 

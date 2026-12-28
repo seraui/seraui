@@ -1,4 +1,4 @@
-# Letter Glitch 
+# Shadcn Letter Glitch 
 
 A canvas background of random letters, numbers and symbols that keep changing color. Put your own content on top, change the characters and colors, and it pauses when off screen. It has no dependencies and is hidden from screen readers, since it is decoration.
 
@@ -50,7 +50,7 @@ See implementation in: `src/app/docs/letter-glitch/examples/custom.tsx`
 | `outerVignette`  | `boolean`   | `true`                            | Fade the edges into the background                   |
 | `centerVignette` | `boolean`   | `false`                           | Darken the middle for content on top                 |
 | `background`     | `string`    | `'#000'`                          | Background and vignette color                        |
-| `children`       | `ReactNode` | —                                 | Content centered on top of the letters               |
+| `children`       | `ReactNode` | None                                 | Content centered on top of the letters               |
 
 ---
 

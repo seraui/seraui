@@ -1,4 +1,4 @@
-# 3D Card 
+# Shadcn 3D Card 
 
 A card that tilts towards your pointer, with a light that follows it and a shadow that moves the other way. Parts of the content can float above the card, so the title, badge and button have real depth. The card eases back when the pointer leaves, and it follows your theme in light and dark mode. It works with a mouse, a pen or a finger, turns off its motion for people who prefer less, and has no dependencies.
 
@@ -71,14 +71,14 @@ See implementation in: `src/app/docs/threed-card/examples/minimal.tsx`
 | `enableShadow`       | `boolean`         | `true`      | The shadow that moves with the tilt                      |
 | `enableParallax`     | `boolean`         | `true`      | Let layers float above the card                          |
 | `disabled`           | `boolean`         | `false`     | Turn all motion off                                      |
-| `className`          | `string`          | —           | Classes for the outer element, such as its width         |
+| `className`          | `string`          | None           | Classes for the outer element, such as its width         |
 
 ### ThreeDCardLayer
 
 | Prop        | Type      | Default | Description                                                  |
 | ----------- | --------- | ------- | ------------------------------------------------------------ |
 | `depth`     | `number`  | `1`     | Height as a multiple of the card's `parallaxOffset`          |
-| `className` | `string`  | —       | Classes for the layer                                        |
+| `className` | `string`  | None       | Classes for the layer                                        |
 
 ## Upgrading
 

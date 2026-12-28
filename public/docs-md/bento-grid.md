@@ -1,4 +1,4 @@
-# Bento Grid 
+# Shadcn Bento Grid 
 
 A tidy grid of cards of different sizes, good for showing the features of a product. `BentoGrid` is the grid, and `BentoCard` is one card with an icon, a title, a description and an optional background. A card can span two columns or two rows, hold your own content such as a chart, and link somewhere, in which case a link shows on hover and on keyboard focus. The grid has one column on phones, two on tablets and up to four on large screens. It follows your theme and has no dependencies.
 
@@ -50,7 +50,7 @@ It also accepts every normal `div` prop.
 | ----------- | --------------- | --------- | --------------------------------------------------- |
 | `columns`   | `2 \| 3 \| 4`   | `3`       | Columns on large screens. Medium screens get 2      |
 | `rowHeight` | `string`        | `"22rem"` | Height of one row, as any CSS length                |
-| `className` | `string`        | —         | Classes for the grid                                |
+| `className` | `string`        | None         | Classes for the grid                                |
 
 ### BentoCard
 
@@ -58,14 +58,14 @@ It also accepts every normal `div` prop.
 
 | Prop          | Type                | Default        | Description                                          |
 | ------------- | ------------------- | -------------- | ---------------------------------------------------- |
-| `name`        | `string`            | —              | Title of the card                                    |
-| `description` | `string`            | —              | Text under the title                                 |
-| `Icon`        | `React.ElementType` | —              | Icon component                                       |
-| `background`  | `ReactNode`         | —              | A layer that fills the card behind the text          |
-| `children`    | `ReactNode`         | —              | Your own content, above the text                     |
-| `href`        | `string`            | —              | Link for the whole card                              |
+| `name`        | `string`            | None              | Title of the card                                    |
+| `description` | `string`            | None              | Text under the title                                 |
+| `Icon`        | `React.ElementType` | None              | Icon component                                       |
+| `background`  | `ReactNode`         | None              | A layer that fills the card behind the text          |
+| `children`    | `ReactNode`         | None              | Your own content, above the text                     |
+| `href`        | `string`            | None              | Link for the whole card                              |
 | `cta`         | `string`            | `"Learn more"` | Text of the link that shows on hover and focus       |
-| `className`   | `string`            | —              | Classes for the card, such as `lg:col-span-2`        |
+| `className`   | `string`            | None              | Classes for the card, such as `lg:col-span-2`        |
 
 ## Upgrading
 

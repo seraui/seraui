@@ -1,4 +1,4 @@
-# Code Profile Card 
+# Shadcn Code Profile Card 
 
 A developer profile shown as code in an editor window. Give it your data and it builds the syntax colors, line numbers, a copy button and the status bar. It follows your theme in light and dark mode.
 

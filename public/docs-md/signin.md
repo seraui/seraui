@@ -1,4 +1,4 @@
-# Sign Up Form 
+# Shadcn Sign Up Form 
 
 A sign-up form with three fields, name, email and password, and floating labels. The password has a show button and a strength bar. It can show all three fields together or one at a time with a progress bar, and it has three looks: card, brutalist and minimal. It checks its fields, shows a spinner while creating the account, and follows your theme in light and dark mode. It works with the keyboard and has no dependencies.
 
@@ -72,7 +72,7 @@ See implementation in: `src/app/docs/signin/examples/states.tsx`
 
 | Prop                | Type                                       | Default                   | Description                                                      |
 | ------------------- | ------------------------------------------ | ------------------------- | ---------------------------------------------------------------- |
-| `onSubmit`          | `(values: SignUpValues) => void \| Promise` | —                       | Called with `name`, `email` and `password` when all pass the checks |
+| `onSubmit`          | `(values: SignUpValues) => void \| Promise` | None                       | Called with `name`, `email` and `password` when all pass the checks |
 | `flow`              | `"single" \| "steps"`                     | `"single"`                | All fields together, or one at a time                            |
 | `variant`           | `"default" \| "brutalist" \| "minimal"`  | `"default"`               | Look of the form                                                 |
 | `title`             | `ReactNode`                                | `"Create your account"`   | Heading                                                          |
@@ -80,11 +80,11 @@ See implementation in: `src/app/docs/signin/examples/states.tsx`
 | `submitLabel`       | `string`                                   | `"Create account"`        | Text of the main button on the last step                         |
 | `minPasswordLength` | `number`                                   | `8`                       | Shortest password allowed                                        |
 | `showStrength`      | `boolean`                                  | `true`                    | Strength bar under the password                                  |
-| `terms`             | `ReactNode`                                | —                         | Small print under the button                                     |
+| `terms`             | `ReactNode`                                | None                         | Small print under the button                                     |
 | `signinHref`        | `string`                                   | `"#"`                     | Link of "Sign in". Empty hides the line                          |
 | `loading`           | `boolean`                                  | automatic                 | Spinner and disabled form                                        |
-| `error`             | `ReactNode`                                | —                         | Message for a failed sign-up                                     |
-| `className`         | `string`                                   | —                         | Classes for the outer element                                    |
+| `error`             | `ReactNode`                                | None                         | Message for a failed sign-up                                     |
+| `className`         | `string`                                   | None                         | Classes for the outer element                                    |
 
 ## Upgrading
 

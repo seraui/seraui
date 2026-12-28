@@ -1,4 +1,4 @@
-# Moving Grid Background 
+# Shadcn Moving Grid Background 
 
 A grid of thin lines or dots that slowly slides behind your content. It can move in any of eight directions at any speed, shifts a little with the pointer for a feeling of depth, and can have a soft coloured light in the middle and edges that fade out. It uses your theme colours, so it works in light and dark mode. The movement uses the graphics card and not repainting, it pauses when it is scrolled out of view, it stops for reduced motion, and it has no dependencies.
 
@@ -56,7 +56,7 @@ It also accepts every normal `div` prop.
 | `parallax`  | `number`                  | `12`                                      | How far the grid follows the pointer, in px. `0` turns it off    |
 | `glow`      | `string \| null`          | `"#06b6d4"`                               | Colour of the light in the middle. `null` for none               |
 | `fade`      | `boolean`                 | `true`                                    | Fade the grid towards the edges                                  |
-| `className` | `string`                  | —                                         | Classes for the box, such as its height                          |
+| `className` | `string`                  | None                                         | Classes for the box, such as its height                          |
 
 ## Upgrading
 

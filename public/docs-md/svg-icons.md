@@ -1,4 +1,4 @@
-# SVG Icon Library 
+# Shadcn SVG Icon Library 
 
 More than 100 icons that you use as one React component, ``. The icons are drawn inside the file, so they work offline and need no icon package and no outside service. Use `IconLibrary` to browse them: search by name, change the size and stroke, and press an icon to copy it as SVG, as a JSX line, or as its name.
 
@@ -55,11 +55,11 @@ To add your own icon, add a line to `iconData` with its name and a list of path 
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| name | IconName | — | Which icon to draw. |
+| name | IconName | None | Which icon to draw. |
 | size | number | 24 | Width and height in pixels. |
 | strokeWidth | number | 2 | Thickness of the line. |
-| title | string | — | A text for screen readers. Without it the icon is hidden from them. |
-| className | string | — | Classes, for example a text colour. |
+| title | string | None | A text for screen readers. Without it the icon is hidden from them. |
+| className | string | None | Classes, for example a text colour. |
 
 ### IconLibrary
 

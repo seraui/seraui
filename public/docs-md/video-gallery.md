@@ -1,4 +1,4 @@
-# Video Gallery 
+# Shadcn Video Gallery 
 
 A video gallery built from small parts: a header, a grid of video cards with search and category buttons, a player window, and a playlist with a big player. Pressing a card opens the video in a window where you can go to the next and previous video. Videos can be YouTube or Vimeo links, or your own files. The video is only loaded after the user presses play, so the page stays fast and no other site is contacted before then. The grid follows the width of the section, not the screen. It follows your theme, works with the keyboard, and has no dependencies.
 
@@ -64,14 +64,14 @@ It also accepts the normal `div` props.
 
 | Prop          | Type                                        | Default                    | Description                                          |
 | ------------- | ------------------------------------------- | -------------------------- | ---------------------------------------------------- |
-| `items`       | `VideoItem[]`                               | —                          | The videos. Required                                 |
+| `items`       | `VideoItem[]`                               | None                          | The videos. Required                                 |
 | `variant`     | `"cards"`, `"overlay"` or `"list"`          | `"cards"`                  | The style of the cards                               |
 | `columns`     | `2`, `3` or `4`                             | `3`                        | Columns by the width of the section. Not used by `list` |
 | `searchable`  | `boolean`                                   | `false`                    | Show a search field                                  |
 | `categories`  | `boolean`                                   | `false`                    | Show buttons made from the `category` values         |
 | `searchLabel` | `string`                                    | "Search videos"            | Label of the search field                            |
 | `emptyText`   | `string`                                    | "No videos match your search." | Text when nothing is found                       |
-| `onOpen`      | `(item) => void`                            | —                          | Called when a video is opened                        |
+| `onOpen`      | `(item) => void`                            | None                          | Called when a video is opened                        |
 
 ### VideoItem
 

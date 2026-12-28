@@ -1,4 +1,4 @@
-# Infinite Grid 
+# Shadcn Infinite Grid 
 
 A grid of images that goes on forever in every direction. Drag it with a mouse or finger, or move it with the arrow keys, and it keeps gliding after you let go. It fills the box you give it, draws only the cards on screen, and does no work while it is still.
 

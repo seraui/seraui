@@ -1,4 +1,4 @@
-# Number Ticker 
+# Shadcn Number Ticker 
 
 A number that counts up (or down) to its value. It formats currency, percentages and compact numbers with the browser's own number formatting, starts when it scrolls into view, and keeps counting smoothly if the value changes. No dependencies.
 
@@ -45,7 +45,7 @@ When `value` changes, the number counts from where it is now to the new value. T
 
 | Prop            | Type                       | Default      | Description                                              |
 | --------------- | -------------------------- | ------------ | -------------------------------------------------------- |
-| `value`         | `number`                   | —            | The number to count to                                   |
+| `value`         | `number`                   | None            | The number to count to                                   |
 | `from`          | `number`                   | `0`          | Where the first count starts                             |
 | `duration`      | `number`                   | `2000`       | Milliseconds for one count                               |
 | `delay`         | `number`                   | `0`          | Milliseconds to wait before counting                     |
@@ -55,8 +55,8 @@ When `value` changes, the number counts from where it is now to the new value. T
 | `prefix`        | `string`                   | `''`         | Text before the number, such as `$`                      |
 | `suffix`        | `string`                   | `''`         | Text after the number, such as `%`                       |
 | `trigger`       | `'view' \| 'mount'`        | `'view'`     | Start when scrolled into view, or at once                |
-| `onComplete`    | `() => void`               | —            | Called when a count finishes                             |
-| `className`     | `string`                   | —            | Classes for size, weight and color                       |
+| `onComplete`    | `() => void`               | None            | Called when a count finishes                             |
+| `className`     | `string`                   | None            | Classes for size, weight and color                       |
 
 ---
 

@@ -1,4 +1,4 @@
-# Marquee Scroller 
+# Shadcn Marquee Scroller 
 
 An endless scrolling strip for logos, cards, quotes and text. It scrolls sideways or up, can reverse, pause on hover and fade at the edges. The motion is a CSS animation, so it stays smooth and uses no JavaScript or extra packages.
 

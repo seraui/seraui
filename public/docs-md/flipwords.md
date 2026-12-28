@@ -1,4 +1,4 @@
-# Flip Words 
+# Shadcn Flip Words 
 
 Cycles through a list of words inside a sentence. The old word blurs and floats away while the new one appears letter by letter. It runs on CSS keyframes with no dependencies, follows your theme, and keeps the sentence readable for screen readers.
 
@@ -54,13 +54,13 @@ See implementation in: `src/app/docs/flipwords/examples/reserve-space.tsx`
 
 | Prop           | Type       | Default | Description                                              |
 | -------------- | ---------- | ------- | -------------------------------------------------------- |
-| `words`        | `string[]` | —       | Words to cycle through                                   |
+| `words`        | `string[]` | None       | Words to cycle through                                   |
 | `effect`       | `'blur' \| 'flip' \| 'slide' \| 'fade'` | `'blur'` | How words enter and leave                    |
 | `duration`     | `number`   | `3000`  | Milliseconds each word stays                             |
 | `stagger`      | `number`   | `40`    | Milliseconds between letters (`blur` effect only)           |
 | `reserveSpace` | `boolean`  | `false` | Keep the width of the longest word. Off: the width follows the current word |
 | `pauseOnHover` | `boolean`  | `true`  | Stop cycling while the pointer is over the words         |
-| `className`    | `string`   | —       | Classes for the words, such as color or gradient         |
+| `className`    | `string`   | None       | Classes for the words, such as color or gradient         |
 
 ---
 

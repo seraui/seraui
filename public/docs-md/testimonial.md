@@ -1,4 +1,4 @@
-# Testimonial Section 
+# Shadcn Testimonial Section 
 
 A testimonial section built from small parts: a header, cards with a quote, star rating and author, and three ways to show many reviews: a grid, a masonry wall, a one-at-a-time carousel and a sliding marquee. The layout follows the width of the section, not the screen, so it also fits a narrow column. Photos fall back to coloured initials when they are missing or fail to load. It follows your theme, works with the keyboard, has no dependencies, and the movement stops for reduced motion.
 
