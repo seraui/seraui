@@ -49,15 +49,15 @@ import {
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
-import BasicModal from "./basic-modal";
-import SizeVariants from "./size-variants";
-import FormModal from "./form-modal";
-import ConfirmationModal from "./confirmation-modal";
-import SuccessModal from "./success-modal";
-import PositionModal from "./position-modal";
-import VariantModal from "./variant-modal";
-import IconModal from "./icon-modal";
-import AnimationModal from "./animation-modal";
+import BasicModal from "./examples/basic-modal";
+import SizeVariants from "./examples/size-variants";
+import FormModal from "./examples/form-modal";
+import ConfirmationModal from "./examples/confirmation-modal";
+import SuccessModal from "./examples/success-modal";
+import PositionModal from "./examples/position-modal";
+import VariantModal from "./examples/variant-modal";
+import IconModal from "./examples/icon-modal";
+import AnimationModal from "./examples/animation-modal";
 
 # Shadcn Modal Dialog <AI dir="left" />
 
@@ -72,7 +72,7 @@ A dialog that opens above the page. It traps focus, closes with Esc or a click o
     <ComponentRenderer component={<BasicModal />} componentName="modal" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/basic-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/basic-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -135,7 +135,7 @@ Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
     <ComponentRenderer component={<AnimationModal />} componentName="animation-modals" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/animation-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/animation-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -150,7 +150,7 @@ Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
     <ComponentRenderer component={<SizeVariants />} componentName="modal-sizes" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/size-variants.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/size-variants.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -167,7 +167,7 @@ Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
     <ComponentRenderer component={<PositionModal />} componentName="modal-position" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/position-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/position-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -184,7 +184,7 @@ Six entrance styles: `scale`, `slide`, `slide-up`, `fade`, `bounce` and `flip`.
     <ComponentRenderer component={<VariantModal />} componentName="modal-variants" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/variant-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/variant-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -201,7 +201,7 @@ With `variant="centered"`, pass an `icon` and a `tone` (`neutral`, `success`, `i
     <ComponentRenderer component={<IconModal />} componentName="modal-icons" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/icon-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/icon-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -218,7 +218,7 @@ A form inside a modal. Focus starts on the first field.
     <ComponentRenderer component={<FormModal />} componentName="form-modal" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/form-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/form-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -235,7 +235,7 @@ Mark the safe button with `data-autofocus` so focus starts there instead of on t
     <ComponentRenderer component={<ConfirmationModal />} componentName="confirmation-modals" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/confirmation-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/confirmation-modal.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -252,7 +252,7 @@ With no `title`, pass `label` so the dialog still has a name.
     <ComponentRenderer component={<SuccessModal />} componentName="success-modals" />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/modal/success-modal.tsx" />
+    <CodeBlock filePath="src/app/docs/modal/examples/success-modal.tsx" />
   </TabsContent>
 </Tabs>
 

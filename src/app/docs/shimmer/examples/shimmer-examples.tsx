@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ShimmerButton } from "./shimmer";
+import { ShimmerButton } from "../shimmer";
 
 function Labeled({ label, children }: { label: string; children: React.ReactNode }) {
   return (

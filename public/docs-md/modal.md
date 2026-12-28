@@ -8,7 +8,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/basic-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/basic-modal.tsx`
 
 ## Installation
 
@@ -18,7 +18,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/animation-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/animation-modal.tsx`
 
 ### Sizes
 
@@ -28,7 +28,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/size-variants.tsx`
+See implementation in: `src/app/docs/modal/examples/size-variants.tsx`
 
 ### Position
 
@@ -40,7 +40,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/position-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/position-modal.tsx`
 
 ### Looks
 
@@ -52,7 +52,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/variant-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/variant-modal.tsx`
 
 ### Icons
 
@@ -64,7 +64,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/icon-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/icon-modal.tsx`
 
 ### Form
 
@@ -76,7 +76,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/form-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/form-modal.tsx`
 
 ### Confirmation
 
@@ -88,7 +88,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/confirmation-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/confirmation-modal.tsx`
 
 ### Success Without A Header
 
@@ -100,7 +100,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/modal/success-modal.tsx`
+See implementation in: `src/app/docs/modal/examples/success-modal.tsx`
 
 ## API Reference
 

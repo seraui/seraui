@@ -18,7 +18,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/password/strongPassword.tsx`
+See implementation in: `src/app/docs/password/examples/strongPassword.tsx`
 
 ### Sizes
 

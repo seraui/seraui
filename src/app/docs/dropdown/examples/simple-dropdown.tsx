@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from "./dropdown";
+} from "../dropdown";
 
 const icon = {
   xmlns: "http://www.w3.org/2000/svg",

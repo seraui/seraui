@@ -18,7 +18,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/others.tsx`
+See implementation in: `src/app/docs/button/examples/others.tsx`
 
 ## Social Buttons
 
@@ -28,7 +28,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/social-button.tsx`
+See implementation in: `src/app/docs/button/examples/social-button.tsx`
 
 ## Action Buttons
 
@@ -38,7 +38,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/action.tsx`
+See implementation in: `src/app/docs/button/examples/action.tsx`
 
 {/* ## Right Icon Buttons
 
@@ -48,7 +48,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/righticon.tsx`
+See implementation in: `src/app/docs/button/examples/righticon.tsx`
 
  */}
 
@@ -60,7 +60,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/only.tsx`
+See implementation in: `src/app/docs/button/examples/only.tsx`
 
 ## E-commerce Buttons
 
@@ -70,7 +70,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/button/commerce.tsx`
+See implementation in: `src/app/docs/button/examples/commerce.tsx`
 
 ## Installation
 

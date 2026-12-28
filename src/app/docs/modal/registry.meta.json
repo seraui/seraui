@@ -1,8 +1,6 @@
 {
   "dependencies": [],
-  "registryDependencies": [
-    "button"
-  ],
+  "registryDependencies": [],
   "cssVars": {
     "light": {
       "success": "oklch(0.632 0.186 147.369)",

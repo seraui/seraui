@@ -47,7 +47,7 @@ import {
   TabsTrigger,
   TabsContent,
 } from "@/components/site/tabs.tsx";
-import ShimmerButton from "./shimmer"
+import ShimmerView from "./shimmer-view"
 import {
   ShimmerColor,
   ShimmerDuration,
@@ -57,7 +57,7 @@ import {
   ShimmerOnce,
   ShimmerNone,
   ShimmerButtonOptions,
-} from "./shimmer-examples"
+} from "./examples/shimmer-examples"
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
@@ -72,10 +72,10 @@ A button and text utility with a shimmer highlight that sweeps across the label.
     <TabsTrigger value="code">Code</TabsTrigger>
   </TabsList>
   <TabsContent value="preview">
-    <ComponentRenderer component={<ShimmerButton />}/>
+    <ComponentRenderer component={<ShimmerView />}/>
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/shimmer/shimmer.tsx" />
+    <CodeBlock filePath="src/app/docs/shimmer/shimmer-view.tsx" />
   </TabsContent>
 </Tabs>
 

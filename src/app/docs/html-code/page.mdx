@@ -49,7 +49,7 @@ import {
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
-import HtmlCodeDemo from "./html-code-demo";
+import HtmlCodeDemo from "./examples/html-code-demo";
 import CardExample from "./examples/card";
 import CodeFirstExample from "./examples/code-first";
 
@@ -66,7 +66,7 @@ Show an HTML snippet with a live preview and a highlighted code tab. The preview
     <ComponentRenderer component={<HtmlCodeDemo />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/html-code/html-code-demo.tsx" />
+    <CodeBlock filePath="src/app/docs/html-code/examples/html-code-demo.tsx" />
   </TabsContent>
 </Tabs>
 

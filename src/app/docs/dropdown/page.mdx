@@ -50,10 +50,10 @@ import {
 import { PropsTable } from "@/components/site/props-table.tsx";
 import { Table, StatusBadge } from "@/components/ui/table";
 
-import Dropdown from "./basic-dropdown.tsx"
-import SimpleDropdown from "./simple-dropdown.tsx"
-import UserProfileDropdown from "./user-profile-dropdown.tsx"
-import NotificationDropdown from "./notification-dropdown.tsx"
+import Dropdown from "./examples/basic-dropdown.tsx"
+import SimpleDropdown from "./examples/simple-dropdown.tsx"
+import UserProfileDropdown from "./examples/user-profile-dropdown.tsx"
+import NotificationDropdown from "./examples/notification-dropdown.tsx"
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 
 
@@ -82,7 +82,7 @@ A menu of actions or options that opens from a button. It has the same API as th
     <ComponentRenderer component={<Dropdown />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dropdown/basic-dropdown.tsx" />
+    <CodeBlock filePath="src/app/docs/dropdown/examples/basic-dropdown.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -99,7 +99,7 @@ A minimal dropdown example with basic menu items.
     <ComponentRenderer component={<SimpleDropdown />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dropdown/simple-dropdown.tsx" />
+    <CodeBlock filePath="src/app/docs/dropdown/examples/simple-dropdown.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -116,7 +116,7 @@ A comprehensive user profile dropdown with avatar, user info, and account action
     <ComponentRenderer component={<UserProfileDropdown />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dropdown/user-profile-dropdown.tsx" />
+    <CodeBlock filePath="src/app/docs/dropdown/examples/user-profile-dropdown.tsx" />
   </TabsContent>
 </Tabs>
 
@@ -133,7 +133,7 @@ A notification center dropdown with badges and action items.
     <ComponentRenderer component={<NotificationDropdown />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/dropdown/notification-dropdown.tsx" />
+    <CodeBlock filePath="src/app/docs/dropdown/examples/notification-dropdown.tsx" />
   </TabsContent>
 </Tabs>
 

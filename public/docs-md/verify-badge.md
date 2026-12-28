@@ -64,7 +64,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/verify-badge/verify-profile-example.tsx`
+See implementation in: `src/app/docs/verify-badge/examples/verify-profile-example.tsx`
 
 ## API Reference
 

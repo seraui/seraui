@@ -178,34 +178,6 @@
         {
           "path": "button.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "action.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "commerce.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "icons.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "only.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "others.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "righticon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "social-button.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -239,10 +211,6 @@
       "files": [
         {
           "path": "carousel.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "demo-data.tsx",
           "type": "registry:ui"
         },
         {
@@ -448,28 +416,10 @@
       "type": "registry:ui",
       "dependencies": [],
       "devDependencies": [],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "dropdown.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "basic-dropdown.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "notification-dropdown.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "simple-dropdown.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "user-profile-dropdown.tsx",
           "type": "registry:ui"
         }
       ]
@@ -719,10 +669,6 @@
         {
           "path": "html-code.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "html-code-demo.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -954,48 +900,10 @@
       "type": "registry:ui",
       "dependencies": [],
       "devDependencies": [],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "animation-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "basic-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "confirmation-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "form-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "icon-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "position-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "size-variants.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "success-modal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "variant-modal.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1122,9 +1030,7 @@
       "type": "registry:ui",
       "dependencies": [],
       "devDependencies": [],
-      "registryDependencies": [
-        "button"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "orbit-carousel.tsx",
@@ -1178,10 +1084,6 @@
       "files": [
         {
           "path": "password.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "strongPassword.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1454,10 +1356,6 @@
       "files": [
         {
           "path": "shimmer.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "shimmer-examples.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1790,10 +1688,6 @@
       "files": [
         {
           "path": "verify-badge.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "verify-profile-example.tsx",
           "type": "registry:ui"
         }
       ]

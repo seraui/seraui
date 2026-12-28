@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Modal, type ModalProps } from "./modal";
+import { Modal, type ModalProps } from "../modal";
 import { Button } from "@/components/ui/button";
 
 const positions: NonNullable<ModalProps["position"]>[] = ["top", "center", "bottom"];

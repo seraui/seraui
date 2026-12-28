@@ -1,6 +1,6 @@
 "use client";
 
-import { PasswordInput } from "./password";
+import { PasswordInput } from "../password";
 
 export default function StrongPasswordInput() {
   return (

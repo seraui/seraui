@@ -1,7 +1,7 @@
 "use client";
 
 import { CardCarousel } from "./enhanced-carousel";
-import { slides } from "./demo-data";
+import { slides } from "./examples/demo-data";
 
 export default function CardCarouselView() {
   return (

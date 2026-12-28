@@ -1,28 +1,33 @@
-import Button from "./button"
+import Button from "../button"
 import {
+  DownloadIcon,
   ShoppingCartIcon,
   HeartIcon,
   StarIcon,
   ShareIcon,
 } from "./icons"
 
-const CommerceButton = () => {
+const ActionButton = () => {
     return (
       <div className="flex w-full flex-col items-center justify-center gap-8">
-          {/* E-commerce Buttons */}
+          {/* Action Buttons */}
           <div className="flex flex-col gap-4">
+            
             <div className="flex flex-wrap items-center justify-center gap-4">
+                <Button variant="default" iconLeft={<DownloadIcon />}>
+                    Download
+                </Button>
                 <Button variant="default" iconLeft={<ShoppingCartIcon />}>
-                    Buy Now
+                    Add to Cart
                 </Button>
                 <Button variant="outline" iconLeft={<HeartIcon />}>
-                    Save for Later
+                    Add to Wishlist
                 </Button>
                 <Button variant="secondary" iconLeft={<StarIcon />}>
-                    Write Review
+                    Rate Product
                 </Button>
                 <Button variant="ghost" iconLeft={<ShareIcon />}>
-                    Share Product
+                    Share
                 </Button>
             </div>
           </div>
@@ -30,5 +35,5 @@ const CommerceButton = () => {
     );
   }
   
-  export default CommerceButton;
+  export default ActionButton;
   

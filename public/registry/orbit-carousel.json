@@ -7,9 +7,7 @@
   "type": "registry:ui",
   "dependencies": [],
   "devDependencies": [],
-  "registryDependencies": [
-    "button"
-  ],
+  "registryDependencies": [],
   "cssVars": {
     "theme": {
       "animate-fade-in-up": "fade-in-up 0.6s ease-out both"

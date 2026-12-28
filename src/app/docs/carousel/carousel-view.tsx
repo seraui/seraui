@@ -1,7 +1,7 @@
 "use client";
 
 import { Carousel } from "./carousel";
-import { slides } from "./demo-data";
+import { slides } from "./examples/demo-data";
 
 export default function CarouselView() {
   return (

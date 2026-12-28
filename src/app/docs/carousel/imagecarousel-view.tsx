@@ -1,7 +1,7 @@
 "use client";
 
 import { ImageCarousel } from "./imagecarousel";
-import { people } from "./demo-data";
+import { people } from "./examples/demo-data";
 
 export default function ImageCarouselView() {
   return (

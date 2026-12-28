@@ -7,7 +7,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/shimmer/shimmer.tsx`
+See implementation in: `src/app/docs/shimmer/shimmer-view.tsx`
 
 ## Installation
 

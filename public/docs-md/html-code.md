@@ -8,7 +8,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/html-code/html-code-demo.tsx`
+See implementation in: `src/app/docs/html-code/examples/html-code-demo.tsx`
 
 ## Installation
 

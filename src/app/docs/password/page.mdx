@@ -49,7 +49,7 @@ import {
 } from "@/components/site/tabs.tsx";
 import { MdxTable } from "@/components/site/mdx-table.tsx";
 import PasswordView from "./password-view"
-import StrongPasswordInput from "./strongPassword"
+import StrongPasswordInput from "./examples/strongPassword"
 import PasswordSizes from "./examples/sizes"
 import PasswordConfirm from "./examples/confirm"
 import PasswordCustomRules from "./examples/custom-rules"
@@ -124,7 +124,7 @@ export function Example() {
     <ComponentRenderer component={<StrongPasswordInput />} />
   </TabsContent>
   <TabsContent value="code">
-    <CodeBlock filePath="src/app/docs/password/strongPassword.tsx" />
+    <CodeBlock filePath="src/app/docs/password/examples/strongPassword.tsx" />
   </TabsContent>
 </Tabs>
 

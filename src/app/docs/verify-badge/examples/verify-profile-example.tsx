@@ -1,4 +1,4 @@
-import { VerifyBadge, VerifyIcon } from "./verify-badge";
+import { VerifyBadge, VerifyIcon } from "../verify-badge";
 
 export default function VerifyProfileExample() {
   return (

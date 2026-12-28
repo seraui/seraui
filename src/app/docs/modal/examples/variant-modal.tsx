@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Modal, type ModalProps } from "./modal";
+import { Modal, type ModalProps } from "../modal";
 import { Button } from "@/components/ui/button";
 
 const variants: NonNullable<ModalProps["variant"]>[] = ["default", "centered", "glass"];

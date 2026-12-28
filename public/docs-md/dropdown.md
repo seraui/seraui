@@ -19,7 +19,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dropdown/basic-dropdown.tsx`
+See implementation in: `src/app/docs/dropdown/examples/basic-dropdown.tsx`
 
 ## Simple Dropdown
 
@@ -31,7 +31,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dropdown/simple-dropdown.tsx`
+See implementation in: `src/app/docs/dropdown/examples/simple-dropdown.tsx`
 
 ## User Profile Dropdown
 
@@ -43,7 +43,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dropdown/user-profile-dropdown.tsx`
+See implementation in: `src/app/docs/dropdown/examples/user-profile-dropdown.tsx`
 
 ## Notification Dropdown
 
@@ -55,7 +55,7 @@ Interactive component preview available in the web version.
 
 ## Code
 
-See implementation in: `src/app/docs/dropdown/notification-dropdown.tsx`
+See implementation in: `src/app/docs/dropdown/examples/notification-dropdown.tsx`
 
 ## Installation
 
