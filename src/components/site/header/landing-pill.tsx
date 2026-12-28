@@ -22,7 +22,6 @@ export const LandingPill = ({ menuButton, searchButton }: HeaderLookProps) => {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:top-6">
-      {/* Animating width is on purpose: the squeeze is the approved look. */}
       <header
         style={{ width: scrolled ? "min(100%, 46rem)" : "min(100%, max(80%, 46rem))" }}
         className={cn(

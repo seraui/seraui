@@ -113,12 +113,9 @@ const DocsDock = ({ size, count, className }: { size: number; count: number; cla
   </Dock>
 );
 
-/**
- * One printed sheet, not a set of cards: hairlines instead of gaps, neutral ink, the
- * hero's halftone and rose, and the logo's violet. Same width and corners as the hero.
- */
+
 export const Collage = ({ componentCount }: { componentCount: number }) => (
-  <div className="p-2 pb-14 sm:p-3 sm:pb-20">
+  <div className="max-w-[90rem] mx-auto p-2 pb-14 sm:p-3 sm:pb-20">
     <ul
       role="list"
       aria-label="Live components"
@@ -148,7 +145,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
       </Cell>
 
       <Cell name="flipwords" className="h-64 text-white sm:h-auto sm:min-h-72 lg:col-span-7" style={{ background: VIOLET_FILL }}>
-        <p className="flex size-full flex-col justify-end px-5 pb-6 text-[clamp(2.25rem,5.4vw,5rem)] font-semibold leading-[0.98] tracking-[-0.05em] sm:px-8 sm:pb-8">
+        <p className="flex size-full flex-col justify-end px-5 pb-6 text-[clamp(2.25rem,5.4vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] sm:px-8 sm:pb-8">
           <span>Today you ship the</span>
           <FlipWords words={words} className="-ml-1" duration={2400} />
         </p>
@@ -158,7 +155,7 @@ export const Collage = ({ componentCount }: { componentCount: number }) => (
         <div className="flex size-full flex-col justify-end gap-6 px-5 pb-6 pt-20 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:pb-8">
           <NumberTicker
             value={componentCount}
-            className="-ml-[0.04em] text-[8.5rem] font-semibold leading-[0.74] tracking-[-0.07em] sm:text-[11rem] lg:text-[9rem] xl:text-[11rem]"
+            className="-ml-[0.04em] text-[8.5rem] font-semibold leading-[0.74] tracking-[-0.07em] sm:text-[11rem] lg:text-[9rem]"
           />
           <div className="sm:pb-px">
             <div

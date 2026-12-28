@@ -12,7 +12,7 @@ const TITLE_ID = 'hero-title';
 export const Hero = () => (
   <>
     <EntranceStyles />
-    <div className="p-2 sm:p-3">
+    <div className="p-2 sm:p-3 max-w-[2560px]">
       <section
         aria-labelledby={TITLE_ID}
         className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-b from-zinc-200/70 via-zinc-100/60 to-background ring-1 ring-black/[0.06] dark:from-zinc-800/80 dark:via-zinc-900/70 dark:to-background dark:ring-white/[0.08]"

@@ -263,10 +263,10 @@ html.dark .shiki span {
 }
 
 @theme {
-  --default-mono-font-family: "Geist Mono", ui-monospace, SFMono-Regular,
+  --default-mono-font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular,
     Roboto Mono, Menlo, Monaco, Liberation Mono, DejaVu Sans Mono, Courier New,
     monospace;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Roboto Mono, Menlo,
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Roboto Mono, Menlo,
     Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
   --default-mono-font-feature-settings: normal;
   --default-mono-font-variation-settings: normal;
