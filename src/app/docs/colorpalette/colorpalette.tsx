@@ -112,13 +112,54 @@ export function generatePalette(baseHex: string, harmony: Harmony): PaletteGroup
   });
 }
 
+
+/* ----------------------------- Preset palettes ----------------------------- */
+
+export interface PresetPalette {
+  name: string;
+  /** Hex colours, in display order. */
+  colors: string[];
+}
+
+/** Twenty ready-made palettes, for when there is no base colour to start from. */
+export const presetPalettes: PresetPalette[] = [
+  { name: "Ocean", colors: ["#073B4C", "#0E7C86", "#2AA8A0", "#A7D8D8", "#EAF6F6"] },
+  { name: "Forest", colors: ["#1B4332", "#2D6A4F", "#40916C", "#95D5B2", "#D8F3DC"] },
+  { name: "Sunset", colors: ["#431407", "#9A3412", "#EA580C", "#F59E0B", "#FDE68A"] },
+  { name: "Desert", colors: ["#6B705C", "#A5A58D", "#CB997E", "#DDBEA9", "#FFE8D6"] },
+  { name: "Berry", colors: ["#590D22", "#800F2F", "#C9184A", "#FF4D6D", "#FFCCD5"] },
+  { name: "Citrus", colors: ["#386641", "#6A994E", "#A7C957", "#F2CC8F", "#F77F00"] },
+  { name: "Lavender", colors: ["#3C096C", "#7B2CBF", "#9D4EDD", "#C77DFF", "#E0AAFF"] },
+  { name: "Midnight", colors: ["#0B132B", "#1C2541", "#3A506B", "#4CC9F0", "#D9E6EC"] },
+  { name: "Coffee", colors: ["#3E2723", "#5D4037", "#8D6E63", "#BCAAA4", "#EFEBE9"] },
+  { name: "Mint", colors: ["#064E3B", "#059669", "#34D399", "#A7F3D0", "#ECFDF5"] },
+  { name: "Autumn", colors: ["#582F0E", "#7F4F24", "#936639", "#BC6C25", "#DDA15E"] },
+  { name: "Coral Reef", colors: ["#1D3557", "#2A9D8F", "#E9C46A", "#F4845F", "#E4572E"] },
+  { name: "Arctic", colors: ["#0F2A43", "#256D85", "#7FB3C8", "#CDE6F0", "#F4FAFC"] },
+  { name: "Sakura", colors: ["#5E2B4A", "#B56576", "#E5989B", "#FFB4A2", "#FFE5D9"] },
+  { name: "Royal", colors: ["#171321", "#3B2E7A", "#6D28D9", "#D4AF37", "#F5EFE0"] },
+  { name: "Meadow", colors: ["#1E4620", "#4C956C", "#90C978", "#E9C46A", "#FEFAE0"] },
+  { name: "Slate", colors: ["#0F172A", "#334155", "#64748B", "#CBD5E1", "#F8FAFC"] },
+  { name: "Peach Sorbet", colors: ["#9C4221", "#DD6B4D", "#F6AD8F", "#FBD9C0", "#FFF3E6"] },
+  { name: "Earth", colors: ["#4A3728", "#7A5C3E", "#A67C52", "#8A9A5B", "#E8DCC8"] },
+  { name: "Twilight", colors: ["#2B2D5C", "#5E548E", "#9F86C0", "#E0B1CB", "#F2E9E4"] },
+];
+
+/** Turns a preset into groups for `ColorPalette` and `exportPalette`. Invalid hex values are skipped. */
+export function presetPaletteGroups(preset: PresetPalette): PaletteGroup[] {
+  const hexes = preset.colors.map((c) => parseHex(c)).filter((hex): hex is string => hex !== null);
+  if (hexes.length === 0) return [];
+  return [{ label: preset.name, swatches: hexes.map((hex, i) => makeSwatch(`${preset.name} ${i + 1}`, hex)) }];
+}
+
 /* ---------------------------------- Export --------------------------------- */
 
 export type ExportFormat = "css" | "tailwind" | "json";
 
 /** Turns a palette into text to paste into a project. */
 export function exportPalette(groups: PaletteGroup[], format: ExportFormat, prefix = "brand"): string {
-  const key = (g: PaletteGroup, s: Swatch) => (groups.length === 1 ? s.name : `${g.label.toLowerCase().replace(/\s+/g, "-")}-${s.name.split(" ").pop()}`);
+  const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const key = (g: PaletteGroup, s: Swatch) => (groups.length === 1 ? slug(s.name) : `${slug(g.label)}-${slug(s.name.split(" ").pop() ?? s.name)}`);
   const rows = groups.flatMap((g) => g.swatches.map((s) => [key(g, s), s.hex] as const));
   if (format === "css") return `:root {\n${rows.map(([k, v]) => `  --${prefix}-${k}: ${v};`).join("\n")}\n}`;
   if (format === "tailwind") return `@theme {\n${rows.map(([k, v]) => `  --color-${prefix}-${k}: ${v};`).join("\n")}\n}`;
